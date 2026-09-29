@@ -1,5 +1,7 @@
 import logging
 import os
+import argparse
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -42,7 +44,15 @@ def _valid_api_base_url(value: str) -> bool:
 def main() -> int:
     project_root = Path(__file__).resolve().parent
     load_dotenv(project_root / ".env")
-    logger = setup_logger(project_root / "logs", "ebay_crawler")
+    parser = argparse.ArgumentParser(description="Crawl eBay Browse API by keyword batch")
+    parser.add_argument("--category", choices=sorted(EBAY_KEYWORDS), help="Only crawl one keyword category")
+    parser.add_argument("--keyword", help="Only crawl one configured keyword")
+    parser.add_argument("--batch-date", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    parser.add_argument("--max-items", type=int, help="Override max items per keyword")
+    args = parser.parse_args()
+
+    logger = setup_logger(project_root / "logs", f"ebay_crawler_{args.run_id}")
     logger.info("[INFO] eBay crawler started.")
 
     client_id = os.getenv("EBAY_CLIENT_ID", "").strip()
@@ -59,7 +69,7 @@ def main() -> int:
         )
         return 1
     marketplace_id = os.getenv("EBAY_MARKETPLACE_ID", DEFAULT_MARKETPLACE_ID).strip() or DEFAULT_MARKETPLACE_ID
-    max_items_per_keyword = _env_int("EBAY_MAX_ITEMS_PER_KEYWORD", DEFAULT_MAX_ITEMS_PER_KEYWORD)
+    max_items_per_keyword = args.max_items or _env_int("EBAY_MAX_ITEMS_PER_KEYWORD", DEFAULT_MAX_ITEMS_PER_KEYWORD)
     fetch_item_details = _env_bool("EBAY_FETCH_ITEM_DETAILS", DEFAULT_FETCH_ITEM_DETAILS)
     try:
         token = get_application_token(
@@ -80,7 +90,18 @@ def main() -> int:
     )
 
     all_records = []
-    for category, keywords in EBAY_KEYWORDS.items():
+    selected_keywords = {args.category: EBAY_KEYWORDS[args.category]} if args.category else EBAY_KEYWORDS
+    if args.keyword:
+        selected_keywords = {
+            category: [args.keyword]
+            for category, keywords in selected_keywords.items()
+            if args.keyword in keywords
+        }
+        if not selected_keywords:
+            logger.error("[ERROR] Keyword is not configured: %s", args.keyword)
+            return 1
+    raw_base_dir = project_root / "data" / "raw" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
+    for category, keywords in selected_keywords.items():
         logger.info("[INFO] Processing category: %s", category)
         for keyword in keywords:
             logger.info("[INFO] Searching keyword: %s", keyword)
@@ -90,14 +111,14 @@ def main() -> int:
                 max_items=max_items_per_keyword,
                 fetch_item_details=fetch_item_details,
                 marketplace_id=marketplace_id,
-                raw_base_dir=str(project_root / "raw" / "ebay"),
+                raw_base_dir=str(raw_base_dir / category),
             )
             all_records.extend(result.get("records", []))
 
     unique_records = deduplicate_records(all_records)
     logger.info("[INFO] Total unique items: %s", len(unique_records))
 
-    processed_dir = project_root / "processed" / "ebay"
+    processed_dir = project_root / "data" / "processed" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
     processed_json_path = processed_dir / "ebay_products.json"
     processed_csv_path = processed_dir / "ebay_products.csv"
 

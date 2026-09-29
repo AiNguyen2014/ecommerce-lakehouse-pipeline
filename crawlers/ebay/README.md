@@ -127,6 +127,9 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env
 python main.py
+
+# Chạy một category/keyword theo batch
+python main.py --category monitor --batch-date 2026-09-29 --run-id 20260929T090000Z --max-items 50
 ```
 
 If PowerShell blocks script execution, run:
@@ -141,8 +144,8 @@ Then start the virtual environment again and run the crawler.
 
 The crawler writes outputs to:
 
-- `raw/ebay/`: raw eBay JSON responses
-- `processed/ebay/`: normalized JSON and CSV outputs
+- `data/raw/batch_date=.../run_id=.../`: raw eBay JSON responses
+- `data/processed/batch_date=.../run_id=.../`: normalized JSON and CSV outputs
 - `logs/`: runtime logs
 
 The processed dataset keeps consistent fields such as:

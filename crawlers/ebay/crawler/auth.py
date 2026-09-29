@@ -1,5 +1,6 @@
 import logging
 import os
+import time
 from typing import Optional
 
 import requests
@@ -22,6 +23,7 @@ def get_application_token(
     client_id: Optional[str] = None,
     client_secret: Optional[str] = None,
     timeout: int = 30,
+    max_retries: int = 3,
 ) -> str:
     """Get an application access token for eBay OAuth 2.0 client credentials flow."""
     token_url = token_url or "https://api.sandbox.ebay.com/identity/v1/oauth2/token"
@@ -38,13 +40,30 @@ def get_application_token(
 
     try:
         logger.info("[INFO] Authenticating with eBay...")
-        response = requests.post(
-            token_url,
-            headers=headers,
-            data=data,
-            auth=(client_id, client_secret),
-            timeout=timeout,
-        )
+        response = None
+        for attempt in range(max_retries + 1):
+            try:
+                response = requests.post(
+                    token_url,
+                    headers=headers,
+                    data=data,
+                    auth=(client_id, client_secret),
+                    timeout=timeout,
+                )
+                if response.status_code not in {429, 500, 502, 503, 504} or attempt >= max_retries:
+                    break
+                delay = 2 ** attempt
+                logger.warning("[WARN] OAuth returned %s; retrying in %ss.", response.status_code, delay)
+                time.sleep(delay)
+            except requests.exceptions.Timeout:
+                if attempt >= max_retries:
+                    raise
+                delay = 2 ** attempt
+                logger.warning("[WARN] OAuth timed out; retrying in %ss.", delay)
+                time.sleep(delay)
+
+        if response is None:
+            raise RuntimeError("OAuth request did not return a response.")
 
         if response.status_code == 401:
             logger.error("[ERROR] Authentication failed: 401 Unauthorized. Check EBAY_CLIENT_ID and EBAY_CLIENT_SECRET.")
