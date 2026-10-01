@@ -6,10 +6,11 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 from typing import Sequence
 
+import pendulum
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
@@ -66,9 +67,14 @@ def run_crawler(
     )
 
 
-def _task(crawler_name: str, module: str, crawler_args: Sequence[str]) -> PythonOperator:
+def _task(
+    crawler_name: str,
+    module: str,
+    crawler_args: Sequence[str],
+    task_suffix: str | None = None,
+) -> PythonOperator:
     return PythonOperator(
-        task_id=f"crawl_{crawler_name}",
+        task_id=f"crawl_{crawler_name}{f'_{task_suffix}' if task_suffix else ''}",
         python_callable=run_crawler,
         op_kwargs={
             "crawler_name": crawler_name,
@@ -77,37 +83,49 @@ def _task(crawler_name: str, module: str, crawler_args: Sequence[str]) -> Python
             "batch_date": "{{ ds }}",
             "run_id": "{{ run_id }}",
         },
-        execution_timeout=timedelta(minutes=55),
+        execution_timeout=timedelta(hours=3),
         retries=2,
-        retry_delay=timedelta(minutes=5),
+        retry_delay=timedelta(minutes=15),
     )
 
 
 with DAG(
     dag_id="lakehouse_crawlers_daily_batch",
     description="Run the CellphoneS, FPT Shop, Phong Vu and eBay batch crawlers",
-    start_date=datetime(2026, 9, 29),
+    start_date=pendulum.datetime(2026, 9, 29, tz="UTC"),
     schedule="0 2 * * *",
     catchup=False,
     max_active_runs=1,
-    default_args={"owner": "data-engineering", "depends_on_past": False},
+    max_active_tasks=4,
+    default_args={
+        "owner": "data-engineering",
+        "depends_on_past": False,
+        "email_on_failure": False,
+        "email_on_retry": False,
+    },
     tags=["lakehouse", "crawlers", "batch"],
 ) as dag:
-    cellphones = _task(
-        "cellphones",
-        "src.main",
-        ["laptop", "--max-clicks", "10", "--listing-only"],
-    )
-    fptshop = _task(
-        "fptshop",
-        "src.main",
-        ["--category", "mobile_devices", "--max-pages", "2", "--max-products", "100"],
-    )
-    phongvu = _task("phongvu", "src.main", ["--category", "laptop"])
-    ebay = _task(
-        "ebay",
-        "main",
-        ["--category", "monitor", "--max-items", "50"],
+    cellphones_categories = (
+        "mobile_devices",
+        "tablet",
+        "laptop",
+        "audio_devices",
+        "recording_microphone",
+        "tech_toys",
+        "camera",
+        "accessories",
+        "desktop_computers",
+        "computer_monitors",
+        "printers",
+        "televisions",
     )
 
-    [cellphones, fptshop, phongvu, ebay]
+    cellphones = [
+        _task("cellphones", "src.main", [category], category)
+        for category in cellphones_categories
+    ]
+    fptshop = _task("fptshop", "src.main", [])
+    phongvu = _task("phongvu", "src.main", [])
+    ebay = _task("ebay", "main", [])
+
+    [*cellphones, fptshop, phongvu, ebay]
