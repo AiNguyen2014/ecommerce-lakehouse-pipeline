@@ -1,0 +1,7 @@
+# Add project dependencies here
+requests
+beautifulsoup4
+lxml
+pandas
+python-dotenv
+playwright

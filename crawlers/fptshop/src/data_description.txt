@@ -1,0 +1,122 @@
+Mô tả dữ liệu đầu ra cho FPT Shop Crawler
+=========================================
+
+1. Thư mục lưu dữ liệu gốc
+- data/raw/: lưu HTML thô của category page và product detail page.
+- Cấu trúc thư mục có thể là data/raw/<category>/page_1.html, product_...html.
+- Mục đích: lưu lại dữ liệu có thể parse lại sau này, debug cho parser, hoặc dò lỗi khi website thay đổi HTML.
+
+2. Thư mục lưu dữ liệu đã xử lý
+- data/processed/products.json: lưu dữ liệu sản phẩm dưới dạng JSON có cấu trúc lồng nhau.
+- data/processed/products.csv: lưu dữ liệu sản phẩm dưới dạng bảng CSV để dễ import sang Excel hoặc database.
+
+3. Các field chính trong sản phẩm
+
+product_name:
+    Tên sản phẩm hiển thị trên trang chi tiết.
+    Kiểu dữ liệu: string.
+    Nguồn: thẻ h1, meta og:title, hoặc dữ liệu JSON-LD Product.
+    Có thể null nếu website không trả về tên rõ ràng.
+
+product_url:
+    Đường dẫn tuyệt đối của trang chi tiết sản phẩm.
+    Kiểu dữ liệu: string.
+    Nguồn: URL trang chi tiết đã crawl.
+    Không null.
+
+category:
+    Tên category hiện tại mà sản phẩm thuộc về.
+    Kiểu dữ liệu: string.
+    Nguồn: key trong config/categories.py.
+    Có thể null nếu sản phẩm không thuộc category nào được xác định rõ.
+
+brand:
+    Thương hiệu của sản phẩm.
+    Kiểu dữ liệu: string hoặc null.
+    Nguồn: JSON-LD, meta tag, hoặc văn bản trên trang.
+    Nếu không tìm thấy thì null.
+
+sku:
+    Mã SKU hoặc mã sản phẩm của nhà bán.
+    Kiểu dữ liệu: string hoặc null.
+    Nguồn: field sku trong JSON-LD hoặc đoạn text có chứa SKU.
+    Nếu không có thì null.
+
+price:
+    Giá bán hiện tại của sản phẩm.
+    Kiểu dữ liệu: number hoặc null.
+    Nguồn: JSON-LD offers.price, meta product:price:amount, hoặc selector giá trên HTML.
+    Nếu không tìm thấy thì null.
+
+original_price:
+    Giá gốc / giá niêm yết ban đầu.
+    Kiểu dữ liệu: number hoặc null.
+    Nguồn: phần giá cũ trên trang chi tiết hoặc dữ liệu JSON-LD.
+    Nếu không có thì null.
+
+discount:
+    Phần trăm giảm giá nếu có.
+    Kiểu dữ liệu: number hoặc null.
+    Nguồn: tính theo (original_price - price) / original_price.
+    Nếu không có dữ liệu so sánh thì null.
+
+availability:
+    Tình trạng còn hàng / hết hàng / đặt trước.
+    Kiểu dữ liệu: string hoặc null.
+    Nguồn: dữ liệu stock/availability trong JSON-LD hoặc HTML.
+    Nếu không xác định thì null.
+
+rating:
+    Đánh giá trung bình của sản phẩm.
+    Kiểu dữ liệu: number hoặc null.
+    Nguồn: aggregateRating.ratingValue trong JSON-LD hoặc selector tương ứng.
+    Nếu không có thì null.
+
+review_count:
+    Số lượng đánh giá / nhận xét.
+    Kiểu dữ liệu: number hoặc null.
+    Nguồn: aggregateRating.reviewCount hoặc phần lời nhận xét trên trang.
+    Nếu không có thì null.
+
+description:
+    Mô tả ngắn hoặc mô tả chi tiết của sản phẩm.
+    Kiểu dữ liệu: string hoặc null.
+    Nguồn: JSON-LD description, meta description, hoặc HTML mô tả sản phẩm.
+    Nếu không có thì null.
+
+images:
+    Danh sách URL hình ảnh của sản phẩm.
+    Kiểu dữ liệu: array of string.
+    Nguồn: JSON-LD image hoặc các thẻ img trong product detail page.
+    Nếu không có ảnh thì [] (mảng rỗng).
+
+warranty:
+    Thông tin bảo hành.
+    Kiểu dữ liệu: string hoặc null.
+    Nguồn: một phần trong mô tả hoặc bảng thông số.
+    Nếu không có thì null.
+
+specifications:
+    Bảng thông số kỹ thuật của sản phẩm.
+    Kiểu dữ liệu: object/dictionary.
+    Mỗi key đại diện cho tên thông số, ví dụ: CPU, RAM, Camera, Màn hình, Pin, Cổng kết nối, ...
+    Các key phụ thuộc vào từng loại sản phẩm và không cố định theo một schema chung.
+    Nguồn: JSON-LD technicalSpecifications/attributes, hoặc bảng thông số kỹ thuật trên HTML.
+    Nếu không có thông số thì {} (object rỗng).
+
+crawled_at:
+    Thời điểm crawl dữ liệu cuối cùng.
+    Kiểu dữ liệu: ISO datetime string.
+    Nguồn: thời gian khi parser xử lý xong trang chi tiết.
+    Không null.
+
+4. Lưu ý về specifications
+- Không hard-code schema bắt buộc như CPU, RAM, Battery cho mọi sản phẩm.
+- Tên key phải lấy từ dữ liệu thực tế và được giữ nguyên khi có thể.
+- Ví dụ hợp lệ: {"Màn hình": "6.7 inch", "Công nghệ màn hình": "AMOLED", "Bảo hành": "12 tháng"}
+- Nếu sản phẩm không có thông số kỹ thuật, trường specifications sẽ là {}.
+
+5. Lưu ý về duplicate
+- Một sản phẩm có thể xuất hiện trên nhiều category hoặc nhiều page.
+- Crawler sẽ deduplicate theo product_url để tránh crawl lặp lại.
+- Nếu một sản phẩm xuất hiện ở nhiều category, dữ liệu sẽ giữ lại danh sách category trong trường categories nếu cần thiết.

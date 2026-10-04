@@ -1,0 +1,174 @@
+MÔ TẢ DỮ LIỆU PHONG VU CRAWLER
+================================
+
+1. Mục đích và phạm vi
+----------------------
+Dữ liệu trong file data/processed/products.csv là kết quả phân tích các trang
+danh mục sản phẩm của Phong Vũ. Crawler lưu HTML gốc vào data/raw/, sau đó
+parser đọc JSON được nhúng trong thẻ script có id __NEXT_DATA__ và lấy danh
+sách sản phẩm từ props.pageProps.serverProducts.
+
+File CSV được mã hóa UTF-8 với BOM (UTF-8-sig), phù hợp để mở bằng Microsoft
+Excel mà không bị lỗi tiếng Việt. Mỗi dòng tương ứng với một sản phẩm trong
+một category tại thời điểm crawl. Dữ liệu là snapshot, không phải tồn kho hay
+giá theo thời gian thực; giá và số lượng tồn có thể thay đổi sau lần crawl.
+
+2. Thống kê tổng quan
+---------------------
+- Số dòng sản phẩm: 440.
+- Số category: 11; mỗi category có 40 dòng.
+- Số SKU duy nhất: 396. Một số sản phẩm có thể xuất hiện ở nhiều category,
+  ví dụ cùng một SKU có trong laptop và apple.
+- Số thương hiệu duy nhất: 60.
+- Giá bán nhỏ nhất: 149.000 VND.
+- Giá bán lớn nhất: 399.000.000 VND.
+- Cột discount_percent trong 43 dòng để trống. Điều này thường có nghĩa là
+  sản phẩm không có thông tin giảm giá được website cung cấp; không nên tự
+  động xem là giá trị 0% nếu cần giữ đúng ý nghĩa nguồn.
+- Cột category_names là danh sách phân cấp, được parser ghi thành chuỗi và
+  ngăn cách bằng dấu " | ".
+
+3. Nguồn category
+-----------------
+Tên category trong CSV được lấy từ tên file HTML (bỏ phần mở rộng .html),
+không phải tên hiển thị tiếng Việt. Ánh xạ với URL trong config/categories.py:
+
+- laptop: https://phongvu.vn/c/laptop
+- apple: https://phongvu.vn/c/san-pham-apple
+- pc: https://phongvu.vn/c/may-tinh-de-ban
+- monitor: https://phongvu.vn/c/man-hinh-may-tinh
+- components: https://phongvu.vn/c/linh-kien-may-tinh
+- mobile_devices_and_tablets: https://phongvu.vn/c/dien-thoai-may-tinh-bang-phu-kien
+- pc_components: https://phongvu.vn/c/phu-kien-pc
+- accessories: https://phongvu.vn/c/phu-kien-chung
+- accessories_: https://phongvu.vn/c/phu-kien-chung#
+- home_appliances: https://phongvu.vn/c/dien-may-dien-gia-dung
+- clearance_items: https://phongvu.vn/c/hang-thanh-ly
+
+Hai key accessories và accessories_ cùng trỏ tới một danh mục; dấu # là
+fragment URL và không tạo ra một nội dung HTTP khác. Vì vậy hai nhóm này có
+cùng 40 sản phẩm và cùng thống kê giá. Nếu không cần lưu dữ liệu trùng theo
+tên category, nên xóa key accessories_ khỏi categories.py trước lần crawl
+tiếp theo.
+
+4. Mô tả chi tiết các cột
+-------------------------
+
+category
+  Nhãn category nội bộ, lấy từ tên file HTML. Ví dụ: laptop, apple, pc.
+  Đây là khóa phân nhóm của snapshot, không nhất thiết là tên category hiển
+  thị trên website.
+
+sku
+  Mã SKU của sản phẩm do Phong Vũ cung cấp. Nên đọc cột này như chuỗi để bảo
+  toàn số 0 ở đầu nếu có và để tránh lỗi làm tròn khi mở bằng bảng tính. SKU
+  có thể lặp lại giữa các category hoặc các biến thể sản phẩm.
+
+name
+  Tên sản phẩm hiển thị trên trang danh mục. Cột này có thể chứa model, thông
+  số, màu sắc, dung lượng, kích thước và các ký tự đặc biệt như dấu ngoặc,
+  dấu phẩy, dấu inch. CSV đã tự động quote các trường có dấu phẩy.
+
+brand
+  Tên thương hiệu của sản phẩm, ví dụ Acer, Apple, Asus, Lenovo, Samsung.
+  Giá trị này được lấy từ product.brand.name trong __NEXT_DATA__.
+
+price
+  Giá bán hiện tại (latestPrice), đơn vị VND, kiểu số nguyên và không có dấu
+  phân cách hàng nghìn. Ví dụ 26990000 tương ứng 26.990.000 VND. Đây là cột
+  chính để lọc, sắp xếp và tính giá trung bình.
+
+original_price
+  Giá niêm yết hoặc giá ban đầu (supplierRetailPrice), đơn vị VND. Cột này
+  có thể bằng price nếu sản phẩm không giảm giá.
+
+discount_percent
+  Phần trăm chênh lệch do website cung cấp, ví dụ -12% hoặc -29%. Đây là
+  chuỗi có ký tự %, không phải số thực. Dấu âm phản ánh giá hiện tại thấp
+  hơn giá gốc; cần chuyển đổi nếu dùng cho phép tính toán.
+
+stock_quantity
+  Số lượng tồn kho được website trả về tại thời điểm crawl. Giá trị 0 có thể
+  nghĩa là hết hàng; giá trị lớn như 1000 có thể là ngưỡng đại diện thay vì
+  số lượng tồn chính xác. Không nên xem đây là cam kết tồn kho.
+
+rating
+  Điểm đánh giá trung bình. Dữ liệu hiện tại cho thấy các sản phẩm đều có
+  giá trị 0, có thể là chưa có đánh giá hoặc website trả về giá trị mặc định.
+  Không nên diễn giải 0 là đánh giá tiêu cực nếu không có thêm thông tin.
+
+image_url
+  URL ảnh đại diện sản phẩm, chủ yếu trỏ tới CDN Google. Đây là URL bên
+  ngoài, có thể hết hạn, thay đổi hoặc không còn truy cập được.
+
+product_url
+  URL trang chi tiết sản phẩm trên phongvu.vn. Parser tạo URL bằng cách ghép
+  https://phongvu.vn với link.as.pathname trong dữ liệu Next.js. Một số URL
+  dùng mã sản phẩm dạng /s..., một số dùng dạng /p....
+
+is_pre_order
+  Boolean cho biết sản phẩm có phải hàng đặt trước hay không. Giá trị hợp lệ
+  trong CSV là True hoặc False.
+
+category_names
+  Chuỗi các tên category nội bộ theo cấp bậc từ tổng quát đến cụ thể, ngăn
+  cách bằng " | ". Ví dụ: "Phụ kiện | Phụ kiện khác | Thiết bị streaming".
+  Các cấp có thể trùng tên do cấu trúc phân cấp của website. Không nên tách
+  bằng dấu phẩy vì tên category có thể chứa dấu phẩy.
+
+5. Thống kê theo category
+-------------------------
+Tất cả các category hiện có 40 dòng và 40 SKU riêng trong phạm vi file của
+category. Giá trung bình dưới đây được tính trên cột price và làm tròn đến
+đơn vị VND:
+
+- accessories: 40 dòng, 14 thương hiệu, trung bình 2.825.325 VND,
+  khoảng 290.000 - 11.590.000 VND.
+- accessories_: 40 dòng, 14 thương hiệu, trung bình 2.825.325 VND,
+  khoảng 290.000 - 11.590.000 VND.
+- apple: 40 dòng, 1 thương hiệu, trung bình 34.490.000 VND,
+  khoảng 790.000 - 117.990.000 VND.
+- clearance_items: 40 dòng, 5 thương hiệu, trung bình 5.889.500 VND,
+  khoảng 190.000 - 24.990.000 VND.
+- components: 40 dòng, 12 thương hiệu, trung bình 3.015.900 VND,
+  khoảng 349.000 - 12.490.000 VND.
+- home_appliances: 40 dòng, 13 thương hiệu, trung bình 6.414.650 VND,
+  khoảng 149.000 - 16.990.000 VND.
+- laptop: 40 dòng, 8 thương hiệu, trung bình 42.992.500 VND,
+  khoảng 18.690.000 - 179.990.000 VND.
+- mobile_devices_and_tablets: 40 dòng, 8 thương hiệu, trung bình 6.267.500 VND,
+  khoảng 1.490.000 - 14.390.000 VND.
+- monitor: 40 dòng, 10 thương hiệu, trung bình 6.497.750 VND,
+  khoảng 1.890.000 - 40.890.000 VND.
+- pc: 40 dòng, 3 thương hiệu, trung bình 43.900.500 VND,
+  khoảng 7.290.000 - 399.000.000 VND.
+- pc_components: 40 dòng, 6 thương hiệu, trung bình 2.162.675 VND,
+  khoảng 199.000 - 5.990.000 VND.
+
+6. Lưu ý khi phân tích
+----------------------
+- Không coi 440 dòng là 440 sản phẩm vật lý duy nhất; cần dùng SKU để loại
+  trùng nếu gộp nhiều category.
+- Nếu tính tổng doanh thu giả định, cần xác định rõ có nhân bản ghi trùng
+  SKU hay không. Không cộng dồn số lượng từ các category mà không kiểm tra.
+- Giá tiền là số nguyên VND. Khi hiển thị cho người dùng, có thể format theo
+  dạng 26.990.000 VND.
+- Không dùng rating=0 để kết luận sản phẩm không được ưa chuộng.
+- Cần crawl lại định kỳ để cập nhật giá, tồn kho, sản phẩm và thông tin giảm
+  giá; file hiện tại chỉ phản ánh lần crawl đã lưu.
+- HTML gốc nằm trong data/raw/ và JSON theo category nằm trong
+  data/processed/. Nếu cần kiểm tra lại một giá trị, đối chiếu JSON category
+  với HTML gốc.
+
+7. Ví dụ sử dụng
+----------------
+Parse lại các HTML đã crawl:
+
+    .\.venv\Scripts\python.exe -m src.parser
+
+Kết quả sẽ ghi:
+- data/processed/<category>.json: danh sách sản phẩm của từng category.
+- data/processed/products.csv: tập dữ liệu tổng hợp 440 dòng.
+
+CSV phù hợp cho Excel, pandas, Power BI hoặc các tác vụ thống kê; JSON phù
+hợp cho ứng dụng Python và xử lý từng category riêng lẻ.

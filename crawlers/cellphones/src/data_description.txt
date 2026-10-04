@@ -1,0 +1,29 @@
+MÔ TẢ DỮ LIỆU ĐẦU RA
+====================
+
+Tệp `all_products.csv` là dữ liệu tổng hợp từ 12 danh mục sản phẩm đã được
+crawl và parse. Mỗi URL sản phẩm chỉ xuất hiện một lần; các bản ghi trùng
+được loại bỏ khi tổng hợp.
+
+Các trường trong tệp CSV:
+- `category`: Tên danh mục dùng để crawl sản phẩm.
+- `sku`: Mã sản phẩm hoặc mã SKU nếu trang cung cấp.
+- `name`: Tên sản phẩm trên trang CellphoneS.
+- `brand`: Thương hiệu sản phẩm.
+- `price`: Giá bán hiện tại, lưu dưới dạng số nguyên theo đơn vị đồng.
+- `original_price`: Giá niêm yết ban đầu, nếu có.
+- `discount_percent`: Phần trăm giảm giá, nếu có.
+- `stock_quantity`: Số lượng tồn kho, nếu trang cung cấp.
+- `rating`: Điểm đánh giá sản phẩm, nếu có.
+- `image_url`: Đường dẫn đến hình ảnh sản phẩm.
+- `product_url`: Đường dẫn trang chi tiết sản phẩm; dùng để nhận diện duy nhất.
+- `is_pre_order`: Cho biết sản phẩm có phải là hàng đặt trước hay không.
+- `category_names`: Danh mục theo breadcrumb trên trang chi tiết, được lưu dưới
+	dạng chuỗi JSON.
+- `specifications`: Thông số kỹ thuật, được lưu dưới dạng chuỗi JSON gồm các
+	cặp tên và giá trị.
+- `source_file`: Tên tệp HTML trong `data/raw` đã dùng để parse sản phẩm.
+
+Thư mục `data/raw` lưu HTML gốc sau khi crawl.
+Thư mục `data/processed` lưu dữ liệu đã parse theo từng danh mục dưới dạng JSON
+và CSV, cùng với tệp tổng hợp `all_products.csv`.
