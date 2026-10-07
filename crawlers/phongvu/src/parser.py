@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
+
+from .mapper import map_product
+from .writer import write_batch
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -105,8 +107,7 @@ def parse_categories(
 	raw_dir: Path = RAW_DIR,
 	processed_dir: Path = PROCESSED_DIR,
 	) -> list[dict[str, Any]]:
-	"""Parse every raw category file and write per-category JSON plus CSV."""
-	processed_dir.mkdir(parents=True, exist_ok=True)
+	"""Parse raw category files and write one standardized batch."""
 	all_products: list[dict[str, Any]] = []
 
 	for html_path in sorted(raw_dir.rglob("*.html")):
@@ -116,29 +117,13 @@ def parse_categories(
 			print(f"[ERROR] Could not parse {html_path.name}: {error}")
 			continue
 
-		relative_parent = html_path.parent.relative_to(raw_dir)
-		output_path = processed_dir / relative_parent / f"{html_path.stem}.json"
-		output_path.parent.mkdir(parents=True, exist_ok=True)
-		output_path.write_text(
-			json.dumps(products, ensure_ascii=False, indent=2),
-			encoding="utf-8",
-		)
 		all_products.extend(products)
 		print(f"[INFO] Parsed {len(products)} products from {html_path.name}")
 
-	if all_products:
-		csv_path = processed_dir / "products.csv"
-		fieldnames = list(all_products[0].keys())
-		with csv_path.open("w", newline="", encoding="utf-8-sig") as csv_file:
-			writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
-			writer.writeheader()
-			for product in all_products:
-				row = product.copy()
-				row["category_names"] = " | ".join(row["category_names"])
-				writer.writerow(row)
-
-		print(f"[INFO] Saved {len(all_products)} products to {csv_path}")
-	return all_products
+	standardized = [map_product(product) for product in all_products]
+	write_batch(standardized, processed_dir)
+	print(f"[INFO] Saved {len(standardized)} products to {processed_dir}")
+	return standardized
 
 
 def main() -> int:

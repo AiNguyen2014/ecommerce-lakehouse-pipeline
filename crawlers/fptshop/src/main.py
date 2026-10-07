@@ -108,7 +108,7 @@ def main() -> None:
                 seen_by_url[product_url] = product
 
     all_products = list(seen_by_url.values())
-    processed_dir = PROJECT_ROOT / "data" / "processed" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
+    processed_dir = PROJECT_ROOT / "data" / "processed" / f"ingest_date={args.batch_date}" / f"batch={args.run_id}"
     write_processed_data(all_products, processed_dir)
 
     logging.info("Total unique products parsed: %s", len(all_products))

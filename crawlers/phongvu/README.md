@@ -8,9 +8,8 @@ Dự án Python để crawl dữ liệu sản phẩm từ website Phong Vũ theo
 - Lưu HTML raw để có thể xử lý lại sau này.
 - Parse dữ liệu từ `__NEXT_DATA__` của trang Next.js.
 - Chuẩn hóa dữ liệu sản phẩm thành schema nhất quán.
-- Xuất dữ liệu đã xử lý sang các định dạng:
-  - `JSON` theo từng category
-  - `CSV` tổng hợp tất cả sản phẩm
+- Xuất mỗi batch sang JSON Lines và CSV theo cùng schema với các crawler khác.
+- Tạo `_SUCCESS` sau khi hoàn tất cả hai file output.
 
 ## Công nghệ sử dụng
 
@@ -31,12 +30,14 @@ PhongVu_Crawler/
 │   └── categories.py         # Danh sách category và URL tương ứng
 ├── data/
 │   ├── raw/                  # HTML thô sau khi crawl
-│   └── processed/            # Dữ liệu đã parse: JSON + CSV
+│   └── processed/            # Các batch JSONL + CSV chuẩn hóa
 ├── logs/                     # Thư mục log (nếu cần mở rộng)
 ├── src/
 │   ├── __init__.py
 │   ├── crawler.py            # Logic crawl HTML từ website
-│   ├── parser.py             # Logic parse HTML -> JSON/CSV
+│   ├── parser.py             # Logic parse __NEXT_DATA__ -> parsed records
+│   ├── mapper.py             # Map parsed records to the shared 22-field schema
+│   ├── writer.py             # Write JSONL, CSV and _SUCCESS
 │   ├── main.py               # CLI crawl category
 │   └── data_description.txt  # Mô tả dữ liệu đầu ra bằng tiếng Việt
 ├── .env                      # Cấu hình môi trường và tham số crawl
@@ -78,16 +79,26 @@ Chứa logic:
 - đọc file HTML raw
 - trích xuất `__NEXT_DATA__`
 - parse dữ liệu JSON từ trang Next.js
-- normalize dữ liệu sản phẩm về schema thống nhất
-- xuất ra các file:
-  - `data/processed/<category>.json`
-  - `data/processed/products.csv`
+- parse dữ liệu sản phẩm để mapper xử lý
+- ghi batch chuẩn hóa thông qua `mapper.py` và `writer.py`
 
 ### 4. `src/main.py`
-CLI để chạy crawl cho toàn bộ category hoặc một category cụ thể.
+CLI để crawl raw HTML và parse ngay batch vừa crawl cho toàn bộ category hoặc
+một category cụ thể.
 
-### 5. `data/processed/products.csv`
-File CSV tổng hợp toàn bộ sản phẩm từ tất cả category đã crawl, thường dùng cho:
+### 5. Batch processed output
+
+Mỗi lần chạy tạo:
+
+```text
+data/processed/ingest_date=YYYY-MM-DD/batch=YYYYMMDDTHHMMSSZ/
+├── products.json   # JSON Lines, một product object mỗi dòng
+├── products.csv    # UTF-8 with BOM
+└── _SUCCESS        # chỉ tạo sau khi cả hai file ghi thành công
+```
+
+Batch này có thể đồng bộ lên Apache Ozone mà không cần đổi cấu trúc thư mục.
+CSV của batch dùng cho:
 
 - phân tích dữ liệu
 - import vào Excel / Power BI
@@ -145,40 +156,22 @@ python -m src.main --category laptop --batch-date 2026-09-29 --run-id 20260929T0
 python -m src.parser
 ```
 
-## Output dự kiến
-
-Sau khi chạy crawler và parser, thư mục `data/processed/` sẽ có các file như:
-
-```text
-data/
-├── raw/
-│   ├── laptop.html
-│   ├── apple.html
-│   └── ...
-└── processed/
-    ├── laptop.json
-    ├── apple.json
-    ├── ...
-    └── products.csv
-```
-
 ## Schema dữ liệu sản phẩm
 
-Mỗi sản phẩm sẽ được chuẩn hóa với các trường chính như:
+Mỗi dòng JSONL có đúng 22 field theo thứ tự chuẩn dùng chung với CellphoneS,
+FPT Shop và eBay:
 
-- `category`
-- `sku`
-- `name`
-- `brand`
-- `price`
-- `original_price`
-- `discount_percent`
-- `stock_quantity`
-- `rating`
-- `image_url`
-- `product_url`
-- `is_pre_order`
-- `category_names`
+```text
+source, marketplace, category, item_id, brand, sku, product_name,
+original_price, discount_percent, price, currency, condition,
+stock_quantity, specifications, description, rating, review_count,
+is_pre_order, buying_options, image_url, product_url, crawler_at
+```
+
+Phong Vũ dùng `marketplace="VN"`, `currency="VND"`, `condition="New"` và
+`buying_options=["FIXED_PRICE"]`. Field không được website cung cấp là `null`
+trong JSONL và ô trống trong CSV. `item_id` ưu tiên `product_id`, `id`, rồi
+fallback về `sku`.
 
 ## Lưu ý
 

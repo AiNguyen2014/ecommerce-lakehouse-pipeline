@@ -1,6 +1,5 @@
 """Logic parse HTML thanh JSON/CSV."""
 
-import csv
 import json
 import logging
 import re
@@ -9,6 +8,9 @@ from pathlib import Path
 from typing import Any
 
 from bs4 import BeautifulSoup
+
+from .mapper import map_product
+from .writer import write_batch
 
 logger = logging.getLogger("fptshop_crawler")
 
@@ -475,47 +477,8 @@ def parse_product_detail_page(html: str, product_url: str, category: str) -> dic
 
 
 def write_processed_data(products: list[dict[str, Any]], output_dir: Path | str) -> tuple[Path, Path]:
-    """Ghi data duoc parse ra JSON va CSV."""
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    json_path = output_dir / "products.json"
-    csv_path = output_dir / "products.csv"
-
-    with json_path.open("w", encoding="utf-8") as file:
-        json.dump(products, file, ensure_ascii=False, indent=2)
-
-    fieldnames = [
-        "product_name",
-        "product_url",
-        "category",
-        "categories",
-        "brand",
-        "sku",
-        "price",
-        "original_price",
-        "discount",
-        "availability",
-        "rating",
-        "review_count",
-        "description",
-        "images",
-        "warranty",
-        "specifications",
-        "crawled_at",
-    ]
-
-    with csv_path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        for product in products:
-            row = {field: product.get(field) for field in fieldnames}
-            if isinstance(row.get("categories"), list):
-                row["categories"] = json.dumps(row["categories"], ensure_ascii=False)
-            if isinstance(row.get("images"), list):
-                row["images"] = json.dumps(row["images"], ensure_ascii=False)
-            if isinstance(row.get("specifications"), dict):
-                row["specifications"] = json.dumps(row["specifications"], ensure_ascii=False)
-            writer.writerow({k: "" if v is None else v for k, v in row.items()})
-
+    """Map parsed products and write one standardized JSONL/CSV batch."""
+    mapped = [map_product(product) for product in products]
+    json_path, csv_path, _ = write_batch(mapped, output_dir)
     logger.info("Processed data saved to %s and %s", json_path, csv_path)
     return json_path, csv_path

@@ -1,49 +1,104 @@
 # CellphoneS Crawler
 
-Du an Python crawl HTML danh muc san pham tu CellphoneS, parse du lieu va xuat JSON/CSV.
+Crawler Python thu thập sản phẩm từ các trang danh mục CellphoneS bằng
+Playwright, sau đó có thể crawl thêm trang chi tiết để bổ sung SKU, giá,
+rating và specifications.
 
-## Cau truc
+## Cấu trúc
 
-- `config/categories.py`: Danh sach category va URL.
-- `data/raw/`: HTML thô sau khi crawl.
-- `data/processed/`: Ket qua JSON va CSV.
-- `src/crawler.py`: Logic tai HTML.
-- `src/parser.py`: Logic parse HTML va export.
-- `src/main.py`: CLI chinh.
+```text
+config/categories.py          Category và URL
+src/crawler.py                Tải HTML danh mục
+src/product_detail_crawler.py Crawl trang chi tiết
+src/parser.py                 Parse listing/detail HTML
+src/mapper.py                 Map về schema chuẩn 22 fields
+src/writer.py                 Ghi JSONL, CSV và _SUCCESS
+src/main.py                   CLI
+data/raw/                     HTML raw
+data/processed/               Batch output chuẩn hóa
+tests/test_mapper.py          Mapper/writer tests
+```
 
-## Cai dat
+Logic scraping và parsing đặc thù được giữ trong `crawler.py`, `parser.py` và
+`product_detail_crawler.py`. `mapper.py` là lớp riêng để downstream không phụ
+thuộc vào field name nội bộ như `name`.
+
+## Cài đặt
 
 ```powershell
 py -m venv .venv
-.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 playwright install chromium
 ```
 
-## Su dung
+## Chạy
 
-Chay tu thu muc `CellphoneS_Crawler`:
+Chạy từ thư mục `crawlers\cellphones`:
 
 ```powershell
-$env:PYTHONPATH = "."
-python -m src.main mobile_devices
 python -m src.main laptop
+python -m src.main mobile_devices --max-clicks 50 --delay-ms 1500
 ```
 
-Crawler se tu dong click nut `Xem them` cho den khi khong con san pham moi.
-Gioi han va toc do co the dieu chinh:
+Các tùy chọn:
+
+- `--listing-only`: chỉ dùng dữ liệu trang danh mục, không crawl detail.
+- `--parse-only`: parse HTML đã lưu, không tải lại website.
+- `--max-details N`: giới hạn số trang detail.
+- `--batch-date YYYY-MM-DD`: ngày partition.
+- `--run-id VALUE`: định danh batch.
+
+Ví dụ batch có thể truy vết:
 
 ```powershell
-python -m src.main laptop --max-clicks 50 --delay-ms 1500
-
-# Lưu raw/processed theo batch, không ghi đè lần chạy trước
-python -m src.main laptop --batch-date 2026-09-29 --run-id 20260929T090000Z
+python -m src.main laptop `
+  --batch-date 2026-10-07 `
+  --run-id manual-20261007-cellphones
 ```
 
-Parse lai HTML da luu:
+## Output
+
+```text
+data/raw/batch_date=<date>/run_id=<run-id>/
+└── laptop.html
+
+data/processed/ingest_date=<date>/batch=<run-id>/
+├── products.json
+├── products.csv
+└── _SUCCESS
+```
+
+`products.json` là JSON Lines, một record mỗi dòng. CSV dùng UTF-8 with BOM.
+`_SUCCESS` chỉ được tạo khi cả hai file ghi thành công.
+
+## Schema chuẩn 22 fields
+
+```text
+source, marketplace, category, item_id, brand, sku, product_name,
+original_price, discount_percent, price, currency, condition,
+stock_quantity, specifications, description, rating, review_count,
+is_pre_order, buying_options, image_url, product_url, crawler_at
+```
+
+CellphoneS dùng:
+
+- `source="cellphones"`
+- `marketplace="VN"`
+- `currency="VND"`
+- `condition="New"`
+- `buying_options=["FIXED_PRICE"]`
+- `item_id`: product ID nếu có, fallback về `sku`
+
+Field không có dữ liệu là `null` trong JSONL và ô trống trong CSV.
+`specifications` và `buying_options` được serialize thành JSON string trong
+CSV.
+
+## Kiểm thử
 
 ```powershell
-python -m src.main dien-thoai --parse-only
+python -m unittest discover -s tests -v
 ```
 
-Hay ton trong `robots.txt`, dieu khoan su dung website va gioi han tan suat request khi crawl that.
+Test kiểm tra exact key set/order, fallback `item_id`, timestamp ISO 8601,
+serialization của specifications, hai output files và `_SUCCESS`.

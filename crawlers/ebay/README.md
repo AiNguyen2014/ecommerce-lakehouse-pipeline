@@ -64,6 +64,7 @@ correctly in Microsoft Excel.
 ## Output contract
 
 Each JSONL record contains all 22 keys listed in the project requirement,
-including null values for unavailable fields. `rating` and `review_count` are
+in the exact shared field order used by the Vietnamese crawlers, including null
+values for unavailable fields. `rating` and `review_count` are
 always null for eBay. `specifications` and `buying_options` are JSON-serialized
 arrays.

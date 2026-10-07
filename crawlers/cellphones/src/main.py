@@ -43,7 +43,7 @@ def main() -> None:
         force=True,
     )
     raw_dir = PROJECT_ROOT / "data" / "raw" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
-    processed_dir = PROJECT_ROOT / "data" / "processed" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
+    processed_dir = PROJECT_ROOT / "data" / "processed" / f"ingest_date={args.batch_date}" / f"batch={args.run_id}"
     html_path = raw_dir / f"{args.category}.html"
     if not args.parse_only:
         html_path = crawl_html(

@@ -12,9 +12,11 @@ if __package__ in {None, ""}:
 	sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 	from config.categories import CATEGORIES
 	from src.crawler import PhongVuCrawler
+	from src.parser import parse_categories
 else:
 	from config.categories import CATEGORIES
 	from .crawler import PhongVuCrawler
+	from .parser import parse_categories
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -73,6 +75,11 @@ def main() -> int:
 	configure_logging()
 	args = build_parser().parse_args()
 	saved_count = crawl_categories(args.category, args.batch_date, args.run_id)
+	project_root = Path(__file__).resolve().parent.parent
+	raw_dir = project_root / "data" / "raw" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
+	processed_dir = project_root / "data" / "processed" / f"ingest_date={args.batch_date}" / f"batch={args.run_id}"
+	if saved_count:
+		parse_categories(raw_dir, processed_dir)
 	logging.getLogger("phongvu_crawler").info("Crawled and saved %s category page(s)", saved_count)
 	return 0 if saved_count else 1
 

@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-import csv
 import json
 import re
 from pathlib import Path
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
+
+from .mapper import map_product
+from .writer import write_batch
 
 
 PRODUCT_SELECTORS = ".product-item, .product-list-item, .product-info, .product-card"
@@ -146,19 +148,8 @@ def parse_product_detail(html: str, product: dict) -> dict:
     return product
 
 
-def export_products(products: list[dict], output_dir: Path, stem: str) -> tuple[Path, Path]:
-    """Ghi danh sach san pham ra JSON va CSV."""
-    output_dir.mkdir(parents=True, exist_ok=True)
-    json_path = output_dir / f"{stem}.json"
-    csv_path = output_dir / f"{stem}.csv"
-    json_path.write_text(json.dumps(products, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    fieldnames = sorted({key for product in products for key in product})
-    with csv_path.open("w", newline="", encoding="utf-8-sig") as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(
-            {key: json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else value for key, value in product.items()}
-            for product in products
-        )
+def export_products(products: list[dict], output_dir: Path, stem: str = "") -> tuple[Path, Path]:
+    """Map and write one standardized JSONL/CSV batch."""
+    mapped = [map_product(product) for product in products]
+    json_path, csv_path, _ = write_batch(mapped, output_dir)
     return json_path, csv_path
