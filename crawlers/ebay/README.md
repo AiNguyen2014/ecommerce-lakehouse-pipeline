@@ -31,9 +31,14 @@ Copy `.env.example` to `.env`, set the credentials (or an existing
 `EBAY_ACCESS_TOKEN`), then install dependencies:
 
 ```powershell
+cd crawlers\ebay
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
+
+`main.py` là entrypoint trực tiếp của eBay (không nằm trong `src`), vì vậy
+lệnh trên sẽ chạy toàn bộ marketplace/category/keyword đang bật trong các file
+YAML cấu hình. `ingest_date` và `batch` được tự sinh theo thời điểm chạy.
 
 The default API is production. For sandbox, set both `EBAY_BASE_URL` and
 `EBAY_BROWSE_BASE_URL` to their sandbox equivalents. `EBAY_INCLUDE_SECONDARY`

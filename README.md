@@ -53,6 +53,8 @@ python -m src.main laptop --max-clicks 30 --delay-ms 1000
 Pop-Location
 ```
 
+CellphoneS hiện yêu cầu truyền một category. Để crawl toàn bộ category, chạy
+lần lượt các category được liệt kê trong `crawlers\cellphones\README.md`.
 Thêm `--listing-only` để không crawl trang chi tiết, hoặc `--parse-only` để
 parse lại HTML đã lưu.
 
@@ -73,11 +75,12 @@ Chạy:
 
 ```powershell
 Push-Location crawlers\fptshop
-python -m src.main --category mobile_devices --max-pages 2 --max-products 100
+python -m src.main
 Pop-Location
 ```
 
-Không truyền `--category` để chạy tất cả category trong cấu hình.
+Không truyền `--category` để chạy tất cả category trong cấu hình. Có thể thêm
+`--max-pages` và `--max-products` để giới hạn lần chạy thử.
 
 ### [crawlers/phongvu/](D:/lakehouse-pipelines/crawlers/phongvu/)
 
@@ -96,9 +99,12 @@ Chạy:
 
 ```powershell
 Push-Location crawlers\phongvu
-python -m src.main --category laptop
+python -m src.main
 Pop-Location
 ```
+
+Không truyền `--category` vì Phong Vũ mặc định crawl tất cả category trong
+`config/categories.py`.
 
 Parser có thể chạy độc lập để parse lại một batch raw:
 
@@ -148,7 +154,9 @@ Quy ước chính:
 
 ## Batch output
 
-Mỗi lần chạy nên truyền `--batch-date` và `--run-id` để không ghi đè dữ liệu:
+Mỗi lần chạy tự sinh `batch_date`/`ingest_date` và `run_id`/`batch` theo thời
+điểm chạy. Có thể truyền thủ công các giá trị này khi cần tái lập hoặc truy
+vết một batch cụ thể:
 
 ```text
 crawlers/<name>/data/

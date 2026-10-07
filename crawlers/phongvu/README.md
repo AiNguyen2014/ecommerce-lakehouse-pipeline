@@ -135,10 +135,26 @@ pip install -r requirements.txt
 
 ## Cách chạy
 
-### Crawl dữ liệu raw
+### Crawl toàn bộ categories
+
+Chạy từ thư mục `crawlers/phongvu`:
 
 ```bash
-python -m src.main --category all
+cd crawlers\phongvu
+python -m src.main
+```
+
+Không cần truyền `--category all` vì `all` là giá trị mặc định. Lệnh trên sẽ:
+
+1. Tự động crawl tất cả categories trong `config/categories.py`.
+2. Tự động sinh `batch_date` và `run_id` theo thời điểm chạy.
+3. Lưu HTML raw vào `data/raw/batch_date=.../run_id=.../`.
+4. Parse ngay batch vừa crawl và ghi `products.json`, `products.csv`, `_SUCCESS` vào `data/processed/ingest_date=.../batch=.../`.
+
+Nếu đang đứng sẵn trong thư mục `crawlers/phongvu`, chỉ cần chạy:
+
+```bash
+python -m src.main
 ```
 
 Hoặc chỉ crawl một category cụ thể:

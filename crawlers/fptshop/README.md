@@ -32,20 +32,25 @@ python -m pip install -r requirements.txt
 
 ## Chạy
 
-Chạy một category:
+Chạy toàn bộ category trong `config/categories.py` (không cần truyền
+`--category`):
 
 ```powershell
-python -m src.main --category mobile_devices --max-pages 2 --max-products 100
+cd crawlers\fptshop
+python -m src.main
 ```
 
-Chạy tất cả category trong `config/categories.py` bằng cách bỏ `--category`:
+Lệnh trên tự sinh `batch-date` và `run-id`, đồng thời crawl tất cả category.
+Có thể giới hạn số trang hoặc số sản phẩm để chạy thử:
 
 ```powershell
-python -m src.main `
-  --max-pages 10 `
-  --max-products 500 `
-  --batch-date 2026-10-07 `
-  --run-id manual-20261007-fptshop
+python -m src.main --max-pages 2 --max-products 100
+```
+
+Chỉ chạy một category:
+
+```powershell
+python -m src.main --category mobile_devices
 ```
 
 `--max-products 0` nghĩa là không giới hạn số sản phẩm mỗi category.

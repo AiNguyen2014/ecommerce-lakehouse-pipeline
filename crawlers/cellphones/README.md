@@ -34,12 +34,30 @@ playwright install chromium
 
 ## Chạy
 
-Chạy từ thư mục `crawlers\cellphones`:
+Chạy từ thư mục `crawlers\cellphones`. CellphoneS hiện yêu cầu truyền tên
+category, vì vậy `python -m src.main` không thể tự chạy tất cả category trong
+một lệnh duy nhất.
 
 ```powershell
 python -m src.main laptop
 python -m src.main mobile_devices --max-clicks 50 --delay-ms 1500
 ```
+
+Muốn crawl tất cả category, chạy lần lượt các lệnh sau:
+
+```powershell
+$categories = @(
+  "mobile_devices", "tablet", "laptop", "audio_devices",
+  "recording_microphone", "tech_toys", "camera", "accessories",
+  "desktop_computers", "computer_monitors", "printers", "televisions"
+)
+foreach ($category in $categories) {
+  python -m src.main $category
+}
+```
+
+Mỗi lần chạy sẽ tự sinh `batch-date` và `run-id`. Nếu cần chạy lại dữ liệu
+đã lưu, dùng `--parse-only` cùng category tương ứng.
 
 Các tùy chọn:
 
