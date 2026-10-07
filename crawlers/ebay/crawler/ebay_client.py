@@ -1,8 +1,13 @@
+from __future__ import annotations
+
 import logging
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 import requests
+
+from .auth import EbayAuthError, TokenManager
+from .rate_limiter import DailyRateLimiter
 
 logger = logging.getLogger(__name__)
 
@@ -11,129 +16,65 @@ class EbayAPIError(RuntimeError):
     """Base exception for eBay Browse API failures."""
 
 
-class EbayAuthError(EbayAPIError):
-    """Raised when the access token is invalid or unauthorized."""
-
-
 class EbayRateLimitError(EbayAPIError):
-    """Raised when eBay rate limits the client."""
+    """Raised after all 429 retries are exhausted."""
 
 
 class EbayClient:
-    """Thin HTTP client for eBay Browse API with retry/backoff handling."""
-
     def __init__(
         self,
-        access_token: str,
-        base_url: str = "https://api.sandbox.ebay.com",
-        marketplace_id: str = "EBAY_US",
+        token_manager: TokenManager,
+        rate_limiter: DailyRateLimiter,
+        base_url: str = "https://api.ebay.com/buy/browse/v1",
         timeout: int = 30,
         max_retries: int = 3,
     ) -> None:
-        self.access_token = access_token
+        self.token_manager = token_manager
+        self.rate_limiter = rate_limiter
         self.base_url = base_url.rstrip("/")
-        self.marketplace_id = marketplace_id
         self.timeout = timeout
         self.max_retries = max_retries
 
-    def _common_headers(self) -> Dict[str, str]:
-        return {
-            "Authorization": f"Bearer {self.access_token}",
-            "X-EBAY-C-MARKETPLACE-ID": self.marketplace_id,
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        }
-
-    def _request(
-        self,
-        method: str,
-        path: str,
-        params: Optional[Dict[str, Any]] = None,
-        json_body: Optional[Dict[str, Any]] = None,
-        retry_count: int = 0,
-    ) -> Dict[str, Any]:
-        url = f"{self.base_url}{path}"
-        headers = self._common_headers()
-
-        try:
-            response = requests.request(
-                method=method,
-                url=url,
-                headers=headers,
-                params=params,
-                json=json_body,
-                timeout=self.timeout,
-            )
-        except requests.exceptions.Timeout:
-            logger.error("[ERROR] Request timed out for %s %s.", method, url)
-            raise
-        except requests.exceptions.RequestException as exc:
-            logger.error("[ERROR] HTTP request failed for %s %s: %s", method, url, exc)
-            raise EbayAPIError(f"Request failed: {exc}") from exc
-
-        status_code = response.status_code
-        if status_code == 401:
-            logger.error("[ERROR] 401 Unauthorized. Access token may be expired or missing required scope.")
-            raise EbayAuthError("Unauthorized access to eBay API.")
-
-        if status_code == 429:
-            if retry_count < self.max_retries:
-                delay = (2 ** retry_count) * 2
-                logger.warning("[WARN] Rate limit hit (429). Retrying in %s seconds (%s/%s).", delay, retry_count + 1, self.max_retries)
-                time.sleep(delay)
-                return self._request(method, path, params=params, json_body=json_body, retry_count=retry_count + 1)
-            logger.error("[ERROR] Rate limited by eBay after multiple retries.")
-            raise EbayRateLimitError("Too many requests to eBay API.")
-
-        if 500 <= status_code < 600:
-            if retry_count < self.max_retries:
-                delay = (2 ** retry_count) + 1
-                logger.warning("[WARN] Server error %s for %s. Retrying in %s seconds (%s/%s).", status_code, path, delay, retry_count + 1, self.max_retries)
-                time.sleep(delay)
-                return self._request(method, path, params=params, json_body=json_body, retry_count=retry_count + 1)
-            logger.error("[ERROR] eBay server error %s for %s after retries.", status_code, path)
-            raise EbayAPIError(f"eBay server error: {status_code}")
-
-        if status_code >= 400:
+    def request(
+        self, path: str, marketplace_id: str, params: Optional[dict[str, Any]] = None
+    ) -> dict[str, Any]:
+        refreshed = False
+        for attempt in range(self.max_retries + 1):
+            self.rate_limiter.reserve()
+            headers = {
+                "Authorization": f"Bearer {self.token_manager.get_token(force_refresh=refreshed)}",
+                "X-EBAY-C-MARKETPLACE-ID": marketplace_id,
+                "Accept": "application/json",
+            }
             try:
-                error_payload = response.json()
-            except ValueError:
-                error_payload = {"message": response.text}
-            logger.error("[ERROR] API request failed with status %s: %s", status_code, error_payload)
-            raise EbayAPIError(f"eBay API error {status_code}: {error_payload}")
-
-        if not response.content:
-            return {}
-
-        try:
-            return response.json()
-        except ValueError:
-            logger.warning("[WARN] Response was not JSON for %s %s.", method, path)
-            return {"raw_response": response.text}
-
-    def search_items(
-        self,
-        keyword: str,
-        limit: int = 10,
-        offset: int = 0,
-        category_ids: Optional[str] = None,
-        filter_keywords: Optional[str] = None,
-    ) -> Dict[str, Any]:
-        """Search eBay item summaries using the Browse API."""
-        params: Dict[str, Any] = {
-            "q": keyword,
-            "limit": max(1, min(limit, 200)),
-            "offset": max(0, offset),
-        }
-        if category_ids:
-            params["category_ids"] = category_ids
-        if filter_keywords:
-            params["filter"] = filter_keywords
-
-        logger.info("[INFO] Searching keyword: %s | offset=%s | limit=%s", keyword, offset, params["limit"])
-        return self._request("GET", "/buy/browse/v1/item_summary/search", params=params)
-
-    def get_item(self, item_id: str) -> Dict[str, Any]:
-        """Fetch detailed information for a single item."""
-        logger.info("[INFO] Fetching item details for item_id=%s", item_id)
-        return self._request("GET", f"/buy/browse/v1/item/{item_id}")
+                response = requests.get(
+                    f"{self.base_url}/{path.lstrip('/')}",
+                    headers=headers,
+                    params=params,
+                    timeout=self.timeout,
+                )
+            except requests.RequestException as exc:
+                if attempt >= self.max_retries:
+                    raise EbayAPIError(f"eBay request failed: {exc}") from exc
+                time.sleep(2**attempt)
+                continue
+            if response.status_code == 401 and not refreshed:
+                refreshed = True
+                continue
+            if response.status_code == 429:
+                if attempt >= self.max_retries:
+                    raise EbayRateLimitError("eBay returned 429 after retries.")
+                delay = int(response.headers.get("Retry-After", 2**attempt))
+                logger.warning("eBay returned 429; retrying in %ss.", delay)
+                time.sleep(delay)
+                continue
+            if 500 <= response.status_code < 600 and attempt < self.max_retries:
+                time.sleep(2**attempt)
+                continue
+            if response.status_code >= 400:
+                raise EbayAPIError(f"eBay API error {response.status_code}: {response.text[:500]}")
+            try:
+                return response.json()
+            except ValueError as exc:
+                raise EbayAPIError("eBay returned a non-JSON response.") from exc
+        raise EbayAPIError("eBay request failed after retries.")

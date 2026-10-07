@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+import base64
 import logging
 import os
 import time
@@ -7,86 +10,69 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-
 logger = logging.getLogger(__name__)
 
-
-def _get_required_env(name: str) -> str:
-    value = os.getenv(name, "").strip()
-    if not value:
-        raise ValueError(f"Missing environment variable: {name}")
-    return value
+PRODUCTION_TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
+SANDBOX_TOKEN_URL = "https://api.sandbox.ebay.com/identity/v1/oauth2/token"
+SCOPE = "https://api.ebay.com/oauth/api_scope"
 
 
-def get_application_token(
-    token_url: Optional[str] = None,
-    client_id: Optional[str] = None,
-    client_secret: Optional[str] = None,
-    timeout: int = 30,
-    max_retries: int = 3,
-) -> str:
-    """Get an application access token for eBay OAuth 2.0 client credentials flow."""
-    token_url = token_url or "https://api.sandbox.ebay.com/identity/v1/oauth2/token"
-    client_id = client_id or _get_required_env("EBAY_CLIENT_ID")
-    client_secret = client_secret or _get_required_env("EBAY_CLIENT_SECRET")
+class EbayAuthError(RuntimeError):
+    """Raised when eBay OAuth configuration or authentication fails."""
 
-    headers = {
-        "Content-Type": "application/x-www-form-urlencoded",
-    }
-    data = {
-        "grant_type": "client_credentials",
-        "scope": "https://api.ebay.com/oauth/api_scope",
-    }
 
-    try:
-        logger.info("[INFO] Authenticating with eBay...")
-        response = None
-        for attempt in range(max_retries + 1):
-            try:
-                response = requests.post(
-                    token_url,
-                    headers=headers,
-                    data=data,
-                    auth=(client_id, client_secret),
-                    timeout=timeout,
-                )
-                if response.status_code not in {429, 500, 502, 503, 504} or attempt >= max_retries:
-                    break
-                delay = 2 ** attempt
-                logger.warning("[WARN] OAuth returned %s; retrying in %ss.", response.status_code, delay)
-                time.sleep(delay)
-            except requests.exceptions.Timeout:
-                if attempt >= max_retries:
-                    raise
-                delay = 2 ** attempt
-                logger.warning("[WARN] OAuth timed out; retrying in %ss.", delay)
-                time.sleep(delay)
+class TokenManager:
+    """Supplies the configured application token and refreshes it when needed."""
 
-        if response is None:
-            raise RuntimeError("OAuth request did not return a response.")
+    def __init__(
+        self,
+        access_token: Optional[str] = None,
+        client_id: Optional[str] = None,
+        client_secret: Optional[str] = None,
+        token_url: Optional[str] = None,
+        timeout: int = 30,
+    ) -> None:
+        self.access_token = (access_token or os.getenv("EBAY_ACCESS_TOKEN", "")).strip()
+        self.client_id = (client_id or os.getenv("EBAY_CLIENT_ID", "")).strip()
+        self.client_secret = (client_secret or os.getenv("EBAY_CLIENT_SECRET", "")).strip()
+        self.token_url = token_url or os.getenv("EBAY_TOKEN_URL", "").strip() or (
+            SANDBOX_TOKEN_URL
+            if os.getenv("EBAY_BASE_URL", "").strip().startswith("https://api.sandbox.")
+            else PRODUCTION_TOKEN_URL
+        )
+        self.timeout = timeout
 
-        if response.status_code == 401:
-            logger.error("[ERROR] Authentication failed: 401 Unauthorized. Check EBAY_CLIENT_ID and EBAY_CLIENT_SECRET.")
-        elif response.status_code == 403:
-            logger.error("[ERROR] Authentication failed: 403 Forbidden. Confirm sandbox app permissions and scope.")
-        elif response.status_code >= 400:
-            logger.error("[ERROR] Authentication request failed with status %s.", response.status_code)
+    def get_token(self, force_refresh: bool = False) -> str:
+        if self.access_token and not force_refresh:
+            return self.access_token
+        if not self.client_id or not self.client_secret:
+            raise EbayAuthError(
+                "EBAY_ACCESS_TOKEN is missing and EBAY_CLIENT_ID/EBAY_CLIENT_SECRET are required to refresh it."
+            )
+        credentials = f"{self.client_id}:{self.client_secret}".encode("utf-8")
+        headers = {
+            "Authorization": f"Basic {base64.b64encode(credentials).decode('ascii')}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        try:
+            response = requests.post(
+                self.token_url,
+                headers=headers,
+                data={"grant_type": "client_credentials", "scope": SCOPE},
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+            payload = response.json()
+        except (requests.RequestException, ValueError) as exc:
+            raise EbayAuthError(f"Unable to refresh eBay application token: {exc}") from exc
+        token = payload.get("access_token")
+        if not token:
+            raise EbayAuthError("eBay OAuth response did not include access_token.")
+        self.access_token = token
+        logger.info("eBay application token refreshed.")
+        return token
 
-        response.raise_for_status()
 
-        payload = response.json()
-        access_token = payload.get("access_token")
-        if not access_token:
-            raise RuntimeError("OAuth response did not include an access_token.")
-
-        logger.info("[INFO] Authentication successful.")
-        return access_token
-    except requests.exceptions.Timeout:
-        logger.exception("[ERROR] Authentication request timed out.")
-        raise
-    except requests.exceptions.RequestException as exc:
-        logger.exception("[ERROR] OAuth authentication failed: %s", exc)
-        raise RuntimeError(f"Unable to fetch application access token: {exc}") from exc
-    except ValueError as exc:
-        logger.exception("[ERROR] Missing or invalid environment configuration: %s", exc)
-        raise
+def get_application_token(**kwargs: object) -> str:
+    """Backward-compatible helper for callers that only need one token."""
+    return TokenManager(**kwargs).get_token()  # type: ignore[arg-type]

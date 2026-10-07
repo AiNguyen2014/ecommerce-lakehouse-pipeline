@@ -1,131 +1,140 @@
+from __future__ import annotations
+
+import argparse
+import json
 import logging
 import os
-import argparse
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from typing import Any
 
+import yaml
 from dotenv import load_dotenv
 
-from config.keywords import EBAY_KEYWORDS
-from crawler.auth import get_application_token
-from crawler.ebay_client import EbayClient
-from crawler.search import crawl_keyword
-from crawler.utils import deduplicate_records, save_csv_file, save_json_file, setup_logger
+from crawler.auth import TokenManager
+from crawler.ebay_client import EbayAPIError, EbayClient
+from crawler.item_detail import get_item
+from crawler.mapper import map_item
+from crawler.rate_limiter import DailyBudgetExhausted, DailyRateLimiter
+from crawler.search import search_items
+from crawler.state_store import ItemStateStore
+from crawler.utils import setup_logger
+from crawler.writer import write_batch, write_success
 
-DEFAULT_MAX_ITEMS_PER_KEYWORD = 100
-DEFAULT_FETCH_ITEM_DETAILS = False
-DEFAULT_MARKETPLACE_ID = "EBAY_US"
 
-
-def _env_int(name: str, default: int) -> int:
-    value = os.getenv(name, "").strip()
+def _int_env(name: str, default: int) -> int:
     try:
-        return max(1, int(value)) if value else default
+        return max(1, int(os.getenv(name, str(default))))
     except ValueError:
         return default
 
 
-def _env_bool(name: str, default: bool) -> bool:
-    value = os.getenv(name, "").strip().lower()
-    if not value:
-        return default
-    return value in {"1", "true", "yes", "on"}
+def _load_config(root: Path) -> tuple[list[str], dict[str, list[str]]]:
+    with (root / "config" / "marketplaces.yaml").open(encoding="utf-8") as file_obj:
+        marketplace_config = yaml.safe_load(file_obj) or {}
+    with (root / "config" / "keywords.yaml").open(encoding="utf-8") as file_obj:
+        keyword_config = yaml.safe_load(file_obj) or {}
+    primary = marketplace_config.get("primary", [])
+    secondary = marketplace_config.get("secondary", []) if os.getenv("EBAY_INCLUDE_SECONDARY", "").lower() in {"1", "true", "yes"} else []
+    return primary + secondary, keyword_config.get("categories", {})
 
 
-def _valid_api_base_url(value: str) -> bool:
-    parsed = urlparse(value)
-    return parsed.scheme == "https" and parsed.netloc in {
-        "api.sandbox.ebay.com",
-        "api.ebay.com",
-    } and not parsed.query and not parsed.fragment
+def _failed_item(path: Path, marketplace: str, item_id: str, error: Exception) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as file_obj:
+        file_obj.write(json.dumps({"marketplace": marketplace, "item_id": item_id, "error": str(error)}) + "\n")
 
 
 def main() -> int:
-    project_root = Path(__file__).resolve().parent
-    load_dotenv(project_root / ".env")
-    parser = argparse.ArgumentParser(description="Crawl eBay Browse API by keyword batch")
-    parser.add_argument("--category", choices=sorted(EBAY_KEYWORDS), help="Only crawl one keyword category")
-    parser.add_argument("--keyword", help="Only crawl one configured keyword")
-    parser.add_argument("--batch-date", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-    parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
-    parser.add_argument("--max-items", type=int, help="Override max items per keyword")
+    root = Path(__file__).resolve().parent
+    load_dotenv(root / ".env")
+    parser = argparse.ArgumentParser(description="Incremental multi-marketplace eBay Browse API crawler")
+    parser.add_argument("--category")
+    parser.add_argument("--keyword")
+    parser.add_argument("--max-items-per-keyword", type=int, default=_int_env("EBAY_MAX_ITEMS_PER_KEYWORD", 200))
     args = parser.parse_args()
-
-    logger = setup_logger(project_root / "logs", f"ebay_crawler_{args.run_id}")
-    logger.info("[INFO] eBay crawler started.")
-
-    client_id = os.getenv("EBAY_CLIENT_ID", "").strip()
-    client_secret = os.getenv("EBAY_CLIENT_SECRET", "").strip()
-    if not client_id or not client_secret:
-        logger.error("[ERROR] Missing EBAY_CLIENT_ID or EBAY_CLIENT_SECRET. Copy .env.example to .env and fill in your sandbox credentials.")
-        return 1
-
-    base_url = os.getenv("EBAY_BASE_URL", "https://api.sandbox.ebay.com").strip().rstrip("/")
-    if not _valid_api_base_url(base_url):
-        logger.error(
-            "[ERROR] Invalid EBAY_BASE_URL. Use https://api.sandbox.ebay.com "
-            "for sandbox or https://api.ebay.com for production."
-        )
-        return 1
-    marketplace_id = os.getenv("EBAY_MARKETPLACE_ID", DEFAULT_MARKETPLACE_ID).strip() or DEFAULT_MARKETPLACE_ID
-    max_items_per_keyword = args.max_items or _env_int("EBAY_MAX_ITEMS_PER_KEYWORD", DEFAULT_MAX_ITEMS_PER_KEYWORD)
-    fetch_item_details = _env_bool("EBAY_FETCH_ITEM_DETAILS", DEFAULT_FETCH_ITEM_DETAILS)
-    try:
-        token = get_application_token(
-            token_url=f"{base_url}/identity/v1/oauth2/token",
-            client_id=client_id,
-            client_secret=client_secret,
-        )
-    except Exception as exc:
-        logger.error("[ERROR] Authentication failed: %s", exc)
-        return 1
-
-    client = EbayClient(
-        access_token=token,
-        base_url=base_url,
-        marketplace_id=marketplace_id,
-        timeout=30,
-        max_retries=3,
-    )
-
-    all_records = []
-    selected_keywords = {args.category: EBAY_KEYWORDS[args.category]} if args.category else EBAY_KEYWORDS
-    if args.keyword:
-        selected_keywords = {
-            category: [args.keyword]
-            for category, keywords in selected_keywords.items()
-            if args.keyword in keywords
-        }
-        if not selected_keywords:
-            logger.error("[ERROR] Keyword is not configured: %s", args.keyword)
+    run_at = datetime.now(timezone.utc)
+    batch_timestamp = run_at.strftime("%Y%m%dT%H%M%SZ")
+    logger = setup_logger(root / "logs", f"ebay_crawler_{batch_timestamp}")
+    logger.info("eBay crawl started at %s", run_at.isoformat())
+    marketplaces, categories = _load_config(root)
+    if args.category:
+        if args.category not in categories:
+            logger.error("Category is not configured: %s", args.category)
             return 1
-    raw_base_dir = project_root / "data" / "raw" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
-    for category, keywords in selected_keywords.items():
-        logger.info("[INFO] Processing category: %s", category)
-        for keyword in keywords:
-            logger.info("[INFO] Searching keyword: %s", keyword)
-            result = crawl_keyword(
-                client=client,
-                keyword=keyword,
-                max_items=max_items_per_keyword,
-                fetch_item_details=fetch_item_details,
-                marketplace_id=marketplace_id,
-                raw_base_dir=str(raw_base_dir / category),
-            )
-            all_records.extend(result.get("records", []))
-
-    unique_records = deduplicate_records(all_records)
-    logger.info("[INFO] Total unique items: %s", len(unique_records))
-
-    processed_dir = project_root / "data" / "processed" / f"batch_date={args.batch_date}" / f"run_id={args.run_id}"
-    processed_json_path = processed_dir / "ebay_products.json"
-    processed_csv_path = processed_dir / "ebay_products.csv"
-
-    save_json_file(processed_json_path, unique_records)
-    save_csv_file(processed_csv_path, unique_records)
-    logger.info("[INFO] Processed data saved to %s and %s.", processed_json_path, processed_csv_path)
-
+        categories = {args.category: categories[args.category]}
+    if args.keyword:
+        categories = {name: [args.keyword] for name, values in categories.items() if args.keyword in values}
+    if not categories:
+        logger.error("No configured category/keyword matched the requested filters.")
+        return 1
+    database = root / "state" / "ebay.sqlite3"
+    limiter = DailyRateLimiter(database, _int_env("DAILY_CALL_LIMIT", 5000), _int_env("SAFETY_MARGIN", 50))
+    client = EbayClient(
+        TokenManager(),
+        limiter,
+        base_url=os.getenv("EBAY_BROWSE_BASE_URL", "https://api.ebay.com/buy/browse/v1"),
+    )
+    state = ItemStateStore(database)
+    failed_path = root / "failed_items.jsonl"
+    output_base = Path(os.getenv("EBAY_OUTPUT_BASE_DIR", str(root / "landing" / "ebay" / "products")))
+    for marketplace in marketplaces:
+        candidates: dict[str, tuple[str, dict[str, Any]]] = {}
+        for category, keywords in categories.items():
+            for keyword in keywords:
+                logger.info("Processing marketplace=%s category=%s keyword=%s", marketplace, category, keyword)
+                offset = 0
+                found = 0
+                while found < args.max_items_per_keyword:
+                    try:
+                        response = search_items(client, marketplace, keyword, min(200, args.max_items_per_keyword - found), offset)
+                    except DailyBudgetExhausted as exc:
+                        logger.warning("%s", exc)
+                        break
+                    except EbayAPIError as exc:
+                        logger.error("Search failed for %s/%s: %s", marketplace, keyword, exc)
+                        break
+                    summaries = response.get("itemSummaries", [])
+                    if not summaries:
+                        break
+                    for summary in summaries:
+                        item_id = summary.get("itemId")
+                        if item_id:
+                            candidates.setdefault(item_id, (category, summary))
+                    found += len(summaries)
+                    if not response.get("next") or len(summaries) == 0:
+                        break
+                    offset += len(summaries)
+                logger.info("Found %s items for keyword=%s", found, keyword)
+        records: list[dict[str, Any]] = []
+        fetched = skipped = 0
+        for item_id, (category, summary) in candidates.items():
+            revision = summary.get("sellerItemRevision")
+            previous = state.get(marketplace, item_id)
+            try:
+                if previous and previous["seller_item_revision"] == revision and previous.get("detail"):
+                    detail = dict(previous["detail"])
+                    detail.update({key: summary.get(key) for key in ("price", "marketingPrice", "estimatedAvailabilities") if key in summary})
+                    skipped += 1
+                else:
+                    detail = get_item(client, marketplace, item_id)
+                    fetched += 1
+                state.upsert(marketplace, item_id, revision, detail)
+                records.append(map_item(detail, marketplace, category))
+            except DailyBudgetExhausted as exc:
+                logger.warning("%s", exc)
+                break
+            except Exception as exc:
+                logger.error("Item %s failed after retries: %s", item_id, exc)
+                _failed_item(failed_path, marketplace, item_id, exc)
+        jsonl_path, csv_path = write_batch(
+            output_base, run_at.date().isoformat(), batch_timestamp, marketplace, records
+        )
+        logger.info("Wrote JSONL: %s", jsonl_path)
+        logger.info("Wrote CSV: %s", csv_path)
+        logger.info("Marketplace=%s records=%s getItem_calls=%s skipped=%s", marketplace, len(records), fetched, skipped)
+    write_success(output_base, run_at.date().isoformat(), batch_timestamp)
+    logger.info("eBay crawl finished; total calls used today=%s", limiter.calls_used())
     return 0
 
 

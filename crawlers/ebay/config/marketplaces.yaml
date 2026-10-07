@@ -1,0 +1,14 @@
+primary:
+  - EBAY_US
+  - EBAY_GB
+  - EBAY_DE
+  - EBAY_AU
+secondary:
+  - EBAY_FR
+  - EBAY_IT
+  - EBAY_ES
+  - EBAY_NL
+  - EBAY_PL
+  - EBAY_IE
+  - EBAY_AT
+  - EBAY_SG

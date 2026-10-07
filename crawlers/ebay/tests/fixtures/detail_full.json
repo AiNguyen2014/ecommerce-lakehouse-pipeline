@@ -1,0 +1,16 @@
+{
+  "itemId": "v1|123|456",
+  "title": "Example laptop",
+  "brand": "Example",
+  "sku": "SKU-1",
+  "price": {"value": "799.99", "currency": "USD"},
+  "itemOriginalPrice": {"value": "999.99", "currency": "USD"},
+  "marketingPrice": {"discountPercentage": 20},
+  "condition": "New",
+  "estimatedAvailabilities": [{"estimatedAvailableQuantity": 4}],
+  "localizedAspects": [{"name": "RAM", "value": "16 GB"}],
+  "description": "<p>Details</p>",
+  "buyingOptions": ["FIXED_PRICE"],
+  "image": {"imageUrl": "https://img.example/item.jpg"},
+  "itemWebUrl": "https://www.ebay.com/itm/123"
+}
