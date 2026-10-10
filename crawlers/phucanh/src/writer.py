@@ -24,6 +24,7 @@ def write_batch(products: list[dict[str, Any]], output_dir: Path | str) -> tuple
     json_path = output_dir / "products.json"
     csv_path = output_dir / "products.csv"
     success_path = output_dir / "_SUCCESS"
+    success_path.unlink(missing_ok=True)
     with json_path.open("w", encoding="utf-8") as file:
         for product in products:
             file.write(json.dumps(product, ensure_ascii=False, separators=(",", ":")) + "\n")

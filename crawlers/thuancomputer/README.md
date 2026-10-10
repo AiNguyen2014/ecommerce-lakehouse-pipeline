@@ -1,0 +1,123 @@
+# Thuan Computer Crawler
+
+Crawler độc lập: tải HTML danh mục và chi tiết, parse sản phẩm, chuẩn hóa
+22 trường và ghi batch JSON Lines/CSV. Phần mapper/writer kế thừa quy ước
+của CellphoneS và Phong Vũ; tải HTTP, JSON-LD và batch partitions theo
+cách tổ chức của FPT Shop. Mỗi thư mục có bản code riêng.
+
+## Cấu trúc
+
+```text
+config/categories.py          Category và URL
+src/crawler.py                Tải HTML danh mục, retry và phân trang
+src/product_detail_crawler.py Crawl chi tiết và lưu HTML theo hash URL
+src/parser.py                 Parse listing/detail HTML và JSON-LD
+src/mapper.py                 Map về schema chuẩn 22 fields
+src/writer.py                 Ghi JSONL, CSV và _SUCCESS
+src/main.py                   CLI
+data/raw/                     HTML raw
+data/processed/               Batch output chuẩn hóa
+tests/test_mapper.py          Mapper/writer tests
+tests/test_parser.py          Parser, phân trang, cache và retry tests
+tests/fixtures/               Mẫu dữ liệu thực tế đã rút gọn
+```
+
+## Cài đặt và chạy
+
+Chạy từ `D:\lakehouse-pipelines\crawlers\thuancomputer`.
+Dùng Python 3.10 trở lên và cài dependencies vào môi trường riêng:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m src.main --category laptop --max-products 5 --max-pages 1
+```
+
+Crawl tất cả danh mục đã cấu hình:
+
+```powershell
+python -m src.main
+```
+
+Mặc định tối đa 10 trang mỗi danh mục, không giới hạn số sản phẩm trong
+các trang đó. Tăng `--max-pages` nếu cần thu thập nhiều hơn. `--max-products`
+giới hạn mỗi danh mục; 0 nghĩa là không giới hạn. Đây là snapshot theo
+giới hạn đã chọn, không bảo đảm toàn bộ catalog của website.
+
+- `--listing-only`: chỉ đọc dữ liệu danh mục, bỏ qua tải chi tiết.
+- `--parse-only`: chỉ dùng cache, không gửi HTTP request.
+- `--timeout`: timeout mỗi request, mặc định 30 giây.
+- `--max-retries`: số lần thử lại lỗi kết nối, HTTP 429/5xx; mặc định 3.
+- `--delay-ms`: nghỉ giữa request, mặc định 1000 ms.
+- `--batch-date YYYY-MM-DD`: ngày partition, mặc định ngày UTC.
+- `--run-id VALUE`: định danh batch, mặc định timestamp UTC.
+
+Ví dụ tải rồi parse lại cùng dữ liệu:
+
+```powershell
+python -m src.main --category laptop --max-products 5 --max-pages 1 --batch-date 2026-10-10 --run-id demo
+python -m src.main --category laptop --max-products 5 --max-pages 1 --batch-date 2026-10-10 --run-id demo --parse-only
+```
+
+Parse lại phải dùng cùng category, batch-date, run-id và giới hạn ban đầu.
+Nếu lần đầu dùng `--listing-only`, lần parse lại cũng cần tùy chọn đó vì
+chưa có cache chi tiết. Các lần chạy cùng run-id sẽ ghi lại cùng batch.
+
+## Danh mục
+
+- `laptop`: [/laptop/](https://thuancomputer.com/laptop/)
+- `desktop_computers`: [/pc-nvt/](https://thuancomputer.com/pc-nvt/)
+- `gaming_computers`: [/pc-gaming/](https://thuancomputer.com/pc-gaming/)
+- `gaming_devices`: [/gaming-gear/](https://thuancomputer.com/gaming-gear/)
+- `office_computers`: [/pc-office/](https://thuancomputer.com/pc-office/)
+
+Parser đọc card WooCommerce `.product-small.product` và theo liên kết `a.next.page-number`. Chi tiết đọc JSON-LD Product và specifications trong phần mô tả ngắn.
+
+## Output và schema
+
+```text
+data/raw/batch_date=<date>/run_id=<run-id>/
+├── <category>/page-0001.html
+└── details/<sha256-product-url>.html
+
+data/processed/ingest_date=<date>/batch=<run-id>/
+├── products.json
+├── products.csv
+└── _SUCCESS
+```
+
+`products.json` là JSON Lines (mỗi sản phẩm một dòng).
+CSV dùng UTF-8 BOM, giữ đúng thứ tự 22 trường:
+
+```text
+source, marketplace, category, item_id, brand, sku, product_name,
+original_price, discount_percent, price, currency, condition,
+stock_quantity, specifications, description, rating, review_count,
+is_pre_order, buying_options, image_url, product_url, crawler_at
+```
+
+`source="thuancomputer"`, `marketplace="VN"`, `currency="VND"`,
+`condition="New"`, `buying_options=["FIXED_PRICE"]`.
+`item_id` ưu tiên product ID, id, rồi SKU. Thiếu dữ liệu là null trong
+JSONL và ô trống trong CSV; dictionary/list trong CSV được serialize JSON.
+Giá liên hệ và khoảng giá không bị gán giá giả. Trạng thái còn hàng
+không được dùng làm số lượng tồn kho.
+
+URL trùng được loại bỏ trong một batch; sản phẩm thuộc nhiều danh mục giữ
+category đầu tiên. Lỗi tải/parse/cache trả exit code 1 và không có
+`_SUCCESS`. Marker chỉ được tạo sau khi cả JSONL và CSV ghi thành công;
+marker cũ được xóa khi chạy lại.
+
+## Kiểm thử
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Fixtures lấy từ các trang công khai ngày 2026-10-10, chỉ giữ phần cần
+cho regression tests. URL/HTML/API có thể thay đổi; cập nhật parser và
+fixtures khi website đổi cấu trúc. Kiểm tra log trong `logs/` khi có lỗi.
+
+Tham khảo API thư viện: [Requests: timeout và lỗi HTTP](https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts),
+[Beautiful Soup: CSS selectors](https://www.crummy.com/software/BeautifulSoup/bs4/doc/#css-selectors).

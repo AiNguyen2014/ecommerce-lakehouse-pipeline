@@ -173,8 +173,13 @@ def parse_product_detail(html, product):
             result["original_price"] = number(spec.get("price"))
     result["is_pre_order"] = str(offers.get("availability", "")).split("/")[-1] in {"PreOrder", "PreSale"}
     rating = data.get("aggregateRating") or {}
-    result["rating"] = number(rating.get("ratingValue"))
-    result["review_count"] = number(rating.get("reviewCount", rating.get("ratingCount")))
+    for field, value in (
+        ("rating", rating.get("ratingValue")),
+        ("review_count", rating.get("reviewCount", rating.get("ratingCount"))),
+    ):
+        parsed = number(value)
+        if parsed is not None:
+            result[field] = parsed
     specs = {}
     for row in soup.select(SPEC_SELECTOR):
         cells = row.find_all(["td", "th"], recursive=False)

@@ -1,0 +1,11 @@
+Schema output: 22 fields, theo STANDARD_FIELDS trong src/mapper.py.
+source=hoanghamobile; marketplace=VN; currency=VND; condition=New.
+item_id uu tien product_id, id, sku.
+product_name lay tu name cua parser; gia la so VND hoac null.
+specifications la dictionary; buying_options la list ["FIXED_PRICE"].
+crawler_at la timestamp ISO 8601 UTC.
+products.json dung JSON Lines; products.csv dung UTF-8 BOM.
+Field thieu: null trong JSON, o trong trong CSV.
+Dictionary/list trong CSV la JSON string.
+_SUCCESS chi ton tai khi batch ghi thanh cong.
+Chi tiet cach chay va partition: xem README.md.

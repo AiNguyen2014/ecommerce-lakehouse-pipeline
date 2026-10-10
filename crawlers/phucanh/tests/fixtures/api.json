@@ -1,0 +1,30 @@
+{
+  "total": 1373,
+  "list": [
+    {
+      "id": "55992",
+      "marketPrice": "4299000",
+      "price": "2790000",
+      "productName": "Ổ SSD Kingston NV3 500Gb (NVMe PCIe/ Gen4x4 M2.2280/ 5000MB/s/ 3000MB/s)",
+      "productImage": {
+        "small": "https://phucanhcdn.com/media/product/75_55992_o_ssd_kingston_nv3_500gb_3.jpg",
+        "medium": "https://phucanhcdn.com/media/product/120_55992_o_ssd_kingston_nv3_500gb_3.jpg",
+        "large": "https://phucanhcdn.com/media/product/250_55992_o_ssd_kingston_nv3_500gb_3.jpg"
+      },
+      "productUrl": "/o-ssd-kingston-nv3-500gb.html",
+      "brand": {
+        "id": "102",
+        "brand_index": "kingston",
+        "name": "Kingston",
+        "image": "https://phucanhcdn.com/media/brand/kingston.png",
+        "url": "/brand/kingston"
+      },
+      "review": {
+        "rate": "0",
+        "total": "0"
+      },
+      "quantity": "10",
+      "productSKU": "SSD.KIN.SNV3S/500G"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 """Offline regression tests using reduced HTML captured from the retailer."""
 import sys
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from config.categories import CATEGORIES
 from src.crawler import build_session, crawl_category, fetch_html
 from src.parser import parse_listing, parse_product_detail, next_page, normalize_url, money
+from src.parser import parse_api_products
 
 FIXTURES = PROJECT_ROOT / "tests/fixtures"
 
@@ -61,7 +63,8 @@ class ParserTests(unittest.TestCase):
     def test_urls_and_unknown_prices(self):
         for url in ["javascript:void(0)", "https://example.test/product",
                     "https://127.0.0.1/product", "https://evil.www.phucanh.vn/p",
-                    "https://www.phucanh.vn@example.test/p", "http://www.phucanh.vn/p"]:
+                    "https://www.phucanh.vn@example.test/p", "http://www.phucanh.vn/p",
+                    "https://www.phucanh.vn:invalid/p", "https://[broken/p"]:
             with self.subTest(url=url):
                 self.assertIsNone(normalize_url(url))
         self.assertIsNone(money("Liên hệ"))
@@ -72,6 +75,24 @@ class ParserTests(unittest.TestCase):
 
 class CrawlerTests(unittest.TestCase):
     setUp = ParserTests.setUp
+
+    def test_grouped_category_api_cache(self):
+        payload = (FIXTURES / "api.json").read_text(encoding="utf-8")
+        parsed = parse_api_products(json.loads(payload), "computer_components")
+        self.assertEqual(parsed[0]["price"], 2790000)
+        self.assertEqual(parsed[0]["stock_quantity"], 10)
+        self.assertEqual(parsed[0]["brand"], "Kingston")
+        with tempfile.TemporaryDirectory(dir=PROJECT_ROOT / "tests") as tmp:
+            folder = Path(tmp) / "computer_components"
+            folder.mkdir()
+            (folder / "page-0001.html").write_text("<script>const CATEGORY_ID = '6';</script>",
+                                                 encoding="utf-8")
+            (folder / "api-page-0001.json").write_text(payload, encoding="utf-8")
+            with patch("src.crawler.fetch_html") as fetch:
+                records = crawl_category("computer_components", CATEGORIES["computer_components"],
+                                         tmp, None, max_products=1, parse_only=True)
+                self.assertEqual(records, parsed)
+                fetch.assert_not_called()
     def test_cached_pagination_stops_on_duplicate_products(self):
         with tempfile.TemporaryDirectory(dir=PROJECT_ROOT / "tests") as tmp:
             folder = Path(tmp) / "laptop"

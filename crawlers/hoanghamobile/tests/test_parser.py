@@ -61,7 +61,8 @@ class ParserTests(unittest.TestCase):
     def test_urls_and_unknown_prices(self):
         for url in ["javascript:void(0)", "https://example.test/product",
                     "https://127.0.0.1/product", "https://evil.hoanghamobile.com/p",
-                    "https://hoanghamobile.com@example.test/p", "http://hoanghamobile.com/p"]:
+                    "https://hoanghamobile.com@example.test/p", "http://hoanghamobile.com/p",
+                    "https://hoanghamobile.com:invalid/p", "https://[broken/p"]:
             with self.subTest(url=url):
                 self.assertIsNone(normalize_url(url))
         self.assertIsNone(money("Liên hệ"))
