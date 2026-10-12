@@ -1,5 +1,12 @@
 # Phong Vu Crawler
 
+CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
+[hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
+RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.
+`common/` phải nằm cạnh thư mục crawler. Phần output cũ bên dưới là tham chiếu
+legacy; dùng contract giai đoạn 2 cho các lệnh `src.main` hiện hành.
+
+
 Dự án Python để crawl dữ liệu sản phẩm từ website Phong Vũ theo từng category, lưu HTML raw và chuyển đổi thành dữ liệu đã xử lý ở dạng JSON/CSV phục vụ phân tích hoặc import vào hệ thống khác.
 
 ## Mục tiêu
@@ -83,7 +90,7 @@ Chứa logic:
 - ghi batch chuẩn hóa thông qua `mapper.py` và `writer.py`
 
 ### 4. `src/main.py`
-CLI để crawl raw HTML và parse ngay batch vừa crawl cho toàn bộ category hoặc
+CLI để crawl raw HTML và parse ngay batch vừa crawl cho một category được chọn,
 một category cụ thể.
 
 ### 5. Batch processed output
@@ -135,36 +142,16 @@ pip install -r requirements.txt
 
 ## Cách chạy
 
-### Crawl toàn bộ categories
+### Crawl một category
 
 Chạy từ thư mục `crawlers/phongvu`:
 
 ```bash
 cd crawlers\phongvu
-python -m src.main
-```
-
-Không cần truyền `--category all` vì `all` là giá trị mặc định. Lệnh trên sẽ:
-
-1. Tự động crawl tất cả categories trong `config/categories.py`.
-2. Tự động sinh `batch_date` và `run_id` theo thời điểm chạy.
-3. Lưu HTML raw vào `data/raw/batch_date=.../run_id=.../`.
-4. Parse ngay batch vừa crawl và ghi `products.json`, `products.csv`, `_SUCCESS` vào `data/processed/ingest_date=.../batch=.../`.
-
-Nếu đang đứng sẵn trong thư mục `crawlers/phongvu`, chỉ cần chạy:
-
-```bash
-python -m src.main
-```
-
-Hoặc chỉ crawl một category cụ thể:
-
-```bash
 python -m src.main --category laptop
-
-# Batch output không ghi đè dữ liệu của lần chạy trước
-python -m src.main --category laptop --batch-date 2026-09-29 --run-id 20260929T090000Z
 ```
+
+Mỗi lệnh cần --category. Chỉ HTML của category được chọn được parse.
 
 ### Parse dữ liệu HTML thành JSON/CSV
 

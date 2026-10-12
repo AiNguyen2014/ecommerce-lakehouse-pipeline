@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,8 +24,14 @@ class DailyRateLimiter:
                 "CREATE TABLE IF NOT EXISTS api_calls (call_date TEXT PRIMARY KEY, calls_used INTEGER NOT NULL)"
             )
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(str(self.database_path), timeout=30)
+    @contextmanager
+    def _connect(self):
+        connection = sqlite3.connect(str(self.database_path), timeout=30)
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
 
     @property
     def today(self) -> str:

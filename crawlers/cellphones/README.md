@@ -1,5 +1,12 @@
 # CellphoneS Crawler
 
+CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
+[hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
+RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.
+`common/` phải nằm cạnh thư mục crawler. Phần output cũ bên dưới là tham chiếu
+legacy; dùng contract giai đoạn 2 cho các lệnh `src.main` hiện hành.
+
+
 Crawler Python thu thập sản phẩm từ các trang danh mục CellphoneS bằng
 Playwright, sau đó có thể crawl thêm trang chi tiết để bổ sung SKU, giá,
 rating và specifications.

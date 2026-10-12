@@ -21,7 +21,7 @@ class ParserTests(unittest.TestCase):
     def setUp(self):
         self.listing = (FIXTURES / "listing.html").read_text(encoding="utf-8")
         self.detail = (FIXTURES / "detail.html").read_text(encoding="utf-8")
-        self.url = CATEGORIES["laptop"]
+        self.url = CATEGORIES["laptop"]["url"]
 
     def test_listing_uses_product_cards_and_public_price(self):
         products = parse_listing(self.listing, "laptop", self.url)
@@ -107,6 +107,26 @@ class CrawlerTests(unittest.TestCase):
                 with patch("src.crawler.time.sleep"):
                     self.assertEqual(fetch_html(self.url, session, delay=0), "<html>ok</html>")
                 self.assertEqual(get.call_count, 2)
+
+    def test_redirect_outside_domain_rejected(self):
+        response = requests.Response()
+        response.status_code = 302
+        response.url = self.url
+        response.headers["Location"] = "https://example.test/product"
+        with build_session() as session:
+            with patch.object(session, "get", return_value=response) as get:
+                with self.assertRaises(ValueError):
+                    fetch_html(self.url, session, delay=0)
+                self.assertEqual(get.call_count, 1)
+
+    def test_not_found_does_not_retry(self):
+        response = requests.Response()
+        response.status_code = 404
+        with build_session() as session:
+            with patch.object(session, "get", return_value=response) as get:
+                with self.assertRaises(requests.HTTPError):
+                    fetch_html(self.url, session, delay=0)
+                self.assertEqual(get.call_count, 1)
 
 
 if __name__ == "__main__":

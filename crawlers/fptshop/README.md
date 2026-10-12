@@ -1,5 +1,12 @@
 # FPT Shop Crawler
 
+CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
+[hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
+RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.
+`common/` phải nằm cạnh thư mục crawler. Phần output cũ bên dưới là tham chiếu
+legacy; dùng contract giai đoạn 2 cho các lệnh `src.main` hiện hành.
+
+
 Crawler Python thu thập HTML category/detail từ FPT Shop bằng HTTP session,
 parse JSON-LD và HTML selectors, rồi ghi dữ liệu vào batch chuẩn hóa cho
 Spark/lakehouse.
@@ -32,28 +39,13 @@ python -m pip install -r requirements.txt
 
 ## Chạy
 
-Chạy toàn bộ category trong `config/categories.py` (không cần truyền
-`--category`):
+Chọn một category; `laptops` là key laptop hiện có:
 
 ```powershell
-cd crawlers\fptshop
-python -m src.main
-```
-
-Lệnh trên tự sinh `batch-date` và `run-id`, đồng thời crawl tất cả category.
-Có thể giới hạn số trang hoặc số sản phẩm để chạy thử:
-
-```powershell
-python -m src.main --max-pages 2 --max-products 100
-```
-
-Chỉ chạy một category:
-
-```powershell
+python -m src.main --list-categories --json
+python -m src.main --category laptops --max-pages 2 --max-products 100
 python -m src.main --category mobile_devices
 ```
-
-`--max-products 0` nghĩa là không giới hạn số sản phẩm mỗi category.
 
 ## Output
 

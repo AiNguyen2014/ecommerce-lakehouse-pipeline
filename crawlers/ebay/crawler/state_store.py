@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
@@ -27,8 +28,14 @@ class ItemStateStore:
                 """
             )
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(str(self.database_path), timeout=30)
+    @contextmanager
+    def _connect(self):
+        connection = sqlite3.connect(str(self.database_path), timeout=30)
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
 
     def get(self, marketplace: str, item_id: str) -> Optional[dict[str, Any]]:
         with self._connect() as connection:

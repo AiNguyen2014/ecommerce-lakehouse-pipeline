@@ -5,3 +5,4 @@ lxml
 pandas
 python-dotenv
 playwright
+psutil>=7.0,<8

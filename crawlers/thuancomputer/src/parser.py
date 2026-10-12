@@ -47,12 +47,16 @@ def normalize_url(href, base_url=BASE_URL):
     """Only return HTTPS URLs belonging to this retailer."""
     if not href or str(href).startswith(("#", "javascript:", "mailto:", "tel:")):
         return None
-    url = urldefrag(urljoin(base_url, str(href)))[0]
-    parsed = urlparse(url)
+    try:
+        url = urldefrag(urljoin(base_url, str(href)))[0]
+        parsed = urlparse(url)
+        port = parsed.port
+    except ValueError:
+        return None
     if (parsed.scheme != "https" or parsed.username or parsed.password
             or parsed.hostname not in {urlparse(BASE_URL).hostname,
                                        urlparse(BASE_URL).hostname.removeprefix("www.")}
-            or parsed.port not in (None, 443)):
+            or port not in (None, 443)):
         return None
     return url
 
@@ -102,8 +106,6 @@ def next_page(html, page_url):
     soup = BeautifulSoup(html, "html.parser")
     candidates = soup.select(NEXT_SELECTOR)
     for anchor in candidates:
-        if "thuancomputer" == "phucanh" and "tiếp" not in text(anchor).lower():
-            continue
         return normalize_url(anchor.get("href") or anchor.get("value"), page_url)
     return None
 
@@ -148,7 +150,7 @@ def parse_product_detail(html, product):
     brand = data.get("brand")
     brand = brand.get("name") if isinstance(brand, dict) else brand
     # Phuc Anh's JSON-LD labels its retailer as brand; that is not the manufacturer.
-    if brand and brand.lower().replace(" ", "") not in {"phucanh", "hoanghamobile", "thuancomputer"}:
+    if isinstance(brand, str) and brand.lower().replace(" ", "") not in {"phucanh", "hoanghamobile", "thuancomputer"}:
         result["brand"] = brand
     if data.get("description"):
         result["description"] = unescape(BeautifulSoup(data["description"], "html.parser").get_text(" ", strip=True))

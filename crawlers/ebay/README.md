@@ -1,5 +1,12 @@
 # eBay Browse API crawler
 
+CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
+[hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
+RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.
+`common/` phải nằm cạnh thư mục crawler. Phần output cũ bên dưới là tham chiếu
+legacy; dùng contract giai đoạn 2 cho các lệnh `src.main` hiện hành.
+
+
 This crawler performs an incremental, keyword-driven crawl across configured eBay
 marketplaces and writes the standardized product contract as both JSONL and CSV.
 JSONL remains the source-format output for Spark ingestion; CSV is generated in
@@ -33,12 +40,12 @@ Copy `.env.example` to `.env`, set the credentials (or an existing
 ```powershell
 cd crawlers\ebay
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m src.main --category ebay_us__computer__laptop
 ```
 
-`main.py` là entrypoint trực tiếp của eBay (không nằm trong `src`), vì vậy
-lệnh trên sẽ chạy toàn bộ marketplace/category/keyword đang bật trong các file
-YAML cấu hình. `ingest_date` và `batch` được tự sinh theo thời điểm chạy.
+`python -m src.main` và `python main.py` gọi cùng runtime. Mỗi lệnh chọn
+một marketplace × keyword trong `config/categories.py`; YAML chỉ giữ làm
+tham chiếu migration. `ingest_date` và `batch` lấy từ batch-id UTC.
 
 The default API is production. For sandbox, set both `EBAY_BASE_URL` and
 `EBAY_BROWSE_BASE_URL` to their sandbox equivalents. `EBAY_INCLUDE_SECONDARY`

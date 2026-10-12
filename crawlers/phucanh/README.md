@@ -1,5 +1,12 @@
 # Phuc Anh Crawler
 
+CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
+[hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
+RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.
+`common/` phải nằm cạnh thư mục crawler. Phần output cũ bên dưới là tham chiếu
+legacy; dùng contract giai đoạn 2 cho các lệnh `src.main` hiện hành.
+
+
 Crawler độc lập: tải HTML danh mục và chi tiết, parse sản phẩm, chuẩn hóa
 22 trường và ghi batch JSON Lines/CSV. Phần mapper/writer kế thừa quy ước
 của CellphoneS và Phong Vũ; tải HTTP, JSON-LD và batch partitions theo
@@ -34,10 +41,10 @@ python -m pip install -r requirements.txt
 python -m src.main --category laptop --max-products 5 --max-pages 1
 ```
 
-Crawl tất cả danh mục đã cấu hình:
+Liệt kê danh mục đã cấu hình trước khi chọn một category:
 
 ```powershell
-python -m src.main
+python -m src.main --list-categories --json
 ```
 
 Mặc định tối đa 10 trang mỗi danh mục, không giới hạn số sản phẩm trong
@@ -57,12 +64,12 @@ Ví dụ tải rồi parse lại cùng dữ liệu:
 
 ```powershell
 python -m src.main --category laptop --max-products 5 --max-pages 1 --batch-date 2026-10-10 --run-id demo
-python -m src.main --category laptop --max-products 5 --max-pages 1 --batch-date 2026-10-10 --run-id demo --parse-only
+python -m src.main --category laptop --max-products 5 --max-pages 1 --batch-date 2026-10-10 --run-id demo --parse-only --output-root data/reparsed
 ```
 
 Parse lại phải dùng cùng category, batch-date, run-id và giới hạn ban đầu.
 Nếu lần đầu dùng `--listing-only`, lần parse lại cũng cần tùy chọn đó vì
-chưa có cache chi tiết. Các lần chạy cùng run-id sẽ ghi lại cùng batch.
+chưa có cache chi tiết. Output batch đã tồn tại sẽ bị từ chối; dùng output-root mới để parse lại.
 
 ## Danh mục
 

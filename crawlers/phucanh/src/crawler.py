@@ -5,6 +5,7 @@ import logging
 import json
 import re
 import time
+import random
 from pathlib import Path
 
 import requests
@@ -44,13 +45,13 @@ def fetch_html(url, session, timeout=30, max_retries=3, delay=1.0):
             response.raise_for_status()
             response.encoding = "utf-8"
             if delay:
-                time.sleep(delay)
+                time.sleep(random.uniform(0.8, 1.2) * delay)
             return response.text
         except requests.RequestException as error:
             status = error.response.status_code if error.response is not None else None
             if attempt == max_retries or (status and status < 500 and status != 429):
                 raise
-            time.sleep(max(delay, 1) * 2 ** attempt)
+            time.sleep(random.uniform(0.8, 1.2) * max(delay, 1) * 2 ** attempt)
     raise RuntimeError(f"Could not fetch {url}")
 
 
