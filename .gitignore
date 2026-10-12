@@ -1,3 +1,14 @@
 ETL_test/*
 agent_rules/*
 graphify-out/*
+**/__pycache__/
+**/.runtime/
+**/state/
+**/_work_*.sqlite3*
+**/_inprogress_*
+
+# Airflow runtime
+airflow/logs/
+airflow/data/
+airflow/config/
+airflow/.env
