@@ -1,0 +1,5 @@
+# Send only build inputs; keep local secrets, logs and generated data out of the daemon.
+**
+!Dockerfile
+!requirements-crawlers.txt
+!requirements-crawlers.lock.txt

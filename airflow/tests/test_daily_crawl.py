@@ -1,0 +1,102 @@
+"""Daily scope, isolated failures and Spark input contract; no website calls."""
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dags'))
+from crawler_orchestration import Settings, build_plan
+from daily_crawl import daily_units, initialize_batch, execute_unit, finalize_batch, read_ingest_manifest
+
+CRAWLERS = Path(os.getenv('LAKEHOUSE_CRAWLERS_ROOT', str(Path(__file__).resolve().parents[2] / 'crawlers')))
+
+
+class DailyCrawlTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.settings = Settings(self.root / 'crawlers', self.root / 'processed', sys.executable)
+        target = self.settings.crawler_root / 'common/writer.py'
+        target.parent.mkdir(parents=True)
+        shutil.copyfile(CRAWLERS / 'common/writer.py', target)
+        self.inventory = {'hoanghamobile': {'laptop': {'enabled': True}},
+                          'phucanh': {'laptop': {'enabled': True}, 'off': {'enabled': False}},
+                          'ebay': {'sandbox': {'enabled': True}}}
+        self.jobs = build_plan(self.settings, self.inventory, {'units': daily_units(self.inventory), 'max_products': 30},
+                               'manual__daily_test', '2026-10-13T12:00:00Z')
+
+    def produce(self, settings, job):
+        sys.path.insert(0, str(CRAWLERS))
+        from common.writer import StreamingWriter, SCHEMA_FIELDS
+        record = dict.fromkeys(SCHEMA_FIELDS)
+        record.update(source=job['source'], category=job['category'], product_url='https://example.test/item',
+                      crawler_at='2026-10-13T12:00:01Z')
+        with StreamingWriter(job['output_dir'], job['category']) as writer:
+            writer.append(record)
+            writer.finalize()
+        return {'records': 1, 'summary': {'status': 'success', 'mode': 'full', 'pages': 1}}
+
+    def execute(self, job):
+        with patch('daily_crawl.preflight', return_value=[job]), patch('daily_crawl.run_job', side_effect=self.produce):
+            return execute_unit(self.settings, job)
+
+    def test_daily_selection_all_enabled_vietnam_only(self):
+        units = daily_units(self.inventory)
+        self.assertEqual({x['source'] for x in units}, {'hoanghamobile', 'phucanh'})
+        self.assertEqual(len(units), 2)
+        with self.assertRaises(ValueError): daily_units({'ebay': self.inventory['ebay']})
+
+    def test_complete_manifest_relative_paths_hashes_schema_and_replay(self):
+        initialize_batch(self.settings, self.jobs)
+        for job in self.jobs: self.execute(job)
+        result = finalize_batch(self.settings, self.jobs)
+        original = Path(result['manifest']).read_bytes()
+        manifest = read_ingest_manifest(result['manifest'], self.settings.output_root)
+        self.assertEqual(len(manifest['units']), 2)
+        self.assertEqual(manifest['schema_version'], 1)
+        self.assertFalse(manifest['coverage_complete'])
+        self.assertTrue(all(not Path(x['jsonl']['path']).is_absolute() for x in manifest['units']))
+        self.assertEqual(finalize_batch(self.settings, self.jobs)['manifest'], result['manifest'])
+        self.assertEqual(Path(result['manifest']).read_bytes(), original)
+        data = self.settings.output_root / manifest['units'][0]['jsonl']['path']
+        data.write_text('tampered')
+        with self.assertRaises(ValueError): read_ingest_manifest(result['manifest'], self.settings.output_root)
+
+    def test_failed_or_missing_unit_writes_report_without_ready_manifest(self):
+        initialize_batch(self.settings, self.jobs)
+        self.execute(self.jobs[0])
+        with patch('daily_crawl.preflight', side_effect=ValueError('unavailable')):
+            with self.assertRaises(ValueError): execute_unit(self.settings, self.jobs[1])
+        with self.assertRaises(RuntimeError): finalize_batch(self.settings, self.jobs)
+        reports = list(self.settings.output_root.glob('_manifests/**/report.json'))
+        self.assertEqual(len(reports), 1)
+        report = json.loads(reports[0].read_text())
+        self.assertEqual(report['successful_units'], 1)
+        self.assertEqual(report['failed_units'], 1)
+        self.assertFalse((reports[0].parent / 'manifest.json').exists())
+
+    def test_marker_without_success_status_never_publishes_and_collision_fails(self):
+        initialize_batch(self.settings, self.jobs)
+        for job in self.jobs: self.produce(self.settings, job)
+        with self.assertRaises(RuntimeError): finalize_batch(self.settings, self.jobs)
+        with self.assertRaises(ValueError): initialize_batch(self.settings, [j | {'run_id': 'other'} for j in self.jobs])
+
+    def test_consumer_rejects_path_escape_duplicate_units_and_wrong_category(self):
+        initialize_batch(self.settings, self.jobs)
+        for job in self.jobs: self.execute(job)
+        result = finalize_batch(self.settings, self.jobs)
+        path = Path(result['manifest']); original = path.read_text()
+        for change in ('escape', 'duplicate', 'category', 'batch', 'kind'):
+            payload = json.loads(original)
+            if change == 'escape': payload['units'][0]['jsonl']['path'] = '../outside.json'
+            if change == 'duplicate': payload['units'].append(payload['units'][0])
+            if change == 'category': payload['units'][0]['category'] = 'other'
+            if change == 'batch': payload['units'][0]['batch_id'] = '20261014T120000Z'
+            if change == 'kind': payload['units'][0]['output_kind'] = 'incremental_delta'
+            path.write_text(json.dumps(payload))
+            with self.assertRaises(ValueError): read_ingest_manifest(path, self.settings.output_root)
