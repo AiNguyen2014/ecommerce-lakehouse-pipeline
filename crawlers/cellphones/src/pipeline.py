@@ -8,6 +8,9 @@ from config.categories import CATEGORIES
 
 
 def run(ctx):
+    if getattr(ctx.args, "until_end", False):
+        from .catalog import run as run_catalog
+        return run_catalog(ctx)
     if getattr(ctx.args, 'listing_transport', 'browser') == 'http':
         from .http_pipeline import run as run_http
         return run_http(ctx)

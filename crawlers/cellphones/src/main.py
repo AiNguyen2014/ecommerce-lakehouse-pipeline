@@ -13,6 +13,7 @@ def main():
     parser = build_parser("cellphones", positional=True)
     parser.add_argument("--parse-only", action="store_true")
     parser.add_argument("--listing-only", action="store_true")
+    parser.add_argument("--enrich-details", action="store_true", help="Catalog only: optionally enrich rich API records from HTML detail pages")
     parser.add_argument("--delay-ms", type=nonnegative, default=1000)
     parser.add_argument("--max-details", type=nonnegative)
     parser.add_argument('--listing-transport', choices=('browser', 'http'), default='browser')

@@ -12,6 +12,9 @@ from common.cli import build_parser as common_parser, parse_command, positive, n
 def build_parser():
     parser = common_parser("phongvu")
     parser.add_argument("--parse-only", action="store_true")
+    parser.add_argument("--timeout", type=positive, default=25)
+    parser.add_argument("--max-retries", type=nonnegative, default=1)
+    parser.add_argument("--delay-ms", type=nonnegative, default=1500)
     return parser
 
 

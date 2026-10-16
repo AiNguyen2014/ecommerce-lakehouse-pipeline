@@ -9,6 +9,15 @@ INVENTORY = json.loads(Path(__file__).with_name('category_inventory.json').read_
 
 
 class CLIContractTests(unittest.TestCase):
+    def test_catalog_cli_is_unlimited_and_rejects_conflicting_page_caps(self):
+        result=self.command('phongvu','--category','laptop','--until-end','--dry-run')
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(json.loads(result.stdout)['output_kind'],'catalog_snapshot')
+        self.assertIsNone(json.loads(result.stdout)['end_page'])
+        for cap in ('--max-pages=1','--end-page=2'):
+            result=self.command('phucanh','--category','laptop','--until-end',cap,'--dry-run')
+            self.assertNotEqual(result.returncode,0)
+
     def command(self, source, *args):
         # -S proves discovery/dry-run work without third-party dependencies.
         return subprocess.run([sys.executable, '-S', '-m', 'src.main', *args],

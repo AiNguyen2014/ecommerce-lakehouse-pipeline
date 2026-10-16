@@ -5,8 +5,10 @@ def listing_pages(ctx, session, url, fetch, parse, next_page, *, fallback=None):
     args = ctx.args
     number = 1
     options = dict(timeout=args.timeout, max_retries=args.max_retries, delay=args.delay_ms / 1000)
-    while url and number <= args.end_page:
+    while url and (args.end_page is None or number <= args.end_page):
         if not ctx.queue.add('page_urls', url, {}):
+            if getattr(args, 'until_end', False):
+                raise ValueError('Pagination cycle; catalog is incomplete')
             break
         path = ctx.raw_dir / args.category / f'page-{number:04d}.html'
         if not path.exists():
@@ -32,6 +34,8 @@ def listing_pages(ctx, session, url, fetch, parse, next_page, *, fallback=None):
         del records
         url = next_url
         number += 1
+    if not url and getattr(args, 'until_end', False):
+        ctx.mark_catalog_end('html_no_next_link')
 
 
 def run_http(ctx, session, pages, detail, map_product):
@@ -59,5 +63,7 @@ def run_http(ctx, session, pages, detail, map_product):
             if not args.listing_only:
                 ctx.check()
         ctx.finish_page(number)
+        if not new and getattr(args, 'until_end', False):
+            raise ValueError('Repeated listing page without new products; catalog is incomplete')
         if not new or (args.max_products and ctx.writer.count >= args.max_products):
             break

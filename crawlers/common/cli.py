@@ -54,12 +54,16 @@ def build_parser(source, *, positional=False):
     parser.add_argument("--start-page", type=positive, default=1)
     parser.add_argument("--end-page", type=positive, help="Inclusive final listing page")
     parser.add_argument("--max-pages", type=positive)
+    parser.add_argument("--until-end", action="store_true", help="All pages/products; requires verified terminal evidence")
     parser.add_argument("--max-memory-mb", type=positive, default=None, help="Process-tree RSS limit, default 1500 MB")
     parser.add_argument("--min-free-disk-gb", type=float, default=2.0, help="Minimum free disk before/after each page")
     parser.add_argument("--batch-id", type=segment, help="UTC YYYYMMDDTHHMMSS, optional Z")
     parser.add_argument("--run-id", type=segment, help="Legacy batch identifier alias")
     parser.add_argument("--batch-date", help="Legacy UTC YYYY-MM-DD")
     parser.add_argument("--output-root", type=Path, help="Processed batch root for this source")
+    parser.add_argument("--data-root", type=Path,
+                        default=Path(os.getenv('LAKEHOUSE_DATA_ROOT', str(Path(__file__).resolve().parents[2] / 'data'))),
+                        help="Central raw, processed, state and log root (default: project/data)")
     parser.add_argument("--log-level", choices=["DEBUG", "INFO", "WARNING", "ERROR"], default="INFO")
     return parser
 
@@ -114,13 +118,24 @@ def parse_command(parser, categories, source, *, default_max_pages=None, argv=No
     if default_max_pages is None and (args.max_pages is not None or entry["max_pages"] is not None):
         parser.error("This source does not yet support --max-pages; awaits phase 2")
     args.max_pages = args.max_pages or entry["max_pages"] or default_max_pages
-    if source == 'phongvu' and (args.start_page != 1 or args.end_page not in (None, 1) or args.max_pages not in (None, 1)):
+    if source == 'phongvu' and not args.until_end and (args.start_page != 1 or args.end_page not in (None, 1) or args.max_pages not in (None, 1)):
         parser.error("Phong Vu currently supports only page 1; no verified pagination contract")
     if args.max_pages is not None:
         args.end_page = min(args.end_page or args.start_page + args.max_pages - 1,
                             args.start_page + args.max_pages - 1)
     if getattr(args, 'max_clicks', None) is not None:
         args.end_page = min(args.end_page, args.start_page + args.max_clicks)
+    if args.until_end:
+        if source == 'ebay' or args.mode == 'incremental' or args.start_page != 1:
+            parser.error('--until-end supports full Vietnam categories starting at page 1')
+        if any(option.split('=',1)[0] in ('--max-pages','--end-page','--max-clicks')
+               for option in (argv if argv is not None else sys.argv[1:])):
+            parser.error('--until-end cannot be combined with page limits')
+        args.max_pages = args.end_page = None
+        if hasattr(args, 'max_products'):
+            args.max_products = 0
+        if hasattr(args, 'max_details'):
+            args.max_details = None
     if args.batch_id and args.run_id and args.batch_id != args.run_id:
         parser.error("Conflicting --batch-id and --run-id")
     now = datetime.now(timezone.utc)
@@ -152,7 +167,7 @@ def parse_command(parser, categories, source, *, default_max_pages=None, argv=No
                           "max_memory_mb": args.max_memory_mb,
                           "memory_guard_implemented": True,
                           "incremental_state_implemented": args.category in incremental_categories,
-                          "output_kind": 'incremental_delta' if args.mode == 'incremental' else 'bounded_snapshot'},
+                          "output_kind": 'catalog_snapshot' if args.until_end else 'incremental_delta' if args.mode == 'incremental' else 'bounded_snapshot'},
                          ensure_ascii=True))
         return None
     return args

@@ -56,3 +56,30 @@ class RuntimeSafetyTests(unittest.TestCase):
             self.assertTrue((output / '_SUCCESS_laptop').exists())
             self.assertEqual(execute('test', args, root), 1)
             self.assertEqual(calls[0], 2)  # Finalized retry fails before running the pipeline.
+
+
+class CatalogCompletionTests(unittest.TestCase):
+    args = RuntimeSafetyTests.args
+    def test_full_catalog_without_terminal_evidence_never_publishes(self):
+        args = self.args()
+        args.until_end = True
+        with tempfile.TemporaryDirectory() as directory, \
+             patch('common.runtime.importlib.import_module', return_value=types.SimpleNamespace(run=lambda ctx: None)), \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(execute('test',args,Path(directory)),1)
+            self.assertFalse(list(Path(directory).rglob('_SUCCESS_*')))
+
+    def test_full_catalog_proof_is_published_only_with_marker_and_matching_count(self):
+        args = self.args()
+        args.until_end = True
+        def pipeline(ctx):
+            ctx.expected_catalog_count = 0
+            ctx.mark_catalog_end('api_empty_page')
+        with tempfile.TemporaryDirectory() as directory, \
+             patch('common.runtime.importlib.import_module', return_value=types.SimpleNamespace(run=pipeline)), \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(execute('test',args,Path(directory)),0)
+            proof = json.loads(next(Path(directory).rglob('_CATALOG_*.json')).read_text())
+            self.assertTrue(proof['coverage_complete'])
+            self.assertEqual(proof['records'],0)
+            self.assertEqual(len(list(Path(directory).rglob('_SUCCESS_*'))),1)

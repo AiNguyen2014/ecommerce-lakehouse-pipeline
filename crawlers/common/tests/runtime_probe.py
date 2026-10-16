@@ -111,7 +111,7 @@ with tempfile.TemporaryDirectory() as directory:
         keys = ['computer_components']
     for index, key in enumerate(keys):
         sys.argv = ['probe', '--category', key, '--batch-id', f'20261010T01020{index}',
-                    '--max-pages', '1', '--min-free-disk-gb', '0']
+                    '--max-pages', '1', '--min-free-disk-gb', '0', '--data-root', str(scratch / 'data')]
         if source != 'phongvu':
             sys.argv += ['--delay-ms', '0']
         if source == 'phucanh' and os.getenv('PROBE_SCENARIO') == 'api_range':

@@ -9,6 +9,9 @@ from .mapper import map_product
 
 
 def run(ctx):
+    if getattr(ctx.args, "until_end", False):
+        from .catalog import run as run_catalog
+        return run_catalog(ctx)
     args = ctx.args
     url = CATEGORIES[args.category]['url']
     use_browser = os.getenv('USE_BROWSER_LOAD_MORE', '1').lower() in {'1', 'true', 'yes'}

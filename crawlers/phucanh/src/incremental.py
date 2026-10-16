@@ -13,6 +13,7 @@ from common.http import listing_pages
 from common.queue import DiskQueue
 from common.resources import HostLock, MemoryGuard, ResourceLimitError, free_disk_gb
 from common.runtime import RunContext
+from common.paths import source_paths
 from common.writer import StreamingWriter
 from config.categories import CATEGORIES
 from .crawler import build_session, fetch_html
@@ -93,12 +94,13 @@ def crawl(ctx, ledger, observed_at, session, metrics):
 
 def execute(args, root):
     root = Path(root)
-    output_base = (args.output_root or root / 'data/processed').resolve()
+    paths = source_paths('phucanh', args, root)
+    output_base = (args.output_root or paths['processed']).resolve()
     output_dir = output_base / f'ingest_date={args.batch_date}' / f'batch={args.batch_id}'
     state_path = getattr(args, 'state_path', None)
     if state_path is None:
         scope = hashlib.sha256(str(output_base).encode('utf-8')).hexdigest()[:16]
-        state_path = root / '.runtime/incremental' / scope / 'state.sqlite3'
+        state_path = paths['incremental'] / scope / 'state.sqlite3'
     started = time.monotonic()
     guard = ctx = manifest = None
     replay = False
@@ -112,7 +114,7 @@ def execute(args, root):
         if Path(state_path).resolve().is_relative_to(output_dir):
             raise ValueError('State path must be outside the immutable output batch')
         with HostLock():
-            raw_dir = root / 'data/raw' / f'batch_date={args.batch_date}' / f'run_id={args.batch_id}'
+            raw_dir = paths['raw'] / f'batch_date={args.batch_date}' / f'run_id={args.batch_id}'
             for path in (raw_dir, output_dir, Path(state_path).parent):
                 if free_disk_gb(path) < args.min_free_disk_gb:
                     raise ResourceLimitError('Insufficient free disk before incremental crawl')
@@ -129,7 +131,7 @@ def execute(args, root):
                 if replay:
                     manifest = run['manifest']
                 else:
-                    log_dir = root / 'logs'
+                    log_dir = paths['logs']
                     log_dir.mkdir(parents=True, exist_ok=True)
                     handlers = [logging.FileHandler(log_dir / f'crawler_{args.batch_id}.log', encoding='utf-8'),
                                 logging.StreamHandler()]
