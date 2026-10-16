@@ -30,12 +30,21 @@ class Settings:
     crawler_root: Path
     output_root: Path
     python_executable: str
+    data_root: Path | None = None
 
     @classmethod
     def from_env(cls):
         return cls(Path(os.getenv('LAKEHOUSE_CRAWLERS_ROOT', '/opt/lakehouse/crawlers')),
                    Path(os.getenv('LAKEHOUSE_OUTPUT_ROOT', '/opt/airflow/data/processed')),
-                   os.getenv('LAKEHOUSE_CRAWLER_PYTHON', '/opt/crawler-venv/bin/python'))
+                   os.getenv('LAKEHOUSE_CRAWLER_PYTHON', '/opt/crawler-venv/bin/python'),
+                   Path(os.getenv('LAKEHOUSE_DATA_ROOT', '/opt/airflow/data')))
+
+    def storage(self, source):
+        cwd = self.crawler_root / source
+        if self.data_root is None:
+            return cwd / 'data/raw', cwd / 'logs', cwd / '.runtime/airflow'
+        return (self.data_root / 'raw' / source, self.data_root / 'logs/crawlers' / source,
+                self.data_root / 'state/orchestration' / source)
 
 
 def child_environment():
@@ -76,6 +85,10 @@ def build_plan(settings, inventory, params, run_id, run_timestamp):
     if not isinstance(units, list) or not 1 <= len(units) <= 232:
         raise ValueError('units must contain between 1 and 232 explicit source/category pairs')
     mode = params.get('mode', 'full')
+    scope = params.get('crawl_scope', 'bounded')
+    if scope not in ('bounded', 'catalog') or (scope == 'catalog' and mode != 'full'):
+        raise ValueError('catalog scope requires mode=full')
+    catalog = scope == 'catalog'
     profile = params.get('state_profile', 'default')
     refresh = _integer(params, 'detail_refresh_hours', 168, 1, 8760)
     if mode not in ('full', 'incremental'):
@@ -95,7 +108,10 @@ def build_plan(settings, inventory, params, run_id, run_timestamp):
     if type(floor) not in (int, float) or not math.isfinite(floor) or floor < 2:
         raise ValueError('min_free_disk_gb must be finite and at least 2')
     controls['min_free_disk_gb'] = floor
-    if mode == 'full' and controls['min_records'] > controls['max_products']:
+    if catalog:
+        controls.update(max_pages=None, max_products=0, crawl_scope='catalog',
+                        unit_timeout_seconds=_integer(params, 'unit_timeout_minutes', 180, 10, 720) * 60)
+    if mode == 'full' and not catalog and controls['min_records'] > controls['max_products']:
         raise ValueError('min_records exceeds max_products')
     timestamp = datetime.fromisoformat(run_timestamp.replace('Z', '+00:00'))
     if timestamp.tzinfo is None or not isinstance(run_id, str) or not run_id:
@@ -112,7 +128,9 @@ def build_plan(settings, inventory, params, run_id, run_timestamp):
         entry = inventory.get(source, {}).get(category)
         if not entry or entry.get('enabled') is not True or (source, category) in selected:
             raise ValueError(f'{source}/{category}: unknown, disabled or duplicate unit')
-        if source == 'phongvu' and controls['max_pages'] != 1:
+        if catalog and source == 'ebay':
+            raise ValueError('eBay is excluded from full catalog')
+        if source == 'phongvu' and not catalog and controls['max_pages'] != 1:
             raise ValueError('Phong Vu only supports page 1')
         if mode == 'incremental' and (source, category) != ('phucanh', 'laptop'):
             raise ValueError('Incremental currently supports only phucanh/laptop')
@@ -122,11 +140,12 @@ def build_plan(settings, inventory, params, run_id, run_timestamp):
         if mode == 'incremental':
             output_base = settings.output_root / 'incremental' / profile / source
             incremental = {'mode': mode, 'state_profile': profile, 'detail_refresh_hours': refresh,
-                           'state_path': str(settings.output_root / '.state' / profile / 'phucanh_laptop.sqlite3'),
+                           'state_path': str((settings.data_root / 'state/incremental' if settings.data_root else
+                                              settings.output_root / '.state') / profile / 'phucanh_laptop.sqlite3'),
                            'listing_url': entry['url']}
         if source in ('cellphones', 'fptshop') and 'listing_transport' in params:
             transport = params['listing_transport']
-            if transport not in ('http', 'browser') or (transport == 'http' and controls['max_pages'] != 1):
+            if transport not in ('http', 'browser') or (transport == 'http' and not catalog and controls['max_pages'] != 1):
                 raise ValueError('HTTP listing currently requires exactly one page; select browser for pagination')
             incremental['listing_transport'] = transport
         jobs.append(dict(source=source, category=category, run_id=run_id, batch_id=batch_id,
@@ -138,20 +157,24 @@ def build_plan(settings, inventory, params, run_id, run_timestamp):
 
 def command_for(settings, job):
     command = [settings.python_executable, '-B', '-m', 'src.main', '--category', job['category'],
-               '--mode', job.get('mode', 'full'), '--start-page', '1', '--max-pages', str(job['max_pages']),
+               '--mode', job.get('mode', 'full'), '--start-page', '1',
                '--batch-id', job['batch_id'], '--output-root', job['output_root'],
                '--max-memory-mb', str(job['memory_mb']),
                '--min-free-disk-gb', str(job['min_free_disk_gb']), '--log-level', 'INFO']
+    catalog = job.get('crawl_scope') == 'catalog'
+    command += ['--until-end'] if catalog else ['--max-pages', str(job['max_pages'])]
     source = job['source']
-    if source != 'phongvu':
+    if settings.data_root is not None:
+        command += ['--data-root', str(settings.data_root)]
+    if source != 'phongvu' or catalog:
         command += ['--delay-ms', str(job['delay_ms'])]
-    if source in HTTP_SOURCES or source == 'fptshop':
+    if not catalog and (source in HTTP_SOURCES or source == 'fptshop'):
         command += ['--max-products', str(job['max_products'])]
-    elif source == 'cellphones':
+    elif not catalog and source == 'cellphones':
         command += ['--max-details', str(job['max_products'])]
     elif source == 'ebay':
         command += ['--max-items-per-keyword', str(job['max_products'])]
-    if source in HTTP_SOURCES:
+    if source in HTTP_SOURCES or (source == 'phongvu' and catalog):
         command += ['--timeout', str(job['request_timeout']), '--max-retries', str(job['request_retries'])]
     if 'listing_transport' in job:
         command += ['--listing-transport', job['listing_transport'], '--timeout', str(job['request_timeout']),
@@ -194,7 +217,7 @@ def preflight(settings, jobs):
             raise ValueError('Insufficient container RAM headroom for Airflow plus crawler guard')
     for job in jobs:
         cwd = settings.crawler_root / job['source']
-        for path in (cwd / 'data/raw', cwd / 'logs', cwd / '.runtime/airflow', Path(job['output_root'])):
+        for path in (*settings.storage(job['source']), Path(job['output_root'])):
             path.mkdir(parents=True, exist_ok=True)
             if shutil.disk_usage(path).free / 1024**3 < job['min_free_disk_gb']:
                 raise ValueError(f'Insufficient free disk: {path}')
@@ -211,7 +234,7 @@ def preflight(settings, jobs):
                 handle.write(b'preflight')
                 handle.flush()
                 os.fsync(handle.fileno())
-        if job['source'] in ('cellphones', 'fptshop') and job.get('listing_transport') != 'http':
+        if job['source'] in ('cellphones', 'fptshop') and job.get('listing_transport') != 'http' and job.get('crawl_scope') != 'catalog':
             browser_root = Path(os.getenv('PLAYWRIGHT_BROWSERS_PATH', '/opt/playwright'))
             if not any(browser_root.glob('chromium*/*/chrome*')):
                 raise ValueError('Chromium missing; build scheduler target crawler-browser-runtime')
@@ -344,6 +367,18 @@ def validate_output(job, fields=None, *, crawler_root=None):
     seen.execute('CREATE TABLE seen (identity TEXT PRIMARY KEY)')
     try:
         verified = _validate_rows(job, fields, paths, seen)
+        if job.get('crawl_scope') == 'catalog':
+            proof_path = root / f'_CATALOG_{category}.json'
+            if not proof_path.is_file():
+                raise ValueError('Catalog terminal proof missing')
+            proof = json.loads(proof_path.read_text(encoding='utf-8'))
+            if (proof.get('source') != job['source'] or proof.get('category') != category or
+                    proof.get('batch_id') != job['batch_id'] or proof.get('coverage_complete') is not True or
+                    proof.get('records') != verified['records'] or proof.get('delisting_enabled') is not False or
+                    type(proof.get('pages')) is not int or proof['pages'] < 0 or
+                    proof.get('termination') not in ('api_empty_page','api_declared_total','html_no_next_link','grouped_api_total','grouped_api_empty_page')):
+                raise ValueError('Catalog proof identity/count/termination mismatch')
+            verified.update(output_kind='catalog_snapshot', coverage_complete=True, catalog_proof=str(proof_path))
         if job.get('mode') == 'incremental':
             contract = _incremental_contract(repo)
             expected = contract.run_contract(job['category'], job['listing_url'], 1, job['max_pages'],
@@ -378,6 +413,8 @@ def _validate_rows(job, fields, paths, seen):
             if next(rows, None) != expected:
                 raise ValueError('CSV content/count does not match JSONL')
             identity = record.get('product_url') or record.get('item_id')
+            if job.get('crawl_scope') == 'catalog' and record.get('item_id') is not None:
+                identity = json.dumps([record['item_id'],record.get('sku')],ensure_ascii=True)
             if identity:
                 try:
                     seen.execute('INSERT INTO seen VALUES (?)', (str(identity),))
@@ -406,11 +443,12 @@ def _claim(path, identity):
 
 def run_job(settings, job):
     cwd = settings.crawler_root / job['source']
-    ownership = cwd / '.runtime/airflow' / job['batch_id']
+    raw_base, _, claim_base = settings.storage(job['source'])
+    ownership = claim_base / job['batch_id']
     claim = ownership / f'{job["category"]}.json'
     root = Path(job['output_dir'])
     marker = root / f'_SUCCESS_{job["category"]}'
-    raw = cwd / 'data/raw' / f'batch_date={job["ingest_date"]}' / f'run_id={job["batch_id"]}'
+    raw = raw_base / f'batch_date={job["ingest_date"]}' / f'run_id={job["batch_id"]}'
     if (root / '_SUCCESS').exists() or (marker.exists() and not claim.exists()):
         raise ValueError('Unowned/legacy finalized batch; use a different run timestamp')
     if raw.exists() and any(raw.iterdir()) and not (ownership / 'run.json').exists():
@@ -423,7 +461,7 @@ def run_job(settings, job):
     if replay and not incremental:
         return validate_output(job, fields) | {'reused': True}
     LOGGER.info('Run source=%s category=%s batch=%s cwd=%s', job['source'], job['category'], job['batch_id'], cwd)
-    summary = stream_process(command_for(settings, job), cwd, timeout=300)
+    summary = stream_process(command_for(settings, job), cwd, timeout=job.get('unit_timeout_seconds', 300))
     if summary.get('source') != job['source'] or summary.get('category') != job['category']:
         raise ValueError('Crawler summary identity does not match selected unit')
     if incremental:

@@ -51,6 +51,32 @@ class DailyCrawlTests(unittest.TestCase):
         self.assertEqual(len(units), 2)
         with self.assertRaises(ValueError): daily_units({'ebay': self.inventory['ebay']})
 
+    def test_catalog_requires_terminal_proof_and_publishes_version_two(self):
+        self.jobs = build_plan(self.settings, self.inventory,
+            {'units':daily_units(self.inventory), 'crawl_scope':'catalog'},
+            'manual__catalog', '2026-10-16T05:00:00Z')
+        initialize_batch(self.settings, self.jobs)
+        for job in self.jobs:
+            self.produce(self.settings, job)
+            with self.assertRaises(ValueError):
+                from crawler_orchestration import validate_output
+                validate_output(job)
+            proof = dict(source=job['source'], category=job['category'], batch_id=job['batch_id'],
+                         coverage_complete=True, records=1, pages=1, termination='html_no_next_link',
+                         delisting_enabled=False)
+            (Path(job['output_dir']) / f'_CATALOG_{job["category"]}.json').write_text(json.dumps(proof))
+            with patch('daily_crawl.preflight'), patch('daily_crawl.run_job', return_value={'records':1}):
+                execute_unit(self.settings,job)
+        result = finalize_batch(self.settings, self.jobs)
+        manifest = read_ingest_manifest(result['manifest'], self.settings.output_root)
+        self.assertEqual(manifest['schema_version'],2)
+        self.assertTrue(manifest['coverage_complete'])
+        self.assertTrue(all(x['output_kind']=='catalog_snapshot' for x in manifest['units']))
+        proof_path = next(Path(self.jobs[0]['output_dir']).glob('_CATALOG_*.json'))
+        proof_path.write_text('{}')
+        with self.assertRaises(ValueError):
+            read_ingest_manifest(result['manifest'], self.settings.output_root)
+
     def test_complete_manifest_relative_paths_hashes_schema_and_replay(self):
         initialize_batch(self.settings, self.jobs)
         for job in self.jobs: self.execute(job)

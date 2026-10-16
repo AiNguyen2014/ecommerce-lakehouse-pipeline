@@ -1,4 +1,4 @@
-"""One enabled source/category per bounded, marker-verified Airflow task."""
+"""One enabled source/category per serial, marker-verified Airflow task."""
 from datetime import timedelta
 import logging
 
@@ -21,8 +21,8 @@ with DAG(
     is_paused_upon_creation=True,
     default_args={'owner': 'data-engineering', 'retries': 0},
     params={
-        'units': Param([], description='Empty selects ALL enabled categories of the six Vietnam sources; fill for a manual subset',
-                       type='array', minItems=0, maxItems=232,
+        'units': Param([], description='Optional: leave blank, null or [] to select ALL enabled categories of the six Vietnam sources; fill for a manual subset',
+                       type=['null', 'array'], minItems=0, maxItems=232,
                        items={'type': 'object', 'required': ['source', 'category'],
                               'additionalProperties': False,
                               'properties': {'source': {'type': 'string', 'enum': list(VIETNAM_SOURCES)}, 'category': {'type': 'string'}}}),
@@ -32,17 +32,21 @@ with DAG(
         'state_profile': Param('default', type='string', pattern='^[a-z0-9][a-z0-9_-]{0,63}$',
                                description='Keep the same profile across incremental runs; a new profile starts a baseline'),
         'detail_refresh_hours': Param(168, type='integer', minimum=1, maximum=8760),
+        'crawl_scope': Param('catalog', type='string', enum=['catalog','bounded'],
+                             description='catalog reads all pages/products until verified end; bounded uses the caps below'),
+        'unit_timeout_minutes': Param(180, type='integer', minimum=10, maximum=720,
+                                      description='Catalog deadline per category; failed units can retry using saved raw'),
         'max_pages': Param(1, type='integer', minimum=1, maximum=50),
         'max_products': Param(30, type='integer', minimum=1, maximum=200,
-                              description='Product cap for HTTP/FPT/eBay; detail cap for CellphoneS; Phong Vu emits its full page'),
+                              description='Used only for bounded scope; catalog ignores product/page caps'),
         'memory_mb': Param(512, type='integer', minimum=128, maximum=1500),
         'listing_transport': Param('http', type='string', enum=['http', 'browser'],
-                                   description='CellphoneS/FPT first page uses HTTP to bound RAM; HTTP requires max_pages=1'),
+                                   description='Catalog uses public HTTP APIs; bounded HTTP currently supports the first page'),
         'min_free_disk_gb': Param(2, type='number', minimum=2),
         'request_timeout': Param(25, type='integer', minimum=1, maximum=60),
         'request_retries': Param(1, type='integer', minimum=0, maximum=3),
         'delay_ms': Param(1500, type='integer', minimum=1000, maximum=10000),
-        'min_records': Param(1, type='integer', minimum=0, maximum=200,
+        'min_records': Param(0, type='integer', minimum=0, maximum=200,
                              description='Minimum snapshot rows; incremental accepts a verified empty delta'),
     },
     tags=['lakehouse', 'crawlers', 'batch'],
@@ -68,7 +72,7 @@ with DAG(
         return initialize_batch(settings, jobs)
 
     @task(task_id='crawl_unit', pool='crawler_serial', pool_slots=1,
-          execution_timeout=timedelta(minutes=7),
+          execution_timeout=timedelta(hours=12, minutes=5),
           map_index_template='{{ task.op_kwargs["job"]["source"] }}__{{ task.op_kwargs["job"]["category"] }}')
     def crawl_unit(job):
         settings = Settings.from_env()

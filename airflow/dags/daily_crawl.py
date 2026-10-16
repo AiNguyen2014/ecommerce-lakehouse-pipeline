@@ -80,12 +80,16 @@ def _entry(settings, job):
     entry = {'source': job['source'], 'category': job['category'], 'batch_id': job['batch_id'],
              'ingest_date': job['ingest_date'], 'records': validated['records'],
              'output_kind': validated.get('output_kind', 'bounded_snapshot'),
-             'coverage_complete': False, 'delisting_enabled': False,
+             'coverage_complete': validated.get('coverage_complete', False), 'delisting_enabled': False,
              'scope': {'start_page': 1, 'max_pages': job['max_pages'], 'max_products': job['max_products'],
                        'product_cap_semantics': 'detail_count' if job['source'] == 'cellphones' else
                        'full_listing_page' if job['source'] == 'phongvu' else 'selected_items' if
                        job.get('mode') == 'incremental' else 'output_records'},
              'marker': (directory / f'_SUCCESS_{job["category"]}').relative_to(root).as_posix()}
+    if validated.get('coverage_complete'):
+        proof = Path(validated['catalog_proof'])
+        entry['catalog_proof'] = {'path':proof.relative_to(root).as_posix(),
+                                  'sha256':_checksum(proof), 'bytes':proof.stat().st_size}
     for name, suffix in (('jsonl', 'json'), ('csv', 'csv')):
         path = directory / f'products_{job["category"]}.{suffix}'
         entry[name] = {'path': path.relative_to(root).as_posix(), 'sha256': _checksum(path),
@@ -99,14 +103,15 @@ def execute_unit(settings, job):
     if plan['run_id'] != job['run_id'] or job not in plan['jobs']:
         raise ValueError('Unit does not belong to the frozen daily plan')
     path = root / 'units' / f'{job["source"]}__{job["category"]}.json'
-    status = {'schema_version': 1, 'schema_fields': _schema(settings), 'run_id': job['run_id'],
+    status = {'schema_version': 2 if job.get('crawl_scope') == 'catalog' else 1, 'schema_fields': _schema(settings), 'run_id': job['run_id'],
               'batch_id': job['batch_id'], 'contract': _contract(job), 'coverage_complete': False,
               'status': 'pending', 'expected_units': 1, 'units': []}
     _atomic(path, status)  # A killed attempt cannot leave a previous success status visible.
     try:
         preflight(settings, [job])
         result = run_job(settings, job)
-        status.update(status='success', units=[_entry(settings, job)])
+        entry = _entry(settings, job)
+        status.update(status='success', units=[entry], coverage_complete=entry['coverage_complete'])
         _atomic(path, status)
         LOGGER.info('daily_unit_ready source=%s category=%s records=%s', job['source'], job['category'], result['records'])
         return result | {'manifest': str(path)}
@@ -134,11 +139,12 @@ def finalize_batch(settings, jobs):
             units.extend(value['units'])
         except (OSError, ValueError, KeyError, TypeError) as error:
             failures.append({'source': job['source'], 'category': job['category'], 'error_type': type(error).__name__})
-    report = {'schema_version': 1, 'schema_fields': _schema(settings), 'run_id': jobs[0]['run_id'],
+    catalog = all(job.get('crawl_scope') == 'catalog' for job in jobs)
+    report = {'schema_version': 2 if catalog else 1, 'schema_fields': _schema(settings), 'run_id': jobs[0]['run_id'],
               'batch_id': jobs[0]['batch_id'], 'ingest_date': jobs[0]['ingest_date'],
               'status': 'partial' if failures else 'success', 'expected_units': len(jobs),
               'successful_units': len(units), 'failed_units': len(failures), 'units': units,
-              'failures': failures, 'coverage_complete': False, 'delisting_enabled': False}
+              'failures': failures, 'coverage_complete': catalog and not failures, 'delisting_enabled': False}
     _atomic(root / 'report.json', report)
     LOGGER.info('daily_batch_summary successful=%s failed=%s batch=%s', len(units), len(failures), jobs[0]['batch_id'])
     if failures:
@@ -156,8 +162,9 @@ def read_ingest_manifest(path, data_root, *, expected_fields=None):
     """Validate only explicit products files; never glob raw/state/partial output."""
     payload = json.loads(Path(path).read_text(encoding='utf-8'))
     fields = payload.get('schema_fields')
-    if (payload.get('schema_version') != 1 or payload.get('status') != 'success'
-            or payload.get('coverage_complete') is not False or not isinstance(fields, list)
+    catalog = payload.get('schema_version') == 2
+    if (payload.get('schema_version') not in (1,2) or payload.get('status') != 'success'
+            or payload.get('coverage_complete') is not catalog or not isinstance(fields, list)
             or len(fields) != 22 or any(not isinstance(x, str) for x in fields) or len(set(fields)) != 22 or
             (expected_fields is not None and fields != expected_fields)
             or not payload.get('units') or payload.get('expected_units') != len(payload['units'])):
@@ -166,7 +173,7 @@ def read_ingest_manifest(path, data_root, *, expected_fields=None):
     seen = set()
     for entry in payload['units']:
         key = (entry['source'], entry['category'])
-        if (key in seen or entry.get('coverage_complete') is not False or entry.get('delisting_enabled') is not False
+        if (key in seen or entry.get('coverage_complete') is not catalog or entry.get('delisting_enabled') is not False
                 or entry['batch_id'] != payload['batch_id'] or type(entry['records']) is not int or entry['records'] < 0):
             raise ValueError('Duplicate unit or unsupported coverage claims')
         seen.add(key)
@@ -181,17 +188,25 @@ def read_ingest_manifest(path, data_root, *, expected_fields=None):
             if kind != 'marker' and (_checksum(path) != entry[kind]['sha256'] or path.stat().st_size != entry[kind]['bytes']):
                 raise ValueError('Product output failed manifest integrity check')
             paths[kind] = path
-        if len({p.parent for p in paths.values()}) != 1 or entry['output_kind'] not in ('bounded_snapshot', 'incremental_delta'):
+        if len({p.parent for p in paths.values()}) != 1 or entry['output_kind'] not in (('catalog_snapshot',) if catalog else ('bounded_snapshot', 'incremental_delta')):
             raise ValueError('Files are not a single supported category batch')
         parts = paths['jsonl'].parent.relative_to(root).parts
         suffix = (entry['source'], f'ingest_date={entry["ingest_date"]}', f'batch={entry["batch_id"]}')
-        if ((entry['output_kind'] == 'bounded_snapshot' and parts != suffix) or
+        if ((entry['output_kind'] in ('bounded_snapshot','catalog_snapshot') and parts != suffix) or
                 (entry['output_kind'] == 'incremental_delta' and
                  (len(parts) != 5 or parts[0] != 'incremental' or parts[2:] != suffix))):
             raise ValueError('Output kind/source/date/batch differs from directory identity')
         # Pair/schema/source/category validation uses the existing streaming validator.
         job = {'source': entry['source'], 'category': entry['category'], 'output_dir': str(paths['jsonl'].parent),
                'min_records': 0}
+        if catalog:
+            descriptor = entry.get('catalog_proof', {})
+            proof_path = (root / descriptor.get('path','')).resolve()
+            if (proof_path.parent != paths['jsonl'].parent or proof_path.name != f'_CATALOG_{entry["category"]}.json'
+                    or not proof_path.is_file() or _checksum(proof_path) != descriptor.get('sha256')
+                    or proof_path.stat().st_size != descriptor.get('bytes')):
+                raise ValueError('Catalog proof integrity/path mismatch')
+            job.update(crawl_scope='catalog', batch_id=entry['batch_id'])
         if validate_output(job, fields)['records'] != entry['records']:
             raise ValueError('Manifest record count differs from paired data files')
     return payload

@@ -73,13 +73,14 @@ services:
     environment:
       <<: *airflow-env
       LAKEHOUSE_CRAWLERS_ROOT: /opt/lakehouse/crawlers
+      LAKEHOUSE_DATA_ROOT: /opt/airflow/data
       LAKEHOUSE_OUTPUT_ROOT: /opt/airflow/data/processed
       LAKEHOUSE_CRAWLER_PYTHON: /opt/crawler-venv/bin/python
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ../crawlers:/opt/lakehouse/crawlers
-      - ./data:/opt/airflow/data
+      - ../data:/opt/airflow/data
       - ./tests:/opt/airflow/orchestration-tests:ro
     container_name: airflow-scheduler
     command: scheduler

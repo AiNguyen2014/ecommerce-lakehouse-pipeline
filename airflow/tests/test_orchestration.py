@@ -69,6 +69,29 @@ class OrchestrationTests(unittest.TestCase):
         self.assertEqual(a['max_products'], 5)
         self.assertEqual(Path(a['output_dir']).name, 'batch=20261012T020000Z')
 
+    def test_catalog_plan_has_no_page_or_product_limit_and_longer_deadline(self):
+        job = self.plan(crawl_scope='catalog', unit_timeout_minutes=180)
+        self.assertIsNone(job['max_pages'])
+        self.assertEqual(job['max_products'], 0)
+        self.assertEqual(job['unit_timeout_seconds'], 10800)
+        command = command_for(self.settings, job)
+        self.assertIn('--until-end', command)
+        self.assertNotIn('--max-pages', command)
+        self.assertNotIn('--max-products', command)
+        with self.assertRaises(ValueError):
+            self.plan(crawl_scope='catalog', mode='incremental')
+
+    def test_central_storage_is_passed_to_cli_and_claims(self):
+        from dataclasses import replace
+        settings = replace(self.settings, data_root=self.root / 'data')
+        job = self.plan()
+        command = command_for(settings, job)
+        self.assertEqual(command[command.index('--data-root') + 1], str(settings.data_root))
+        with patch('crawler_orchestration.stream_process', side_effect=self.fake_success(job)):
+            run_job(settings, job)
+        self.assertTrue((settings.data_root / 'state/orchestration/hoanghamobile' / job['batch_id'] / 'laptop.json').is_file())
+        self.assertFalse((self.cwd / '.runtime').exists())
+
     def test_rejects_disabled_unknown_duplicate_and_path_injection(self):
         for units in [[{'source': 'hoanghamobile', 'category': 'disabled'}],
                       [{'source': '../escape', 'category': 'laptop'}],
@@ -163,6 +186,27 @@ class OrchestrationTests(unittest.TestCase):
         self.complete(job, rows=2)
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             validate_output(job)
+
+    def test_catalog_preserves_distinct_skus_sharing_a_url_but_rejects_duplicate_identity(self):
+        sys.path.insert(0,str(CRAWLERS))
+        from common.writer import SCHEMA_FIELDS,StreamingWriter
+        for skus in [('red','blue'),('red','red')]:
+            job=self.plan(crawl_scope='catalog') | {'output_dir':str(self.root / ('rows-'+'-'.join(skus)))}
+            with StreamingWriter(job['output_dir'],'laptop') as writer:
+                for sku in skus:
+                    row=dict.fromkeys(SCHEMA_FIELDS)
+                    row.update(source=job['source'],category='laptop',item_id=456,sku=sku,
+                               product_url='https://example.test/shared-parent')
+                    writer.append(row)
+                writer.finalize()
+            proof=dict(source=job['source'],category='laptop',batch_id=job['batch_id'],coverage_complete=True,
+                       records=2,pages=1,termination='api_declared_total',delisting_enabled=False)
+            (Path(job['output_dir'])/'_CATALOG_laptop.json').write_text(json.dumps(proof))
+            if skus[0]==skus[1]:
+                with self.assertRaisesRegex(ValueError,'Duplicate'):
+                    validate_output(job)
+            else:
+                self.assertEqual(validate_output(job)['records'],2)
 
     def test_retry_partial_attempt_rebuilds_without_appending(self):
         job = self.plan()

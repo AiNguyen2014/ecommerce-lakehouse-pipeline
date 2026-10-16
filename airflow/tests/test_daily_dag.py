@@ -1,5 +1,6 @@
 """Daily defaults, installed DAG dependencies and every selected CLI dry-run."""
 from pathlib import Path
+from copy import deepcopy
 import subprocess
 import sys
 import tempfile
@@ -12,10 +13,22 @@ from daily_crawl import VIETNAM_SOURCES, daily_units
 
 
 class DailyDagTests(unittest.TestCase):
+    def test_units_is_optional_in_trigger_form_and_still_validates_subsets(self):
+        from airflow.exceptions import ParamValidationError
+        param=deepcopy(dag.params.get_param('units'))
+        self.assertIn('null',param.schema['type'])
+        self.assertEqual(param.resolve(value=[]),[])
+        self.assertIsNone(param.resolve(value=None))
+        subset=[{'source':'phongvu','category':'laptop'}]
+        self.assertEqual(param.resolve(value=subset),subset)
+        with self.assertRaises(ParamValidationError):
+            param.resolve(value=[{'source':'ebay','category':'laptop'}])
+
     def test_all_enabled_defaults_and_leaf_cannot_mask_failed_crawler(self):
         params = dag.params.dump()
         self.assertEqual(params['units'], [])
         self.assertEqual(params['mode'], 'full')
+        self.assertEqual(params['crawl_scope'], 'catalog')
         self.assertEqual(params['listing_transport'], 'http')
         self.assertEqual(params['max_products'], 30)
         self.assertTrue(params['enable_scheduled'])
@@ -46,5 +59,5 @@ class DailyDagTests(unittest.TestCase):
         for source, category in [('cellphones', 'laptop'), ('fptshop', 'laptops')]:
             with self.subTest(source=source), self.assertRaises(ValueError):
                 build_plan(settings, {source: {category: {'enabled': True}}}, dag.params.dump() |
-                           {'units': [{'source': source, 'category': category}], 'max_pages': 2},
+                           {'units': [{'source': source, 'category': category}], 'max_pages': 2, 'crawl_scope':'bounded'},
                            'offline', '2026-10-13T12:00:00Z')
