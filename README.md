@@ -6,6 +6,7 @@ Monorepo Python thu thập dữ liệu sản phẩm công nghệ từ **sáu nh�
 
 ```mermaid
 flowchart TD
+    Airflow["Daily DAG: 72 category enabled / 6 nguồn Việt Nam"] --> CLI
     CLI["src.main: chọn một source/category"] --> Config["config/categories.py: cấu hình và kiểm tra CLI"]
     Config --> Discovery["list-categories / dry-run: in cấu hình, không crawl"]
     Config --> Runtime["common.runtime: host lock, RSS/disk guard, logging"]
@@ -17,9 +18,14 @@ flowchart TD
     Pipeline <--> Queue["common.queue: SQLite queue, dedup, checkpoint"]
     Mapper --> Writer["common.writer: ghi streaming JSONL và CSV"]
     Writer --> Processed["data/processed: products_category + success marker"]
+    Processed --> Manifest["daily_crawl: manifest schema/count/paths/SHA256"]
+    Manifest -. "bước ingest tiếp theo" .-> Spark["Spark Bronze / lakehouse"]
 ```
 
-Một invocation xử lý **một category của một nguồn**. Cả bảy entrypoint đều gọi runtime chung; host lock trong thư mục temp chỉ cho phép một job chạy tại một thời điểm trong cùng môi trường host/user. Khi copy hoặc deploy crawler, phải giữ `crawlers/common/` cạnh các thư mục nguồn.
+Một invocation xử lý **một category của một nguồn**. Snapshot dùng runtime chung;
+Phúc Anh/laptop có executor incremental riêng, tái dùng lock/guard/queue/writer chung.
+Host lock trong thư mục temp chỉ cho phép một job chạy tại một thời điểm trong cùng
+môi trường host/user. Khi deploy crawler, giữ `crawlers/common/` cạnh thư mục nguồn.
 
 ### Các lớp và trách nhiệm
 
@@ -42,7 +48,7 @@ Các `src/writer.py`, helper crawler cũ và module eBay trong `crawler/` vẫn 
 
 | Nguồn | Cơ chế pipeline hiện tại | Thành phần riêng |
 | --- | --- | --- |
-| [CellphoneS](crawlers/cellphones/README.md) | Playwright; listing theo chunk GraphQL, có crawl detail | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
+| [CellphoneS](crawlers/cellphones/README.md) | Playwright mặc định; HTTP SSR trang đầu opt-in, dùng cho daily để giảm RAM | `src/crawler.py`, `http_pipeline.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
 | [FPT Shop](crawlers/fptshop/README.md) | Playwright cho listing/load-more mặc định; HTTP cho detail; có nhánh listing HTTP | `src/crawler.py`, `parser.py`, `mapper.py` |
 | [Phong Vũ](crawlers/phongvu/README.md) | HTTP, parse `__NEXT_DATA__`; hiện chỉ hỗ trợ page 1 | `src/crawler.py`, `parser.py`, `mapper.py` |
 | [Hoàng Hà Mobile](crawlers/hoanghamobile/README.md) | HTTP listing/detail, theo next link | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
@@ -64,8 +70,17 @@ lakehouse-pipelines/
 ├── .github/
 │   └── copilot-instructions.md
 ├── airflow/
+│   ├── Dockerfile                    # FAB và scheduler crawler build targets
+│   ├── compose.yaml                  # PostgreSQL + ba service Airflow
+│   ├── requirements-crawlers.txt
+│   ├── requirements-crawlers.lock.txt
+│   ├── README.md
+│   ├── tests/                       # Contract, incremental, timetable và UI harness
 │   └── dags/
-│       └── lakehouse_crawlers_batch.py # DAG hiện có, còn dùng contract CLI cũ
+│       ├── lakehouse_crawlers_batch.py # Preflight + mapped category task
+│       ├── crawler_orchestration.py  # CLI, ownership/retry, output validation
+│       ├── daily_crawl.py            # Enabled scope, per-unit và batch ingest manifests
+│       └── phucanh_observation_pilot.py # Ba mẫu +24/+48/+72h, lịch hữu hạn
 ├── crawlers/
 │   ├── common/
 │   │   ├── __init__.py
@@ -223,7 +238,7 @@ eBay cần `EBAY_ACCESS_TOKEN` hoặc `EBAY_CLIENT_ID`/`EBAY_CLIENT_SECRET`, qua
 - Tất cả nguồn bắt buộc chọn một category; không truyền category hoặc dùng `all` sẽ báo lỗi. Dùng `--list-categories` để lấy key đúng của từng nguồn.
 - Discovery/dry-run không mở browser, gọi HTTP, tạo SQLite hay log.
 - `--end-page` tính cả trang cuối; `--max-pages` giới hạn số trang từ `--start-page`. Phong Vũ chỉ chấp nhận page 1.
-- `--mode auto/full` chạy snapshot trong phạm vi chọn; `incremental` hiện bị từ chối vì chưa có commit ledger.
+- `--mode auto/full` chạy snapshot trong phạm vi chọn. `incremental` đã có pilot opt-in riêng cho Phúc Anh/laptop với SQLite commit/recovery; nguồn/category khác vẫn từ chối. Xem [kết quả và CLI pilot](docs/phucanh_incremental_pilot_results.md).
 - `--parse-only` dùng raw/detail cache đã lưu với cùng category/batch/range; chọn output root khác nếu batch gốc đã hoàn tất.
 - RAM guard mặc định 1500 MB cho process tree, chỉnh bằng `--max-memory-mb` hoặc `MAX_MEMORY_MB`; disk guard mặc định tối thiểu 2 GB.
 - JSON summary cuối stdout gồm source/category, counts, pages, peak RSS, duration và status. Exit code hiện tại là 0 khi thành công, 1 khi lỗi.
@@ -232,9 +247,30 @@ Chi tiết vận hành, phân trang và giới hạn từng nguồn: [Crawler CL
 
 ## Airflow và hướng mở rộng lakehouse
 
-DAG [lakehouse_crawlers_batch.py](airflow/dags/lakehouse_crawlers_batch.py) hiện có ID `lakehouse_crawlers_daily_batch`, lịch `0 2 * * *` theo UTC, gọi subprocess với batch date/run ID và chọn Python từ venv chung hoặc venv của nguồn.
+DAG [lakehouse_crawlers_batch.py](airflow/dags/lakehouse_crawlers_batch.py) có ID `lakehouse_crawlers_daily_batch`, lịch `0 2 * * *` theo UTC (09:00 Việt Nam), `catchup=False`. Source đặt `enable_scheduled=True`, hiện unpaused. `full` vẫn mặc định; opt-in `incremental` hỗ trợ riêng Phúc Anh/laptop, managed `state_profile`, refresh TTL và zero delta đã kiểm tra committed ledger/hashes. UI Trigger/Trigger/Clear đã đạt 3 rows/4 HTTP → 0 rows/1 HTTP → replay 0 HTTP; output/state giữ nguyên khi replay.
 
-**DAG chưa đồng bộ với runtime mới:** mới khai báo CellphoneS, FPT Shop, Phong Vũ và eBay; ba nguồn Việt Nam bổ sung chưa có task. FPT Shop, Phong Vũ và eBay chưa được truyền category bắt buộc; cấu hình `max_active_tasks=4` cũng chưa điều phối theo host lock chung. Cần cập nhật DAG trước khi dùng để vận hành cả bảy nguồn.
+Task `preflight` discovery inventory bảy nguồn ở runtime, chọn enabled units theo params và kiểm tra môi trường. Mỗi unit map thành một `crawl_unit`, chạy CLI Linux trong scheduler LocalExecutor qua pool chung một slot. Helper kiểm tra ownership, collision, JSONL/CSV/schema/duplicate và marker; replay batch đã hoàn tất không gọi lại crawler.
+
+Scheduler có venv crawler riêng và mount source/common/output; API/DAG processor giữ
+image FAB. **Daily mặc định chọn toàn bộ 72 category enabled của sáu nguồn Việt Nam**,
+`units=[]`, một trang/category và cap 30 (CellphoneS cap detail; Phong Vũ xuất full
+trang đầu). CellphoneS/FPT dùng HTTP, guard 512 MiB, từng crawler một, eBay ngoài lịch.
+Smoke run sáu nguồn đã success với **82 records**, sampled RSS lớn nhất 86,74 MiB;
+149 offline tests đạt, gồm dry-run tất cả 72 category. Live chưa kiểm chứng toàn bộ
+72 category hoặc full catalog. [Hướng dẫn daily và ingest contract](airflow/README.md).
+
+Output tập trung ở `airflow/data/processed/<source>/ingest_date=<date>/batch=<id>/`.
+Manifest ở `airflow/data/processed/_manifests/ingest_date=<date>/batch=<id>/`:
+`units/<source>__<category>.json` success cho phép ingest độc lập, `report.json` ghi
+category lỗi và `manifest.json` chỉ xuất khi mọi planned unit thành công.
+Spark phải chọn đúng JSONL paths trong manifest, kiểm tra marker/hashes và ingest
+idempotent theo run/source/category/file hash. Bounded snapshot không có coverage
+toàn catalog, không suy ra xóa sản phẩm. Chưa triển khai upload Ozone hoặc Spark write.
+
+DAG nghiên cứu `phucanh_observation_pilot_20261013` có đúng ba event +24/+48/+72h,
+17:25:41 ngày 14–16/10/2026 UTC+7. Một listing và ba detail ID cố định được lưu
+trong `airflow/data/observations/`, không advance incremental ledger hoặc xuất batch
+products. [Báo cáo UI và kế hoạch quan sát](docs/airflow_incremental_pilot_results.md).
 
 Luồng downstream dự kiến:
 
@@ -247,7 +283,7 @@ Batch có _SUCCESS_<category>
     → recommendation/chatbot
 ```
 
-Repository hiện chưa có implementation upload Ozone/S3, Spark jobs, dbt project, cấu hình Iceberg/Trino hoặc ứng dụng recommendation/chatbot. DAG hiện chỉ chạy crawler, chưa kiểm tra marker để upload. Khi tích hợp downstream, giữ partition `ingest_date=<date>/batch=<batch-id>` và kiểm tra marker theo category.
+Repository hiện chưa có implementation upload Ozone/S3, Spark jobs, dbt project, cấu hình Iceberg/Trino hoặc ứng dụng recommendation/chatbot. DAG hiện chạy crawler và xác minh marker/output local, chưa có bước upload. Khi tích hợp downstream, giữ partition `ingest_date=<date>/batch=<batch-id>` và kiểm tra marker theo category.
 
 ## Kiểm thử và tài liệu
 
@@ -267,4 +303,7 @@ Tests hiện bao phủ CLI/config, browser/page/runtime/resource helpers, stream
 - [Tổng quan dữ liệu](docs/data_description/00_overview.md), [nguồn Việt Nam](docs/data_description/01_vietnam_sources.md), [eBay](docs/data_description/02_ebay.md).
 - [CLI giai đoạn 1](docs/crawler_cli_phase1.md), [CLI giai đoạn 2](docs/crawler_cli_phase2.md).
 - [Kết quả giai đoạn 1](docs/crawler_phase1_results.md), [kết quả giai đoạn 2](docs/crawler_phase2_results.md), [audit tài nguyên](docs/crawler_resource_audit.md).
+- [Khảo sát cập nhật sản phẩm của 7 nguồn và chiến lược incremental](docs/product_update_research/README.md) — mẫu live 13/10/2026, báo cáo từng nguồn và bằng chứng A/B; eBay hiện mới xác minh Sandbox.
+- [Pilot incremental Phúc Anh/laptop](docs/phucanh_incremental_pilot_results.md) — delta, SQLite commit/recovery, đo live và giới hạn trước rollout; eBay tạm ngoài scope.
+- [Airflow UI incremental và mẫu +24/+48/+72h](docs/airflow_incremental_pilot_results.md) — Trigger, zero delta, replay và DAG quan sát hữu hạn.
 - [Notebook khám phá dữ liệu](explore_data/explored_data.ipynb), [sơ đồ crawl](docs/data_crawl_flow.png).

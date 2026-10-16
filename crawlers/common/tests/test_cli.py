@@ -32,7 +32,8 @@ class CLIContractTests(unittest.TestCase):
     def test_missing_all_and_future_flags_fail_before_runtime(self):
         for source, expected in INVENTORY.items():
             key = next(iter(expected))
-            for args in [[], ['--category', 'all'], ['--category', key, '--mode', 'incremental'],
+            unsupported_incremental = 'computer_components' if source == 'phucanh' else key
+            for args in [[], ['--category', 'all'], ['--category', unsupported_incremental, '--mode', 'incremental'],
                          ['--category', key, '--start-page', '2', '--end-page', '1'],
                          ['--category', key, '--max-memory-mb', '0']]:
                 with self.subTest(source=source, args=args):
@@ -53,6 +54,25 @@ class CLIContractTests(unittest.TestCase):
                 result = self.command(source, '--category', 'laptop', '--dry-run', '--max-retries', '4')
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertIn('--max-retries cannot exceed 3', result.stderr)
+                self.assertNotIn('ModuleNotFoundError', result.stderr)
+
+    def test_phucanh_incremental_pilot_cli_is_pure_and_scoped(self):
+        result = self.command('phucanh', '--category', 'laptop', '--mode', 'incremental',
+                              '--dry-run', '--max-pages', '1', '--max-products', '3')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertTrue(plan['incremental_state_implemented'])
+        self.assertEqual(plan['output_kind'], 'incremental_delta')
+        for arguments in [
+            ['--category', 'computer_components', '--mode', 'incremental', '--dry-run'],
+            ['--category', 'laptop', '--mode', 'incremental', '--listing-only', '--dry-run'],
+            ['--category', 'laptop', '--mode', 'incremental', '--parse-only', '--dry-run'],
+            ['--category', 'laptop', '--mode', 'incremental', '--detail-refresh-hours', '0'],
+            ['--category', 'laptop', '--state-path', 'unused.sqlite3', '--dry-run'],
+        ]:
+            with self.subTest(arguments=arguments):
+                result = self.command('phucanh', *arguments)
+                self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertNotIn('ModuleNotFoundError', result.stderr)
 
     def test_ebay_units_and_legacy_entry(self):

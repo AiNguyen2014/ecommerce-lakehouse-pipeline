@@ -6,6 +6,9 @@ graphify-out/*
 **/state/
 **/_work_*.sqlite3*
 **/_inprogress_*
+docs/product_update_research/*
+docs/airflow_docs/*
+docs/crawler_docs/*
 
 # Airflow runtime
 airflow/logs/

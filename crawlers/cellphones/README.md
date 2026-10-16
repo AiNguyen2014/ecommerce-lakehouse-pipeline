@@ -1,5 +1,12 @@
 # CellphoneS Crawler
 
+Daily Airflow hiện dùng **HTTP SSR trang đầu** để giảm RAM; CLI standalone vẫn
+mặc định browser. Opt-in: `--listing-transport http --max-pages 1 --timeout 25
+--max-retries 0`. HTTP chỉ hỗ trợ start/end page 1, giữ nguyên parser/mapper/schema,
+không tự fallback browser. `--max-details` giới hạn detail fetch, không cap tổng
+listing rows; trang rỗng/challenge/detail thiếu Product JSON-LD báo lỗi.
+Raw cache retry và marker vẫn dùng contract chung. [Daily và manifest ingest](../../airflow/README.md).
+
 CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
 [hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
 RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.
@@ -16,6 +23,7 @@ rating và specifications.
 ```text
 config/categories.py          Category và URL
 src/crawler.py                Tải HTML danh mục
+src/http_pipeline.py          HTTP SSR first-page adapter, bounded body và same-domain redirects
 src/product_detail_crawler.py Crawl trang chi tiết
 src/parser.py                 Parse listing/detail HTML
 src/mapper.py                 Map về schema chuẩn 22 fields

@@ -8,6 +8,9 @@ from config.categories import CATEGORIES
 
 
 def run(ctx):
+    if getattr(ctx.args, 'listing_transport', 'browser') == 'http':
+        from .http_pipeline import run as run_http
+        return run_http(ctx)
     args = ctx.args
     detail_count = 0
     with BrowserSession(ctx) as browser:

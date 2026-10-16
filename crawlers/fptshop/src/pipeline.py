@@ -12,6 +12,11 @@ def run(ctx):
     args = ctx.args
     url = CATEGORIES[args.category]['url']
     use_browser = os.getenv('USE_BROWSER_LOAD_MORE', '1').lower() in {'1', 'true', 'yes'}
+    transport = getattr(args, 'listing_transport', 'auto')
+    options = {}
+    if transport != 'auto':
+        use_browser = transport == 'browser'
+        options = dict(timeout=args.timeout, max_retries=args.max_retries)
     with build_session() as session, BrowserSession(ctx) as browser:
         if not use_browser:
             ctx.queue.add('pages', url, {'number': 1})
@@ -39,7 +44,7 @@ def run(ctx):
                 if args.parse_only:
                     raise FileNotFoundError(path)
                 ctx.before_request()
-                ctx.save_raw(path, fetch_html(current, session=session))
+                ctx.save_raw(path, fetch_html(current, session=session, **options))
             ctx.check(browser.recycle)
             html = path.read_text(encoding='utf-8')
             links = extract_product_links(html, current, url)
@@ -66,7 +71,7 @@ def run(ctx):
                         if args.parse_only:
                             raise FileNotFoundError(detail)
                         ctx.before_request()
-                        html = fetch_html(product_url, session=session)
+                        html = fetch_html(product_url, session=session, **options)
                         if not html:
                             raise ValueError(f'Missing FPT detail: {product_url}')
                         ctx.save_raw(detail, html)

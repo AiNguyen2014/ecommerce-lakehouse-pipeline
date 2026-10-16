@@ -22,6 +22,9 @@ def build_parser():
     parser.add_argument("--parse-only", action="store_true")
     parser.add_argument("--max-products", type=nonnegative, default=_int_env('MAX_PRODUCTS', 0))
     parser.add_argument("--delay-ms", type=nonnegative, default=1000)
+    parser.add_argument('--listing-transport', choices=('auto', 'browser', 'http'), default='auto')
+    parser.add_argument('--timeout', type=positive, default=30)
+    parser.add_argument('--max-retries', type=nonnegative, default=3)
     return parser
 
 

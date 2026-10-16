@@ -50,7 +50,7 @@ def build_parser(source, *, positional=False):
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Validate and print plan without I/O")
     parser.add_argument("--mode", choices=["auto", "full", "incremental"], default="auto",
-                        help="auto/full stream a bounded snapshot; incremental awaits phase 3")
+                        help="auto/full stream a bounded snapshot; incremental requires source support")
     parser.add_argument("--start-page", type=positive, default=1)
     parser.add_argument("--end-page", type=positive, help="Inclusive final listing page")
     parser.add_argument("--max-pages", type=positive)
@@ -64,7 +64,7 @@ def build_parser(source, *, positional=False):
     return parser
 
 
-def parse_command(parser, categories, source, *, default_max_pages=None, argv=None):
+def parse_command(parser, categories, source, *, default_max_pages=None, argv=None, incremental_categories=()):
     validate_categories(categories)
     args = parser.parse_args(argv)
     if args.list_categories:
@@ -90,7 +90,16 @@ def parse_command(parser, categories, source, *, default_max_pages=None, argv=No
     if not entry["enabled"]:
         parser.error("Category is disabled in config/categories.py")
     if args.mode == "incremental":
-        parser.error("Incremental state/commit protocol awaits phase 3")
+        if args.category not in incremental_categories:
+            parser.error("Incremental is not implemented for this source/category")
+        if getattr(args, 'listing_only', False):
+            parser.error("Incremental requires detail enrichment; --listing-only is incompatible")
+        if getattr(args, 'parse_only', False):
+            parser.error("Incremental pilot cannot adopt offline raw; retry its owned batch without --parse-only")
+        if getattr(args, 'parse_only', False):
+            parser.error("Incremental pilot cannot adopt offline raw; retry its owned batch without --parse-only")
+    if getattr(args, 'state_path', None) is not None and args.mode != 'incremental':
+        parser.error("--state-path requires --mode incremental")
     if getattr(args, 'max_retries', 0) > 3:
         parser.error("--max-retries cannot exceed 3")
     if args.end_page is not None and args.end_page < args.start_page:
@@ -141,7 +150,9 @@ def parse_command(parser, categories, source, *, default_max_pages=None, argv=No
                           "max_pages": args.max_pages, "start_page": args.start_page, "end_page": args.end_page,
                           "output_root": str(args.output_root) if args.output_root else None,
                           "max_memory_mb": args.max_memory_mb,
-                          "memory_guard_implemented": True, "incremental_state_implemented": False},
+                          "memory_guard_implemented": True,
+                          "incremental_state_implemented": args.category in incremental_categories,
+                          "output_kind": 'incremental_delta' if args.mode == 'incremental' else 'bounded_snapshot'},
                          ensure_ascii=True))
         return None
     return args

@@ -6,6 +6,26 @@ RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<cate
 `common/` phải nằm cạnh thư mục crawler. Phần output cũ bên dưới là tham chiếu
 legacy; dùng contract giai đoạn 2 cho các lệnh `src.main` hiện hành.
 
+## Pilot incremental laptop (13/10/2026)
+
+`--mode incremental` đã hỗ trợ riêng `--category laptop`. `auto/full` vẫn chạy
+snapshot. Mode incremental chỉ emit sản phẩm mới hoặc record có thay đổi; JSONL
+rỗng/CSV header với `_SUCCESS_laptop` là kết quả thành công khi không có delta.
+Giữ enrichment trong SQLite, fetch detail cho new/listing-changed/refresh đến hạn;
+không dùng timestamp website chưa kiểm chứng, không delist từ bounded scan.
+
+Thêm `--state-path <sqlite-file>` và `--detail-refresh-hours 168` (mặc định).
+`--max-products` giới hạn item được xét trong mode incremental; refresh chỉ áp dụng
+cho item được xét lại. `--listing-only`/`--parse-only` không hỗ trợ trong pilot này.
+Retry batch của chính ledger tự đọc raw đã sở hữu; ledger mới không nhận raw cũ.
+State chỉ commit sau marker và kiểm tra hashes. Replay cùng batch/contract không
+crawl/ghi lại; retry cũ không thể ghi đè state mới hơn.
+
+Kết quả live: 4 → 1 HTTP requests, 3 → 0 detail calls; replay 0 HTTP và giữ hashes.
+[Báo cáo, CLI Docker, output/state và giới hạn triển khai](../../docs/phucanh_incremental_pilot_results.md).
+DAG đã hỗ trợ `mode=incremental` + `state_profile` cho Phúc Anh/laptop;
+full vẫn mặc định. [Kết quả UI và mẫu +24/+48/+72h](../../docs/airflow_incremental_pilot_results.md).
+
 
 Crawler độc lập: tải HTML danh mục và chi tiết, parse sản phẩm, chuẩn hóa
 22 trường và ghi batch JSON Lines/CSV. Phần mapper/writer kế thừa quy ước
@@ -22,6 +42,9 @@ src/parser.py                 Parse listing/detail HTML và JSON-LD
 src/mapper.py                 Map về schema chuẩn 22 fields
 src/writer.py                 Ghi JSONL, CSV và _SUCCESS
 src/main.py                   CLI
+src/incremental.py            Executor delta pilot, reuse shared lock/guard/writer
+src/incremental_state.py      Fingerprints, SQLite candidates/commit/recovery
+src/observation.py            Audit ba ID cố định; không advance ledger
 data/raw/                     HTML raw và JSON API công khai
 data/processed/               Batch output chuẩn hóa
 tests/test_mapper.py          Mapper/writer tests

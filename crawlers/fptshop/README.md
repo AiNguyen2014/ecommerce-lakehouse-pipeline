@@ -1,5 +1,11 @@
 # FPT Shop Crawler
 
+Daily Airflow dùng `--listing-transport http` để không mở browser; CLI standalone
+mặc định `auto`, giữ lựa chọn `USE_BROWSER_LOAD_MORE` từ environment như trước.
+Có thể chọn `http`/`browser` rõ ràng; khi chọn rõ, `--timeout` và `--max-retries`
+được truyền tới cả listing/detail HTTP. Daily giới hạn một trang, cap 30 records,
+giữ nguyên parser/mapper/schema. [Daily và manifest ingest](../../airflow/README.md).
+
 CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
 [hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
 RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.

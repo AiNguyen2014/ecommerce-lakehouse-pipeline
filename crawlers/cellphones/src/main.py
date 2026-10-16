@@ -6,7 +6,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT.parent))
 from config.categories import CATEGORIES
-from common.cli import build_parser, parse_command, nonnegative
+from common.cli import build_parser, parse_command, nonnegative, positive
 
 
 def main():
@@ -15,6 +15,9 @@ def main():
     parser.add_argument("--listing-only", action="store_true")
     parser.add_argument("--delay-ms", type=nonnegative, default=1000)
     parser.add_argument("--max-details", type=nonnegative)
+    parser.add_argument('--listing-transport', choices=('browser', 'http'), default='browser')
+    parser.add_argument('--timeout', type=positive, default=25)
+    parser.add_argument('--max-retries', type=nonnegative, default=0)
     parser.add_argument("--max-clicks", type=nonnegative, help="Legacy cap: at most clicks+1 listing chunks")
     args = parse_command(parser, CATEGORIES, "cellphones", default_max_pages=10)
     if args is None:
