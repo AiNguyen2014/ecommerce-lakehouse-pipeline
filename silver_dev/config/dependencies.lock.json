@@ -1,0 +1,24 @@
+{
+  "lock_version": 1,
+  "platform": "linux/amd64",
+  "base_image": "docker.io/library/spark:3.5.7-scala2.12-java17-python3-ubuntu@sha256:29d541fe1e0bc429c8992af060761a28d38217165db04f67bd4d9a80d9d9e742",
+  "image_index_digest": "sha256:9ec659a98c6a11096c4ea18742af2f2e3963186ba3e958d132e59a78b6f584d0",
+  "expected_runtime": {
+    "spark": "3.5.7",
+    "scala": "2.12.18",
+    "java_major": "17",
+    "python_minor": "3.10",
+    "hadoop": "3.3.4",
+    "iceberg": "1.10.0"
+  },
+  "iceberg": {
+    "filename": "iceberg-spark-runtime-3.5_2.12-1.10.0.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.10.0/iceberg-spark-runtime-3.5_2.12-1.10.0.jar",
+    "sha256": "70f9471870b2d456167d703c829f098a446b86bb1379eee338c0efa03a341026",
+    "sha512": "2ce6c02c8104a8ca2412a261abba7413964677db74ad96d25bd58e25abb7c27cbf94c7dc4cfa33eb12d05a2df04cb0074344983b09abbc43e4a1b4e4abf2b5e1",
+    "max_bytes": 104857600
+  },
+  "checked_date": "2026-10-21",
+  "runtime_verified_at_lock_creation": false,
+  "note": "Exact image platform digest and published Maven checksums verified; actual runtime versions require smoke evidence, not edits to expectations."
+}

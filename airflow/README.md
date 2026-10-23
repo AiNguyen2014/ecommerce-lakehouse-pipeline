@@ -2,7 +2,7 @@
 
 Airflow 3.3.1, FAB, PostgreSQL 16 và LocalExecutor trong Docker Desktop.
 Scheduler chạy CLI crawler qua Linux venv; API server/DAG processor giữ image FAB.
-Scope hiện tại là crawl → output local đã xác minh marker, chưa có Ozone/Spark.
+Crawler xuất output local đã xác minh marker; DAG transfer V2 đưa JSONL vào Ozone Landing theo event/manifest. Chưa triển khai Spark.
 
 ## Build và kiểm tra
 
@@ -89,7 +89,6 @@ Ledger mới ở `data/state/incremental/<profile>/`.
 data/raw/<source>/batch_date=<date>/run_id=<batch>/...
 data/processed/<source>/ingest_date=<date>/batch=<batch>/
   products_<category>.json
-  products_<category>.csv
   _CATALOG_<category>.json          # Catalog scope
   _SUCCESS_<category>
 data/state/orchestration/<source>/<batch>/...
@@ -116,10 +115,12 @@ terminal proof có checksum. Version 1 vẫn hỗ trợ bounded snapshot/increme
 với coverage false. Mọi version giữ `delisting_enabled=false`. Phạm vi là category/API/vùng
 được truy cập, không bao gồm sản phẩm ẩn hay union mọi tỉnh.
 
-Consumer gọi `daily_crawl.read_ingest_manifest`, xác minh JSONL/CSV 22 trường, BOM,
+Batch mới chỉ tạo JSONL; manifest không có descriptor CSV. Consumer gọi
+`daily_crawl.read_ingest_manifest`, xác minh JSONL 22 trường và CSV lịch sử nếu được khai báo (gồm BOM),
 marker, identity, counts, SHA256. Chỉ đọc `jsonl.path` được manifest liệt kê;
 không glob raw/state/metadata/in-progress. Spark JSON Lines dùng `multiLine=false`;
-ingest cần ledger theo run/source/category/file hash. Chưa có Spark/Ozone/Ubuntu transfer job.
+ingest cần ledger theo run/source/category/file hash. V2 transfer Ozone dùng unit manifests riêng;
+Spark/Bronze chưa được triển khai.
 
 ## Kiểm thử offline
 
@@ -133,3 +134,16 @@ foreach ($source in @("cellphones", "fptshop", "phongvu", "hoanghamobile", "phuc
 
 Browser fixture tests cần Chromium; test suite không crawl website thật.
 Kết quả live và cleanup audit xem [runbook](../docs/full_catalog_runbook.md).
+
+## Ozone Landing transfer
+
+Từ 2026-10-18, event lưu batch pending bền vững; dispatcher kiểm tra Ozone mỗi
+15 phút trong 19:00–23:00 Việt Nam. Ngoài cửa sổ/offline không tạo category tasks.
+Xem [deferred transfer: cấu hình, rollout và rollback](../docs/ozone_deferred_transfer_runbook.md).
+
+`lakehouse_transfer_batch` nhận event exact batch từ crawler, map từng category
+qua pool `ozone_transfer` (1 slot), chỉ upload JSONL vào prefix V2 `source=.../`.
+`lakehouse_transfer_reconcile` kiểm tra manifest gần đây và ledger pending;
+`lakehouse_local_retention` mặc định dry-run. Ba DAG mới ban đầu paused.
+`lakehouse_transfer_daily` đã deprecated, không còn khả năng upload hay lịch 19:00.
+Xem [Connection, pool, ledger, retention, migration và validation](../docs/lakehouse_transfer_runbook.md).

@@ -56,11 +56,14 @@ def file_digest(path):
 def verify_files(directory, manifest):
     directory = Path(directory)
     if not all((directory / name).is_file() for name in
-               ('_SUCCESS_laptop', '_INCREMENTAL_laptop.json', 'products_laptop.json', 'products_laptop.csv')):
+               ('_SUCCESS_laptop', '_INCREMENTAL_laptop.json', 'products_laptop.json')):
         raise ValueError('Completion marker, sidecar or output file missing')
     published = json.loads((directory / '_INCREMENTAL_laptop.json').read_text(encoding='utf-8'))
-    if published != manifest or any(file_digest(directory / name) != manifest[field] for name, field in
-                                   (('products_laptop.json', 'json_sha256'), ('products_laptop.csv', 'csv_sha256'))):
+    files = [('products_laptop.json', 'json_sha256')]
+    if 'csv_sha256' in manifest:
+        files.append(('products_laptop.csv', 'csv_sha256'))
+    if published != manifest or any(not (directory / name).is_file() or file_digest(directory / name) != manifest[field]
+                                   for name, field in files):
         raise ValueError('Finalized incremental output/manifest failed integrity verification')
 
 
@@ -202,7 +205,7 @@ class Ledger:
                     'contract': row['contract'], 'observed_at': row['observed_at'],
                     'records_emitted': writer.count, 'items_selected': selected,
                     'json_sha256': file_digest(writer.temp_json),
-                    'csv_sha256': file_digest(writer.temp_csv), 'metrics': metrics,
+                    'metrics': metrics,
                     'coverage_complete': False, 'delisting_enabled': False}
         path = Path(row['output_dir']) / '_INCREMENTAL_laptop.json'
         temporary = path.with_suffix('.tmp')

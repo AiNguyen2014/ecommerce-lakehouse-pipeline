@@ -55,6 +55,7 @@ def fetch_html(
     timeout: int | None = None,
     max_retries: int | None = None,
     session: requests.Session | None = None,
+    raise_on_not_found: bool = False,
 ) -> str:
     """Tai HTML tu URL voi retry + timeout."""
     timeout = timeout or _read_int("REQUEST_TIMEOUT", 30)
@@ -67,12 +68,16 @@ def fetch_html(
         try:
             response = session.get(url, timeout=timeout)
             if response.status_code == 404:
+                if raise_on_not_found:
+                    response.raise_for_status()
                 logger.warning("Product/page not found: %s", url)
                 return ""
             response.raise_for_status()
             response.encoding = response.encoding or response.apparent_encoding or "utf-8"
             return response.text
         except requests.RequestException as exc:
+            if exc.response is not None and exc.response.status_code == 404:
+                raise
             last_error = exc
             if attempt < max_retries:
                 delay = _read_int("REQUEST_DELAY_SECONDS", 1) * (attempt + 1)

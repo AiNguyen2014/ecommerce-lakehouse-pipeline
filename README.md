@@ -1,6 +1,6 @@
 ﻿# Lakehouse Pipelines
 
-Monorepo Python thu thập dữ liệu sản phẩm công nghệ từ **sáu nhà bán lẻ Việt Nam và eBay**, chuẩn hóa về schema 22 trường và xuất JSON Lines/CSV theo batch. Kiến trúc đang triển khai tập trung vào crawler, runtime dùng chung, lưu dữ liệu cục bộ và kiểm thử; repository có thêm DAG Airflow và notebook khám phá dữ liệu.
+Monorepo Python thu thập dữ liệu sản phẩm công nghệ từ **sáu nhà bán lẻ Việt Nam và eBay**, chuẩn hóa về schema 22 trường và xuất JSON Lines theo batch. Kiến trúc đang triển khai tập trung vào crawler, runtime dùng chung, lưu dữ liệu cục bộ và kiểm thử; repository có thêm DAG Airflow và notebook khám phá dữ liệu.
 
 ## Kiến trúc project hiện tại
 
@@ -16,7 +16,7 @@ flowchart TD
     Raw --> Parse["Parser riêng của nguồn"]
     Parse --> Mapper["Mapper: schema chuẩn 22 trường"]
     Pipeline <--> Queue["common.queue: SQLite queue, dedup, checkpoint"]
-    Mapper --> Writer["common.writer: ghi streaming JSONL và CSV"]
+    Mapper --> Writer["common.writer: ghi streaming JSONL"]
     Writer --> Processed["data/processed: products_category + success marker"]
     Processed --> Manifest["daily_crawl: manifest schema/count/paths/SHA256"]
     Manifest -. "bước ingest tiếp theo" .-> Spark["Spark Bronze / lakehouse"]
@@ -40,7 +40,7 @@ môi trường host/user. Khi deploy crawler, giữ `crawlers/common/` cạnh th
 | `common/queue.py` | SQLite theo attempt: hàng đợi công việc, dedup và checkpoint; tránh giữ toàn bộ danh sách detail trong RAM. |
 | `src/pipeline.py` | Điều phối fetch → raw → parse → map → emit theo trang, sử dụng helper phù hợp từng website. |
 | Parser/mapper riêng | Giữ logic trích xuất đặc thù của nguồn và chuyển dữ liệu sang contract thống nhất. |
-| `common/writer.py` | Ghi JSONL/CSV streaming, flush/fsync, đổi tên file tạm và tạo marker hoàn tất theo category. |
+| `common/writer.py` | Ghi JSONL streaming, flush/fsync, đổi tên file tạm và tạo marker hoàn tất theo category. |
 
 Các `src/writer.py`, helper crawler cũ và module eBay trong `crawler/` vẫn tồn tại cho logic riêng, tương thích và kiểm thử. Output của CLI hiện hành được ghi qua `common.writer.StreamingWriter`.
 
@@ -48,9 +48,9 @@ Các `src/writer.py`, helper crawler cũ và module eBay trong `crawler/` vẫn 
 
 | Nguồn | Cơ chế pipeline hiện tại | Thành phần riêng |
 | --- | --- | --- |
-| [CellphoneS](crawlers/cellphones/README.md) | Playwright mặc định; HTTP SSR trang đầu opt-in, dùng cho daily để giảm RAM | `src/crawler.py`, `http_pipeline.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
-| [FPT Shop](crawlers/fptshop/README.md) | Playwright cho listing/load-more mặc định; HTTP cho detail; có nhánh listing HTTP | `src/crawler.py`, `parser.py`, `mapper.py` |
-| [Phong Vũ](crawlers/phongvu/README.md) | HTTP, parse `__NEXT_DATA__`; hiện chỉ hỗ trợ page 1 | `src/crawler.py`, `parser.py`, `mapper.py` |
+| [CellphoneS](crawlers/cellphones/README.md) | Catalog lấy rich metadata từ GraphQL qua HTTP; bounded giữ Playwright/HTTP SSR | `src/catalog.py`, `http_pipeline.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
+| [FPT Shop](crawlers/fptshop/README.md) | Catalog dùng skipCount API qua HTTP và parser detail hiện có | `src/crawler.py`, `parser.py`, `mapper.py` |
+| [Phong Vũ](crawlers/phongvu/README.md) | Catalog dùng discovery API theo trang và giữ từng SKU; bounded giữ trang đầu | `src/crawler.py`, `parser.py`, `mapper.py` |
 | [Hoàng Hà Mobile](crawlers/hoanghamobile/README.md) | HTTP listing/detail, theo next link | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
 | [Phúc Anh](crawlers/phucanh/README.md) | HTTP HTML và API cho grouped category, có detail | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
 | [Thuận Computer](crawlers/thuancomputer/README.md) | HTTP listing/detail, theo next link | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
@@ -81,6 +81,13 @@ lakehouse-pipelines/
 │       ├── crawler_orchestration.py  # CLI, ownership/retry, output validation
 │       ├── daily_crawl.py            # Enabled scope, per-unit và batch ingest manifests
 │       └── phucanh_observation_pilot.py # Ba mẫu +24/+48/+72h, lịch hữu hạn
+├── data/                            # Runtime tập trung, xem data/README.md
+│   ├── raw/<source>/
+│   ├── processed/<source>/
+│   ├── processed/_manifests/
+│   ├── state/
+│   ├── logs/crawlers/
+│   └── research/
 ├── crawlers/
 │   ├── common/
 │   │   ├── __init__.py
@@ -90,6 +97,8 @@ lakehouse-pipelines/
 │   │   ├── resources.py              # HostLock, MemoryGuard, disk guard
 │   │   ├── browser.py                # Playwright session và listing/detail helpers
 │   │   ├── http.py                   # HTTP listing/detail helpers
+│   │   ├── catalog.py                # Public API pagination + terminal evidence
+│   │   ├── paths.py                  # Raw/processed/state/log root tập trung
 │   │   ├── queue.py                  # SQLite queue, dedup, checkpoint
 │   │   ├── writer.py                 # Schema và streaming output
 │   │   └── tests/                    # Unit tests, probes, benchmark, inventory
@@ -159,10 +168,9 @@ crawlers/<source>/
 │   ├── writer.py
 │   ├── data_description.txt
 │   └── product_detail_crawler.py      # CellphoneS, Hoàng Hà, Phúc Anh, Thuận Computer
-├── tests/                            # Mapper tests; một số nguồn có parser tests/fixtures
-├── data/raw/                         # HTML/API raw theo batch
-├── data/processed/                   # Output chuẩn hóa theo batch/category
-└── logs/                             # Log sinh khi runtime chạy
+└── tests/                            # Mapper/parser/catalog tests và fixtures
+
+# Runtime data/log/state nằm ở project/data, không nằm cạnh source.
 ```
 
 ## Contract dữ liệu và batch output
@@ -176,30 +184,31 @@ stock_quantity, specifications, description, rating, review_count,
 is_pre_order, buying_options, image_url, product_url, crawler_at
 ```
 
-- JSONL giữ `null` cho dữ liệu không có; CSV dùng ô trống và UTF-8 BOM.
-- `specifications` và `buying_options` được serialize thành JSON text trong CSV.
+- JSONL giữ `null` cho dữ liệu không có; batch mới không sinh CSV.
+- `specifications` và `buying_options` giữ kiểu object/array trong JSON.
 - Các nguồn Việt Nam dùng `marketplace="VN"`, `currency="VND"`, `condition="New"`.
 - `item_id` ưu tiên ID của nguồn, fallback theo mapper; eBay luôn để `rating` và `review_count` là `null`.
 
-Output hiện tại của cả bảy nguồn:
+Output CLI dùng root `data/` tại project (hoặc `--data-root`):
 
 ```text
-crawlers/<source>/
-├── data/raw/batch_date=YYYY-MM-DD/run_id=<batch-id>/<category>/
-│   └── ...                           # Listing/detail HTML hoặc JSON tùy nguồn
-├── data/processed/ingest_date=YYYY-MM-DD/batch=<batch-id>/
+data/
+├── raw/<source>/batch_date=YYYY-MM-DD/run_id=<batch-id>/...
+├── processed/<source>/ingest_date=YYYY-MM-DD/batch=<batch-id>/
 │   ├── products_<category>.json       # JSON Lines, một record mỗi dòng
-│   ├── products_<category>.csv
-│   ├── _SUCCESS_<category>            # Marker tạo sau khi hai file hoàn tất
+│   ├── _CATALOG_<category>.json       # Catalog scope
+│   ├── _SUCCESS_<category>
 │   └── _work_<category>_<attempt>.sqlite3
-└── logs/crawler_<batch-id>.log
+├── state/orchestration/<source>/...
+├── state/incremental/...
+└── logs/crawlers/<source>/crawler_<batch-id>.log
 ```
 
-Khi chưa hoàn tất, writer giữ file `_inprogress_products_<category>.json/.csv`. Writer flush/fsync mỗi 200 record và sau trang, đổi tên hai file rồi tạo `_SUCCESS_<category>`. Consumer chỉ đọc output có marker tương ứng; batch đã hoàn tất bị từ chối ghi lại. Category khác có thể dùng cùng batch ID nhưng vẫn phải chạy tuần tự.
+Khi chưa hoàn tất, writer giữ file `_inprogress_products_<category>.json`. Writer flush/fsync mỗi 200 record và sau trang, đổi tên file JSONL rồi tạo `_SUCCESS_<category>`. Consumer chỉ đọc output có marker tương ứng; batch đã hoàn tất bị từ chối ghi lại. Category khác có thể dùng cùng batch ID nhưng vẫn phải chạy tuần tự. Batch JSON+CSV cũ vẫn được validate/reuse; không xóa CSV lịch sử. Các hàm export CSV legacy dành cho thao tác thủ công không nằm trong luồng CLI crawl hiện hành.
 
 Retry batch thất bại tạo attempt/queue mới, tái sử dụng raw cache và dựng lại output. Checkpoint phục vụ chẩn đoán, **chưa hỗ trợ resume từ trang cuối**. Các batch legacy `products.json`, `products.csv`, `_SUCCESS` vẫn được giữ; đó không phải tên output của CLI mới.
 
-`--batch-id` dùng timestamp UTC `YYYYMMDDTHHMMSS[Z]`; `--run-id` và `--batch-date` là alias tương thích. `--output-root` đổi gốc processed, raw vẫn nằm dưới crawler. eBay hiện cũng mặc định ghi `data/processed`; muốn giữ landing root cũ thì truyền `--output-root landing/ebay/products`.
+`--batch-id` dùng timestamp UTC `YYYYMMDDTHHMMSS[Z]`; `--run-id` và `--batch-date` là alias tương thích. `--data-root` hoặc `LAKEHOUSE_DATA_ROOT` đổi root raw/processed/log/state; `--output-root` chỉ đổi processed. Quota SQLite eBay vẫn được giữ riêng.
 
 ## Cài đặt và chạy
 
@@ -237,40 +246,43 @@ eBay cần `EBAY_ACCESS_TOKEN` hoặc `EBAY_CLIENT_ID`/`EBAY_CLIENT_SECRET`, qua
 
 - Tất cả nguồn bắt buộc chọn một category; không truyền category hoặc dùng `all` sẽ báo lỗi. Dùng `--list-categories` để lấy key đúng của từng nguồn.
 - Discovery/dry-run không mở browser, gọi HTTP, tạo SQLite hay log.
-- `--end-page` tính cả trang cuối; `--max-pages` giới hạn số trang từ `--start-page`. Phong Vũ chỉ chấp nhận page 1.
+- `--end-page` tính cả trang cuối; `--max-pages` giới hạn số trang từ `--start-page`. Bounded Phong Vũ chỉ chấp nhận page 1; `--until-end` chạy catalog có phân trang.
+- `--until-end` lấy toàn bộ trang/sản phẩm cho sáu nguồn Việt Nam, yêu cầu terminal evidence và không dùng chung page cap.
 - `--mode auto/full` chạy snapshot trong phạm vi chọn. `incremental` đã có pilot opt-in riêng cho Phúc Anh/laptop với SQLite commit/recovery; nguồn/category khác vẫn từ chối. Xem [kết quả và CLI pilot](docs/phucanh_incremental_pilot_results.md).
 - `--parse-only` dùng raw/detail cache đã lưu với cùng category/batch/range; chọn output root khác nếu batch gốc đã hoàn tất.
 - RAM guard mặc định 1500 MB cho process tree, chỉnh bằng `--max-memory-mb` hoặc `MAX_MEMORY_MB`; disk guard mặc định tối thiểu 2 GB.
 - JSON summary cuối stdout gồm source/category, counts, pages, peak RSS, duration và status. Exit code hiện tại là 0 khi thành công, 1 khi lỗi.
 
-Chi tiết vận hành, phân trang và giới hạn từng nguồn: [Crawler CLI giai đoạn 2](docs/crawler_cli_phase2.md). Một số README nguồn vẫn chứa ví dụ legacy; dùng contract hiện tại ở tài liệu này và hướng dẫn giai đoạn 2.
+Chi tiết vận hành, phân trang và giới hạn từng nguồn: [Crawler CLI giai đoạn 2](docs/crawler_docs/crawler_cli_phase2.md). Một số README nguồn vẫn chứa ví dụ legacy; dùng contract hiện tại ở tài liệu này và hướng dẫn giai đoạn 2.
 
 ## Airflow và hướng mở rộng lakehouse
 
-DAG [lakehouse_crawlers_batch.py](airflow/dags/lakehouse_crawlers_batch.py) có ID `lakehouse_crawlers_daily_batch`, lịch `0 2 * * *` theo UTC (09:00 Việt Nam), `catchup=False`. Source đặt `enable_scheduled=True`, hiện unpaused. `full` vẫn mặc định; opt-in `incremental` hỗ trợ riêng Phúc Anh/laptop, managed `state_profile`, refresh TTL và zero delta đã kiểm tra committed ledger/hashes. UI Trigger/Trigger/Clear đã đạt 3 rows/4 HTTP → 0 rows/1 HTTP → replay 0 HTTP; output/state giữ nguyên khi replay.
+DAG [lakehouse_crawlers_batch.py](airflow/dags/lakehouse_crawlers_batch.py), ID
+`lakehouse_crawlers_daily_batch`, giữ cron `0 2 * * *` UTC (**09:00 UTC+7**),
+`catchup=False`, một crawler tại một thời điểm. `units=[]` chọn toàn bộ **72 category
+của sáu nguồn Việt Nam**, eBay ngoài scope.
 
-Task `preflight` discovery inventory bảy nguồn ở runtime, chọn enabled units theo params và kiểm tra môi trường. Mỗi unit map thành một `crawl_unit`, chạy CLI Linux trong scheduler LocalExecutor qua pool chung một slot. Helper kiểm tra ownership, collision, JSONL/CSV/schema/duplicate và marker; replay batch đã hoàn tất không gọi lại crawler.
+Default mới `crawl_scope=catalog`, `mode=full`: lấy từng trang đến terminal evidence,
+không giới hạn bằng `max_pages`/`max_products`. CellphoneS/FPT/Phong Vũ dùng public API
+qua HTTP; Hoàng Hà/Thuận theo next link, Phúc Anh dùng category API đã quan sát. Trang lỗi/lặp hoặc count
+thiếu không được công bố hoàn tất. Phong Vũ giữ SKU chung canonical URL.
+Deadline mặc định 180 phút/category, RAM guard 512 MiB, disk floor 2 GiB.
 
-Scheduler có venv crawler riêng và mount source/common/output; API/DAG processor giữ
-image FAB. **Daily mặc định chọn toàn bộ 72 category enabled của sáu nguồn Việt Nam**,
-`units=[]`, một trang/category và cap 30 (CellphoneS cap detail; Phong Vũ xuất full
-trang đầu). CellphoneS/FPT dùng HTTP, guard 512 MiB, từng crawler một, eBay ngoài lịch.
-Smoke run sáu nguồn đã success với **82 records**, sampled RSS lớn nhất 86,74 MiB;
-149 offline tests đạt, gồm dry-run tất cả 72 category. Live chưa kiểm chứng toàn bộ
-72 category hoặc full catalog. [Hướng dẫn daily và ingest contract](airflow/README.md).
+`preflight → crawl_unit[72] → publish_batch → validate_ingest` đóng băng plan và
+kiểm tra ownership, schema, paired output. Dữ liệu trên host ở **project/data**,
+mount `/opt/airflow/data`; log service ở `airflow/logs`. Manifest nằm dưới
+`data/processed/_manifests/ingest_date=<date>/batch=<id>/`.
+Catalog dùng manifest version 2 và `_CATALOG_<category>.json`; bounded/incremental
+giữ version 1. Consumer kiểm tra marker, schema và SHA256, chỉ đọc JSONL paths trong
+manifest thành công. Chưa có upload Ozone/Ubuntu hoặc Spark ingest.
 
-Output tập trung ở `airflow/data/processed/<source>/ingest_date=<date>/batch=<id>/`.
-Manifest ở `airflow/data/processed/_manifests/ingest_date=<date>/batch=<id>/`:
-`units/<source>__<category>.json` success cho phép ingest độc lập, `report.json` ghi
-category lỗi và `manifest.json` chỉ xuất khi mọi planned unit thành công.
-Spark phải chọn đúng JSONL paths trong manifest, kiểm tra marker/hashes và ingest
-idempotent theo run/source/category/file hash. Bounded snapshot không có coverage
-toàn catalog, không suy ra xóa sản phẩm. Chưa triển khai upload Ozone hoặc Spark write.
+DAG được pause lại sau smoke tests để người vận hành Trigger run mới từ UI.
+Không Clear batch test cũ đã xóa. Observation pilot Phúc Anh giữ Paused;
+các mẫu đến muộn được giữ trong `data/research/observations-20261016`.
+Crawl ngày 16/10 không khôi phục được giá/tồn kho lịch sử ngày 14–15/10.
 
-DAG nghiên cứu `phucanh_observation_pilot_20261013` có đúng ba event +24/+48/+72h,
-17:25:41 ngày 14–16/10/2026 UTC+7. Một listing và ba detail ID cố định được lưu
-trong `airflow/data/observations/`, không advance incremental ledger hoặc xuất batch
-products. [Báo cáo UI và kế hoạch quan sát](docs/airflow_incremental_pilot_results.md).
+[Hướng dẫn UI, JSON full catalog, nơi lưu và retry](docs/full_catalog_runbook.md).
+[Build/runtime Airflow và ingest contract](airflow/README.md).
 
 Luồng downstream dự kiến:
 
@@ -301,9 +313,9 @@ foreach ($source in @("cellphones", "fptshop", "phongvu", "hoanghamobile", "phuc
 Tests hiện bao phủ CLI/config, browser/page/runtime/resource helpers, streaming writer, mapper và parser tùy nguồn. `common/tests/` còn có probe/benchmark riêng; chúng không đồng nghĩa với việc mọi website đã được xác nhận bằng unit tests.
 
 - [Tổng quan dữ liệu](docs/data_description/00_overview.md), [nguồn Việt Nam](docs/data_description/01_vietnam_sources.md), [eBay](docs/data_description/02_ebay.md).
-- [CLI giai đoạn 1](docs/crawler_cli_phase1.md), [CLI giai đoạn 2](docs/crawler_cli_phase2.md).
-- [Kết quả giai đoạn 1](docs/crawler_phase1_results.md), [kết quả giai đoạn 2](docs/crawler_phase2_results.md), [audit tài nguyên](docs/crawler_resource_audit.md).
+- [CLI giai đoạn 1](docs/crawler_docs/crawler_cli_phase1.md), [CLI giai đoạn 2](docs/crawler_docs/crawler_cli_phase2.md).
+- [Kết quả giai đoạn 1](docs/crawler_docs/crawler_phase1_results.md), [kết quả giai đoạn 2](docs/crawler_docs/crawler_phase2_results.md), [audit tài nguyên](docs/crawler_docs/crawler_resource_audit.md).
 - [Khảo sát cập nhật sản phẩm của 7 nguồn và chiến lược incremental](docs/product_update_research/README.md) — mẫu live 13/10/2026, báo cáo từng nguồn và bằng chứng A/B; eBay hiện mới xác minh Sandbox.
 - [Pilot incremental Phúc Anh/laptop](docs/phucanh_incremental_pilot_results.md) — delta, SQLite commit/recovery, đo live và giới hạn trước rollout; eBay tạm ngoài scope.
-- [Airflow UI incremental và mẫu +24/+48/+72h](docs/airflow_incremental_pilot_results.md) — Trigger, zero delta, replay và DAG quan sát hữu hạn.
+- [Airflow UI incremental và mẫu +24/+48/+72h](docs/airflow_docs/airflow_incremental_pilot_results.md) — Trigger, zero delta, replay và DAG quan sát hữu hạn.
 - [Notebook khám phá dữ liệu](explore_data/explored_data.ipynb), [sơ đồ crawl](docs/data_crawl_flow.png).

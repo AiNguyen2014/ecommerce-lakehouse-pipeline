@@ -1,0 +1,1387 @@
+﻿unit,field,types,type_count
+cellphones_accessories,source,str:4918,1
+cellphones_accessories,marketplace,str:4918,1
+cellphones_accessories,category,str:4918,1
+cellphones_accessories,item_id,int:4918,1
+cellphones_accessories,brand,float:4913 | str:5,2
+cellphones_accessories,sku,str:4918,1
+cellphones_accessories,product_name,str:4918,1
+cellphones_accessories,original_price,float:4918,1
+cellphones_accessories,discount_percent,NoneType:4918,1
+cellphones_accessories,price,float:4918,1
+cellphones_accessories,currency,str:4918,1
+cellphones_accessories,condition,str:4918,1
+cellphones_accessories,stock_quantity,int:4918,1
+cellphones_accessories,specifications,dict:4918,1
+cellphones_accessories,description,float:3835 | str:1083,2
+cellphones_accessories,rating,float:4918,1
+cellphones_accessories,review_count,int:4918,1
+cellphones_accessories,is_pre_order,bool:4918,1
+cellphones_accessories,buying_options,list:4918,1
+cellphones_accessories,image_url,str:4918,1
+cellphones_accessories,product_url,str:4918,1
+cellphones_accessories,crawler_at,str:4918,1
+cellphones_camera,source,str:811,1
+cellphones_camera,marketplace,str:811,1
+cellphones_camera,category,str:811,1
+cellphones_camera,item_id,int:780 | str:30 | float:1,3
+cellphones_camera,brand,NoneType:780 | str:30 | float:1,3
+cellphones_camera,sku,str:810 | float:1,2
+cellphones_camera,product_name,str:811,1
+cellphones_camera,original_price,float:811,1
+cellphones_camera,discount_percent,NoneType:780 | str:21 | float:10,3
+cellphones_camera,price,float:811,1
+cellphones_camera,currency,str:811,1
+cellphones_camera,condition,str:811,1
+cellphones_camera,stock_quantity,int:780 | float:31,2
+cellphones_camera,specifications,dict:811,1
+cellphones_camera,description,float:417 | str:363 | NoneType:31,3
+cellphones_camera,rating,float:811,1
+cellphones_camera,review_count,int:780 | NoneType:31,2
+cellphones_camera,is_pre_order,bool:811,1
+cellphones_camera,buying_options,list:811,1
+cellphones_camera,image_url,str:811,1
+cellphones_camera,product_url,str:811,1
+cellphones_camera,crawler_at,str:811,1
+cellphones_computer_monitors,source,str:702,1
+cellphones_computer_monitors,marketplace,str:702,1
+cellphones_computer_monitors,category,str:702,1
+cellphones_computer_monitors,item_id,int:674 | str:28,2
+cellphones_computer_monitors,brand,str:672 | float:30,2
+cellphones_computer_monitors,sku,str:702,1
+cellphones_computer_monitors,product_name,str:702,1
+cellphones_computer_monitors,original_price,float:674 | int:28,2
+cellphones_computer_monitors,discount_percent,NoneType:674 | str:28,2
+cellphones_computer_monitors,price,float:702,1
+cellphones_computer_monitors,currency,str:702,1
+cellphones_computer_monitors,condition,str:702,1
+cellphones_computer_monitors,stock_quantity,int:674 | NoneType:28,2
+cellphones_computer_monitors,specifications,dict:702,1
+cellphones_computer_monitors,description,float:459 | str:215 | NoneType:28,3
+cellphones_computer_monitors,rating,float:702,1
+cellphones_computer_monitors,review_count,int:674 | NoneType:28,2
+cellphones_computer_monitors,is_pre_order,bool:702,1
+cellphones_computer_monitors,buying_options,list:702,1
+cellphones_computer_monitors,image_url,str:702,1
+cellphones_computer_monitors,product_url,str:702,1
+cellphones_computer_monitors,crawler_at,str:702,1
+cellphones_desktop_computers,source,str:507,1
+cellphones_desktop_computers,marketplace,str:507,1
+cellphones_desktop_computers,category,str:507,1
+cellphones_desktop_computers,item_id,int:485 | str:22,2
+cellphones_desktop_computers,brand,str:507,1
+cellphones_desktop_computers,sku,str:507,1
+cellphones_desktop_computers,product_name,str:507,1
+cellphones_desktop_computers,original_price,float:485 | int:22,2
+cellphones_desktop_computers,discount_percent,NoneType:485 | str:22,2
+cellphones_desktop_computers,price,float:507,1
+cellphones_desktop_computers,currency,str:507,1
+cellphones_desktop_computers,condition,str:507,1
+cellphones_desktop_computers,stock_quantity,int:485 | NoneType:22,2
+cellphones_desktop_computers,specifications,dict:507,1
+cellphones_desktop_computers,description,str:304 | float:181 | NoneType:22,3
+cellphones_desktop_computers,rating,float:507,1
+cellphones_desktop_computers,review_count,int:485 | NoneType:22,2
+cellphones_desktop_computers,is_pre_order,bool:507,1
+cellphones_desktop_computers,buying_options,list:507,1
+cellphones_desktop_computers,image_url,str:507,1
+cellphones_desktop_computers,product_url,str:507,1
+cellphones_desktop_computers,crawler_at,str:507,1
+cellphones_laptop,source,str:37,1
+cellphones_laptop,marketplace,str:37,1
+cellphones_laptop,category,str:37,1
+cellphones_laptop,item_id,str:30 | float:7,2
+cellphones_laptop,brand,str:30 | float:7,2
+cellphones_laptop,sku,str:30 | float:7,2
+cellphones_laptop,product_name,str:37,1
+cellphones_laptop,original_price,float:37,1
+cellphones_laptop,discount_percent,str:33 | float:4,2
+cellphones_laptop,price,float:37,1
+cellphones_laptop,currency,str:37,1
+cellphones_laptop,condition,str:37,1
+cellphones_laptop,stock_quantity,NoneType:37,1
+cellphones_laptop,specifications,dict:37,1
+cellphones_laptop,description,NoneType:37,1
+cellphones_laptop,rating,float:37,1
+cellphones_laptop,review_count,NoneType:37,1
+cellphones_laptop,is_pre_order,bool:37,1
+cellphones_laptop,buying_options,list:37,1
+cellphones_laptop,image_url,str:37,1
+cellphones_laptop,product_url,str:37,1
+cellphones_laptop,crawler_at,str:37,1
+cellphones_mobile_devices,source,str:903,1
+cellphones_mobile_devices,marketplace,str:903,1
+cellphones_mobile_devices,category,str:903,1
+cellphones_mobile_devices,item_id,int:858 | str:30 | float:15,3
+cellphones_mobile_devices,brand,str:885 | float:18,2
+cellphones_mobile_devices,sku,str:888 | float:15,2
+cellphones_mobile_devices,product_name,str:903,1
+cellphones_mobile_devices,original_price,float:903,1
+cellphones_mobile_devices,discount_percent,NoneType:858 | str:39 | float:6,3
+cellphones_mobile_devices,price,float:903,1
+cellphones_mobile_devices,currency,str:903,1
+cellphones_mobile_devices,condition,str:903,1
+cellphones_mobile_devices,stock_quantity,int:858 | float:45,2
+cellphones_mobile_devices,specifications,dict:903,1
+cellphones_mobile_devices,description,float:698 | str:160 | NoneType:45,3
+cellphones_mobile_devices,rating,float:903,1
+cellphones_mobile_devices,review_count,int:858 | NoneType:45,2
+cellphones_mobile_devices,is_pre_order,bool:903,1
+cellphones_mobile_devices,buying_options,list:903,1
+cellphones_mobile_devices,image_url,str:903,1
+cellphones_mobile_devices,product_url,str:903,1
+cellphones_mobile_devices,crawler_at,str:903,1
+cellphones_printers,source,str:370,1
+cellphones_printers,marketplace,str:370,1
+cellphones_printers,category,str:370,1
+cellphones_printers,item_id,int:348 | str:22,2
+cellphones_printers,brand,str:338 | float:32,2
+cellphones_printers,sku,str:370,1
+cellphones_printers,product_name,str:370,1
+cellphones_printers,original_price,float:370,1
+cellphones_printers,discount_percent,NoneType:348 | str:21 | float:1,3
+cellphones_printers,price,float:370,1
+cellphones_printers,currency,str:370,1
+cellphones_printers,condition,str:370,1
+cellphones_printers,stock_quantity,int:348 | float:22,2
+cellphones_printers,specifications,dict:370,1
+cellphones_printers,description,float:324 | str:24 | NoneType:22,3
+cellphones_printers,rating,int:348 | float:22,2
+cellphones_printers,review_count,int:348 | NoneType:22,2
+cellphones_printers,is_pre_order,bool:370,1
+cellphones_printers,buying_options,list:370,1
+cellphones_printers,image_url,str:370,1
+cellphones_printers,product_url,str:370,1
+cellphones_printers,crawler_at,str:370,1
+cellphones_recording_microphone,source,str:321,1
+cellphones_recording_microphone,marketplace,str:321,1
+cellphones_recording_microphone,category,str:321,1
+cellphones_recording_microphone,item_id,int:321,1
+cellphones_recording_microphone,brand,NoneType:321,1
+cellphones_recording_microphone,sku,str:321,1
+cellphones_recording_microphone,product_name,str:321,1
+cellphones_recording_microphone,original_price,float:321,1
+cellphones_recording_microphone,discount_percent,NoneType:321,1
+cellphones_recording_microphone,price,float:321,1
+cellphones_recording_microphone,currency,str:321,1
+cellphones_recording_microphone,condition,str:321,1
+cellphones_recording_microphone,stock_quantity,int:321,1
+cellphones_recording_microphone,specifications,dict:321,1
+cellphones_recording_microphone,description,str:187 | float:134,2
+cellphones_recording_microphone,rating,int:321,1
+cellphones_recording_microphone,review_count,int:321,1
+cellphones_recording_microphone,is_pre_order,bool:321,1
+cellphones_recording_microphone,buying_options,list:321,1
+cellphones_recording_microphone,image_url,str:321,1
+cellphones_recording_microphone,product_url,str:321,1
+cellphones_recording_microphone,crawler_at,str:321,1
+cellphones_tablet,source,str:545,1
+cellphones_tablet,marketplace,str:545,1
+cellphones_tablet,category,str:545,1
+cellphones_tablet,item_id,int:545,1
+cellphones_tablet,brand,str:524 | float:21,2
+cellphones_tablet,sku,str:545,1
+cellphones_tablet,product_name,str:545,1
+cellphones_tablet,original_price,float:545,1
+cellphones_tablet,discount_percent,NoneType:545,1
+cellphones_tablet,price,float:545,1
+cellphones_tablet,currency,str:545,1
+cellphones_tablet,condition,str:545,1
+cellphones_tablet,stock_quantity,int:545,1
+cellphones_tablet,specifications,dict:545,1
+cellphones_tablet,description,str:314 | float:231,2
+cellphones_tablet,rating,float:545,1
+cellphones_tablet,review_count,int:545,1
+cellphones_tablet,is_pre_order,bool:545,1
+cellphones_tablet,buying_options,list:545,1
+cellphones_tablet,image_url,str:545,1
+cellphones_tablet,product_url,str:545,1
+cellphones_tablet,crawler_at,str:545,1
+cellphones_tech_toys,source,str:469,1
+cellphones_tech_toys,marketplace,str:469,1
+cellphones_tech_toys,category,str:469,1
+cellphones_tech_toys,item_id,int:469,1
+cellphones_tech_toys,brand,NoneType:469,1
+cellphones_tech_toys,sku,str:469,1
+cellphones_tech_toys,product_name,str:469,1
+cellphones_tech_toys,original_price,float:469,1
+cellphones_tech_toys,discount_percent,NoneType:469,1
+cellphones_tech_toys,price,float:469,1
+cellphones_tech_toys,currency,str:469,1
+cellphones_tech_toys,condition,str:469,1
+cellphones_tech_toys,stock_quantity,int:469,1
+cellphones_tech_toys,specifications,dict:469,1
+cellphones_tech_toys,description,str:274 | float:195,2
+cellphones_tech_toys,rating,float:469,1
+cellphones_tech_toys,review_count,int:469,1
+cellphones_tech_toys,is_pre_order,bool:469,1
+cellphones_tech_toys,buying_options,list:469,1
+cellphones_tech_toys,image_url,str:469,1
+cellphones_tech_toys,product_url,str:469,1
+cellphones_tech_toys,crawler_at,str:469,1
+fptshop_cameras,source,str:162,1
+fptshop_cameras,marketplace,str:162,1
+fptshop_cameras,category,str:162,1
+fptshop_cameras,item_id,str:162,1
+fptshop_cameras,brand,str:162,1
+fptshop_cameras,sku,str:162,1
+fptshop_cameras,product_name,str:162,1
+fptshop_cameras,original_price,int:162,1
+fptshop_cameras,discount_percent,float:162,1
+fptshop_cameras,price,float:162,1
+fptshop_cameras,currency,str:162,1
+fptshop_cameras,condition,str:162,1
+fptshop_cameras,stock_quantity,int:162,1
+fptshop_cameras,specifications,dict:162,1
+fptshop_cameras,description,str:162,1
+fptshop_cameras,rating,int:162,1
+fptshop_cameras,review_count,int:162,1
+fptshop_cameras,is_pre_order,bool:162,1
+fptshop_cameras,buying_options,list:162,1
+fptshop_cameras,image_url,str:162,1
+fptshop_cameras,product_url,str:162,1
+fptshop_cameras,crawler_at,str:162,1
+fptshop_computer_components,source,str:388,1
+fptshop_computer_components,marketplace,str:388,1
+fptshop_computer_components,category,str:388,1
+fptshop_computer_components,item_id,str:388,1
+fptshop_computer_components,brand,str:388,1
+fptshop_computer_components,sku,str:388,1
+fptshop_computer_components,product_name,str:388,1
+fptshop_computer_components,original_price,int:388,1
+fptshop_computer_components,discount_percent,float:388,1
+fptshop_computer_components,price,float:388,1
+fptshop_computer_components,currency,str:388,1
+fptshop_computer_components,condition,str:388,1
+fptshop_computer_components,stock_quantity,int:388,1
+fptshop_computer_components,specifications,dict:388,1
+fptshop_computer_components,description,str:388,1
+fptshop_computer_components,rating,int:388,1
+fptshop_computer_components,review_count,int:388,1
+fptshop_computer_components,is_pre_order,bool:388,1
+fptshop_computer_components,buying_options,list:388,1
+fptshop_computer_components,image_url,str:388,1
+fptshop_computer_components,product_url,str:388,1
+fptshop_computer_components,crawler_at,str:388,1
+fptshop_computer_monitors,source,str:162,1
+fptshop_computer_monitors,marketplace,str:162,1
+fptshop_computer_monitors,category,str:162,1
+fptshop_computer_monitors,item_id,str:162,1
+fptshop_computer_monitors,brand,str:162,1
+fptshop_computer_monitors,sku,str:162,1
+fptshop_computer_monitors,product_name,str:162,1
+fptshop_computer_monitors,original_price,int:162,1
+fptshop_computer_monitors,discount_percent,float:162,1
+fptshop_computer_monitors,price,float:162,1
+fptshop_computer_monitors,currency,str:162,1
+fptshop_computer_monitors,condition,str:162,1
+fptshop_computer_monitors,stock_quantity,int:162,1
+fptshop_computer_monitors,specifications,dict:162,1
+fptshop_computer_monitors,description,str:162,1
+fptshop_computer_monitors,rating,int:162,1
+fptshop_computer_monitors,review_count,int:162,1
+fptshop_computer_monitors,is_pre_order,bool:162,1
+fptshop_computer_monitors,buying_options,list:162,1
+fptshop_computer_monitors,image_url,str:162,1
+fptshop_computer_monitors,product_url,str:162,1
+fptshop_computer_monitors,crawler_at,str:162,1
+fptshop_desktop_computers,source,str:107,1
+fptshop_desktop_computers,marketplace,str:107,1
+fptshop_desktop_computers,category,str:107,1
+fptshop_desktop_computers,item_id,str:107,1
+fptshop_desktop_computers,brand,str:107,1
+fptshop_desktop_computers,sku,str:107,1
+fptshop_desktop_computers,product_name,str:107,1
+fptshop_desktop_computers,original_price,NoneType:72 | int:35,2
+fptshop_desktop_computers,discount_percent,NoneType:72 | float:35,2
+fptshop_desktop_computers,price,float:107,1
+fptshop_desktop_computers,currency,str:107,1
+fptshop_desktop_computers,condition,str:107,1
+fptshop_desktop_computers,stock_quantity,NoneType:72 | int:35,2
+fptshop_desktop_computers,specifications,dict:107,1
+fptshop_desktop_computers,description,str:107,1
+fptshop_desktop_computers,rating,int:107,1
+fptshop_desktop_computers,review_count,int:107,1
+fptshop_desktop_computers,is_pre_order,bool:107,1
+fptshop_desktop_computers,buying_options,list:107,1
+fptshop_desktop_computers,image_url,str:107,1
+fptshop_desktop_computers,product_url,str:107,1
+fptshop_desktop_computers,crawler_at,str:107,1
+fptshop_gaming_devices,source,str:29,1
+fptshop_gaming_devices,marketplace,str:29,1
+fptshop_gaming_devices,category,str:29,1
+fptshop_gaming_devices,item_id,str:29,1
+fptshop_gaming_devices,brand,str:29,1
+fptshop_gaming_devices,sku,str:29,1
+fptshop_gaming_devices,product_name,str:29,1
+fptshop_gaming_devices,original_price,NoneType:22 | int:7,2
+fptshop_gaming_devices,discount_percent,NoneType:22 | float:7,2
+fptshop_gaming_devices,price,float:29,1
+fptshop_gaming_devices,currency,str:29,1
+fptshop_gaming_devices,condition,str:29,1
+fptshop_gaming_devices,stock_quantity,NoneType:22 | int:7,2
+fptshop_gaming_devices,specifications,dict:29,1
+fptshop_gaming_devices,description,str:29,1
+fptshop_gaming_devices,rating,int:29,1
+fptshop_gaming_devices,review_count,int:29,1
+fptshop_gaming_devices,is_pre_order,bool:29,1
+fptshop_gaming_devices,buying_options,list:29,1
+fptshop_gaming_devices,image_url,str:29,1
+fptshop_gaming_devices,product_url,str:29,1
+fptshop_gaming_devices,crawler_at,str:29,1
+fptshop_laptops,source,str:373,1
+fptshop_laptops,marketplace,str:373,1
+fptshop_laptops,category,str:373,1
+fptshop_laptops,item_id,str:373,1
+fptshop_laptops,brand,str:373,1
+fptshop_laptops,sku,str:372 | float:1,2
+fptshop_laptops,product_name,str:373,1
+fptshop_laptops,original_price,int:373,1
+fptshop_laptops,discount_percent,float:373,1
+fptshop_laptops,price,float:373,1
+fptshop_laptops,currency,str:373,1
+fptshop_laptops,condition,str:373,1
+fptshop_laptops,stock_quantity,int:373,1
+fptshop_laptops,specifications,dict:373,1
+fptshop_laptops,description,str:372 | float:1,2
+fptshop_laptops,rating,float:373,1
+fptshop_laptops,review_count,float:373,1
+fptshop_laptops,is_pre_order,bool:373,1
+fptshop_laptops,buying_options,list:373,1
+fptshop_laptops,image_url,str:373,1
+fptshop_laptops,product_url,str:373,1
+fptshop_laptops,crawler_at,str:373,1
+fptshop_networking_devices,source,str:109,1
+fptshop_networking_devices,marketplace,str:109,1
+fptshop_networking_devices,category,str:109,1
+fptshop_networking_devices,item_id,str:109,1
+fptshop_networking_devices,brand,str:109,1
+fptshop_networking_devices,sku,str:109,1
+fptshop_networking_devices,product_name,str:109,1
+fptshop_networking_devices,original_price,NoneType:82 | int:27,2
+fptshop_networking_devices,discount_percent,NoneType:82 | float:27,2
+fptshop_networking_devices,price,float:109,1
+fptshop_networking_devices,currency,str:109,1
+fptshop_networking_devices,condition,str:109,1
+fptshop_networking_devices,stock_quantity,NoneType:82 | int:27,2
+fptshop_networking_devices,specifications,dict:109,1
+fptshop_networking_devices,description,str:109,1
+fptshop_networking_devices,rating,int:109,1
+fptshop_networking_devices,review_count,int:109,1
+fptshop_networking_devices,is_pre_order,bool:109,1
+fptshop_networking_devices,buying_options,list:109,1
+fptshop_networking_devices,image_url,str:109,1
+fptshop_networking_devices,product_url,str:109,1
+fptshop_networking_devices,crawler_at,str:109,1
+fptshop_printers,source,str:93,1
+fptshop_printers,marketplace,str:93,1
+fptshop_printers,category,str:93,1
+fptshop_printers,item_id,str:93,1
+fptshop_printers,brand,str:93,1
+fptshop_printers,sku,str:93,1
+fptshop_printers,product_name,str:93,1
+fptshop_printers,original_price,NoneType:62 | int:31,2
+fptshop_printers,discount_percent,NoneType:62 | float:31,2
+fptshop_printers,price,float:93,1
+fptshop_printers,currency,str:93,1
+fptshop_printers,condition,str:93,1
+fptshop_printers,stock_quantity,NoneType:62 | int:31,2
+fptshop_printers,specifications,dict:93,1
+fptshop_printers,description,str:93,1
+fptshop_printers,rating,int:93,1
+fptshop_printers,review_count,int:93,1
+fptshop_printers,is_pre_order,bool:93,1
+fptshop_printers,buying_options,list:93,1
+fptshop_printers,image_url,str:93,1
+fptshop_printers,product_url,str:93,1
+fptshop_printers,crawler_at,str:93,1
+fptshop_projectors,source,str:90,1
+fptshop_projectors,marketplace,str:90,1
+fptshop_projectors,category,str:90,1
+fptshop_projectors,item_id,str:90,1
+fptshop_projectors,brand,str:90,1
+fptshop_projectors,sku,str:90,1
+fptshop_projectors,product_name,str:90,1
+fptshop_projectors,original_price,NoneType:60 | int:30,2
+fptshop_projectors,discount_percent,NoneType:60 | float:30,2
+fptshop_projectors,price,float:90,1
+fptshop_projectors,currency,str:90,1
+fptshop_projectors,condition,str:90,1
+fptshop_projectors,stock_quantity,NoneType:60 | int:30,2
+fptshop_projectors,specifications,dict:90,1
+fptshop_projectors,description,str:90,1
+fptshop_projectors,rating,int:90,1
+fptshop_projectors,review_count,int:90,1
+fptshop_projectors,is_pre_order,bool:90,1
+fptshop_projectors,buying_options,list:90,1
+fptshop_projectors,image_url,str:90,1
+fptshop_projectors,product_url,str:90,1
+fptshop_projectors,crawler_at,str:90,1
+fptshop_smart_home,source,str:88,1
+fptshop_smart_home,marketplace,str:88,1
+fptshop_smart_home,category,str:88,1
+fptshop_smart_home,item_id,str:88,1
+fptshop_smart_home,brand,str:88,1
+fptshop_smart_home,sku,str:88,1
+fptshop_smart_home,product_name,str:88,1
+fptshop_smart_home,original_price,NoneType:66 | int:22,2
+fptshop_smart_home,discount_percent,NoneType:66 | float:22,2
+fptshop_smart_home,price,float:88,1
+fptshop_smart_home,currency,str:88,1
+fptshop_smart_home,condition,str:88,1
+fptshop_smart_home,stock_quantity,NoneType:66 | int:22,2
+fptshop_smart_home,specifications,dict:88,1
+fptshop_smart_home,description,str:88,1
+fptshop_smart_home,rating,int:88,1
+fptshop_smart_home,review_count,int:88,1
+fptshop_smart_home,is_pre_order,bool:88,1
+fptshop_smart_home,buying_options,list:88,1
+fptshop_smart_home,image_url,str:88,1
+fptshop_smart_home,product_url,str:88,1
+fptshop_smart_home,crawler_at,str:88,1
+fptshop_software,source,str:120,1
+fptshop_software,marketplace,str:120,1
+fptshop_software,category,str:120,1
+fptshop_software,item_id,str:120,1
+fptshop_software,brand,str:120,1
+fptshop_software,sku,str:120,1
+fptshop_software,product_name,str:120,1
+fptshop_software,original_price,NoneType:80 | int:40,2
+fptshop_software,discount_percent,NoneType:80 | float:40,2
+fptshop_software,price,float:120,1
+fptshop_software,currency,str:120,1
+fptshop_software,condition,str:120,1
+fptshop_software,stock_quantity,NoneType:80 | int:40,2
+fptshop_software,specifications,dict:120,1
+fptshop_software,description,str:120,1
+fptshop_software,rating,int:120,1
+fptshop_software,review_count,int:120,1
+fptshop_software,is_pre_order,bool:120,1
+fptshop_software,buying_options,list:120,1
+fptshop_software,image_url,str:120,1
+fptshop_software,product_url,str:120,1
+fptshop_software,crawler_at,str:120,1
+hoanghamobile_accessories,source,str:236,1
+hoanghamobile_accessories,marketplace,str:236,1
+hoanghamobile_accessories,category,str:236,1
+hoanghamobile_accessories,item_id,str:236,1
+hoanghamobile_accessories,brand,str:236,1
+hoanghamobile_accessories,sku,str:236,1
+hoanghamobile_accessories,product_name,str:236,1
+hoanghamobile_accessories,original_price,float:236,1
+hoanghamobile_accessories,discount_percent,float:236,1
+hoanghamobile_accessories,price,float:236,1
+hoanghamobile_accessories,currency,str:236,1
+hoanghamobile_accessories,condition,str:236,1
+hoanghamobile_accessories,stock_quantity,NoneType:236,1
+hoanghamobile_accessories,specifications,NoneType:210 | dict:26,2
+hoanghamobile_accessories,description,str:236,1
+hoanghamobile_accessories,rating,float:236,1
+hoanghamobile_accessories,review_count,float:236,1
+hoanghamobile_accessories,is_pre_order,bool:236,1
+hoanghamobile_accessories,buying_options,list:236,1
+hoanghamobile_accessories,image_url,str:236,1
+hoanghamobile_accessories,product_url,str:236,1
+hoanghamobile_accessories,crawler_at,str:236,1
+hoanghamobile_audio_devices,source,str:1479,1
+hoanghamobile_audio_devices,marketplace,str:1479,1
+hoanghamobile_audio_devices,category,str:1479,1
+hoanghamobile_audio_devices,item_id,str:1476 | float:3,2
+hoanghamobile_audio_devices,brand,str:1459 | float:20,2
+hoanghamobile_audio_devices,sku,str:1475 | float:4,2
+hoanghamobile_audio_devices,product_name,str:1479,1
+hoanghamobile_audio_devices,original_price,float:1479,1
+hoanghamobile_audio_devices,discount_percent,float:1479,1
+hoanghamobile_audio_devices,price,float:1479,1
+hoanghamobile_audio_devices,currency,str:1479,1
+hoanghamobile_audio_devices,condition,str:1479,1
+hoanghamobile_audio_devices,stock_quantity,NoneType:1479,1
+hoanghamobile_audio_devices,specifications,NoneType:1116 | dict:363,2
+hoanghamobile_audio_devices,description,str:1475 | float:4,2
+hoanghamobile_audio_devices,rating,float:1479,1
+hoanghamobile_audio_devices,review_count,float:1479,1
+hoanghamobile_audio_devices,is_pre_order,bool:1479,1
+hoanghamobile_audio_devices,buying_options,list:1479,1
+hoanghamobile_audio_devices,image_url,str:1479,1
+hoanghamobile_audio_devices,product_url,str:1479,1
+hoanghamobile_audio_devices,crawler_at,str:1479,1
+hoanghamobile_computer_components,source,str:736,1
+hoanghamobile_computer_components,marketplace,str:736,1
+hoanghamobile_computer_components,category,str:736,1
+hoanghamobile_computer_components,item_id,str:736,1
+hoanghamobile_computer_components,brand,str:732 | float:4,2
+hoanghamobile_computer_components,sku,str:736,1
+hoanghamobile_computer_components,product_name,str:736,1
+hoanghamobile_computer_components,original_price,float:736,1
+hoanghamobile_computer_components,discount_percent,float:736,1
+hoanghamobile_computer_components,price,float:736,1
+hoanghamobile_computer_components,currency,str:736,1
+hoanghamobile_computer_components,condition,str:736,1
+hoanghamobile_computer_components,stock_quantity,NoneType:736,1
+hoanghamobile_computer_components,specifications,NoneType:642 | dict:94,2
+hoanghamobile_computer_components,description,str:736,1
+hoanghamobile_computer_components,rating,float:736,1
+hoanghamobile_computer_components,review_count,float:736,1
+hoanghamobile_computer_components,is_pre_order,bool:736,1
+hoanghamobile_computer_components,buying_options,list:736,1
+hoanghamobile_computer_components,image_url,str:736,1
+hoanghamobile_computer_components,product_url,str:736,1
+hoanghamobile_computer_components,crawler_at,str:736,1
+hoanghamobile_computer_monitors,source,str:832,1
+hoanghamobile_computer_monitors,marketplace,str:832,1
+hoanghamobile_computer_monitors,category,str:832,1
+hoanghamobile_computer_monitors,item_id,str:832,1
+hoanghamobile_computer_monitors,brand,str:820 | float:12,2
+hoanghamobile_computer_monitors,sku,str:832,1
+hoanghamobile_computer_monitors,product_name,str:832,1
+hoanghamobile_computer_monitors,original_price,float:832,1
+hoanghamobile_computer_monitors,discount_percent,float:832,1
+hoanghamobile_computer_monitors,price,float:832,1
+hoanghamobile_computer_monitors,currency,str:832,1
+hoanghamobile_computer_monitors,condition,str:832,1
+hoanghamobile_computer_monitors,stock_quantity,NoneType:832,1
+hoanghamobile_computer_monitors,specifications,dict:596 | NoneType:236,2
+hoanghamobile_computer_monitors,description,str:820 | float:12,2
+hoanghamobile_computer_monitors,rating,float:832,1
+hoanghamobile_computer_monitors,review_count,float:832,1
+hoanghamobile_computer_monitors,is_pre_order,bool:832,1
+hoanghamobile_computer_monitors,buying_options,list:832,1
+hoanghamobile_computer_monitors,image_url,str:832,1
+hoanghamobile_computer_monitors,product_url,str:832,1
+hoanghamobile_computer_monitors,crawler_at,str:832,1
+hoanghamobile_laptop,source,str:372,1
+hoanghamobile_laptop,marketplace,str:372,1
+hoanghamobile_laptop,category,str:372,1
+hoanghamobile_laptop,item_id,str:372,1
+hoanghamobile_laptop,brand,str:364 | float:8,2
+hoanghamobile_laptop,sku,str:372,1
+hoanghamobile_laptop,product_name,str:372,1
+hoanghamobile_laptop,original_price,float:372,1
+hoanghamobile_laptop,discount_percent,float:372,1
+hoanghamobile_laptop,price,float:372,1
+hoanghamobile_laptop,currency,str:372,1
+hoanghamobile_laptop,condition,str:372,1
+hoanghamobile_laptop,stock_quantity,NoneType:372,1
+hoanghamobile_laptop,specifications,dict:340 | NoneType:32,2
+hoanghamobile_laptop,description,str:364 | float:8,2
+hoanghamobile_laptop,rating,float:372,1
+hoanghamobile_laptop,review_count,float:372,1
+hoanghamobile_laptop,is_pre_order,bool:372,1
+hoanghamobile_laptop,buying_options,list:372,1
+hoanghamobile_laptop,image_url,str:372,1
+hoanghamobile_laptop,product_url,str:372,1
+hoanghamobile_laptop,crawler_at,str:372,1
+hoanghamobile_mobile_devices,source,str:778,1
+hoanghamobile_mobile_devices,marketplace,str:778,1
+hoanghamobile_mobile_devices,category,str:778,1
+hoanghamobile_mobile_devices,item_id,str:775 | float:3,2
+hoanghamobile_mobile_devices,brand,str:770 | float:8,2
+hoanghamobile_mobile_devices,sku,str:774 | float:4,2
+hoanghamobile_mobile_devices,product_name,str:778,1
+hoanghamobile_mobile_devices,original_price,float:778,1
+hoanghamobile_mobile_devices,discount_percent,float:778,1
+hoanghamobile_mobile_devices,price,float:778,1
+hoanghamobile_mobile_devices,currency,str:778,1
+hoanghamobile_mobile_devices,condition,str:778,1
+hoanghamobile_mobile_devices,stock_quantity,NoneType:778,1
+hoanghamobile_mobile_devices,specifications,dict:517 | NoneType:261,2
+hoanghamobile_mobile_devices,description,str:770 | float:8,2
+hoanghamobile_mobile_devices,rating,float:778,1
+hoanghamobile_mobile_devices,review_count,float:778,1
+hoanghamobile_mobile_devices,is_pre_order,bool:778,1
+hoanghamobile_mobile_devices,buying_options,list:778,1
+hoanghamobile_mobile_devices,image_url,str:778,1
+hoanghamobile_mobile_devices,product_url,str:778,1
+hoanghamobile_mobile_devices,crawler_at,str:778,1
+hoanghamobile_smart_home,source,str:1051,1
+hoanghamobile_smart_home,marketplace,str:1051,1
+hoanghamobile_smart_home,category,str:1051,1
+hoanghamobile_smart_home,item_id,str:1051,1
+hoanghamobile_smart_home,brand,str:1051,1
+hoanghamobile_smart_home,sku,str:1051,1
+hoanghamobile_smart_home,product_name,str:1051,1
+hoanghamobile_smart_home,original_price,float:1051,1
+hoanghamobile_smart_home,discount_percent,float:1051,1
+hoanghamobile_smart_home,price,float:1051,1
+hoanghamobile_smart_home,currency,str:1051,1
+hoanghamobile_smart_home,condition,str:1051,1
+hoanghamobile_smart_home,stock_quantity,NoneType:1051,1
+hoanghamobile_smart_home,specifications,NoneType:749 | dict:302,2
+hoanghamobile_smart_home,description,str:1051,1
+hoanghamobile_smart_home,rating,float:1051,1
+hoanghamobile_smart_home,review_count,float:1051,1
+hoanghamobile_smart_home,is_pre_order,bool:1051,1
+hoanghamobile_smart_home,buying_options,list:1051,1
+hoanghamobile_smart_home,image_url,str:1051,1
+hoanghamobile_smart_home,product_url,str:1051,1
+hoanghamobile_smart_home,crawler_at,str:1051,1
+hoanghamobile_tablet,source,str:368,1
+hoanghamobile_tablet,marketplace,str:368,1
+hoanghamobile_tablet,category,str:368,1
+hoanghamobile_tablet,item_id,str:368,1
+hoanghamobile_tablet,brand,str:368,1
+hoanghamobile_tablet,sku,str:368,1
+hoanghamobile_tablet,product_name,str:368,1
+hoanghamobile_tablet,original_price,float:368,1
+hoanghamobile_tablet,discount_percent,float:368,1
+hoanghamobile_tablet,price,float:368,1
+hoanghamobile_tablet,currency,str:368,1
+hoanghamobile_tablet,condition,str:368,1
+hoanghamobile_tablet,stock_quantity,NoneType:368,1
+hoanghamobile_tablet,specifications,dict:291 | NoneType:77,2
+hoanghamobile_tablet,description,str:368,1
+hoanghamobile_tablet,rating,float:368,1
+hoanghamobile_tablet,review_count,float:368,1
+hoanghamobile_tablet,is_pre_order,bool:368,1
+hoanghamobile_tablet,buying_options,list:368,1
+hoanghamobile_tablet,image_url,str:368,1
+hoanghamobile_tablet,product_url,str:368,1
+hoanghamobile_tablet,crawler_at,str:368,1
+phongvu_accessories,source,str:12932,1
+phongvu_accessories,marketplace,str:12932,1
+phongvu_accessories,category,str:12932,1
+phongvu_accessories,item_id,str:12932,1
+phongvu_accessories,brand,str:12932,1
+phongvu_accessories,sku,str:12932,1
+phongvu_accessories,product_name,str:12932,1
+phongvu_accessories,original_price,int:12932,1
+phongvu_accessories,discount_percent,int:12932,1
+phongvu_accessories,price,float:12932,1
+phongvu_accessories,currency,str:12932,1
+phongvu_accessories,condition,str:12932,1
+phongvu_accessories,stock_quantity,float:12932,1
+phongvu_accessories,specifications,dict:12932,1
+phongvu_accessories,description,str:12290 | float:642,2
+phongvu_accessories,rating,int:12932,1
+phongvu_accessories,review_count,NoneType:12932,1
+phongvu_accessories,is_pre_order,bool:12932,1
+phongvu_accessories,buying_options,list:12932,1
+phongvu_accessories,image_url,str:12932,1
+phongvu_accessories,product_url,str:12932,1
+phongvu_accessories,crawler_at,str:12932,1
+phongvu_accessories_,source,str:12932,1
+phongvu_accessories_,marketplace,str:12932,1
+phongvu_accessories_,category,str:12932,1
+phongvu_accessories_,item_id,str:12932,1
+phongvu_accessories_,brand,str:12932,1
+phongvu_accessories_,sku,str:12932,1
+phongvu_accessories_,product_name,str:12932,1
+phongvu_accessories_,original_price,int:12932,1
+phongvu_accessories_,discount_percent,int:12932,1
+phongvu_accessories_,price,float:12932,1
+phongvu_accessories_,currency,str:12932,1
+phongvu_accessories_,condition,str:12932,1
+phongvu_accessories_,stock_quantity,float:12932,1
+phongvu_accessories_,specifications,dict:12932,1
+phongvu_accessories_,description,str:12290 | float:642,2
+phongvu_accessories_,rating,int:12932,1
+phongvu_accessories_,review_count,NoneType:12932,1
+phongvu_accessories_,is_pre_order,bool:12932,1
+phongvu_accessories_,buying_options,list:12932,1
+phongvu_accessories_,image_url,str:12932,1
+phongvu_accessories_,product_url,str:12932,1
+phongvu_accessories_,crawler_at,str:12932,1
+phongvu_apple,source,str:5625,1
+phongvu_apple,marketplace,str:5625,1
+phongvu_apple,category,str:5625,1
+phongvu_apple,item_id,str:5625,1
+phongvu_apple,brand,str:5625,1
+phongvu_apple,sku,str:5625,1
+phongvu_apple,product_name,str:5625,1
+phongvu_apple,original_price,int:5625,1
+phongvu_apple,discount_percent,int:5625,1
+phongvu_apple,price,float:5625,1
+phongvu_apple,currency,str:5625,1
+phongvu_apple,condition,str:5625,1
+phongvu_apple,stock_quantity,float:5625,1
+phongvu_apple,specifications,dict:5625,1
+phongvu_apple,description,str:5237 | float:388,2
+phongvu_apple,rating,int:5625,1
+phongvu_apple,review_count,NoneType:5625,1
+phongvu_apple,is_pre_order,bool:5625,1
+phongvu_apple,buying_options,list:5625,1
+phongvu_apple,image_url,str:5625,1
+phongvu_apple,product_url,str:5625,1
+phongvu_apple,crawler_at,str:5625,1
+phongvu_clearance_items,source,str:2933,1
+phongvu_clearance_items,marketplace,str:2933,1
+phongvu_clearance_items,category,str:2933,1
+phongvu_clearance_items,item_id,str:2933,1
+phongvu_clearance_items,brand,str:2933,1
+phongvu_clearance_items,sku,str:2933,1
+phongvu_clearance_items,product_name,str:2933,1
+phongvu_clearance_items,original_price,int:2933,1
+phongvu_clearance_items,discount_percent,int:2933,1
+phongvu_clearance_items,price,float:2933,1
+phongvu_clearance_items,currency,str:2933,1
+phongvu_clearance_items,condition,str:2933,1
+phongvu_clearance_items,stock_quantity,int:2933,1
+phongvu_clearance_items,specifications,dict:2933,1
+phongvu_clearance_items,description,str:2911 | float:22,2
+phongvu_clearance_items,rating,int:2933,1
+phongvu_clearance_items,review_count,NoneType:2933,1
+phongvu_clearance_items,is_pre_order,bool:2933,1
+phongvu_clearance_items,buying_options,list:2933,1
+phongvu_clearance_items,image_url,str:2933,1
+phongvu_clearance_items,product_url,str:2933,1
+phongvu_clearance_items,crawler_at,str:2933,1
+phongvu_components,source,str:8784,1
+phongvu_components,marketplace,str:8784,1
+phongvu_components,category,str:8784,1
+phongvu_components,item_id,str:8784,1
+phongvu_components,brand,str:8784,1
+phongvu_components,sku,str:8784,1
+phongvu_components,product_name,str:8784,1
+phongvu_components,original_price,int:8784,1
+phongvu_components,discount_percent,int:8784,1
+phongvu_components,price,float:8784,1
+phongvu_components,currency,str:8784,1
+phongvu_components,condition,str:8784,1
+phongvu_components,stock_quantity,float:8784,1
+phongvu_components,specifications,dict:8784,1
+phongvu_components,description,str:8746 | float:38,2
+phongvu_components,rating,int:8784,1
+phongvu_components,review_count,NoneType:8784,1
+phongvu_components,is_pre_order,bool:8784,1
+phongvu_components,buying_options,list:8784,1
+phongvu_components,image_url,str:8784,1
+phongvu_components,product_url,str:8784,1
+phongvu_components,crawler_at,str:8784,1
+phongvu_home_appliances,source,str:12004,1
+phongvu_home_appliances,marketplace,str:12004,1
+phongvu_home_appliances,category,str:12004,1
+phongvu_home_appliances,item_id,str:12004,1
+phongvu_home_appliances,brand,str:12004,1
+phongvu_home_appliances,sku,str:12004,1
+phongvu_home_appliances,product_name,str:12004,1
+phongvu_home_appliances,original_price,int:12004,1
+phongvu_home_appliances,discount_percent,int:12004,1
+phongvu_home_appliances,price,float:12004,1
+phongvu_home_appliances,currency,str:12004,1
+phongvu_home_appliances,condition,str:12004,1
+phongvu_home_appliances,stock_quantity,float:12004,1
+phongvu_home_appliances,specifications,dict:12004,1
+phongvu_home_appliances,description,str:11760 | float:244,2
+phongvu_home_appliances,rating,int:12004,1
+phongvu_home_appliances,review_count,NoneType:12004,1
+phongvu_home_appliances,is_pre_order,bool:12004,1
+phongvu_home_appliances,buying_options,list:12004,1
+phongvu_home_appliances,image_url,str:12004,1
+phongvu_home_appliances,product_url,str:12004,1
+phongvu_home_appliances,crawler_at,str:12004,1
+phongvu_laptop,source,str:2036,1
+phongvu_laptop,marketplace,str:2036,1
+phongvu_laptop,category,str:2036,1
+phongvu_laptop,item_id,str:2036,1
+phongvu_laptop,brand,str:2036,1
+phongvu_laptop,sku,str:2036,1
+phongvu_laptop,product_name,str:2036,1
+phongvu_laptop,original_price,int:2036,1
+phongvu_laptop,discount_percent,int:2036,1
+phongvu_laptop,price,float:2036,1
+phongvu_laptop,currency,str:2036,1
+phongvu_laptop,condition,str:2036,1
+phongvu_laptop,stock_quantity,float:2036,1
+phongvu_laptop,specifications,dict:2036,1
+phongvu_laptop,description,str:2036,1
+phongvu_laptop,rating,int:2036,1
+phongvu_laptop,review_count,NoneType:2036,1
+phongvu_laptop,is_pre_order,bool:2036,1
+phongvu_laptop,buying_options,list:2036,1
+phongvu_laptop,image_url,str:2036,1
+phongvu_laptop,product_url,str:2036,1
+phongvu_laptop,crawler_at,str:2036,1
+phongvu_mobile_devices_and_tablets,source,str:835,1
+phongvu_mobile_devices_and_tablets,marketplace,str:835,1
+phongvu_mobile_devices_and_tablets,category,str:835,1
+phongvu_mobile_devices_and_tablets,item_id,str:835,1
+phongvu_mobile_devices_and_tablets,brand,str:835,1
+phongvu_mobile_devices_and_tablets,sku,str:835,1
+phongvu_mobile_devices_and_tablets,product_name,str:835,1
+phongvu_mobile_devices_and_tablets,original_price,int:835,1
+phongvu_mobile_devices_and_tablets,discount_percent,int:835,1
+phongvu_mobile_devices_and_tablets,price,float:835,1
+phongvu_mobile_devices_and_tablets,currency,str:835,1
+phongvu_mobile_devices_and_tablets,condition,str:835,1
+phongvu_mobile_devices_and_tablets,stock_quantity,float:835,1
+phongvu_mobile_devices_and_tablets,specifications,dict:835,1
+phongvu_mobile_devices_and_tablets,description,str:819 | float:16,2
+phongvu_mobile_devices_and_tablets,rating,int:835,1
+phongvu_mobile_devices_and_tablets,review_count,NoneType:835,1
+phongvu_mobile_devices_and_tablets,is_pre_order,bool:835,1
+phongvu_mobile_devices_and_tablets,buying_options,list:835,1
+phongvu_mobile_devices_and_tablets,image_url,str:835,1
+phongvu_mobile_devices_and_tablets,product_url,str:835,1
+phongvu_mobile_devices_and_tablets,crawler_at,str:835,1
+phongvu_monitor,source,str:2374,1
+phongvu_monitor,marketplace,str:2374,1
+phongvu_monitor,category,str:2374,1
+phongvu_monitor,item_id,str:2374,1
+phongvu_monitor,brand,str:2374,1
+phongvu_monitor,sku,str:2374,1
+phongvu_monitor,product_name,str:2374,1
+phongvu_monitor,original_price,int:2374,1
+phongvu_monitor,discount_percent,int:2374,1
+phongvu_monitor,price,float:2374,1
+phongvu_monitor,currency,str:2374,1
+phongvu_monitor,condition,str:2374,1
+phongvu_monitor,stock_quantity,float:2374,1
+phongvu_monitor,specifications,dict:2374,1
+phongvu_monitor,description,str:2374,1
+phongvu_monitor,rating,float:2374,1
+phongvu_monitor,review_count,NoneType:2374,1
+phongvu_monitor,is_pre_order,bool:2374,1
+phongvu_monitor,buying_options,list:2374,1
+phongvu_monitor,image_url,str:2374,1
+phongvu_monitor,product_url,str:2374,1
+phongvu_monitor,crawler_at,str:2374,1
+phongvu_pc,source,str:556,1
+phongvu_pc,marketplace,str:556,1
+phongvu_pc,category,str:556,1
+phongvu_pc,item_id,str:556,1
+phongvu_pc,brand,str:556,1
+phongvu_pc,sku,str:556,1
+phongvu_pc,product_name,str:556,1
+phongvu_pc,original_price,int:556,1
+phongvu_pc,discount_percent,int:556,1
+phongvu_pc,price,float:556,1
+phongvu_pc,currency,str:556,1
+phongvu_pc,condition,str:556,1
+phongvu_pc,stock_quantity,float:556,1
+phongvu_pc,specifications,dict:556,1
+phongvu_pc,description,str:556,1
+phongvu_pc,rating,int:556,1
+phongvu_pc,review_count,NoneType:556,1
+phongvu_pc,is_pre_order,bool:556,1
+phongvu_pc,buying_options,list:556,1
+phongvu_pc,image_url,str:556,1
+phongvu_pc,product_url,str:556,1
+phongvu_pc,crawler_at,str:556,1
+phongvu_pc_components,source,str:5976,1
+phongvu_pc_components,marketplace,str:5976,1
+phongvu_pc_components,category,str:5976,1
+phongvu_pc_components,item_id,str:5976,1
+phongvu_pc_components,brand,str:5976,1
+phongvu_pc_components,sku,str:5976,1
+phongvu_pc_components,product_name,str:5976,1
+phongvu_pc_components,original_price,int:5976,1
+phongvu_pc_components,discount_percent,int:5976,1
+phongvu_pc_components,price,float:5976,1
+phongvu_pc_components,currency,str:5976,1
+phongvu_pc_components,condition,str:5976,1
+phongvu_pc_components,stock_quantity,float:5976,1
+phongvu_pc_components,specifications,dict:5976,1
+phongvu_pc_components,description,str:5924 | float:52,2
+phongvu_pc_components,rating,int:5976,1
+phongvu_pc_components,review_count,NoneType:5976,1
+phongvu_pc_components,is_pre_order,bool:5976,1
+phongvu_pc_components,buying_options,list:5976,1
+phongvu_pc_components,image_url,str:5976,1
+phongvu_pc_components,product_url,str:5976,1
+phongvu_pc_components,crawler_at,str:5976,1
+phucanh_accessories,source,str:1042,1
+phucanh_accessories,marketplace,str:1042,1
+phucanh_accessories,category,str:1042,1
+phucanh_accessories,item_id,str:1042,1
+phucanh_accessories,brand,str:1030 | float:12,2
+phucanh_accessories,sku,str:1042,1
+phucanh_accessories,product_name,str:1042,1
+phucanh_accessories,original_price,int:1042,1
+phucanh_accessories,discount_percent,float:1042,1
+phucanh_accessories,price,float:1042,1
+phucanh_accessories,currency,str:1042,1
+phucanh_accessories,condition,str:1042,1
+phucanh_accessories,stock_quantity,int:1042,1
+phucanh_accessories,specifications,NoneType:555 | dict:487,2
+phucanh_accessories,description,str:1040 | float:2,2
+phucanh_accessories,rating,int:1042,1
+phucanh_accessories,review_count,int:1042,1
+phucanh_accessories,is_pre_order,bool:1042,1
+phucanh_accessories,buying_options,list:1042,1
+phucanh_accessories,image_url,str:1032 | float:10,2
+phucanh_accessories,product_url,str:1042,1
+phucanh_accessories,crawler_at,str:1042,1
+phucanh_apple,source,str:265,1
+phucanh_apple,marketplace,str:265,1
+phucanh_apple,category,str:265,1
+phucanh_apple,item_id,str:265,1
+phucanh_apple,brand,str:265,1
+phucanh_apple,sku,str:265,1
+phucanh_apple,product_name,str:265,1
+phucanh_apple,original_price,int:265,1
+phucanh_apple,discount_percent,float:265,1
+phucanh_apple,price,float:265,1
+phucanh_apple,currency,str:265,1
+phucanh_apple,condition,str:265,1
+phucanh_apple,stock_quantity,int:265,1
+phucanh_apple,specifications,dict:264 | NoneType:1,2
+phucanh_apple,description,str:265,1
+phucanh_apple,rating,int:265,1
+phucanh_apple,review_count,int:265,1
+phucanh_apple,is_pre_order,bool:265,1
+phucanh_apple,buying_options,list:265,1
+phucanh_apple,image_url,str:263 | float:2,2
+phucanh_apple,product_url,str:265,1
+phucanh_apple,crawler_at,str:265,1
+phucanh_cameras,source,str:371,1
+phucanh_cameras,marketplace,str:371,1
+phucanh_cameras,category,str:371,1
+phucanh_cameras,item_id,str:371,1
+phucanh_cameras,brand,str:368 | float:3,2
+phucanh_cameras,sku,str:371,1
+phucanh_cameras,product_name,str:371,1
+phucanh_cameras,original_price,int:371,1
+phucanh_cameras,discount_percent,float:371,1
+phucanh_cameras,price,float:371,1
+phucanh_cameras,currency,str:371,1
+phucanh_cameras,condition,str:371,1
+phucanh_cameras,stock_quantity,int:371,1
+phucanh_cameras,specifications,dict:364 | NoneType:7,2
+phucanh_cameras,description,str:371,1
+phucanh_cameras,rating,int:371,1
+phucanh_cameras,review_count,int:371,1
+phucanh_cameras,is_pre_order,bool:371,1
+phucanh_cameras,buying_options,list:371,1
+phucanh_cameras,image_url,str:370 | float:1,2
+phucanh_cameras,product_url,str:371,1
+phucanh_cameras,crawler_at,str:371,1
+phucanh_computer_monitors,source,str:568,1
+phucanh_computer_monitors,marketplace,str:568,1
+phucanh_computer_monitors,category,str:568,1
+phucanh_computer_monitors,item_id,str:568,1
+phucanh_computer_monitors,brand,str:568,1
+phucanh_computer_monitors,sku,str:568,1
+phucanh_computer_monitors,product_name,str:568,1
+phucanh_computer_monitors,original_price,int:568,1
+phucanh_computer_monitors,discount_percent,float:568,1
+phucanh_computer_monitors,price,float:568,1
+phucanh_computer_monitors,currency,str:568,1
+phucanh_computer_monitors,condition,str:568,1
+phucanh_computer_monitors,stock_quantity,int:568,1
+phucanh_computer_monitors,specifications,dict:567 | NoneType:1,2
+phucanh_computer_monitors,description,str:567 | float:1,2
+phucanh_computer_monitors,rating,int:568,1
+phucanh_computer_monitors,review_count,int:568,1
+phucanh_computer_monitors,is_pre_order,bool:568,1
+phucanh_computer_monitors,buying_options,list:568,1
+phucanh_computer_monitors,image_url,str:558 | float:10,2
+phucanh_computer_monitors,product_url,str:568,1
+phucanh_computer_monitors,crawler_at,str:568,1
+phucanh_gaming_devices,source,str:989,1
+phucanh_gaming_devices,marketplace,str:989,1
+phucanh_gaming_devices,category,str:989,1
+phucanh_gaming_devices,item_id,str:989,1
+phucanh_gaming_devices,brand,str:988 | float:1,2
+phucanh_gaming_devices,sku,str:989,1
+phucanh_gaming_devices,product_name,str:989,1
+phucanh_gaming_devices,original_price,int:989,1
+phucanh_gaming_devices,discount_percent,float:989,1
+phucanh_gaming_devices,price,float:989,1
+phucanh_gaming_devices,currency,str:989,1
+phucanh_gaming_devices,condition,str:989,1
+phucanh_gaming_devices,stock_quantity,int:989,1
+phucanh_gaming_devices,specifications,dict:949 | NoneType:40,2
+phucanh_gaming_devices,description,str:985 | float:4,2
+phucanh_gaming_devices,rating,int:989,1
+phucanh_gaming_devices,review_count,int:989,1
+phucanh_gaming_devices,is_pre_order,bool:989,1
+phucanh_gaming_devices,buying_options,list:989,1
+phucanh_gaming_devices,image_url,str:947 | float:42,2
+phucanh_gaming_devices,product_url,str:989,1
+phucanh_gaming_devices,crawler_at,str:989,1
+phucanh_laptop,source,str:638,1
+phucanh_laptop,marketplace,str:638,1
+phucanh_laptop,category,str:638,1
+phucanh_laptop,item_id,str:638,1
+phucanh_laptop,brand,str:635 | float:3,2
+phucanh_laptop,sku,str:638,1
+phucanh_laptop,product_name,str:638,1
+phucanh_laptop,original_price,int:638,1
+phucanh_laptop,discount_percent,float:638,1
+phucanh_laptop,price,float:638,1
+phucanh_laptop,currency,str:638,1
+phucanh_laptop,condition,str:638,1
+phucanh_laptop,stock_quantity,int:638,1
+phucanh_laptop,specifications,dict:638,1
+phucanh_laptop,description,str:638,1
+phucanh_laptop,rating,int:638,1
+phucanh_laptop,review_count,int:638,1
+phucanh_laptop,is_pre_order,bool:638,1
+phucanh_laptop,buying_options,list:638,1
+phucanh_laptop,image_url,str:615 | float:23,2
+phucanh_laptop,product_url,str:638,1
+phucanh_laptop,crawler_at,str:638,1
+phucanh_mobile_devices_and_tablets,source,str:396,1
+phucanh_mobile_devices_and_tablets,marketplace,str:396,1
+phucanh_mobile_devices_and_tablets,category,str:396,1
+phucanh_mobile_devices_and_tablets,item_id,str:396,1
+phucanh_mobile_devices_and_tablets,brand,str:395 | float:1,2
+phucanh_mobile_devices_and_tablets,sku,str:396,1
+phucanh_mobile_devices_and_tablets,product_name,str:396,1
+phucanh_mobile_devices_and_tablets,original_price,int:396,1
+phucanh_mobile_devices_and_tablets,discount_percent,float:396,1
+phucanh_mobile_devices_and_tablets,price,float:396,1
+phucanh_mobile_devices_and_tablets,currency,str:396,1
+phucanh_mobile_devices_and_tablets,condition,str:396,1
+phucanh_mobile_devices_and_tablets,stock_quantity,int:396,1
+phucanh_mobile_devices_and_tablets,specifications,dict:371 | NoneType:25,2
+phucanh_mobile_devices_and_tablets,description,str:390 | float:6,2
+phucanh_mobile_devices_and_tablets,rating,int:396,1
+phucanh_mobile_devices_and_tablets,review_count,int:396,1
+phucanh_mobile_devices_and_tablets,is_pre_order,bool:396,1
+phucanh_mobile_devices_and_tablets,buying_options,list:396,1
+phucanh_mobile_devices_and_tablets,image_url,str:393 | float:3,2
+phucanh_mobile_devices_and_tablets,product_url,str:396,1
+phucanh_mobile_devices_and_tablets,crawler_at,str:396,1
+phucanh_networking_devices,source,str:398,1
+phucanh_networking_devices,marketplace,str:398,1
+phucanh_networking_devices,category,str:398,1
+phucanh_networking_devices,item_id,str:398,1
+phucanh_networking_devices,brand,str:376 | float:22,2
+phucanh_networking_devices,sku,str:396 | float:2,2
+phucanh_networking_devices,product_name,str:398,1
+phucanh_networking_devices,original_price,int:398,1
+phucanh_networking_devices,discount_percent,float:398,1
+phucanh_networking_devices,price,float:398,1
+phucanh_networking_devices,currency,str:398,1
+phucanh_networking_devices,condition,str:398,1
+phucanh_networking_devices,stock_quantity,int:398,1
+phucanh_networking_devices,specifications,dict:270 | NoneType:128,2
+phucanh_networking_devices,description,str:398,1
+phucanh_networking_devices,rating,int:398,1
+phucanh_networking_devices,review_count,int:398,1
+phucanh_networking_devices,is_pre_order,bool:398,1
+phucanh_networking_devices,buying_options,list:398,1
+phucanh_networking_devices,image_url,str:397 | float:1,2
+phucanh_networking_devices,product_url,str:398,1
+phucanh_networking_devices,crawler_at,str:398,1
+phucanh_office_equipment,source,str:1185,1
+phucanh_office_equipment,marketplace,str:1185,1
+phucanh_office_equipment,category,str:1185,1
+phucanh_office_equipment,item_id,str:1185,1
+phucanh_office_equipment,brand,str:1179 | float:6,2
+phucanh_office_equipment,sku,str:1184 | float:1,2
+phucanh_office_equipment,product_name,str:1185,1
+phucanh_office_equipment,original_price,int:1185,1
+phucanh_office_equipment,discount_percent,float:1185,1
+phucanh_office_equipment,price,float:1185,1
+phucanh_office_equipment,currency,str:1185,1
+phucanh_office_equipment,condition,str:1185,1
+phucanh_office_equipment,stock_quantity,int:1185,1
+phucanh_office_equipment,specifications,dict:1156 | NoneType:29,2
+phucanh_office_equipment,description,str:1184 | float:1,2
+phucanh_office_equipment,rating,int:1185,1
+phucanh_office_equipment,review_count,int:1185,1
+phucanh_office_equipment,is_pre_order,bool:1185,1
+phucanh_office_equipment,buying_options,list:1185,1
+phucanh_office_equipment,image_url,str:1173 | float:12,2
+phucanh_office_equipment,product_url,str:1185,1
+phucanh_office_equipment,crawler_at,str:1185,1
+phucanh_projectors,source,str:307,1
+phucanh_projectors,marketplace,str:307,1
+phucanh_projectors,category,str:307,1
+phucanh_projectors,item_id,str:307,1
+phucanh_projectors,brand,str:305 | float:2,2
+phucanh_projectors,sku,str:307,1
+phucanh_projectors,product_name,str:307,1
+phucanh_projectors,original_price,int:307,1
+phucanh_projectors,discount_percent,float:307,1
+phucanh_projectors,price,float:307,1
+phucanh_projectors,currency,str:307,1
+phucanh_projectors,condition,str:307,1
+phucanh_projectors,stock_quantity,int:307,1
+phucanh_projectors,specifications,dict:262 | NoneType:45,2
+phucanh_projectors,description,str:307,1
+phucanh_projectors,rating,int:307,1
+phucanh_projectors,review_count,int:307,1
+phucanh_projectors,is_pre_order,bool:307,1
+phucanh_projectors,buying_options,list:307,1
+phucanh_projectors,image_url,str:305 | float:2,2
+phucanh_projectors,product_url,str:307,1
+phucanh_projectors,crawler_at,str:307,1
+thuancomputer_computer_cases,source,str:393,1
+thuancomputer_computer_cases,marketplace,str:393,1
+thuancomputer_computer_cases,category,str:393,1
+thuancomputer_computer_cases,item_id,str:393,1
+thuancomputer_computer_cases,brand,float:305 | str:88,2
+thuancomputer_computer_cases,sku,str:393,1
+thuancomputer_computer_cases,product_name,str:393,1
+thuancomputer_computer_cases,original_price,float:393,1
+thuancomputer_computer_cases,discount_percent,float:393,1
+thuancomputer_computer_cases,price,float:393,1
+thuancomputer_computer_cases,currency,str:393,1
+thuancomputer_computer_cases,condition,str:393,1
+thuancomputer_computer_cases,stock_quantity,NoneType:393,1
+thuancomputer_computer_cases,specifications,dict:393,1
+thuancomputer_computer_cases,description,str:393,1
+thuancomputer_computer_cases,rating,NoneType:393,1
+thuancomputer_computer_cases,review_count,NoneType:393,1
+thuancomputer_computer_cases,is_pre_order,bool:393,1
+thuancomputer_computer_cases,buying_options,list:393,1
+thuancomputer_computer_cases,image_url,str:393,1
+thuancomputer_computer_cases,product_url,str:393,1
+thuancomputer_computer_cases,crawler_at,str:393,1
+thuancomputer_computer_monitors,source,str:286,1
+thuancomputer_computer_monitors,marketplace,str:286,1
+thuancomputer_computer_monitors,category,str:286,1
+thuancomputer_computer_monitors,item_id,str:286,1
+thuancomputer_computer_monitors,brand,float:277 | str:9,2
+thuancomputer_computer_monitors,sku,str:256 | float:30,2
+thuancomputer_computer_monitors,product_name,str:286,1
+thuancomputer_computer_monitors,original_price,float:286,1
+thuancomputer_computer_monitors,discount_percent,float:286,1
+thuancomputer_computer_monitors,price,float:286,1
+thuancomputer_computer_monitors,currency,str:286,1
+thuancomputer_computer_monitors,condition,str:286,1
+thuancomputer_computer_monitors,stock_quantity,NoneType:286,1
+thuancomputer_computer_monitors,specifications,dict:286,1
+thuancomputer_computer_monitors,description,str:256 | float:30,2
+thuancomputer_computer_monitors,rating,NoneType:286,1
+thuancomputer_computer_monitors,review_count,NoneType:286,1
+thuancomputer_computer_monitors,is_pre_order,bool:286,1
+thuancomputer_computer_monitors,buying_options,list:286,1
+thuancomputer_computer_monitors,image_url,str:286,1
+thuancomputer_computer_monitors,product_url,str:286,1
+thuancomputer_computer_monitors,crawler_at,str:286,1
+thuancomputer_cpu_coolers,source,str:446,1
+thuancomputer_cpu_coolers,marketplace,str:446,1
+thuancomputer_cpu_coolers,category,str:446,1
+thuancomputer_cpu_coolers,item_id,str:446,1
+thuancomputer_cpu_coolers,brand,float:370 | str:76,2
+thuancomputer_cpu_coolers,sku,str:443 | float:3,2
+thuancomputer_cpu_coolers,product_name,str:446,1
+thuancomputer_cpu_coolers,original_price,float:446,1
+thuancomputer_cpu_coolers,discount_percent,float:446,1
+thuancomputer_cpu_coolers,price,float:446,1
+thuancomputer_cpu_coolers,currency,str:446,1
+thuancomputer_cpu_coolers,condition,str:446,1
+thuancomputer_cpu_coolers,stock_quantity,NoneType:446,1
+thuancomputer_cpu_coolers,specifications,dict:446,1
+thuancomputer_cpu_coolers,description,str:443 | float:3,2
+thuancomputer_cpu_coolers,rating,NoneType:446,1
+thuancomputer_cpu_coolers,review_count,NoneType:446,1
+thuancomputer_cpu_coolers,is_pre_order,bool:446,1
+thuancomputer_cpu_coolers,buying_options,list:446,1
+thuancomputer_cpu_coolers,image_url,str:446,1
+thuancomputer_cpu_coolers,product_url,str:446,1
+thuancomputer_cpu_coolers,crawler_at,str:446,1
+thuancomputer_cpus,source,str:229,1
+thuancomputer_cpus,marketplace,str:229,1
+thuancomputer_cpus,category,str:229,1
+thuancomputer_cpus,item_id,str:229,1
+thuancomputer_cpus,brand,float:148 | NoneType:78 | str:3,3
+thuancomputer_cpus,sku,str:224 | float:5,2
+thuancomputer_cpus,product_name,str:229,1
+thuancomputer_cpus,original_price,float:229,1
+thuancomputer_cpus,discount_percent,float:229,1
+thuancomputer_cpus,price,float:229,1
+thuancomputer_cpus,currency,str:229,1
+thuancomputer_cpus,condition,str:229,1
+thuancomputer_cpus,stock_quantity,NoneType:229,1
+thuancomputer_cpus,specifications,dict:226 | NoneType:3,2
+thuancomputer_cpus,description,str:224 | float:5,2
+thuancomputer_cpus,rating,NoneType:229,1
+thuancomputer_cpus,review_count,NoneType:229,1
+thuancomputer_cpus,is_pre_order,bool:229,1
+thuancomputer_cpus,buying_options,list:229,1
+thuancomputer_cpus,image_url,str:229,1
+thuancomputer_cpus,product_url,str:229,1
+thuancomputer_cpus,crawler_at,str:229,1
+thuancomputer_desktop_computers,source,str:236,1
+thuancomputer_desktop_computers,marketplace,str:236,1
+thuancomputer_desktop_computers,category,str:236,1
+thuancomputer_desktop_computers,item_id,str:236,1
+thuancomputer_desktop_computers,brand,NoneType:236,1
+thuancomputer_desktop_computers,sku,str:228 | float:8,2
+thuancomputer_desktop_computers,product_name,str:236,1
+thuancomputer_desktop_computers,original_price,float:236,1
+thuancomputer_desktop_computers,discount_percent,float:236,1
+thuancomputer_desktop_computers,price,float:236,1
+thuancomputer_desktop_computers,currency,str:236,1
+thuancomputer_desktop_computers,condition,str:236,1
+thuancomputer_desktop_computers,stock_quantity,NoneType:236,1
+thuancomputer_desktop_computers,specifications,NoneType:229 | dict:7,2
+thuancomputer_desktop_computers,description,str:228 | float:8,2
+thuancomputer_desktop_computers,rating,NoneType:236,1
+thuancomputer_desktop_computers,review_count,NoneType:236,1
+thuancomputer_desktop_computers,is_pre_order,bool:236,1
+thuancomputer_desktop_computers,buying_options,list:236,1
+thuancomputer_desktop_computers,image_url,str:236,1
+thuancomputer_desktop_computers,product_url,str:236,1
+thuancomputer_desktop_computers,crawler_at,str:236,1
+thuancomputer_gaming_computers,source,str:196,1
+thuancomputer_gaming_computers,marketplace,str:196,1
+thuancomputer_gaming_computers,category,str:196,1
+thuancomputer_gaming_computers,item_id,str:196,1
+thuancomputer_gaming_computers,brand,NoneType:196,1
+thuancomputer_gaming_computers,sku,str:188 | float:8,2
+thuancomputer_gaming_computers,product_name,str:196,1
+thuancomputer_gaming_computers,original_price,float:196,1
+thuancomputer_gaming_computers,discount_percent,float:196,1
+thuancomputer_gaming_computers,price,float:196,1
+thuancomputer_gaming_computers,currency,str:196,1
+thuancomputer_gaming_computers,condition,str:196,1
+thuancomputer_gaming_computers,stock_quantity,NoneType:196,1
+thuancomputer_gaming_computers,specifications,NoneType:188 | dict:8,2
+thuancomputer_gaming_computers,description,str:188 | float:8,2
+thuancomputer_gaming_computers,rating,NoneType:196,1
+thuancomputer_gaming_computers,review_count,NoneType:196,1
+thuancomputer_gaming_computers,is_pre_order,bool:196,1
+thuancomputer_gaming_computers,buying_options,list:196,1
+thuancomputer_gaming_computers,image_url,str:196,1
+thuancomputer_gaming_computers,product_url,str:196,1
+thuancomputer_gaming_computers,crawler_at,str:196,1
+thuancomputer_gaming_devices,source,str:562,1
+thuancomputer_gaming_devices,marketplace,str:562,1
+thuancomputer_gaming_devices,category,str:562,1
+thuancomputer_gaming_devices,item_id,str:562,1
+thuancomputer_gaming_devices,brand,float:310 | str:252,2
+thuancomputer_gaming_devices,sku,str:559 | float:3,2
+thuancomputer_gaming_devices,product_name,str:562,1
+thuancomputer_gaming_devices,original_price,float:562,1
+thuancomputer_gaming_devices,discount_percent,float:562,1
+thuancomputer_gaming_devices,price,float:562,1
+thuancomputer_gaming_devices,currency,str:562,1
+thuancomputer_gaming_devices,condition,str:562,1
+thuancomputer_gaming_devices,stock_quantity,NoneType:562,1
+thuancomputer_gaming_devices,specifications,dict:546 | NoneType:16,2
+thuancomputer_gaming_devices,description,str:559 | float:3,2
+thuancomputer_gaming_devices,rating,NoneType:562,1
+thuancomputer_gaming_devices,review_count,NoneType:562,1
+thuancomputer_gaming_devices,is_pre_order,bool:562,1
+thuancomputer_gaming_devices,buying_options,list:562,1
+thuancomputer_gaming_devices,image_url,str:562,1
+thuancomputer_gaming_devices,product_url,str:562,1
+thuancomputer_gaming_devices,crawler_at,str:562,1
+thuancomputer_laptop,source,str:87,1
+thuancomputer_laptop,marketplace,str:87,1
+thuancomputer_laptop,category,str:87,1
+thuancomputer_laptop,item_id,str:87,1
+thuancomputer_laptop,brand,NoneType:87,1
+thuancomputer_laptop,sku,str:84 | float:3,2
+thuancomputer_laptop,product_name,str:87,1
+thuancomputer_laptop,original_price,float:87,1
+thuancomputer_laptop,discount_percent,float:87,1
+thuancomputer_laptop,price,float:87,1
+thuancomputer_laptop,currency,str:87,1
+thuancomputer_laptop,condition,str:87,1
+thuancomputer_laptop,stock_quantity,NoneType:87,1
+thuancomputer_laptop,specifications,dict:87,1
+thuancomputer_laptop,description,str:84 | float:3,2
+thuancomputer_laptop,rating,NoneType:87,1
+thuancomputer_laptop,review_count,NoneType:87,1
+thuancomputer_laptop,is_pre_order,bool:87,1
+thuancomputer_laptop,buying_options,list:87,1
+thuancomputer_laptop,image_url,str:87,1
+thuancomputer_laptop,product_url,str:87,1
+thuancomputer_laptop,crawler_at,str:87,1
+thuancomputer_motherboards,source,str:246,1
+thuancomputer_motherboards,marketplace,str:246,1
+thuancomputer_motherboards,category,str:246,1
+thuancomputer_motherboards,item_id,str:246,1
+thuancomputer_motherboards,brand,float:236 | str:10,2
+thuancomputer_motherboards,sku,str:226 | float:20,2
+thuancomputer_motherboards,product_name,str:246,1
+thuancomputer_motherboards,original_price,float:246,1
+thuancomputer_motherboards,discount_percent,float:246,1
+thuancomputer_motherboards,price,float:246,1
+thuancomputer_motherboards,currency,str:246,1
+thuancomputer_motherboards,condition,str:246,1
+thuancomputer_motherboards,stock_quantity,NoneType:246,1
+thuancomputer_motherboards,specifications,dict:240 | NoneType:6,2
+thuancomputer_motherboards,description,str:224 | float:22,2
+thuancomputer_motherboards,rating,NoneType:246,1
+thuancomputer_motherboards,review_count,NoneType:246,1
+thuancomputer_motherboards,is_pre_order,bool:246,1
+thuancomputer_motherboards,buying_options,list:246,1
+thuancomputer_motherboards,image_url,str:246,1
+thuancomputer_motherboards,product_url,str:246,1
+thuancomputer_motherboards,crawler_at,str:246,1
+thuancomputer_office_computers,source,str:48,1
+thuancomputer_office_computers,marketplace,str:48,1
+thuancomputer_office_computers,category,str:48,1
+thuancomputer_office_computers,item_id,str:48,1
+thuancomputer_office_computers,brand,NoneType:48,1
+thuancomputer_office_computers,sku,str:48,1
+thuancomputer_office_computers,product_name,str:48,1
+thuancomputer_office_computers,original_price,int:48,1
+thuancomputer_office_computers,discount_percent,float:48,1
+thuancomputer_office_computers,price,float:48,1
+thuancomputer_office_computers,currency,str:48,1
+thuancomputer_office_computers,condition,str:48,1
+thuancomputer_office_computers,stock_quantity,NoneType:48,1
+thuancomputer_office_computers,specifications,NoneType:48,1
+thuancomputer_office_computers,description,str:48,1
+thuancomputer_office_computers,rating,NoneType:48,1
+thuancomputer_office_computers,review_count,NoneType:48,1
+thuancomputer_office_computers,is_pre_order,bool:48,1
+thuancomputer_office_computers,buying_options,list:48,1
+thuancomputer_office_computers,image_url,str:48,1
+thuancomputer_office_computers,product_url,str:48,1
+thuancomputer_office_computers,crawler_at,str:48,1
+thuancomputer_power_supplies,source,str:233,1
+thuancomputer_power_supplies,marketplace,str:233,1
+thuancomputer_power_supplies,category,str:233,1
+thuancomputer_power_supplies,item_id,str:233,1
+thuancomputer_power_supplies,brand,str:184 | float:49,2
+thuancomputer_power_supplies,sku,str:230 | float:3,2
+thuancomputer_power_supplies,product_name,str:233,1
+thuancomputer_power_supplies,original_price,float:233,1
+thuancomputer_power_supplies,discount_percent,float:233,1
+thuancomputer_power_supplies,price,float:233,1
+thuancomputer_power_supplies,currency,str:233,1
+thuancomputer_power_supplies,condition,str:233,1
+thuancomputer_power_supplies,stock_quantity,NoneType:233,1
+thuancomputer_power_supplies,specifications,dict:227 | NoneType:6,2
+thuancomputer_power_supplies,description,str:230 | float:3,2
+thuancomputer_power_supplies,rating,NoneType:233,1
+thuancomputer_power_supplies,review_count,NoneType:233,1
+thuancomputer_power_supplies,is_pre_order,bool:233,1
+thuancomputer_power_supplies,buying_options,list:233,1
+thuancomputer_power_supplies,image_url,str:233,1
+thuancomputer_power_supplies,product_url,str:233,1
+thuancomputer_power_supplies,crawler_at,str:233,1
+thuancomputer_ram,source,str:252,1
+thuancomputer_ram,marketplace,str:252,1
+thuancomputer_ram,category,str:252,1
+thuancomputer_ram,item_id,str:252,1
+thuancomputer_ram,brand,str:159 | float:93,2
+thuancomputer_ram,sku,str:222 | float:30,2
+thuancomputer_ram,product_name,str:252,1
+thuancomputer_ram,original_price,float:252,1
+thuancomputer_ram,discount_percent,float:252,1
+thuancomputer_ram,price,float:252,1
+thuancomputer_ram,currency,str:252,1
+thuancomputer_ram,condition,str:252,1
+thuancomputer_ram,stock_quantity,NoneType:252,1
+thuancomputer_ram,specifications,dict:252,1
+thuancomputer_ram,description,str:222 | float:30,2
+thuancomputer_ram,rating,NoneType:252,1
+thuancomputer_ram,review_count,NoneType:252,1
+thuancomputer_ram,is_pre_order,bool:252,1
+thuancomputer_ram,buying_options,list:252,1
+thuancomputer_ram,image_url,str:252,1
+thuancomputer_ram,product_url,str:252,1
+thuancomputer_ram,crawler_at,str:252,1
+thuancomputer_storage_devices,source,str:143,1
+thuancomputer_storage_devices,marketplace,str:143,1
+thuancomputer_storage_devices,category,str:143,1
+thuancomputer_storage_devices,item_id,str:143,1
+thuancomputer_storage_devices,brand,str:115 | float:28,2
+thuancomputer_storage_devices,sku,str:101 | float:42,2
+thuancomputer_storage_devices,product_name,str:143,1
+thuancomputer_storage_devices,original_price,float:143,1
+thuancomputer_storage_devices,discount_percent,float:143,1
+thuancomputer_storage_devices,price,float:143,1
+thuancomputer_storage_devices,currency,str:143,1
+thuancomputer_storage_devices,condition,str:143,1
+thuancomputer_storage_devices,stock_quantity,NoneType:143,1
+thuancomputer_storage_devices,specifications,dict:143,1
+thuancomputer_storage_devices,description,str:101 | float:42,2
+thuancomputer_storage_devices,rating,NoneType:143,1
+thuancomputer_storage_devices,review_count,NoneType:143,1
+thuancomputer_storage_devices,is_pre_order,bool:143,1
+thuancomputer_storage_devices,buying_options,list:143,1
+thuancomputer_storage_devices,image_url,str:143,1
+thuancomputer_storage_devices,product_url,str:143,1
+thuancomputer_storage_devices,crawler_at,str:143,1

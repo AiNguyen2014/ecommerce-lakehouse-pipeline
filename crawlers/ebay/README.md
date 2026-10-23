@@ -1,5 +1,9 @@
 # eBay Browse API crawler
 
+> Từ 2026-10-18, CLI crawl hiện hành chỉ xuất `products_<category>.json` dạng JSON Lines và marker sau khi hoàn tất; không tạo CSV. Schema 22 trường vẫn giữ nguyên. Mô tả CSV bên dưới áp dụng cho hàm export/batch legacy; dữ liệu cũ không bị xóa.
+
+> Từ 2026-10-18, CLI crawl hiện hành chỉ xuất `products_<category>.json` dạng JSON Lines và marker sau khi hoàn tất; không tạo CSV. Schema 22 trường vẫn giữ nguyên. Mô tả CSV bên dưới áp dụng cho hàm export/batch legacy; dữ liệu cũ không bị xóa.
+
 CLI hiện dùng **streaming theo trang, một category mỗi invocation**. Xem
 [hướng dẫn giai đoạn 2](../../docs/crawler_cli_phase2.md) cho range, host lock,
 RSS/disk guard và output mới `products_<category>.json/.csv`, `_SUCCESS_<category>`.

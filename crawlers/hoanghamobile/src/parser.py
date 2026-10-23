@@ -145,8 +145,9 @@ def parse_product_detail(html, product):
         raise ValueError("Product detail has no product name")
     result["name"] = text(heading) or data.get("name") or result.get("name")
     for field in ("sku", "productID"):
-        if data.get(field) not in (None, ""):
-            result["sku" if field == "sku" else "product_id"] = str(data[field])
+        key = "sku" if field == "sku" else "product_id"
+        if result.get(key) in (None, "") and data.get(field) not in (None, ""):
+            result[key] = str(data[field])
     brand = data.get("brand")
     brand = brand.get("name") if isinstance(brand, dict) else brand
     # Phuc Anh's JSON-LD labels its retailer as brand; that is not the manufacturer.

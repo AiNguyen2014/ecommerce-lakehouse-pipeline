@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import importlib.util
@@ -350,18 +351,19 @@ def _incremental_contract(crawler_root):
 
 
 def validate_output(job, fields=None, *, crawler_root=None):
-    """Validate paired files incrementally, including zero-row CSV header semantics."""
+    """Validate JSONL; also validate CSV when present in historical paired outputs."""
     repo = Path(crawler_root or os.getenv('LAKEHOUSE_CRAWLERS_ROOT',
                                         str(Path(__file__).resolve().parents[2] / 'crawlers')))
     if fields is None:
         fields = _schema(Settings(repo, Path(job['output_root']), ''))
     root, category = Path(job['output_dir']), job['category']
     paths = [root / f'products_{category}.json', root / f'products_{category}.csv', root / f'_SUCCESS_{category}']
-    if not all(path.is_file() for path in paths):
+    if not all(path.is_file() for path in (paths[0], paths[2])):
         raise ValueError('Completion marker or expected output file missing')
-    with paths[1].open('rb') as handle:
-        if handle.read(3) != b'\xef\xbb\xbf':
-            raise ValueError('CSV must use UTF-8 BOM')
+    if paths[1].exists():
+        with paths[1].open('rb') as handle:
+            if handle.read(3) != b'\xef\xbb\xbf':
+                raise ValueError('CSV must use UTF-8 BOM')
     csv.field_size_limit(16 * 1024 * 1024)
     seen = sqlite3.connect('')  # Temporary disk database; no full-batch ID set in RAM.
     seen.execute('CREATE TABLE seen (identity TEXT PRIMARY KEY)')
@@ -398,20 +400,24 @@ def validate_output(job, fields=None, *, crawler_root=None):
 
 def _validate_rows(job, fields, paths, seen):
     count = 0
-    with paths[0].open(encoding='utf-8') as json_file, paths[1].open(encoding='utf-8-sig', newline='') as csv_file:
-        rows = csv.DictReader(csv_file)
-        if rows.fieldnames != fields:
+    with ExitStack() as stack:
+        json_file = stack.enter_context(paths[0].open(encoding='utf-8'))
+        rows = None
+        if paths[1].is_file():
+            rows = csv.DictReader(stack.enter_context(paths[1].open(encoding='utf-8-sig', newline='')))
+        if rows is not None and rows.fieldnames != fields:
             raise ValueError('CSV header does not match canonical 22 fields')
         for line in json_file:
             record = json.loads(line)
             if (not isinstance(record, dict) or list(record) != fields or record['source'] != job['source']
                     or record['category'] != job['category']):
                 raise ValueError('JSONL record has invalid schema/source/category')
-            expected = {key: json.dumps(value, ensure_ascii=False, allow_nan=False)
-                        if isinstance(value, (list, dict)) else '' if value is None else str(value)
-                        for key, value in record.items()}
-            if next(rows, None) != expected:
-                raise ValueError('CSV content/count does not match JSONL')
+            if rows is not None:
+                expected = {key: json.dumps(value, ensure_ascii=False, allow_nan=False)
+                            if isinstance(value, (list, dict)) else '' if value is None else str(value)
+                            for key, value in record.items()}
+                if next(rows, None) != expected:
+                    raise ValueError('CSV content/count does not match JSONL')
             identity = record.get('product_url') or record.get('item_id')
             if job.get('crawl_scope') == 'catalog' and record.get('item_id') is not None:
                 identity = json.dumps([record['item_id'],record.get('sku')],ensure_ascii=True)
@@ -421,7 +427,7 @@ def _validate_rows(job, fields, paths, seen):
                 except sqlite3.IntegrityError as error:
                     raise ValueError('Duplicate product identity in output') from error
             count += 1
-        if next(rows, None) is not None:
+        if rows is not None and next(rows, None) is not None:
             raise ValueError('CSV has extra rows')
     if job.get('mode', 'full') == 'full' and count < job['min_records']:
         raise ValueError(f'Output has {count} rows, below minimum {job["min_records"]}')

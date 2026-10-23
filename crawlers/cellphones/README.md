@@ -1,5 +1,9 @@
 # CellphoneS Crawler
 
+> Từ 2026-10-18, CLI crawl hiện hành chỉ xuất `products_<category>.json` dạng JSON Lines và marker sau khi hoàn tất; không tạo CSV. Schema 22 trường vẫn giữ nguyên. Mô tả CSV bên dưới áp dụng cho hàm export/batch legacy; dữ liệu cũ không bị xóa.
+
+> Từ 2026-10-18, CLI crawl hiện hành chỉ xuất `products_<category>.json` dạng JSON Lines và marker sau khi hoàn tất; không tạo CSV. Schema 22 trường vẫn giữ nguyên. Mô tả CSV bên dưới áp dụng cho hàm export/batch legacy; dữ liệu cũ không bị xóa.
+
 Daily Airflow hiện dùng **HTTP SSR trang đầu** để giảm RAM; CLI standalone vẫn
 mặc định browser. Opt-in: `--listing-transport http --max-pages 1 --timeout 25
 --max-retries 0`. HTTP chỉ hỗ trợ start/end page 1, giữ nguyên parser/mapper/schema,

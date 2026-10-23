@@ -27,7 +27,7 @@ def map_product(product: dict[str, Any], fetched_at: datetime | None = None) -> 
         "source": "hoanghamobile",
         "marketplace": "VN",
         "category": _none(product.get("category")),
-        "item_id": _none(product.get("product_id") or product.get("id") or sku),
+        "item_id": _none(product.get("product_id") or product.get("id") or product.get("product_url") or sku),
         "brand": _none(product.get("brand")),
         "sku": sku,
         "product_name": _none(product.get("name")),

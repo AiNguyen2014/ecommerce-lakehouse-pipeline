@@ -2,7 +2,7 @@
 import json
 import re
 from itertools import count
-from common.http import listing_pages, run_http
+from common.http import listing_pages, run_http, product_identity
 from config.categories import CATEGORIES, BASE_URL
 from .crawler import build_session, fetch_html
 from .parser import parse_listing, next_page, parse_api_products
@@ -18,7 +18,7 @@ def api_pages(ctx, session, html, options):
     del html
     args = ctx.args
     full = getattr(args, 'until_end', False)
-    seen, expected = 0, None
+    seen, unique, expected = 0, 0, None
     for number in (count(args.start_page) if args.end_page is None else range(args.start_page, args.end_page + 1)):
         if number > 10000:
             raise ValueError('Grouped API exceeded 10000 pages')
@@ -45,11 +45,14 @@ def api_pages(ctx, session, html, options):
             raise ValueError('Grouped API total changed during crawl')
         expected = total
         seen += len(records)
+        for product in records:
+            if ctx.queue.add('catalog_identity', product_identity(product), {}):
+                unique += 1
         if not records:
             if getattr(args, "until_end", False):
                 if seen != total:
                     raise ValueError("Grouped API ended before declared total")
-                ctx.expected_catalog_count = total
+                ctx.expected_catalog_count = unique
                 ctx.mark_catalog_end("grouped_api_empty_page")
             break
         yield number, records
@@ -58,7 +61,7 @@ def api_pages(ctx, session, html, options):
             if getattr(args, "until_end", False):
                 if seen != total:
                     raise ValueError("Grouped API count differs from declared total")
-                ctx.expected_catalog_count = total
+                ctx.expected_catalog_count = unique
                 ctx.mark_catalog_end("grouped_api_total")
             break
 
@@ -79,4 +82,5 @@ def run(ctx):
         else:
             pages = listing_pages(ctx, session, CATEGORIES[ctx.args.category]['url'],
                                   fetch_html, parse_listing, next_page, fallback=api_pages)
-        run_http(ctx, session, pages, crawl_product_detail, map_product)
+        run_http(ctx, session, pages, crawl_product_detail, map_product,
+                 allow_repeated=getattr(args, 'until_end', False))

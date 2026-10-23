@@ -1,0 +1,77 @@
+name: silver-dev
+services:
+  smoke:
+    image: silver-dev-spark:3.5.7-iceberg1.10.0-b1
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    user: "185:185"
+    read_only: true
+    network_mode: none
+    hostname: silver-dev-smoke
+    extra_hosts:
+      - "silver-dev-smoke=127.0.0.1"
+    restart: "no"
+    cpus: 2
+    mem_limit: 3584m
+    memswap_limit: 3584m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: none
+    working_dir: /workspace/runtime
+    environment:
+      HOME: /workspace/runtime/home
+      TMPDIR: /workspace/runtime/tmp
+      XDG_CACHE_HOME: /workspace/runtime/home/.cache
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PYSPARK_PYTHON: /usr/bin/python3
+      PYTHONPATH: /workspace/code
+      SPARK_LOCAL_IP: 127.0.0.1
+      SPARK_CONF_DIR: /workspace/config
+      SPARK_LOCAL_DIRS: /workspace/runtime/spark-local
+      SILVER_RUN_ID: ${SILVER_RUN_ID:?Use python -m silver_dev.manage smoke}
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command: ["--master", "local[2]", "--driver-memory", "2g", "/workspace/code/smoke.py"]
+    volumes:
+      - type: bind
+        source: ./code
+        target: /workspace/code
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./config
+        target: /workspace/config
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./runtime
+        target: /workspace/runtime
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./reports
+        target: /workspace/reports
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./runtime/tmp
+        target: /tmp
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_laptop.json
+        target: /bronze/20261016/products_laptop.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_laptop.json
+        target: /bronze/20261017/products_laptop.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_laptop.json
+        target: /bronze/20261020/products_laptop.json
+        read_only: true
+        bind: {create_host_path: false}

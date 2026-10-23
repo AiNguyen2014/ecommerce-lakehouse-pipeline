@@ -1,0 +1,26 @@
+{
+  "expected_units": 72,
+  "units_with_output": 63,
+  "missing_units": [
+    "cellphones_audio_devices",
+    "cellphones_televisions",
+    "fptshop_accessories",
+    "fptshop_mobile_devices",
+    "phucanh_computer_components",
+    "phucanh_desktop_computers",
+    "phucanh_gaming_computers",
+    "phucanh_storage_devices",
+    "thuancomputer_graphics_cards"
+  ],
+  "file_count": 180,
+  "records": 93659,
+  "parse_issues": 0,
+  "duplicate_identity_groups": 17534,
+  "phucanh_status": "NO_SUCCESSFUL_OUTPUT_REPORTED_BY_USER_REQUIRES_BATCH_LOG_AUDIT",
+  "complete_unit_coverage": false,
+  "manual_category_mapping_approved": false,
+  "manual_spec_review_approved": false,
+  "batch_state_audit_completed": false,
+  "eda_ready": false,
+  "note": "62k rows may include repeat listing observations across days; do not deduplicate or transform in this notebook."
+}

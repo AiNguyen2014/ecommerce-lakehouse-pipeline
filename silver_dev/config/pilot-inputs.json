@@ -1,0 +1,27 @@
+{
+  "unit_id": "hoanghamobile/laptop",
+  "inputs": [
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_laptop.json",
+      "container": "/bronze/20261016/products_laptop.json",
+      "sha256": "22ebfaebc752a76efd86b6e203df078abe5aa1627c9f1908bad610ef2fd59196",
+      "bytes": 280934,
+      "lines": 93
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_laptop.json",
+      "container": "/bronze/20261017/products_laptop.json",
+      "sha256": "e89298d8980957b98bddf57fbd186857e91f9b3999e9a87035f14afce471fac2",
+      "bytes": 280936,
+      "lines": 93
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_laptop.json",
+      "container": "/bronze/20261020/products_laptop.json",
+      "sha256": "68c6bf926c41e027b4cd033762b53e6f8141c5eefb0f5c3b4962e2a3a36b2faf",
+      "bytes": 280935,
+      "lines": 93
+    }
+  ],
+  "purpose": "Read-only input bind/hash smoke; no Silver transformation at Checkpoint B"
+}

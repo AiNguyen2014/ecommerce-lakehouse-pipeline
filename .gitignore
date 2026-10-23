@@ -15,3 +15,8 @@ airflow/logs/
 airflow/data/
 airflow/config/
 airflow/.env
+# Central crawler runtime; keep storage documentation only.
+/data/*
+!/data/README.md
+eda/*
+airflow/tests/*

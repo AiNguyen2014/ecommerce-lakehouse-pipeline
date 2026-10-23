@@ -1,0 +1,91 @@
+name: silver-learning
+services:
+  lab:
+    image: silver-dev-spark:3.5.7-iceberg1.10.0-b1
+    pull_policy: never
+    platform: linux/amd64
+    user: "185:185"
+    hostname: silver-learning-lab
+    extra_hosts: ["silver-learning-lab=127.0.0.1"]
+    read_only: true
+    restart: "no"
+    stdin_open: true
+    tty: true
+    cpus: 2
+    mem_limit: 3584m
+    memswap_limit: 3584m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: none}
+    networks: [learning]
+    ports:
+      - target: 4040
+        published: "4040"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    working_dir: /workspace/runtime
+    environment:
+      HOME: /workspace/runtime/home
+      TMPDIR: /workspace/runtime/tmp
+      XDG_CACHE_HOME: /workspace/runtime/home/.cache
+      PYTHONDONTWRITEBYTECODE: "1"
+      SPARK_CONF_DIR: /workspace/config
+      SPARK_LOCAL_IP: 0.0.0.0
+      SPARK_PUBLIC_DNS: localhost
+      SPARK_LOCAL_DIRS: /workspace/runtime/spark-local
+    entrypoint: ["/opt/spark/bin/spark-sql"]
+    command:
+      - --master
+      - local[2]
+      - --driver-memory
+      - 2g
+      - --conf
+      - spark.app.name=Silver-Learning-Lab
+      - --conf
+      - spark.ui.enabled=true
+      - --conf
+      - spark.ui.port=4040
+      - --conf
+      - spark.port.maxRetries=0
+      - --hiveconf
+      - hive.cli.print.header=true
+      - -i
+      - /workspace/learning/sql/00_start.sql
+    volumes:
+      - type: bind
+        source: ./learning
+        target: /workspace/learning
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./config
+        target: /workspace/config
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./runtime/lab
+        target: /workspace/runtime
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./runtime/lab/tmp
+        target: /tmp
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_laptop.json
+        target: /bronze/20261016/products_laptop.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_laptop.json
+        target: /bronze/20261017/products_laptop.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_laptop.json
+        target: /bronze/20261020/products_laptop.json
+        read_only: true
+        bind: {create_host_path: false}
+networks:
+  learning:
+    internal: true

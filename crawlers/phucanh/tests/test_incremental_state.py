@@ -1,5 +1,6 @@
 """Offline change-detection and commit/recovery contract for the laptop pilot."""
 import sys
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,11 +10,26 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent))
 
 from src.incremental_state import identity, listing_fingerprint, detail_reason, record_fingerprint
-from src.incremental_state import Ledger
+from src.incremental_state import Ledger, verify_files, file_digest
 from common.writer import StreamingWriter, SCHEMA_FIELDS
 
 
 class ChangeDetectionTests(unittest.TestCase):
+    def test_legacy_csv_checksum_remains_required_when_declared(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / 'products_laptop.json').write_text('{}\n')
+            csv_path = directory / 'products_laptop.csv'
+            csv_path.write_text('legacy CSV')
+            (directory / '_SUCCESS_laptop').touch()
+            manifest = {'json_sha256': file_digest(directory / 'products_laptop.json'),
+                        'csv_sha256': file_digest(csv_path)}
+            (directory / '_INCREMENTAL_laptop.json').write_text(json.dumps(manifest))
+            verify_files(directory, manifest)
+            csv_path.unlink()
+            with self.assertRaises(ValueError):
+                verify_files(directory, manifest)
+
     def setUp(self):
         self.product = {'product_id': '62492', 'product_url': 'https://www.phucanh.vn/laptop.html',
                         'name': 'HP Victus', 'price': 26990000, 'original_price': 34500000}

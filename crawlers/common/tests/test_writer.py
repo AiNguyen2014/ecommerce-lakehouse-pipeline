@@ -16,7 +16,7 @@ def record(index=1):
 
 
 class StreamingWriterTests(unittest.TestCase):
-    def test_finalize_only_after_both_files(self):
+    def test_finalize_jsonl_only_before_marker(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with StreamingWriter(root, 'laptop', flush_every=2) as writer:
@@ -28,7 +28,7 @@ class StreamingWriterTests(unittest.TestCase):
             rows = (root / 'products_laptop.json').read_text(encoding='utf-8').splitlines()
             self.assertEqual(len(rows), 5)
             self.assertEqual(list(json.loads(rows[0])), SCHEMA_FIELDS)
-            self.assertTrue((root / 'products_laptop.csv').read_bytes().startswith(b'\xef\xbb\xbf'))
+            self.assertFalse(list(root.glob('*.csv')))
             self.assertTrue((root / '_SUCCESS_laptop').exists())
 
     def test_crash_keeps_only_inprogress(self):
@@ -64,24 +64,21 @@ class StreamingWriterTests(unittest.TestCase):
                     writer.append({'item_id': '1'})
             self.assertFalse((Path(directory) / '_SUCCESS_laptop').exists())
 
-    def test_retry_after_interruption_and_second_rename_failure(self):
+    def test_retry_after_interruption_and_marker_failure(self):
         import os
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with StreamingWriter(root, 'laptop') as writer:
                 writer.append(record(1))
             abandoned = (root / '_inprogress_products_laptop.json').read_bytes()
-            real_replace = os.replace
-            calls = 0
-            def replace(source, target):
-                nonlocal calls
-                calls += 1
-                if calls == 2:
-                    raise OSError('simulated CSV rename failure')
-                real_replace(source, target)
+            real_open = Path.open
+            def open_file(path, *args, **kwargs):
+                if path.name == '_SUCCESS_laptop':
+                    raise OSError('simulated marker creation failure')
+                return real_open(path, *args, **kwargs)
             with StreamingWriter(root, 'laptop') as writer:
                 writer.append(record(2))
-                with patch('common.writer.os.replace', side_effect=replace), self.assertRaises(OSError):
+                with patch.object(Path, 'open', open_file), self.assertRaises(OSError):
                     writer.finalize()
             self.assertFalse((root / '_SUCCESS_laptop').exists())
             self.assertFalse((root / 'products_laptop.json').exists())

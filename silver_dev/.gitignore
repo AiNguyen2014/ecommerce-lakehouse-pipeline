@@ -1,0 +1,7 @@
+runtime/
+reports/
+vendor/
+portable/
+__pycache__/
+*.pyc
+.env

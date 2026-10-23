@@ -5,7 +5,7 @@ import json
 import re
 from html import unescape
 from pathlib import Path
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse, parse_qsl, urlencode, urlunparse
 
 from bs4 import BeautifulSoup
 from config.categories import BASE_URL
@@ -108,6 +108,26 @@ def next_page(html, page_url):
     for anchor in candidates:
         return normalize_url(anchor.get("href") or anchor.get("value"), page_url)
     return None
+
+
+def catalog_url(url):
+    if url is None:
+        return None
+    parsed = urlparse(url)
+    query = dict(parse_qsl(parsed.query))
+    # Avoid the default price ranking's shifting equal-price page boundaries.
+    query['orderby'] = 'date'
+    return urlunparse(parsed._replace(query=urlencode(query)))
+
+
+def verify_catalog_page(html, number):
+    soup = BeautifulSoup(html, 'html.parser')
+    current = soup.select_one('.woocommerce-pagination .current')
+    if current is not None and text(current) == str(number):
+        return
+    if number == 1 and not soup.select_one('.woocommerce-pagination'):
+        return
+    raise ValueError(f'Listing current page does not match requested page {number}')
 
 
 def parse_html(html_path: Path, category: str, page_url=BASE_URL):

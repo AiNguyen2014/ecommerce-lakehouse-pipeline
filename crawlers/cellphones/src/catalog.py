@@ -19,7 +19,29 @@ def category_id(html):
     # never execute scripts or evaluate JavaScript from a website.
     script = re.search(r'window\.__NUXT__=(.*?)</script>', html, re.S)
     if not script:
-        raise ValueError('Missing Nuxt category state')
+        # New category pages carry JSON strings in Next.js Flight pushes.
+        # Decode data only; never execute the script or accept unrelated IDs.
+        decoder = json.JSONDecoder()
+        identifiers = set()
+        for match in re.finditer(r'self\.__next_f\.push\(\s*', html):
+            try:
+                packet, _ = decoder.raw_decode(html, match.end())
+            except ValueError:
+                continue
+            if not isinstance(packet, list) or len(packet) != 2 or not isinstance(packet[1], str):
+                continue
+            for field in re.finditer(r'"pageData"\s*:\s*', packet[1]):
+                try:
+                    state, _ = decoder.raw_decode(packet[1], field.end())
+                except ValueError:
+                    continue
+                if isinstance(state, dict) and state.get('type') == 'category':
+                    value = state.get('category_id')
+                    if type(value) is int and value > 0:
+                        identifiers.add(value)
+        if len(identifiers) != 1:
+            raise ValueError('Missing or ambiguous category state')
+        return identifiers.pop()
     text = script.group(1)
     signature = re.match(r'\(function\(([^)]+)\)', text)
     field = re.search(r'\b\w+\.category_id=(\w+);', text)
@@ -92,6 +114,7 @@ def run(ctx):
             items, total = decode(data,previous_size=previous_size)
             previous_size = len(items) if isinstance(items,list) else 0
             return items, total
+        unique_count = 0
         for number, items in api_pages(ctx, session, request, decode_page):
             new = 0
             for item in items:
@@ -101,6 +124,7 @@ def run(ctx):
                 if not ctx.queue.add('seen', str(product['product_id']), {}):
                     continue
                 new += 1
+                unique_count += 1
                 if getattr(args, 'enrich_details', False) and not args.listing_only:
                     html = raw(url, ctx.raw_dir / 'details' / (sha256(url.encode()).hexdigest() + '.html'))
                     _validate_detail(html)
@@ -112,4 +136,6 @@ def run(ctx):
             ctx.finish_page(number)
 
         if ctx.catalog_end:
-            ctx.expected_catalog_count = ctx.items_seen
+            # This API has no declared total. Count distinct listing identities,
+            # not repeated rows, after verifying the terminal response.
+            ctx.expected_catalog_count = unique_count

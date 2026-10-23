@@ -176,8 +176,14 @@ class OrchestrationTests(unittest.TestCase):
         job = self.plan()
         self.complete(job)
         path = Path(job['output_dir']) / 'products_laptop.csv'
-        text = path.read_text(encoding='utf-8-sig').replace('hoanghamobile', 'other')
-        path.write_text(text, encoding='utf-8-sig')
+        # A present historical CSV must still agree with JSONL.
+        from common.writer import SCHEMA_FIELDS
+        with path.open('w', encoding='utf-8-sig', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=SCHEMA_FIELDS)
+            writer.writeheader()
+            record = json.loads((path.parent / 'products_laptop.json').read_text(encoding='utf-8'))
+            record['source'] = 'other'
+            writer.writerow(record)
         with self.assertRaises(ValueError):
             validate_output(job)
 

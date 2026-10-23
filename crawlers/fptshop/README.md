@@ -1,5 +1,9 @@
 # FPT Shop Crawler
 
+> Từ 2026-10-18, CLI crawl hiện hành chỉ xuất `products_<category>.json` dạng JSON Lines và marker sau khi hoàn tất; không tạo CSV. Schema 22 trường vẫn giữ nguyên. Mô tả CSV bên dưới áp dụng cho hàm export/batch legacy; dữ liệu cũ không bị xóa.
+
+> Từ 2026-10-18, CLI crawl hiện hành chỉ xuất `products_<category>.json` dạng JSON Lines và marker sau khi hoàn tất; không tạo CSV. Schema 22 trường vẫn giữ nguyên. Mô tả CSV bên dưới áp dụng cho hàm export/batch legacy; dữ liệu cũ không bị xóa.
+
 Daily Airflow dùng `--listing-transport http` để không mở browser; CLI standalone
 mặc định `auto`, giữ lựa chọn `USE_BROWSER_LOAD_MORE` từ environment như trước.
 Có thể chọn `http`/`browser` rõ ràng; khi chọn rõ, `--timeout` và `--max-retries`

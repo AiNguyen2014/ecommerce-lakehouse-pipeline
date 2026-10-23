@@ -1,5 +1,7 @@
 """Daily scope, isolated failures and Spark input contract; no website calls."""
 import json
+import csv
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -111,6 +113,47 @@ class DailyCrawlTests(unittest.TestCase):
         for job in self.jobs: self.produce(self.settings, job)
         with self.assertRaises(RuntimeError): finalize_batch(self.settings, self.jobs)
         with self.assertRaises(ValueError): initialize_batch(self.settings, [j | {'run_id': 'other'} for j in self.jobs])
+
+    def test_old_unit_manifests_remain_finalizable_without_stat_extensions(self):
+        initialize_batch(self.settings, self.jobs)
+        for job in self.jobs:
+            self.execute(job)
+        for path in self.settings.output_root.glob('_manifests/**/units/*.json'):
+            payload = json.loads(path.read_text())
+            payload.pop('completed_at_utc', None)
+            for entry in payload['units']:
+                for kind in ('jsonl', 'csv'):
+                    if kind in entry:
+                        entry[kind].pop('mtime_ns', None)
+            path.write_text(json.dumps(payload))
+        self.assertEqual(finalize_batch(self.settings, self.jobs)['units'], len(self.jobs))
+
+    def test_json_only_manifest_and_legacy_csv_manifest_both_validate(self):
+        initialize_batch(self.settings, self.jobs)
+        for job in self.jobs:
+            self.execute(job)
+        path = next(self.settings.output_root.glob('_manifests/**/units/*.json'))
+        payload = json.loads(path.read_text())
+        entry = payload['units'][0]
+        self.assertNotIn('csv', entry)
+        self.assertFalse(list(self.settings.output_root.rglob('*.csv')))
+        # Recreate a historical paired unit without changing production output.
+        json_path = self.settings.output_root / entry['jsonl']['path']
+        record = json.loads(json_path.read_text(encoding='utf-8'))
+        csv_path = json_path.with_suffix('.csv')
+        with csv_path.open('w', encoding='utf-8-sig', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(record))
+            writer.writeheader()
+            writer.writerow(record)
+        entry['csv'] = {'path': csv_path.relative_to(self.settings.output_root).as_posix(),
+                        'bytes': csv_path.stat().st_size,
+                        'sha256': hashlib.sha256(csv_path.read_bytes()).hexdigest()}
+        path.write_text(json.dumps(payload))
+        result = finalize_batch(self.settings, self.jobs)
+        self.assertEqual(len(read_ingest_manifest(result['manifest'], self.settings.output_root)['units']), len(self.jobs))
+        csv_path.unlink()
+        with self.assertRaises(ValueError):
+            read_ingest_manifest(result['manifest'], self.settings.output_root)
 
     def test_consumer_rejects_path_escape_duplicate_units_and_wrong_category(self):
         initialize_batch(self.settings, self.jobs)

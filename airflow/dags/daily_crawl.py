@@ -1,5 +1,6 @@
 """Daily selection and versioned, hash-verified input manifests; no Airflow imports."""
 import hashlib
+from datetime import datetime, timezone
 import json
 import logging
 import os
@@ -92,8 +93,15 @@ def _entry(settings, job):
                                   'sha256':_checksum(proof), 'bytes':proof.stat().st_size}
     for name, suffix in (('jsonl', 'json'), ('csv', 'csv')):
         path = directory / f'products_{job["category"]}.{suffix}'
-        entry[name] = {'path': path.relative_to(root).as_posix(), 'sha256': _checksum(path),
-                       'bytes': path.stat().st_size}
+        if name == 'csv' and not path.exists():
+            continue
+        before = path.stat()
+        checksum = _checksum(path)
+        after = path.stat()
+        if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+            raise ValueError('Crawler output changed while recording file identity')
+        entry[name] = {'path': path.relative_to(root).as_posix(), 'sha256': checksum,
+                       'bytes': after.st_size, 'mtime_ns': after.st_mtime_ns}
     return entry
 
 
@@ -111,7 +119,8 @@ def execute_unit(settings, job):
         preflight(settings, [job])
         result = run_job(settings, job)
         entry = _entry(settings, job)
-        status.update(status='success', units=[entry], coverage_complete=entry['coverage_complete'])
+        status.update(status='success', units=[entry], coverage_complete=entry['coverage_complete'],
+                      completed_at_utc=datetime.now(timezone.utc).isoformat())
         _atomic(path, status)
         LOGGER.info('daily_unit_ready source=%s category=%s records=%s', job['source'], job['category'], result['records'])
         return result | {'manifest': str(path)}
@@ -134,7 +143,12 @@ def finalize_batch(settings, jobs):
             if value.get('run_id') != job['run_id'] or value.get('contract') != _contract(job):
                 raise ValueError('Unit manifest identity mismatch')
             value = read_ingest_manifest(path, settings.output_root, expected_fields=_schema(settings))
-            if value['units'] != [_entry(settings, job)]:
+            expected = _entry(settings, job)
+            # Manifests created before V2 do not yet have stat identity extensions.
+            for kind in ('jsonl', 'csv'):
+                if kind in expected and 'mtime_ns' not in value['units'][0][kind]:
+                    expected[kind].pop('mtime_ns', None)
+            if value['units'] != [expected]:
                 raise ValueError('Unit manifest does not describe the planned output')
             units.extend(value['units'])
         except (OSError, ValueError, KeyError, TypeError) as error:
@@ -178,7 +192,7 @@ def read_ingest_manifest(path, data_root, *, expected_fields=None):
             raise ValueError('Duplicate unit or unsupported coverage claims')
         seen.add(key)
         paths = {}
-        for kind in ('jsonl', 'csv', 'marker'):
+        for kind in ('jsonl', *(('csv',) if 'csv' in entry else ()), 'marker'):
             relative = entry[kind] if kind == 'marker' else entry[kind]['path']
             path = (root / relative).resolve()
             if (Path(relative).is_absolute() or not path.is_relative_to(root) or not path.is_file()

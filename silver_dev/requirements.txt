@@ -1,0 +1,3 @@
+# No additional Python packages for Checkpoint B.
+# PySpark is bundled in the digest-pinned Spark image. Unit tests use unittest.
+# Do not pip-install a second PySpark or dbt into this environment.

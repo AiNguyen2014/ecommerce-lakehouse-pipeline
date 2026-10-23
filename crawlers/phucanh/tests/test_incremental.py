@@ -79,7 +79,7 @@ class IncrementalPipelineTests(unittest.TestCase):
         record = json.loads((baseline / 'products_laptop.json').read_text(encoding='utf-8'))
         self.assertEqual(set(record), set(SCHEMA_FIELDS))
         self.assertTrue(record['specifications'])
-        self.assertTrue((baseline / 'products_laptop.csv').read_bytes().startswith(b'\xef\xbb\xbf'))
+        self.assertFalse((baseline / 'products_laptop.csv').exists())
         self.clock += 10
         status, summary, stable = self.run_batch('stable')
         self.assertEqual(status, 0)

@@ -1,5 +1,4 @@
-"""Streaming JSONL/CSV with a category completion marker written last."""
-import csv
+"""Streaming JSON Lines only, with a category completion marker written last."""
 import json
 import os
 import re
@@ -27,26 +26,20 @@ class StreamingWriter:
         self.finalized = False
         self.failed = False
         self.json_path = self.root / f'products_{category}.json'
-        self.csv_path = self.root / f'products_{category}.csv'
         self.marker = self.root / f'_SUCCESS_{category}'
         self.temp_json = self.root / f'_inprogress_products_{category}.json'
-        self.temp_csv = self.root / f'_inprogress_products_{category}.csv'
-        self.json_file = self.csv_file = None
+        self.json_file = None
 
     def __enter__(self):
         if self.marker.exists() or (self.root / '_SUCCESS').exists():
             raise FileExistsError(f'Finalized/legacy batch is immutable: {self.root}; use a new batch ID')
         # Retry into fresh temp files, retaining the interrupted attempt for inspection.
-        if self.temp_json.exists() or self.temp_csv.exists():
+        if self.temp_json.exists():
             attempt = uuid4().hex
             self.temp_json = self.root / f'_inprogress_products_{self.category}_{attempt}.json'
-            self.temp_csv = self.root / f'_inprogress_products_{self.category}_{attempt}.csv'
         self.root.mkdir(parents=True, exist_ok=True)
         try:
             self.json_file = self.temp_json.open('x', encoding='utf-8', newline='')
-            self.csv_file = self.temp_csv.open('x', encoding='utf-8-sig', newline='')
-            self.csv_writer = csv.DictWriter(self.csv_file, fieldnames=SCHEMA_FIELDS, lineterminator='\n')
-            self.csv_writer.writeheader()
         except BaseException:
             self.close()
             raise
@@ -61,10 +54,7 @@ class StreamingWriter:
         ordered = {field: record[field] for field in SCHEMA_FIELDS}
         try:
             serialized = json.dumps(ordered, ensure_ascii=False, allow_nan=False)
-            csv_row = {key: json.dumps(value, ensure_ascii=False, allow_nan=False)
-                       if isinstance(value, (dict, list)) else value for key, value in ordered.items()}
             self.json_file.write(serialized + '\n')
-            self.csv_writer.writerow(csv_row)
             self.count += 1
             if self.count % self.flush_every == 0:
                 self.flush()
@@ -73,13 +63,13 @@ class StreamingWriter:
             raise
 
     def flush(self):
-        for handle in (self.json_file, self.csv_file):
+        for handle in (self.json_file,):
             if handle is not None and not handle.closed:
                 handle.flush()
                 os.fsync(handle.fileno())
 
     def close(self):
-        for handle in (self.json_file, self.csv_file):
+        for handle in (self.json_file,):
             if handle is not None and not handle.closed:
                 handle.close()
 
@@ -88,12 +78,10 @@ class StreamingWriter:
             raise RuntimeError('Cannot finalize failed/already finalized output')
         self.flush()
         self.close()
-        renamed_json = renamed_csv = marker_created = False
+        renamed_json = marker_created = False
         try:
             os.replace(self.temp_json, self.json_path)
             renamed_json = True
-            os.replace(self.temp_csv, self.csv_path)
-            renamed_csv = True
             with self.marker.open('xb') as handle:
                 marker_created = True
                 handle.flush()
@@ -101,8 +89,6 @@ class StreamingWriter:
         except BaseException:
             if marker_created:
                 self.marker.unlink()
-            if renamed_csv:
-                os.replace(self.csv_path, self.temp_csv)
             if renamed_json:
                 os.replace(self.json_path, self.temp_json)
             raise

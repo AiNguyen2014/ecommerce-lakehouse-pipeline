@@ -5,16 +5,18 @@ import logging
 import pendulum
 from airflow.sdk import DAG, Param, get_current_context, task
 from airflow.sdk.exceptions import AirflowSkipException
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 from crawler_orchestration import Settings, build_plan, discover
 from daily_crawl import VIETNAM_SOURCES, daily_units, initialize_batch, execute_unit, finalize_batch, read_ingest_manifest
 
+VN_TZ = pendulum.timezone('Asia/Ho_Chi_Minh')
 
 with DAG(
     dag_id='lakehouse_crawlers_daily_batch',
     description='Daily enabled Vietnam categories; serial crawlers and verified Spark input manifests',
-    start_date=pendulum.datetime(2026, 9, 29, tz='UTC'),
-    schedule='0 2 * * *',  # 09:00 Asia/Ho_Chi_Minh; current pause state is managed in UI.
+    start_date=pendulum.datetime(2026, 10, 18, 9, 0, tz=VN_TZ),
+    schedule=timedelta(days=3),  # 09:00 Asia/Ho_Chi_Minh; current pause state is managed in UI.
     catchup=False,
     max_active_runs=1,
     max_active_tasks=1,
@@ -102,3 +104,36 @@ with DAG(
     validated = validate_ingest(published)
     # An all_done collector alone must never mask a failed crawler as DagRun success.
     crawled >> validated
+
+    @task(task_id='prepare_transfer_event', trigger_rule='all_done', pool='crawler_serial', retries=3,
+          retry_delay=timedelta(minutes=5), execution_timeout=timedelta(minutes=5))
+    def prepare_transfer_event(jobs):
+        from lakehouse_transfer.orchestration import crawler_transfer_event
+        event = crawler_transfer_event(Settings.from_env(), jobs)
+        if event is None:
+            raise AirflowSkipException('No finalized successful crawler units to transfer')
+        return event
+
+    event = prepare_transfer_event(jobs)
+    [crawled, published] >> event
+    @task(task_id='dispatch_transfer', retries=0, execution_timeout=timedelta(minutes=2))
+    def dispatch_transfer(event):
+        from lakehouse_transfer.config import TransferConfig
+        from lakehouse_transfer.dispatcher import dispatch
+        return dispatch(TransferConfig.from_env(), get_current_context()['ti'], event=event)
+
+    requests = dispatch_transfer(event)
+    trigger_transfer = TriggerDagRunOperator.partial(
+        task_id='trigger_transfer', trigger_dag_id='lakehouse_transfer_batch',
+        wait_for_completion=False, reset_dag_run=False,
+        skip_when_already_exists=True, fail_when_dag_is_paused=False,
+        retries=1, retry_delay=timedelta(minutes=1),
+    ).expand_kwargs(requests)
+
+    @task(task_id='record_transfer_dispatch', retries=0)
+    def record_transfer_dispatch():
+        from lakehouse_transfer.config import TransferConfig
+        from lakehouse_transfer.dispatcher import note_triggered
+        note_triggered(TransferConfig.from_env(), get_current_context()['ti'])
+
+    trigger_transfer >> record_transfer_dispatch()

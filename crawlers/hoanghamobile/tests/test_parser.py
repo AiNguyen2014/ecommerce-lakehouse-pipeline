@@ -18,6 +18,14 @@ FIXTURES = PROJECT_ROOT / "tests/fixtures"
 
 
 class ParserTests(unittest.TestCase):
+    def test_detail_variant_sku_does_not_replace_listing_sku(self):
+        # 2026-10-20: the listing selected pink M650HG, JSON-LD selected black MM650.
+        html = '<h1>Logitech M650</h1><script type="application/ld+json">'
+        html += '{"@type":"Product","sku":"MM650"}</script>'
+        product = {'product_url': 'https://hoanghamobile.com/chuot/chuot-khong-day-logitech-m650-signature',
+                   'sku': 'M650HG'}
+        self.assertEqual(parse_product_detail(html, product)['sku'], 'M650HG')
+
     def setUp(self):
         self.listing = (FIXTURES / "listing.html").read_text(encoding="utf-8")
         self.detail = (FIXTURES / "detail.html").read_text(encoding="utf-8")

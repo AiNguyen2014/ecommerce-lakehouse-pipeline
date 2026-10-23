@@ -68,3 +68,44 @@ class CatalogTests(unittest.TestCase):
                     run(ctx)
                 self.assertEqual(writer.count,1)
                 self.assertEqual(ctx.catalog_end,'api_empty_page')
+
+
+class CatalogRegressionTests(unittest.TestCase):
+    def test_nextjs_flight_category_state_is_read_without_executing_javascript(self):
+        import json
+        from src.catalog import category_id
+        state = '6:' + json.dumps(['$', '$L1', None, {'pageData': {
+            'category_id': 30, 'type': 'category', 'request_path': 'phu-kien.html'}}])
+        html = '<script>self.__next_f.push(' + json.dumps([1, state]) + ')</script>'
+        self.assertEqual(category_id(html), 30)
+        with self.assertRaises(ValueError):
+            category_id('<script>self.__next_f.push(danger())</script>')
+
+    def test_repeated_api_product_is_counted_once_after_verified_empty_terminal_page(self):
+        import tempfile
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from src.catalog import run
+        from common.runtime import RunContext
+        from common.writer import StreamingWriter
+        from common.queue import DiskQueue
+        args = SimpleNamespace(category='laptop', batch_date='2026-10-20', run_id='regression',
+            start_page=1, end_page=None, until_end=True, parse_only=False, timeout=25,
+            max_retries=0, delay_ms=0, min_free_disk_gb=0, listing_only=True)
+        def item(identifier):
+            return {'general': {'product_id': identifier, 'name': 'Laptop',
+                               'url_path': f'laptop-{identifier}.html'}, 'filterable': {}}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with StreamingWriter(root/'output', 'laptop') as writer, DiskQueue(root/'queue.sqlite3') as queue:
+                ctx = RunContext('cellphones', args, root, writer, queue, SimpleNamespace(check=lambda **kw: None))
+                ctx.save_raw(ctx.raw_dir/'laptop/bootstrap.html',
+                    '<script>window.__NUXT__=(function(a,b){x.category_id=b;return x;}(0,380));</script>')
+                responses = [{'data': {'products': [item(1), item(2)]}},
+                             {'data': {'products': [item(2), item(3)]}}, {'data': {'products': []}}]
+                with patch('common.catalog.fetch_json', side_effect=responses):
+                    run(ctx)
+                self.assertEqual(ctx.catalog_end, 'api_empty_page')
+                self.assertEqual(ctx.items_seen, 4)
+                self.assertEqual(writer.count, 3)
+                self.assertEqual(ctx.expected_catalog_count, 3)

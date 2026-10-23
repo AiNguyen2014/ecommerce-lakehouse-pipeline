@@ -16,6 +16,13 @@ from src.writer import write_batch
 
 
 class MapperTests(unittest.TestCase):
+    def test_shared_sku_does_not_merge_distinct_product_pages(self):
+        # Both of these live catalog cards exposed SKU VP1560FS1 on 2026-10-20.
+        urls = ['https://hoanghamobile.com/man-hinh/vsp-vp1560fs1-15-6-inch-fhd-ips-62hz-5ms-chinh-hang',
+                'https://hoanghamobile.com/man-hinh/vsp-vp1560fs1']
+        records = [map_product({'sku': 'VP1560FS1', 'product_url': url}) for url in urls]
+        self.assertNotEqual(records[0]['item_id'], records[1]['item_id'])
+
     def test_schema_and_source(self):
         record = map_product({"sku": "TEST-001", "name": "Máy tính",
                               "category": "laptop", "price": 12000000})
