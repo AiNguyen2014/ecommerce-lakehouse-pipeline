@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-10-22T14:12:20.613245+00:00",
+  "available_memory_bytes": 5387067392,
+  "disk_free_bytes": {
+    "D:\\": 196599717888,
+    "C:\\": 28870492160
+  },
+  "required_memory_bytes": 4294967296,
+  "required_disk_bytes": 16106127360,
+  "docker_backing_disk_verified": false,
+  "status": "host_ready_docker_headroom_still_required"
+}

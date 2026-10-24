@@ -1,0 +1,61 @@
+{
+  "actual_runtime": {
+    "spark": "3.5.7",
+    "pyspark": "3.5.7",
+    "python_minor": "3.10",
+    "python_full": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",
+    "java_major": "17",
+    "java_full": "17.0.18+8",
+    "scala": "2.12.18",
+    "hadoop": "3.3.4",
+    "iceberg": "1.10.0"
+  },
+  "read_only_bronze_checks": [
+    {
+      "path": "/bronze/20261016/products_laptop.json",
+      "lines": 93,
+      "sha256": "22ebfaebc752a76efd86b6e203df078abe5aa1627c9f1908bad610ef2fd59196"
+    },
+    {
+      "path": "/bronze/20261017/products_laptop.json",
+      "lines": 93,
+      "sha256": "e89298d8980957b98bddf57fbd186857e91f9b3999e9a87035f14afce471fac2"
+    },
+    {
+      "path": "/bronze/20261020/products_laptop.json",
+      "lines": 93,
+      "sha256": "68c6bf926c41e027b4cd033762b53e6f8141c5eefb0f5c3b4962e2a3a36b2faf"
+    }
+  ],
+  "table": "silver_local.smoke_20261022t104722z_ff94ff5d.probe",
+  "synthetic_initial_rows": 2,
+  "synthetic_final_rows": 3,
+  "insert_only_merge_retry_passed": true,
+  "additive_schema_evolution_passed": true,
+  "snapshots": [
+    {
+      "snapshot_id": 7221556829618652311,
+      "operation": "append"
+    },
+    {
+      "snapshot_id": 6628479163921572033,
+      "operation": "append"
+    },
+    {
+      "snapshot_id": 7509131937955275851,
+      "operation": "append"
+    }
+  ],
+  "silver_pilot_transformed": false,
+  "status": "passed",
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 0,
+  "wall_seconds": 15.690883818000001,
+  "cgroup_sampled_peak_bytes": 822992896,
+  "memory_samples": 79,
+  "memory.max": "3758096384",
+  "memory.peak": "823779328",
+  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "cpu.max": "200000 100000"
+}

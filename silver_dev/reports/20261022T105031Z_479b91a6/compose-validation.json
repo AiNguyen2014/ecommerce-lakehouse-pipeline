@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "config": {
+    "name": "silver-dev",
+    "services": {
+      "smoke": {
+        "build": {
+          "context": "D:\\lakehouse-pipelines\\silver_dev",
+          "dockerfile": "Dockerfile"
+        },
+        "cap_drop": [
+          "ALL"
+        ],
+        "cpus": 2,
+        "command": [
+          "--master",
+          "local[2]",
+          "--driver-memory",
+          "2g",
+          "/workspace/code/smoke.py"
+        ],
+        "entrypoint": [
+          "/opt/spark/bin/spark-submit"
+        ],
+        "environment": {
+          "HOME": "/workspace/runtime/home",
+          "PYSPARK_PYTHON": "/usr/bin/python3",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/workspace/code",
+          "PYTHONUNBUFFERED": "1",
+          "SILVER_RUN_ID": "validation",
+          "SPARK_CONF_DIR": "/workspace/config",
+          "SPARK_LOCAL_DIRS": "/workspace/runtime/spark-local",
+          "SPARK_LOCAL_IP": "127.0.0.1",
+          "TMPDIR": "/workspace/runtime/tmp",
+          "XDG_CACHE_HOME": "/workspace/runtime/home/.cache"
+        },
+        "extra_hosts": [
+          "silver-dev-smoke=127.0.0.1"
+        ],
+        "hostname": "silver-dev-smoke",
+        "image": "silver-dev-spark:3.5.7-iceberg1.10.0-b1",
+        "logging": {
+          "driver": "none"
+        },
+        "mem_limit": "3758096384",
+        "memswap_limit": "3758096384",
+        "network_mode": "none",
+        "pids_limit": 256,
+        "platform": "linux/amd64",
+        "pull_policy": "never",
+        "read_only": true,
+        "restart": "no",
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "user": "185:185",
+        "volumes": [
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\code",
+            "target": "/workspace/code",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\config",
+            "target": "/workspace/config",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\runtime",
+            "target": "/workspace/runtime",
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\reports",
+            "target": "/workspace/reports",
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\runtime\\tmp",
+            "target": "/tmp",
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_laptop.json",
+            "target": "/bronze/20261016/products_laptop.json",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_laptop.json",
+            "target": "/bronze/20261017/products_laptop.json",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_laptop.json",
+            "target": "/bronze/20261020/products_laptop.json",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          }
+        ],
+        "working_dir": "/workspace/runtime"
+      }
+    }
+  }
+}

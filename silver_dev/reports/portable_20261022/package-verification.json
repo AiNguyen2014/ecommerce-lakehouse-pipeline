@@ -1,0 +1,12 @@
+{
+  "archive": "spark_iceberg_lab_windows_20261022.zip",
+  "bytes": 41837988,
+  "sha256": "f0ba2e12f68bdb9fb282d39a6cf69ed96f7a637cd6d285db928c42d95a406efb",
+  "archive_files": 24,
+  "archive_crc": "PASS",
+  "extracted_verify": "PASS",
+  "bronze_rows": 279,
+  "source_baseline_files_unchanged": 57,
+  "host_tests_passed": 19,
+  "interactive_runtime_on_new_machine": "NOT_RUN"
+}

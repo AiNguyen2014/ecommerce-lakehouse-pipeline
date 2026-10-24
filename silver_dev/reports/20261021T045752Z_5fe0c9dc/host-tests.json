@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Host guards only; no PySpark/Iceberg runtime execution",
+  "source_integrity": {
+    "verified_files": 57,
+    "scope": "Checkpoint A enumerated immutable inputs/control/code"
+  },
+  "python_ast_files": 6,
+  "output": "test_bronze_writable_and_extra_production_mount_rejected (test_compose_safety.ComposeSafetyTests.test_bronze_writable_and_extra_production_mount_rejected) ... ok\ntest_compose_v5_decimal_byte_strings_are_validated_numerically (test_compose_safety.ComposeSafetyTests.test_compose_v5_decimal_byte_strings_are_validated_numerically) ... ok\ntest_development_mounts_pass (test_compose_safety.ComposeSafetyTests.test_development_mounts_pass) ... ok\ntest_network_or_privilege_bypass_rejected (test_compose_safety.ComposeSafetyTests.test_network_or_privilege_bypass_rejected) ... ok\ntest_build_does_not_call_docker_when_ram_gate_fails (test_manage.LaunchGuardTests.test_build_does_not_call_docker_when_ram_gate_fails) ... ok\ntest_smoke_does_not_call_docker_when_ram_gate_fails (test_manage.LaunchGuardTests.test_smoke_does_not_call_docker_when_ram_gate_fails) ... ok\ntest_changed_input_cannot_pass_original_hash (test_safety.SafetyTests.test_changed_input_cannot_pass_original_hash) ... ok\ntest_insufficient_docker_disk_is_rejected (test_safety.SafetyTests.test_insufficient_docker_disk_is_rejected) ... ok\ntest_missing_file_is_rejected_without_creating_it (test_safety.SafetyTests.test_missing_file_is_rejected_without_creating_it) ... ok\ntest_only_runtime_and_reports_accept_outputs (test_safety.SafetyTests.test_only_runtime_and_reports_accept_outputs) ... ok\ntest_ram_shortage_does_not_allow_build_or_spark (test_safety.SafetyTests.test_ram_shortage_does_not_allow_build_or_spark) ... ok\ntest_redirected_runtime_root_cannot_target_dev_source (test_safety.SafetyTests.test_redirected_runtime_root_cannot_target_dev_source) ... ok\ntest_second_job_cannot_hold_same_workspace_lock (test_safety.SafetyTests.test_second_job_cannot_hold_same_workspace_lock) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.025s\n\nOK\n"
+}

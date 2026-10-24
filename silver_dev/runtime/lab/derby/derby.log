@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Thu Oct 22 14:12:27 UTC 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-01a1-63f4-c1bc-000042422628 
+on database directory /workspace/runtime/derby/metastore_db with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@5bc2b487 
+Loaded from file:/opt/spark/jars/derby-10.14.2.0.jar
+java.vendor=Eclipse Adoptium
+java.runtime.version=17.0.18+8
+user.dir=/workspace/runtime
+os.name=Linux
+os.arch=amd64
+os.version=6.6.114.1-microsoft-standard-WSL2
+derby.system.home=/workspace/runtime/derby
+Database Class Loader started - derby.database.classpath=''

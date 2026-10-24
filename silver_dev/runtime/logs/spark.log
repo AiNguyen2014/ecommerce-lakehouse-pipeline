@@ -1,0 +1,6 @@
+2026-10-22T10:47:30,311 WARN  NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-10-22T10:47:30,412 WARN  SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+2026-10-22T10:47:30,846 WARN  MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 3d:52:ad:8f:9b:d9:73:cd
+2026-10-22T10:53:59,021 WARN  NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-10-22T10:53:59,121 WARN  SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+2026-10-22T10:53:59,532 WARN  MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: d9:86:88:be:27:4c:cf:db

@@ -1,0 +1,11 @@
+{
+  "before": {
+    "verified_files": 57,
+    "scope": "Checkpoint A enumerated immutable inputs/control/code"
+  },
+  "after": {
+    "verified_files": 57,
+    "scope": "Checkpoint A enumerated immutable inputs/control/code"
+  },
+  "wsl_available_memory_bytes": 6805594112
+}

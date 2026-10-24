@@ -1,0 +1,13 @@
+{
+  "at_utc": "2026-10-22T14:06:59.313313+00:00",
+  "available_memory_bytes": 3497684992,
+  "disk_free_bytes": {
+    "D:\\": 197711753216,
+    "C:\\": 28906594304
+  },
+  "required_memory_bytes": 4294967296,
+  "required_disk_bytes": 16106127360,
+  "docker_backing_disk_verified": false,
+  "status": "blocked",
+  "reason": "Insufficient available memory: 3497684992 bytes; need 4294967296"
+}

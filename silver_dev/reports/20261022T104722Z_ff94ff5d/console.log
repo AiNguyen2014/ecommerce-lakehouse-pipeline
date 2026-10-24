@@ -1,0 +1,103 @@
+ Container silver-dev-smoke-20261022t104722z_ff94ff5d Creating
+ Container silver-dev-smoke-20261022t104722z_ff94ff5d Created
+ERROR StatusConsoleListener Could not determine local host name
+ java.net.UnknownHostException: 47fb85f0227e: 47fb85f0227e: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1671)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:56)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:615)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:615)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:694)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:711)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:253)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:245)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:47)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:176)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:666)
+	at org.apache.logging.log4j.LogManager.getRootLogger(LogManager.java:700)
+	at org.apache.spark.internal.Logging.initializeLogging(Logging.scala:129)
+	at org.apache.spark.internal.Logging.initializeLogIfNecessary(Logging.scala:114)
+	at org.apache.spark.internal.Logging.initializeLogIfNecessary$(Logging.scala:108)
+	at org.apache.spark.deploy.SparkSubmit.initializeLogIfNecessary(SparkSubmit.scala:76)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:84)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.net.UnknownHostException: 47fb85f0227e: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:934)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:852)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1666)
+	... 20 more
+test_runtime_and_iceberg (__main__.SparkIcebergSmoke) ... 2026-10-22T10:47:30,311 WARN  NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-10-22T10:47:30,412 WARN  SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+2026-10-22T10:47:30,846 WARN  MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 3d:52:ad:8f:9b:d9:73:cd
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 15.690s
+
+OK
+{
+  "actual_runtime": {
+    "spark": "3.5.7",
+    "pyspark": "3.5.7",
+    "python_minor": "3.10",
+    "python_full": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",
+    "java_major": "17",
+    "java_full": "17.0.18+8",
+    "scala": "2.12.18",
+    "hadoop": "3.3.4",
+    "iceberg": "1.10.0"
+  },
+  "read_only_bronze_checks": [
+    {
+      "path": "/bronze/20261016/products_laptop.json",
+      "lines": 93,
+      "sha256": "22ebfaebc752a76efd86b6e203df078abe5aa1627c9f1908bad610ef2fd59196"
+    },
+    {
+      "path": "/bronze/20261017/products_laptop.json",
+      "lines": 93,
+      "sha256": "e89298d8980957b98bddf57fbd186857e91f9b3999e9a87035f14afce471fac2"
+    },
+    {
+      "path": "/bronze/20261020/products_laptop.json",
+      "lines": 93,
+      "sha256": "68c6bf926c41e027b4cd033762b53e6f8141c5eefb0f5c3b4962e2a3a36b2faf"
+    }
+  ],
+  "table": "silver_local.smoke_20261022t104722z_ff94ff5d.probe",
+  "synthetic_initial_rows": 2,
+  "synthetic_final_rows": 3,
+  "insert_only_merge_retry_passed": true,
+  "additive_schema_evolution_passed": true,
+  "snapshots": [
+    {
+      "snapshot_id": 7221556829618652311,
+      "operation": "append"
+    },
+    {
+      "snapshot_id": 6628479163921572033,
+      "operation": "append"
+    },
+    {
+      "snapshot_id": 7509131937955275851,
+      "operation": "append"
+    }
+  ],
+  "silver_pilot_transformed": false,
+  "status": "passed",
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 0,
+  "wall_seconds": 15.690883818000001,
+  "cgroup_sampled_peak_bytes": 822992896,
+  "memory_samples": 79,
+  "memory.max": "3758096384",
+  "memory.peak": "823779328",
+  "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "cpu.max": "200000 100000"
+}

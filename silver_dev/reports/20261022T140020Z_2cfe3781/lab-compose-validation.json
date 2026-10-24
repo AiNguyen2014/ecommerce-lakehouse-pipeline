@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "config": {
+    "name": "silver-learning",
+    "networks": {
+      "learning": {
+        "name": "silver-learning_learning",
+        "ipam": {},
+        "internal": true
+      }
+    },
+    "services": {
+      "lab": {
+        "cap_drop": [
+          "ALL"
+        ],
+        "cpus": 2,
+        "command": [
+          "--master",
+          "local[2]",
+          "--driver-memory",
+          "2g",
+          "--conf",
+          "spark.app.name=Silver-Learning-Lab",
+          "--conf",
+          "spark.ui.enabled=true",
+          "--conf",
+          "spark.ui.port=4040",
+          "--conf",
+          "spark.port.maxRetries=0",
+          "--hiveconf",
+          "hive.cli.print.header=true",
+          "-i",
+          "/workspace/learning/sql/00_start.sql"
+        ],
+        "entrypoint": [
+          "/opt/spark/bin/spark-sql"
+        ],
+        "environment": {
+          "HOME": "/workspace/runtime/home",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "SPARK_CONF_DIR": "/workspace/config",
+          "SPARK_LOCAL_DIRS": "/workspace/runtime/spark-local",
+          "SPARK_LOCAL_IP": "0.0.0.0",
+          "SPARK_PUBLIC_DNS": "localhost",
+          "TMPDIR": "/workspace/runtime/tmp",
+          "XDG_CACHE_HOME": "/workspace/runtime/home/.cache"
+        },
+        "extra_hosts": [
+          "silver-learning-lab=127.0.0.1"
+        ],
+        "hostname": "silver-learning-lab",
+        "image": "silver-dev-spark:3.5.7-iceberg1.10.0-b1",
+        "logging": {
+          "driver": "none"
+        },
+        "mem_limit": "3758096384",
+        "memswap_limit": "3758096384",
+        "networks": {
+          "learning": null
+        },
+        "pids_limit": 256,
+        "platform": "linux/amd64",
+        "ports": [
+          {
+            "mode": "ingress",
+            "host_ip": "127.0.0.1",
+            "target": 4040,
+            "published": "4040",
+            "protocol": "tcp"
+          }
+        ],
+        "pull_policy": "never",
+        "read_only": true,
+        "restart": "no",
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "stdin_open": true,
+        "tty": true,
+        "user": "185:185",
+        "volumes": [
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\learning",
+            "target": "/workspace/learning",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\config",
+            "target": "/workspace/config",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\runtime\\lab",
+            "target": "/workspace/runtime",
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\silver_dev\\runtime\\lab\\tmp",
+            "target": "/tmp",
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_laptop.json",
+            "target": "/bronze/20261016/products_laptop.json",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_laptop.json",
+            "target": "/bronze/20261017/products_laptop.json",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          },
+          {
+            "type": "bind",
+            "source": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_laptop.json",
+            "target": "/bronze/20261020/products_laptop.json",
+            "read_only": true,
+            "bind": {
+              "create_host_path": false
+            }
+          }
+        ],
+        "working_dir": "/workspace/runtime"
+      }
+    }
+  }
+}
