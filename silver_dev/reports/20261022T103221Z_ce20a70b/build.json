@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "derived_image_id": "sha256:d756148701bfd66f3764d46ef5cc4a12543a8e3dc6c0c39d20a01eafcf452985",
-  "base_image": "docker.io/library/spark:3.5.7-scala2.12-java17-python3-ubuntu@sha256:29d541fe1e0bc429c8992af060761a28d38217165db04f67bd4d9a80d9d9e742",
-  "wall_seconds": 37.124377400032245,
-  "wsl_available_memory_bytes": 6402293760
-}
