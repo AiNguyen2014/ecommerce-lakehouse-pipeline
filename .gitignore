@@ -20,3 +20,5 @@ airflow/.env
 !/data/README.md
 eda/*
 airflow/tests/*
+silver_dev/*
+explore_data/*

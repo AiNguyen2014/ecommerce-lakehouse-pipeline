@@ -1,0 +1,1530 @@
+{
+  "scope": "126 validated_local files frozen in 2026-10-22 final inventory; full rows, no remote verification",
+  "generated_at_utc": "2026-10-24T12:28:58.590771+00:00",
+  "files": 126,
+  "rows": 59991,
+  "schema_fields": [
+    "source",
+    "marketplace",
+    "category",
+    "item_id",
+    "brand",
+    "sku",
+    "product_name",
+    "original_price",
+    "discount_percent",
+    "price",
+    "currency",
+    "condition",
+    "stock_quantity",
+    "specifications",
+    "description",
+    "rating",
+    "review_count",
+    "is_pre_order",
+    "buying_options",
+    "image_url",
+    "product_url",
+    "crawler_at"
+  ],
+  "schema_mismatches": 0,
+  "hash_mismatches": [],
+  "exact_duplicates_within_file": 0,
+  "exact_duplicate_definition": "sorted-key JSON equality including crawler_at; Decimal values rendered as strings; diagnostic only, not a dedup rule",
+  "sources": {
+    "cellphones": {
+      "rows": 2469,
+      "null_counts": {
+        "description": 1412,
+        "review_count": 185,
+        "stock_quantity": 178,
+        "rating": 134,
+        "original_price": 21,
+        "discount_percent": 2305,
+        "item_id": 23,
+        "brand": 855,
+        "sku": 23
+      },
+      "runtime_types": {
+        "source": {
+          "string": 2469
+        },
+        "marketplace": {
+          "string": 2469
+        },
+        "category": {
+          "string": 2469
+        },
+        "item_id": {
+          "string": 162,
+          "null": 23,
+          "number": 2284
+        },
+        "brand": {
+          "string": 1614,
+          "null": 855
+        },
+        "sku": {
+          "string": 2446,
+          "null": 23
+        },
+        "product_name": {
+          "string": 2469
+        },
+        "original_price": {
+          "number": 2448,
+          "null": 21
+        },
+        "discount_percent": {
+          "string": 164,
+          "null": 2305
+        },
+        "price": {
+          "number": 2469
+        },
+        "currency": {
+          "string": 2469
+        },
+        "condition": {
+          "string": 2469
+        },
+        "stock_quantity": {
+          "number": 2291,
+          "null": 178
+        },
+        "specifications": {
+          "object": 2469
+        },
+        "description": {
+          "null": 1412,
+          "string": 1057
+        },
+        "rating": {
+          "number": 2335,
+          "null": 134
+        },
+        "review_count": {
+          "null": 185,
+          "number": 2284
+        },
+        "is_pre_order": {
+          "boolean": 2469
+        },
+        "buying_options": {
+          "array": 2469
+        },
+        "image_url": {
+          "string": 2469
+        },
+        "product_url": {
+          "string": 2469
+        },
+        "crawler_at": {
+          "string": 2469
+        }
+      },
+      "categories": {
+        "camera": 549,
+        "computer_monitors": 367,
+        "desktop_computers": 389,
+        "laptop": 37,
+        "mobile_devices": 45,
+        "printers": 283,
+        "recording_microphone": 254,
+        "tablet": 545
+      },
+      "top_specification_keys": [
+        [
+          "ads_base_image",
+          2284
+        ],
+        [
+          "basic",
+          2284
+        ],
+        [
+          "flash_sale_from",
+          2284
+        ],
+        [
+          "flash_sale_price",
+          2284
+        ],
+        [
+          "full_by_group",
+          2284
+        ],
+        [
+          "id",
+          2284
+        ],
+        [
+          "image",
+          2284
+        ],
+        [
+          "meta_image",
+          2284
+        ],
+        [
+          "meta_title",
+          2284
+        ],
+        [
+          "msrp_display_actual_price_type",
+          2284
+        ],
+        [
+          "msrp_enabled",
+          2284
+        ],
+        [
+          "options_container",
+          2284
+        ],
+        [
+          "product_condition",
+          2284
+        ],
+        [
+          "product_id",
+          2284
+        ],
+        [
+          "small_image",
+          2284
+        ],
+        [
+          "status",
+          2284
+        ],
+        [
+          "tien_coc",
+          2284
+        ],
+        [
+          "url_key",
+          2284
+        ],
+        [
+          "url_path",
+          2284
+        ],
+        [
+          "title_price",
+          2282
+        ]
+      ],
+      "buying_option_element_types": {
+        "str": 2469
+      },
+      "quality_counts": {
+        "rating_zero": 1929,
+        "stock_quantity_zero": 698,
+        "review_count_zero": 1927,
+        "price_zero": 369,
+        "original_price_zero": 369
+      }
+    },
+    "fptshop": {
+      "rows": 444,
+      "null_counts": {
+        "original_price": 444,
+        "discount_percent": 444,
+        "stock_quantity": 444
+      },
+      "runtime_types": {
+        "source": {
+          "string": 444
+        },
+        "marketplace": {
+          "string": 444
+        },
+        "category": {
+          "string": 444
+        },
+        "item_id": {
+          "string": 444
+        },
+        "brand": {
+          "string": 444
+        },
+        "sku": {
+          "string": 444
+        },
+        "product_name": {
+          "string": 444
+        },
+        "original_price": {
+          "null": 444
+        },
+        "discount_percent": {
+          "null": 444
+        },
+        "price": {
+          "number": 444
+        },
+        "currency": {
+          "string": 444
+        },
+        "condition": {
+          "string": 444
+        },
+        "stock_quantity": {
+          "null": 444
+        },
+        "specifications": {
+          "object": 444
+        },
+        "description": {
+          "string": 444
+        },
+        "rating": {
+          "number": 444
+        },
+        "review_count": {
+          "number": 444
+        },
+        "is_pre_order": {
+          "boolean": 444
+        },
+        "buying_options": {
+          "array": 444
+        },
+        "image_url": {
+          "string": 444
+        },
+        "product_url": {
+          "string": 444
+        },
+        "crawler_at": {
+          "string": 444
+        }
+      },
+      "categories": {
+        "software": 80,
+        "desktop_computers": 72,
+        "gaming_devices": 22,
+        "networking_devices": 82,
+        "printers": 62,
+        "smart_home": 66,
+        "projectors": 60
+      },
+      "top_specification_keys": [
+        [
+          "Đánh giá sản phẩm",
+          444
+        ],
+        [
+          "Gửi bình luận",
+          444
+        ],
+        [
+          "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng",
+          444
+        ],
+        [
+          "Hệ thống FPT Shop trên toàn quốc",
+          444
+        ],
+        [
+          "Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store",
+          444
+        ],
+        [
+          "Xem danh sách cửa hàng",
+          444
+        ],
+        [
+          "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )",
+          444
+        ],
+        [
+          "TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )",
+          444
+        ],
+        [
+          "VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop",
+          444
+        ],
+        [
+          "Chứng nhận",
+          444
+        ],
+        [
+          "WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:",
+          444
+        ],
+        [
+          "Cửa hàng uỷ quyền bởi Apple:",
+          444
+        ],
+        [
+          "Trung tâm bảo hành uỷ quyền Apple:",
+          444
+        ],
+        [
+          "Xem AR",
+          324
+        ],
+        [
+          "Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+          280
+        ],
+        [
+          "Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng",
+          245
+        ],
+        [
+          "Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+          164
+        ],
+        [
+          "1/1",
+          136
+        ],
+        [
+          "Đen",
+          126
+        ],
+        [
+          "Tư vấn ngay",
+          117
+        ]
+      ],
+      "buying_option_element_types": {
+        "str": 444
+      },
+      "quality_counts": {
+        "rating_above_5_scale_unverified": 444
+      }
+    },
+    "hoanghamobile": {
+      "rows": 3215,
+      "null_counts": {
+        "stock_quantity": 3215,
+        "specifications": 1842,
+        "rating": 2637,
+        "review_count": 2637,
+        "original_price": 857,
+        "discount_percent": 891,
+        "brand": 27,
+        "item_id": 6,
+        "sku": 6,
+        "price": 3,
+        "description": 15
+      },
+      "runtime_types": {
+        "source": {
+          "string": 3215
+        },
+        "marketplace": {
+          "string": 3215
+        },
+        "category": {
+          "string": 3215
+        },
+        "item_id": {
+          "string": 3209,
+          "null": 6
+        },
+        "brand": {
+          "string": 3188,
+          "null": 27
+        },
+        "sku": {
+          "string": 3209,
+          "null": 6
+        },
+        "product_name": {
+          "string": 3215
+        },
+        "original_price": {
+          "number": 2358,
+          "null": 857
+        },
+        "discount_percent": {
+          "number": 2324,
+          "null": 891
+        },
+        "price": {
+          "number": 3212,
+          "null": 3
+        },
+        "currency": {
+          "string": 3215
+        },
+        "condition": {
+          "string": 3215
+        },
+        "stock_quantity": {
+          "null": 3215
+        },
+        "specifications": {
+          "null": 1842,
+          "object": 1373
+        },
+        "description": {
+          "string": 3200,
+          "null": 15
+        },
+        "rating": {
+          "null": 2637,
+          "number": 578
+        },
+        "review_count": {
+          "null": 2637,
+          "number": 578
+        },
+        "is_pre_order": {
+          "boolean": 3215
+        },
+        "buying_options": {
+          "array": 3215
+        },
+        "image_url": {
+          "string": 3215
+        },
+        "product_url": {
+          "string": 3215
+        },
+        "crawler_at": {
+          "string": 3215
+        }
+      },
+      "categories": {
+        "accessories": 177,
+        "audio_devices": 1110,
+        "laptop": 279,
+        "mobile_devices": 584,
+        "smart_home": 789,
+        "tablet": 276
+      },
+      "top_specification_keys": [
+        [
+          "Kích thước",
+          985
+        ],
+        [
+          "Trọng lượng",
+          956
+        ],
+        [
+          "Hệ điều hành",
+          752
+        ],
+        [
+          "Màn hình",
+          720
+        ],
+        [
+          "Màu sắc",
+          589
+        ],
+        [
+          "Kết nối không dây",
+          581
+        ],
+        [
+          "Pin",
+          501
+        ],
+        [
+          "Camera trước",
+          467
+        ],
+        [
+          "RAM",
+          458
+        ],
+        [
+          "Camera sau",
+          455
+        ],
+        [
+          "Cổng kết nối",
+          408
+        ],
+        [
+          "Phiên bản",
+          405
+        ],
+        [
+          "Âm thanh",
+          369
+        ],
+        [
+          "Bộ nhớ trong",
+          362
+        ],
+        [
+          "GPU",
+          270
+        ],
+        [
+          "Định vị",
+          264
+        ],
+        [
+          "Độ phân giải",
+          258
+        ],
+        [
+          "Bluetooth",
+          255
+        ],
+        [
+          "Chip",
+          255
+        ],
+        [
+          "Chất liệu",
+          253
+        ]
+      ],
+      "buying_option_element_types": {
+        "str": 3215
+      },
+      "quality_counts": {
+        "price_zero": 15,
+        "price_above_original": 34
+      }
+    },
+    "phongvu": {
+      "rows": 50506,
+      "null_counts": {
+        "stock_quantity": 7838,
+        "review_count": 50506,
+        "description": 1533
+      },
+      "runtime_types": {
+        "source": {
+          "string": 50506
+        },
+        "marketplace": {
+          "string": 50506
+        },
+        "category": {
+          "string": 50506
+        },
+        "item_id": {
+          "string": 50506
+        },
+        "brand": {
+          "string": 50506
+        },
+        "sku": {
+          "string": 50506
+        },
+        "product_name": {
+          "string": 50506
+        },
+        "original_price": {
+          "number": 50506
+        },
+        "discount_percent": {
+          "number": 50506
+        },
+        "price": {
+          "number": 50506
+        },
+        "currency": {
+          "string": 50506
+        },
+        "condition": {
+          "string": 50506
+        },
+        "stock_quantity": {
+          "null": 7838,
+          "number": 42668
+        },
+        "specifications": {
+          "object": 50506
+        },
+        "description": {
+          "string": 48973,
+          "null": 1533
+        },
+        "rating": {
+          "number": 50506
+        },
+        "review_count": {
+          "null": 50506
+        },
+        "is_pre_order": {
+          "boolean": 50506
+        },
+        "buying_options": {
+          "array": 50506
+        },
+        "image_url": {
+          "string": 50506
+        },
+        "product_url": {
+          "string": 50506
+        },
+        "crawler_at": {
+          "string": 50506
+        }
+      },
+      "categories": {
+        "laptop": 1617,
+        "accessories": 9702,
+        "accessories_": 9702,
+        "apple": 4218,
+        "clearance_items": 2347,
+        "components": 6594,
+        "home_appliances": 9021,
+        "mobile_devices_and_tablets": 627,
+        "monitor": 1779,
+        "pc": 417,
+        "pc_components": 4482
+      },
+      "top_specification_keys": [
+        [
+          "parent_product_id",
+          50506
+        ]
+      ],
+      "buying_option_element_types": {
+        "str": 50506
+      },
+      "quality_counts": {
+        "rating_zero": 50392,
+        "stock_quantity_zero": 36317,
+        "price_zero": 12374,
+        "original_price_zero": 12374
+      }
+    },
+    "thuancomputer": {
+      "rows": 3357,
+      "null_counts": {
+        "brand": 2461,
+        "stock_quantity": 3357,
+        "rating": 3357,
+        "review_count": 3357,
+        "original_price": 1311,
+        "discount_percent": 1311,
+        "price": 1235,
+        "sku": 155,
+        "description": 157,
+        "specifications": 496
+      },
+      "runtime_types": {
+        "source": {
+          "string": 3357
+        },
+        "marketplace": {
+          "string": 3357
+        },
+        "category": {
+          "string": 3357
+        },
+        "item_id": {
+          "string": 3357
+        },
+        "brand": {
+          "null": 2461,
+          "string": 896
+        },
+        "sku": {
+          "string": 3202,
+          "null": 155
+        },
+        "product_name": {
+          "string": 3357
+        },
+        "original_price": {
+          "number": 2046,
+          "null": 1311
+        },
+        "discount_percent": {
+          "number": 2046,
+          "null": 1311
+        },
+        "price": {
+          "number": 2122,
+          "null": 1235
+        },
+        "currency": {
+          "string": 3357
+        },
+        "condition": {
+          "string": 3357
+        },
+        "stock_quantity": {
+          "null": 3357
+        },
+        "specifications": {
+          "object": 2861,
+          "null": 496
+        },
+        "description": {
+          "string": 3200,
+          "null": 157
+        },
+        "rating": {
+          "null": 3357
+        },
+        "review_count": {
+          "null": 3357
+        },
+        "is_pre_order": {
+          "boolean": 3357
+        },
+        "buying_options": {
+          "array": 3357
+        },
+        "image_url": {
+          "string": 3357
+        },
+        "product_url": {
+          "string": 3357
+        },
+        "crawler_at": {
+          "string": 3357
+        }
+      },
+      "categories": {
+        "computer_cases": 393,
+        "computer_monitors": 286,
+        "cpu_coolers": 446,
+        "cpus": 229,
+        "desktop_computers": 236,
+        "gaming_computers": 196,
+        "gaming_devices": 562,
+        "laptop": 87,
+        "motherboards": 246,
+        "office_computers": 48,
+        "power_supplies": 233,
+        "ram": 252,
+        "storage_devices": 143
+      },
+      "top_specification_keys": [
+        [
+          "Kích thước",
+          1637
+        ],
+        [
+          "Thương hiệu",
+          686
+        ],
+        [
+          "Cổng kết nối",
+          528
+        ],
+        [
+          "Model",
+          527
+        ],
+        [
+          "Màu sắc",
+          446
+        ],
+        [
+          "Trọng lượng",
+          416
+        ],
+        [
+          "Kết nối",
+          333
+        ],
+        [
+          "Hỗ trợ",
+          322
+        ],
+        [
+          "Socket",
+          287
+        ],
+        [
+          "Khe mở rộng",
+          279
+        ],
+        [
+          "Loại vòng bi",
+          278
+        ],
+        [
+          "Hỗ trợ Mainboard",
+          277
+        ],
+        [
+          "Dung lượng",
+          277
+        ],
+        [
+          "Thời gian đáp ứng",
+          274
+        ],
+        [
+          "TDP",
+          270
+        ],
+        [
+          "Độ ồn",
+          268
+        ],
+        [
+          "Kiểu dáng màn hình",
+          253
+        ],
+        [
+          "Tần số quét màn",
+          253
+        ],
+        [
+          "Tỉ lệ khung hình",
+          251
+        ],
+        [
+          "Kích thước mặc định",
+          250
+        ]
+      ],
+      "buying_option_element_types": {
+        "str": 3357
+      },
+      "quality_counts": {}
+    }
+  },
+  "buying_examples": {
+    "cellphones": "FIXED_PRICE",
+    "fptshop": "FIXED_PRICE",
+    "hoanghamobile": "FIXED_PRICE",
+    "phongvu": "FIXED_PRICE",
+    "thuancomputer": "FIXED_PRICE"
+  },
+  "input_checks": [
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T020000Z/products_camera.json",
+      "sha256": "ca19d572b0993b8e4b1af7506fa9061bdcade3a324477500817d36d4de939aeb",
+      "rows": 31
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T020000Z/products_computer_monitors.json",
+      "sha256": "a9915cf63e9dab5f979f8bc182a41f24a92514d26831736cc0d284deacdb3869",
+      "rows": 28
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T020000Z/products_desktop_computers.json",
+      "sha256": "98ad480d2e194fc8b98b7784843d080bd2dd8b7dd370ccc37daa20568d28170f",
+      "rows": 22
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T020000Z/products_laptop.json",
+      "sha256": "4834f5169e9bb7f07ede13dbcd5f62e7d46e488463da9e48c80e1c750dbb9a9b",
+      "rows": 37
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T020000Z/products_mobile_devices.json",
+      "sha256": "ab5eb3c04f9864a2a15d52ec3dce2fef2b7d6b8d1a7a2943137aa603eb188c19",
+      "rows": 45
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T020000Z/products_printers.json",
+      "sha256": "abb7c1fc3c34694b6d5a43bfd83125d5a51cd5a6f2c0889d19cb4964564caaad",
+      "rows": 22
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T050907Z/products_recording_microphone.json",
+      "sha256": "a24262920778dfecfda18a259d6cb950bbc0c84929133cd5b1a537a01eed09ad",
+      "rows": 64
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T054946Z/products_desktop_computers.json",
+      "sha256": "2507bfa9be0e99d5cae92489ca9ee24bab36999d480fa64ad2092c32600e9adb",
+      "rows": 127
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T054946Z/products_printers.json",
+      "sha256": "f9bbbd8a7e7e48901bff74b57cf0d9a7b5cd539fad974e541a662b9af6609d5d",
+      "rows": 87
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T054946Z/products_recording_microphone.json",
+      "sha256": "7a509654531ad74f54bd6e7614ed06fe70a7a078cf293c672a66c2057a0b4876",
+      "rows": 64
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-16/batch=20261016T054946Z/products_tablet.json",
+      "sha256": "ab574b37a98762e023cd84c121a57cd4545673b8a05b3aee18bb42b4abd3beb1",
+      "rows": 182
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-17/batch=20261017T020000Z/products_camera.json",
+      "sha256": "909406d7d54ab179e04ac6f2da7e45c54143dc2eec72231dbc60aff1b33d4c2c",
+      "rows": 259
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-17/batch=20261017T020000Z/products_desktop_computers.json",
+      "sha256": "d1aca255416db30f4d64621d28890a4670776be9e2cc35e9959fe5b5af19cfc1",
+      "rows": 122
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-17/batch=20261017T020000Z/products_printers.json",
+      "sha256": "43745f50ab703f6d34b206990b167b339c486afbf132b32a7771e124a8a47d66",
+      "rows": 87
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-17/batch=20261017T020000Z/products_recording_microphone.json",
+      "sha256": "ebdc944714d50102bb9b170720dc227c20072b5f55cd953b2224ec13fc2af721",
+      "rows": 63
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-17/batch=20261017T020000Z/products_tablet.json",
+      "sha256": "7301caaf02dc56b95501faed28d105b22ece1df4740899cca8dfe85d484b8e69",
+      "rows": 182
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-20/batch=20261020T043726Z/products_camera.json",
+      "sha256": "b6e2b3c917c0df344e91b8a4105623d9010ecda337bf5923d9f0d1352648884d",
+      "rows": 259
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-20/batch=20261020T043726Z/products_computer_monitors.json",
+      "sha256": "0fd74119e759c5a26f2f74db52997d66d06c5a0731235bb1691d40d75cf78dcd",
+      "rows": 339
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-20/batch=20261020T043726Z/products_desktop_computers.json",
+      "sha256": "27bb5eb167af6512efc2f574a260793769412d3aebcae1c03b86a6c29d2b5ee3",
+      "rows": 118
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-20/batch=20261020T043726Z/products_printers.json",
+      "sha256": "126c02bc9920dc27de738d757627d3a9d276ba7b8db59612296cbeb1b2263fd4",
+      "rows": 87
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-20/batch=20261020T043726Z/products_recording_microphone.json",
+      "sha256": "9649c50ea98b5710dc572ba40f931c6d7f57bfd4360388451bda4e57c31497f2",
+      "rows": 63
+    },
+    {
+      "path": "data/processed/cellphones/ingest_date=2026-10-20/batch=20261020T043726Z/products_tablet.json",
+      "sha256": "404cb40e5920eaf37d51e470a52bc78c91a517d9fe2be99deda72047e9eab2bf",
+      "rows": 181
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-16/batch=20261016T050907Z/products_software.json",
+      "sha256": "c397183c7f431858d4ae3777f312d3d59485dec59895311f30347c726a7b30e7",
+      "rows": 40
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-16/batch=20261016T054946Z/products_desktop_computers.json",
+      "sha256": "9838a412c1a98280e896020c68fcfbfe1503972b21e8994ba38c2ea76a5af317",
+      "rows": 36
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-16/batch=20261016T054946Z/products_gaming_devices.json",
+      "sha256": "7382e3b91458d396e7e4e121ddf5aafa1a8c4cd749ed5dd0db7cc49194d79822",
+      "rows": 8
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-16/batch=20261016T054946Z/products_networking_devices.json",
+      "sha256": "830ebb27e5ef96d01efcafeb12efc371eec7294bd8cb821493b6d923ec7dfe62",
+      "rows": 27
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-16/batch=20261016T054946Z/products_printers.json",
+      "sha256": "00ef0562cb973958323ce4cdc4e6662b95471e8d2dd35a4d8f1e441e1b274777",
+      "rows": 31
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-16/batch=20261016T054946Z/products_smart_home.json",
+      "sha256": "457184cb2f253bf47402afe13ec181896e06ba97aa92482f8d90fbb57be36ab2",
+      "rows": 22
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-17/batch=20261017T020000Z/products_desktop_computers.json",
+      "sha256": "7846da1565a0fb46cdbecea5f7d199af7c8089d195e61f403d3752d29e9c8710",
+      "rows": 36
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-17/batch=20261017T020000Z/products_gaming_devices.json",
+      "sha256": "742fe348f63b8613044e0bdc0271abb44c3d5245b8134f123250c6d932b638dd",
+      "rows": 7
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-17/batch=20261017T020000Z/products_networking_devices.json",
+      "sha256": "19d1bde701bee38e916dcff3657647d0934c4d14b23a58f1507ab497708e5db0",
+      "rows": 27
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-17/batch=20261017T020000Z/products_projectors.json",
+      "sha256": "e82583b95cf896b4af9b7c21b59c1fc0e14353d79904ad959c9390251aa362da",
+      "rows": 30
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-17/batch=20261017T020000Z/products_smart_home.json",
+      "sha256": "4dec650d145c24a1e41789f8e6c96087bd473e76279342022a3519a4be726fdd",
+      "rows": 22
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-17/batch=20261017T020000Z/products_software.json",
+      "sha256": "fa06e0dec1ef011c905e6d49dd27d2863d9da396f52ea42bbaf4879008d73a09",
+      "rows": 40
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-20/batch=20261020T043726Z/products_gaming_devices.json",
+      "sha256": "6fb53c4a99341d825ccef0467eb3cc2b228b2c6788db6fd246c8de275f51f533",
+      "rows": 7
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-20/batch=20261020T043726Z/products_networking_devices.json",
+      "sha256": "7e0744f3dbc250f551b69bd669062d381097a3275f148e5d258a17bb72fad907",
+      "rows": 28
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-20/batch=20261020T043726Z/products_printers.json",
+      "sha256": "285cc80e57c618b1151e8ec2e7b8982e539a6de37720a96438a243d24a8610da",
+      "rows": 31
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-20/batch=20261020T043726Z/products_projectors.json",
+      "sha256": "d4b6230268501c1c2aa8859badd2c2921fe5458f3000625a929a1836dd86d17d",
+      "rows": 30
+    },
+    {
+      "path": "data/processed/fptshop/ingest_date=2026-10-20/batch=20261020T043726Z/products_smart_home.json",
+      "sha256": "4f3a0dd8b71ba31e0fe8688ff548c0e0e2cfc60d3dad7822b96b54800dff8d8c",
+      "rows": 22
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_accessories.json",
+      "sha256": "21bbbfeeed0d9c36c0027bdbe36c700306102e44c7e7616ba033034bbd7ef6c5",
+      "rows": 59
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_audio_devices.json",
+      "sha256": "e91f66d5f66d1f34f1215cdd504e13dee9868b6ba85d7d4beb6726fe5f98c7e1",
+      "rows": 377
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_laptop.json",
+      "sha256": "22ebfaebc752a76efd86b6e203df078abe5aa1627c9f1908bad610ef2fd59196",
+      "rows": 93
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_mobile_devices.json",
+      "sha256": "0590afbdad8a72f29bd76ecbe04fbae77c2c8b73f9696c56eeb2589c141475c7",
+      "rows": 195
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_smart_home.json",
+      "sha256": "e81906ff357d4114d50f810326c1473680c785e18701f88d7ef44b08e2e210d1",
+      "rows": 263
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-16/batch=20261016T054946Z/products_tablet.json",
+      "sha256": "f75a7d5b4b0be60893fd0aa2c4096f8e3ee329c1909b68794b05ebe8a3e4ceda",
+      "rows": 92
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_accessories.json",
+      "sha256": "c5033ea04130267063915b59a5035a5ecc73433ff6eb940fd7b72e14c883f793",
+      "rows": 59
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_audio_devices.json",
+      "sha256": "63ec09c09a88c79466b0bd2d4ef926c2026961d388611baeafde7ecef23029d0",
+      "rows": 366
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_laptop.json",
+      "sha256": "e89298d8980957b98bddf57fbd186857e91f9b3999e9a87035f14afce471fac2",
+      "rows": 93
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_mobile_devices.json",
+      "sha256": "7bc5d4354fa9b415e30fd46fb78ab6958d810f3a5e06b82cba727fff22b7be41",
+      "rows": 195
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_smart_home.json",
+      "sha256": "526ad1226f9c9ef5550c0fc5e2cf255e69c4cbda0d46e42d3bd1298c6f06b793",
+      "rows": 263
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-17/batch=20261017T020000Z/products_tablet.json",
+      "sha256": "64e228a9833eaaf3fbc0d2aa72faa38cde859c9900272aed117126f5dd4f452e",
+      "rows": 92
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_accessories.json",
+      "sha256": "883bbbf06ac17f5e8c16efb4bacb16566d9bf401c2cd9d436748846d97ce64b8",
+      "rows": 59
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_audio_devices.json",
+      "sha256": "be2a705dad36dadb214427bda9dee98324ffeb7fdd9450d140a3f68d120b6792",
+      "rows": 367
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_laptop.json",
+      "sha256": "68c6bf926c41e027b4cd033762b53e6f8141c5eefb0f5c3b4962e2a3a36b2faf",
+      "rows": 93
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_mobile_devices.json",
+      "sha256": "2a88abc7ad6b17c063cfc1a75263b39faec13fd1f78956cad2f544f47a7405a5",
+      "rows": 194
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_smart_home.json",
+      "sha256": "5826a79d530b8a14545392924d6dea901edd7869c9a51f9b74472fae9781c636",
+      "rows": 263
+    },
+    {
+      "path": "data/processed/hoanghamobile/ingest_date=2026-10-20/batch=20261020T043726Z/products_tablet.json",
+      "sha256": "f0b5573f79d4967521b867275ce4f214ed4dcc5d5290c7466da63789e8213f46",
+      "rows": 92
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T050312Z/products_laptop.json",
+      "sha256": "a8cba6edbc034a34da9f5e8eab39d87b50b8fc87933c29e8196919b84c77885b",
+      "rows": 403
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_accessories.json",
+      "sha256": "c0d78f6ca9575201bdcb4f3af0457d8e945d325b294ff6e956c09edbea02ee3a",
+      "rows": 3234
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_accessories_.json",
+      "sha256": "c142ed4f7a9e269153990efd7cc7ea87ea6d6ae6bb31f00d54a96da2604cb620",
+      "rows": 3234
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_apple.json",
+      "sha256": "ec8731f7eba2f1387cf514cb01175602e167453621af92d8af97b0b36c2f204a",
+      "rows": 1406
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_clearance_items.json",
+      "sha256": "9a6f1a25bb9bdb056971bfbffd6ae89cf0fa1c638f4b5c559ea19f1685c0c6cc",
+      "rows": 695
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_components.json",
+      "sha256": "6457d55ce47d1b8493a027e70ef93006283ff480221516f137a28a348b25ff41",
+      "rows": 2195
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_home_appliances.json",
+      "sha256": "162e2a3273f48b2606bb8bd3963d6e22b9713da6619182a86a8343dcdafa8dab",
+      "rows": 3007
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_laptop.json",
+      "sha256": "82103a103080875bef5a60b5e70779596ff0c3cc070118d20fe1affb188e4f2e",
+      "rows": 403
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_mobile_devices_and_tablets.json",
+      "sha256": "fb16cf442ad280861b71123ac63026f326430fa0dde349eb043f7d844483c82d",
+      "rows": 209
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_monitor.json",
+      "sha256": "9ab34d8bc0df639af929e9d414e8ae9fc3c211300a7e6d6765421fc603f3fd5f",
+      "rows": 593
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_pc.json",
+      "sha256": "b0744bad5aaf9f9b32c48b317c2d0ecdc2637f2ae11c39a0d7db6fa56d64e66b",
+      "rows": 139
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-16/batch=20261016T054946Z/products_pc_components.json",
+      "sha256": "188e7e85ef2b452cd93f6a6e4c5bc1ae64e8de87988b9a7c03f248a71e4d738c",
+      "rows": 1494
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_accessories.json",
+      "sha256": "a7d0da3f971c4f7893a24d26d884b2692152b8bc49ce416f372420925014081d",
+      "rows": 3234
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_accessories_.json",
+      "sha256": "d44e1db94a2143afedacd1030d6c08a5ee8fb78a5e4a946ac35d25189acf2d76",
+      "rows": 3234
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_apple.json",
+      "sha256": "f9ab0be0073f81d132fedf0b8947d3644e41fd0bb22200ba88ed8e9dcb3a6563",
+      "rows": 1406
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_clearance_items.json",
+      "sha256": "fd76a49f6d6c5f043016d18aa6d6b734ad9fc412cafaa54517713f5ccf438db7",
+      "rows": 826
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_components.json",
+      "sha256": "28374373a41038c852c35feba3edb370d584fde920ba595fb37097f8e455acb7",
+      "rows": 2200
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_home_appliances.json",
+      "sha256": "3085b90e4472ae884fba5024c1f1b4348111f6b55e9eafa514dab80616eb5d6d",
+      "rows": 3007
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_laptop.json",
+      "sha256": "c4f0262d3903471cbb0dc72f3c35b27d10e68e3f0be7f55a1bf265a7cd7d2ff7",
+      "rows": 403
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_mobile_devices_and_tablets.json",
+      "sha256": "c46a8af95699324077b177b5003d4e6faf538190835a7a37b64813953678db7c",
+      "rows": 209
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_monitor.json",
+      "sha256": "a1bc5c72a63f5d59c1378ff820f5da648782f3ad070b31dc27875cd35c1c2f65",
+      "rows": 593
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_pc.json",
+      "sha256": "deceedfe016dedcc5ab4011716e77ff603d0cabaa54751ad962537b53ad6c80a",
+      "rows": 139
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-17/batch=20261017T020000Z/products_pc_components.json",
+      "sha256": "c790fc8e304d4fca744a18dec536a2afbcbe79f8b8da7afeb47a366b52e470c5",
+      "rows": 1494
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_accessories.json",
+      "sha256": "1eebcfe51c919b10110adba9a2e52a73d7cd7f20121295942db933531b101287",
+      "rows": 3234
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_accessories_.json",
+      "sha256": "5461de4754878468918706adcbc70a0ba3da825e0f9465bbb7a1f818f3243c16",
+      "rows": 3234
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_apple.json",
+      "sha256": "f12faab7bc45b32ad3c4034f87964d21bccc7207bfb6f00b7b1e63019e9afc11",
+      "rows": 1406
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_clearance_items.json",
+      "sha256": "b0b4aa1d1ad65cf3702780c44fe44ce255dd19337928f4b91307f2e41b06d84d",
+      "rows": 826
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_components.json",
+      "sha256": "66304c72e5dc584b79ed160b74cdf12200f0ba019e81382dd00dee11d18b8101",
+      "rows": 2199
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_home_appliances.json",
+      "sha256": "bf20998cfc49d0c138fe747c369e92c382ed058c948b40993acd8269482e2ab8",
+      "rows": 3007
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_laptop.json",
+      "sha256": "3237c03a684c8031e7721e482d2ec7f6272bc7ffef11cd6948c07203c1bb839b",
+      "rows": 408
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_mobile_devices_and_tablets.json",
+      "sha256": "5abc78565bf2856fefbd52c6e2cae22ccc496eb0bba10d3e27d998f149f6a124",
+      "rows": 209
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_monitor.json",
+      "sha256": "8b23fffe3cfe9c308c38f777225260b89959c7cb1031658d6e492bba526e58f3",
+      "rows": 593
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_pc.json",
+      "sha256": "03466a47b640110c879def544ea5b9948569f34d5318d7f2aa823c9b798fc113",
+      "rows": 139
+    },
+    {
+      "path": "data/processed/phongvu/ingest_date=2026-10-20/batch=20261020T043726Z/products_pc_components.json",
+      "sha256": "cb3370677c1dc5a87a92b98eb95a15059278e00805d61ec34104d52798a89609",
+      "rows": 1494
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_computer_cases.json",
+      "sha256": "6e17efc99bfbd3dc7ae7022775003442dc7be21800d509db37fa82e738c74388",
+      "rows": 200
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_computer_monitors.json",
+      "sha256": "769b20f27b5b399b35077648c43aa13c68c640d73d3e8cf3b4d1b1ab43c01f4a",
+      "rows": 91
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_cpu_coolers.json",
+      "sha256": "d0cfaca62f621df6e82db5c25486dfdc9fbc4a4dd8a4fce995260a0b427eaf33",
+      "rows": 150
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_cpus.json",
+      "sha256": "0b9aad0561dcf895e7a0f39055a6d13066cb0cade70a47376bc20f159c37d070",
+      "rows": 73
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_desktop_computers.json",
+      "sha256": "7b3ed1baa27bb7c73c30b22354da7f5666a11168246702f58f5dafc871c16dc2",
+      "rows": 117
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_gaming_computers.json",
+      "sha256": "3cf1f312cc1d4ee1ce31dfc899dd945bac1f3d3d68586b58df1ace7862d58b72",
+      "rows": 97
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_gaming_devices.json",
+      "sha256": "97e0c693ffc032c20238edfcdcd7488405988287e4c4e28f745a92f2faba8151",
+      "rows": 185
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_laptop.json",
+      "sha256": "0dc3ac6fb52a823f5099755ede6f746981f23a10c6a84a7ea96d80868e59145e",
+      "rows": 29
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_motherboards.json",
+      "sha256": "25e3f6b9ba51195d1f75895989b07b95de8e8c0c7705786a75a242e0628c9805",
+      "rows": 79
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_office_computers.json",
+      "sha256": "3d95bc93858aa3a1ace250a2012b58a96d003e99755a7b1f469e1d35b1c0db20",
+      "rows": 16
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_power_supplies.json",
+      "sha256": "013b52f11070b819041a90b573df45c32f794aad0f8a17573d2c4bcc4c31405c",
+      "rows": 79
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_ram.json",
+      "sha256": "2e560b0e43b39d98017575d6d9412ca3e21a468b8ff223e371a297f3907bf3bf",
+      "rows": 74
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-16/batch=20261016T054946Z/products_storage_devices.json",
+      "sha256": "fce577bc995970ae6e9fcda7478acb4d22bffb22b31e24fb2d7abedaa0447c78",
+      "rows": 79
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_computer_cases.json",
+      "sha256": "a522875424b57ffed6523b02d2c5f2f0a89d7690c6f5cb9fc4c9296bcf064f05",
+      "rows": 193
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_computer_monitors.json",
+      "sha256": "950a20ef76eb60691ccd24716061f39e7a64e8a8692d1a1675c376d08cb5fb5b",
+      "rows": 97
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_cpu_coolers.json",
+      "sha256": "ab6dfc0852ed8958852ba9179293eba8a68fd87d1f211492161d333f5b2bc104",
+      "rows": 152
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_cpus.json",
+      "sha256": "459a1dc135fc942a5a664a8afdd099435ac8a440ca4499a976b46d25fbab6d29",
+      "rows": 78
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_gaming_computers.json",
+      "sha256": "67a9b3e860ea5cd3b5e31e8c483d07fdd3e8a781227d72adb8b5e97d1ca0be6c",
+      "rows": 99
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_gaming_devices.json",
+      "sha256": "6db267c972d37a7168a34721fd4332d7dfa19ce71a60c02eb0722c4ab74ea407",
+      "rows": 188
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_laptop.json",
+      "sha256": "a39785745a2f04aafb2bf717f5b5b06fd507c79ea36b23bc420311602e7d3305",
+      "rows": 29
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_motherboards.json",
+      "sha256": "9c2b0bb9a97af540e7c7216df6c4f842a2a072b4a35512f79fa7bd9d24b3306d",
+      "rows": 82
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_office_computers.json",
+      "sha256": "ee16d5425a23b89b0ca8053105bc456742a9ab210be7c5d47527dfdccdb9c735",
+      "rows": 16
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_power_supplies.json",
+      "sha256": "63552c5b4c61d28979b42b081306d567715a3156868388d37b532b344c8db62b",
+      "rows": 75
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-17/batch=20261017T020000Z/products_ram.json",
+      "sha256": "d65293d8e64560e9619e8d51e8c408715e110045e2b790039c408e36fe051ca0",
+      "rows": 90
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_computer_monitors.json",
+      "sha256": "a082cf98eca9e14986da448adfda84b9a2f6d756fb657b7ff66fc53c55b5f6a9",
+      "rows": 98
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_cpu_coolers.json",
+      "sha256": "b7b4b00950ee629bf5f70dc55b44b5db1348f02b08041b11b2643060297a4b53",
+      "rows": 144
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_cpus.json",
+      "sha256": "21f7a87a4d9e37ea6e32121aa803cde8ecd1be475f9a86cf905cdaf96c4849bd",
+      "rows": 78
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_desktop_computers.json",
+      "sha256": "65af4f201db3706c6abdfea9b391de56bb933d382dc8b5ae753c32137fc7846f",
+      "rows": 119
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_gaming_devices.json",
+      "sha256": "da6df673a15585fbe7d5a80ee1e9f9dea4c031aa441eb738f0bf65a1295aaf92",
+      "rows": 189
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_laptop.json",
+      "sha256": "f532e3cbb1e97a2cdf2a497825af7963e1cc224885c868cbf2dc1c785aba4342",
+      "rows": 29
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_motherboards.json",
+      "sha256": "ff2d84a053d19ec76f4a4887d68094a69ab71930ce9e7939395610e5b4fc768f",
+      "rows": 85
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_office_computers.json",
+      "sha256": "fd66b0aa34f15670e8048ccaa8229437d2373e5594585da0177afcae0b333ebf",
+      "rows": 16
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_power_supplies.json",
+      "sha256": "c8b14befb0fb6133aba933131f1dfd93cd7e7c832ffbc09f1f27a1fea68901c1",
+      "rows": 79
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_ram.json",
+      "sha256": "b5c9d035c39f1f7cabe0988ae360a11c435dc2831ca72265e7f7dd8b491d49a6",
+      "rows": 88
+    },
+    {
+      "path": "data/processed/thuancomputer/ingest_date=2026-10-20/batch=20261020T043726Z/products_storage_devices.json",
+      "sha256": "28f0914610fb53f3db5541ba5f1e1c6fbcf83976fe409ee16364b0e7a6d72174",
+      "rows": 64
+    }
+  ]
+}

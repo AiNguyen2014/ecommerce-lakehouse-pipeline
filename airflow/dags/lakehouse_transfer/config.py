@@ -9,7 +9,7 @@ class TransferConfig:
     data_root: Path = Path('/opt/airflow/data')
     processed_root: Path = Path('/opt/airflow/data/processed')
     state_path: Path = Path('/opt/airflow/data/state/transfer/transfer.sqlite3')
-    bucket: str = 'lakehouse-landing'
+    bucket: str = 'lakehouse-bronze'
     connection_id: str = 'ozone_s3'
     pool: str = 'ozone_transfer'
     multipart_bytes: int = 64 * 1024 * 1024
@@ -57,7 +57,7 @@ class TransferConfig:
         return cls(data_root=data,
                    processed_root=Path(os.getenv('LAKEHOUSE_OUTPUT_ROOT', str(data / 'processed'))),
                    state_path=Path(os.getenv('LAKEHOUSE_TRANSFER_STATE_DB', str(data / 'state/transfer/transfer.sqlite3'))),
-                   bucket=os.getenv('LAKEHOUSE_TRANSFER_BUCKET', 'lakehouse-landing'),
+                   bucket=os.getenv('LAKEHOUSE_TRANSFER_BUCKET', 'lakehouse-bronze'),
                    connection_id=os.getenv('LAKEHOUSE_TRANSFER_CONNECTION', 'ozone_s3'),
                    pool=os.getenv('LAKEHOUSE_TRANSFER_POOL', 'ozone_transfer'),
                    multipart_bytes=int(os.getenv('LAKEHOUSE_TRANSFER_MULTIPART_MIB', '64')) * 1024 * 1024,

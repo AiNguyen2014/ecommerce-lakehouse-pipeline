@@ -33,14 +33,16 @@ def catalog_pages(ctx, session, slug):
     endpoint = 'https://papi.fptshop.com.vn/gw/v1/public/fulltext-search-service/category'
     requests_made = 0
 
-    def read(low=None, high=None, skip=0):
+    def read(low=None, high=None, skip=0, sort='gia-cao-dan'):
         nonlocal requests_made
         requests_made += 1
         if requests_made > 10000:
             raise ValueError('FPT catalog exceeded 10000 partition requests')
-        body = dict(skipCount=skip, maxResultCount=50, sortMethod='gia-cao-dan',
+        body = dict(skipCount=skip, maxResultCount=50, sortMethod=sort,
                     slug=slug, categoryType='category', location={})
         name = 'root' if low is None else f'range-{low}-{high}-offset-{skip}'
+        if sort != 'gia-cao-dan':
+            name += f'-sort-{sort}'
         if low is not None:
             body['filter'] = {'muc-gia': [f'{low}-{high}']}
         path = ctx.raw_dir / ctx.args.category / 'catalog-v2' / f'{name}.json'
@@ -49,7 +51,7 @@ def catalog_pages(ctx, session, slug):
                 raise FileNotFoundError(path)
             ctx.save_raw(path, json.dumps(fetch_json(ctx, session, endpoint, body), ensure_ascii=False))
         data = json.loads(path.read_text(encoding='utf-8'))
-        if low is not None and data.get('validSlug') is False and data.get('totalCount') == 0 and data.get('items') == []:
+        if low is not None and data.get('validSlug') is False and type(data.get('totalCount')) is int and data['totalCount'] == 0 and data.get('items') == []:
             # FPT marks a valid category's empty price filter as invalidSlug.
             items, total = [], 0
         else:
@@ -60,30 +62,60 @@ def catalog_pages(ctx, session, slug):
             raise ValueError('FPT listing response is truncated')
         return data
 
+    def identities(items):
+        codes = []
+        for item in items:
+            if item.get('code') in (None, ''):
+                raise ValueError('FPT listing product has no identity')
+            product_url(item)
+            codes.append(str(item['code']))
+        if len(set(codes)) != len(codes):
+            raise ValueError('FPT partition contains duplicate product identity')
+        return set(codes)
+
     def walk(data, low, high):
         items, total = data['items'], data['totalCount']
         if total <= 50:
+            codes = identities(items)
             if items:
                 yield items
-            return total
+            return codes
         if low < high:
             midpoint = (low + high) // 2
             left = yield from walk(read(low, midpoint), low, midpoint)
             right = yield from walk(read(midpoint + 1, high), midpoint + 1, high)
-            if left + right != total:
+            codes = left | right
+            # A UPC may have different SKU prices in both ranges. Verify the
+            # union of UPCs, rather than adding overlapping variant counts.
+            if len(codes) != total:
                 raise ValueError('FPT catalog changed total across price partitions; retry a fresh observation')
         else:
-            # Equal-price products cannot be split further by price. Page only
-            # within the public limit and verify distinct identities below.
             if total > 1050:
                 raise ValueError('FPT equal-price partition exceeds API offset limit')
+            codes = identities(items)
             yield items
-            for skip in range(50, total, 50):
-                following = read(low, high, skip)
-                if following['totalCount'] != total:
-                    raise ValueError('FPT equal-price partition changed total')
-                yield following['items']
-        return total
+            # Equal-price rankings may shuffle between requests. Observe a
+            # bounded set of the website's supported orders; certify completion
+            # only when every UPC in this partition has actually been seen.
+            orders = ('gia-cao-dan', 'gia-thap-dan', 'lien-quan-nhat',
+                      'ban-chay-nhat', 'noi-bat', 'phan-tram-giam-nhieu-nhat')
+            for sort in orders:
+                start = 50 if sort == 'gia-cao-dan' else 0
+                for skip in range(start, total, 50):
+                    following = read(low, high, skip, sort)
+                    if following['totalCount'] != total:
+                        raise ValueError('FPT equal-price partition changed total')
+                    next_codes = identities(following['items'])
+                    selected = [item for item in following['items'] if str(item['code']) not in codes]
+                    codes.update(next_codes)
+                    if selected:
+                        yield selected
+                    if len(codes) == total:
+                        return codes
+                logging.getLogger(__name__).info('FPT price=%s coverage=%s/%s sort=%s', low, len(codes), total, sort)
+            raise ValueError(f'FPT equal-price catalog remains incomplete: {len(codes)}/{total} products')
+
+        return codes
 
     root = read()
     if root.get('validSlug') is not True:
@@ -97,15 +129,13 @@ def catalog_pages(ctx, session, slug):
         upper = prices[0]['max']
     count, number = 0, 0
     for items in walk(root, 0, upper):
-        for item in items:
-            if item.get('code') in (None, ''):
-                raise ValueError('FPT listing product has no identity')
-            product_url(item)
-            if not ctx.queue.add('catalog_identity', str(item['code']), {}):
-                raise ValueError('FPT partition contains duplicate product identity')
-        count += len(items)
-        number += 1
-        yield number, items
+        # Traversal is ordered by increasing price. Keep the first observed
+        # offer for each UPC when its variants appear in several ranges.
+        selected = [item for item in items if ctx.queue.add('catalog_identity', str(item['code']), {})]
+        count += len(selected)
+        if selected:
+            number += 1
+            yield number, selected
     if count != expected:
         raise ValueError('FPT distinct product count differs from declared catalog total')
     ctx.expected_catalog_count = expected
@@ -116,9 +146,13 @@ def listing_product(item, category):
     if item.get('code') in (None, '') or not isinstance(item.get('name'), str) or not item['name'].strip():
         raise ValueError('FPT listing product has no identity/name')
     brand, image = item.get('brand'), item.get('image')
-    return dict(product_id=str(item['code']), product_name=item['name'], category=category,
+    price = item.get('currentPrice') if item.get('currentPrice') is not None else item.get('price')
+    offers = [offer for offer in item.get('skus') or [] if isinstance(offer, dict)
+              and price is not None and offer.get('currentPrice') == price and offer.get('sku')]
+    sku = offers[0]['sku'] if len(offers) == 1 else None
+    return dict(product_id=str(item['code']), sku=sku, product_name=item['name'], category=category,
         product_url=product_url(item), brand=brand.get('name') if isinstance(brand, dict) else brand,
-        price=item.get('currentPrice') if item.get('currentPrice') is not None else item.get('price'),
+        price=price,
         original_price=item.get('originalPrice'), stock_quantity=item.get('totalInventory'),
         image_url=image.get('src') if isinstance(image, dict) else image,
         specifications=_extract_nested_specifications(item))
@@ -172,6 +206,7 @@ def run(ctx):
                     raise ValueError('FPT detail could not be parsed')
                 # Listing code/offer identify this product; HTML adds details.
                 product.update({key: value for key, value in listing.items() if value not in (None, '', {})})
+                product['sku'] = listing['sku']
                 ctx.emit(map_product(product))
                 ctx.check()
             if not new:

@@ -113,7 +113,7 @@ Existing CSV artifacts are not deleted by this change. **V2 uploads JSONL only.*
 ## Canonical Landing and commit protocol
 
 ```text
-s3://lakehouse-landing/source=phongvu/ingest_date=2026-10-17/
+s3://lakehouse-bronze/source=phongvu/ingest_date=2026-10-17/
   batch_id=20261017T020000Z/category=pc/
     products.jsonl
     transfer_manifest.json
@@ -335,7 +335,7 @@ Defaults live in `lakehouse_transfer/config.py`:
 |---|---|
 | `LAKEHOUSE_DATA_ROOT` / `LAKEHOUSE_OUTPUT_ROOT` | `/opt/airflow/data` / its `processed` directory |
 | `LAKEHOUSE_TRANSFER_STATE_DB` | `<data>/state/transfer/transfer.sqlite3` |
-| `LAKEHOUSE_TRANSFER_BUCKET` / `LAKEHOUSE_TRANSFER_CONNECTION` | `lakehouse-landing` / `ozone_s3` |
+| `LAKEHOUSE_TRANSFER_BUCKET` / `LAKEHOUSE_TRANSFER_CONNECTION` | `lakehouse-bronze` / `ozone_s3` |
 | `LAKEHOUSE_TRANSFER_POOL` | `ozone_transfer` |
 | `LAKEHOUSE_TRANSFER_MULTIPART_MIB` | `64` |
 | `LAKEHOUSE_TRANSFER_LOOKBACK_DAYS` / `LAKEHOUSE_TRANSFER_RECONCILE_LIMIT` | `14` / `512` |
@@ -385,11 +385,11 @@ Operator-only Windows AWS CLI checks (never called by DAG code):
 ```powershell
 $endpoint = 'http://192.168.194.19:9878'
 $prefix = 'source=phongvu/ingest_date=2026-10-17/batch_id=20261017T020000Z/category=pc'
-aws s3api list-objects-v2 --profile ozone --endpoint-url $endpoint --bucket lakehouse-landing --prefix "$prefix/"
-aws s3api head-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-landing --key "$prefix/products.jsonl"
-aws s3api get-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-landing --key "$prefix/transfer_manifest.json" "$env:TEMP\v2-transfer-manifest.json"
+aws s3api list-objects-v2 --profile ozone --endpoint-url $endpoint --bucket lakehouse-bronze --prefix "$prefix/"
+aws s3api head-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-bronze --key "$prefix/products.jsonl"
+aws s3api get-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-bronze --key "$prefix/transfer_manifest.json" "$env:TEMP\v2-transfer-manifest.json"
 Get-Content -LiteralPath "$env:TEMP\v2-transfer-manifest.json"
-aws s3api head-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-landing --key "$prefix/_SUCCESS"
+aws s3api head-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-bronze --key "$prefix/_SUCCESS"
 Get-FileHash -Algorithm SHA256 -LiteralPath 'D:\lakehouse-pipelines\data\processed\phongvu\ingest_date=2026-10-17\batch=20261017T020000Z\products_pc.json'
 ```
 

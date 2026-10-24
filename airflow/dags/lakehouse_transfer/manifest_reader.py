@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from crawler_orchestration import SOURCES
-from daily_crawl import _contract
+from crawler_batch import _contract
 from lakehouse_transfer.ledger import Ledger
 
 NAME = re.compile(r'[a-z0-9][a-z0-9_]*')

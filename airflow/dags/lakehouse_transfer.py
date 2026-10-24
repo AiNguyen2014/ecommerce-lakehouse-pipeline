@@ -9,7 +9,7 @@ from lakehouse_transfer.config import TransferConfig
 CONFIG = TransferConfig.from_env()
 
 with DAG(
-    dag_id='lakehouse_transfer_batch', schedule=None,
+    dag_id='lakehouse_transfer_batch', dag_display_name='lakehouse_transfer', schedule=None,
     start_date=pendulum.datetime(2026, 10, 17, tz='Asia/Ho_Chi_Minh'),
     catchup=False, max_active_runs=CONFIG.max_active_runs, max_active_tasks=2, is_paused_upon_creation=True,
     default_args={'owner': 'data-engineering', 'retries': 3, 'retry_delay': timedelta(minutes=5)},

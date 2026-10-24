@@ -71,6 +71,14 @@ class MissingDetailTests(unittest.TestCase):
         self.assertEqual(record['product_url'], catalog.product_url(self.ITEM))
         self.assertIsNone(record['description'])
 
+    def test_listing_sku_belongs_to_the_observed_offer(self):
+        item = copy.deepcopy(self.ITEM)
+        item['skus'] = [{'sku': 'LOW', 'currentPrice': 22290000},
+                        {'sku': 'HIGH', 'currentPrice': 25000000}]
+        self.assertEqual(catalog.listing_product(item, 'laptops')['sku'], 'LOW')
+        item['skus'][1]['currentPrice'] = 22290000
+        self.assertIsNone(catalog.listing_product(item, 'laptops')['sku'])
+
     def test_server_error_is_not_treated_as_missing_detail(self):
         response = requests.Response()
         response.status_code = 503
@@ -145,6 +153,32 @@ class PricePartitionTests(unittest.TestCase):
             }
         return fetch, requests_seen
 
+    def test_variant_prices_overlap_but_upc_coverage_is_verified_by_union(self):
+        products = [dict(code=str(i), slug=f'phu-kien/product-{i}', currentPrice=i * 10)
+                    for i in range(60)]
+        products.append(dict(products[0], currentPrice=590))
+        fetch, _ = self.fake_api(products, declared_root=60)
+        with tempfile.TemporaryDirectory() as directory, self.context(Path(directory)) as ctx:
+            with patch.object(catalog, 'fetch_json', side_effect=fetch):
+                pages = list(catalog.catalog_pages(ctx, MagicMock(), 'phu-kien'))
+            items = [item for _, page in pages for item in page]
+            self.assertEqual(len(items), 60)
+            self.assertEqual(len({item['code'] for item in items}), 60)
+            self.assertEqual(next(item for item in items if item['code'] == '0')['currentPrice'], 0)
+            self.assertEqual(ctx.expected_catalog_count, 60)
+            ctx.mark_catalog_end.assert_called_once()
+
+    def test_overlapping_variants_do_not_hide_a_missing_upc(self):
+        products = [dict(code=str(i), slug=f'phu-kien/product-{i}', currentPrice=i * 10)
+                    for i in range(60)]
+        products.append(dict(products[0], currentPrice=590))
+        fetch, _ = self.fake_api(products, declared_root=61)
+        with tempfile.TemporaryDirectory() as directory, self.context(Path(directory)) as ctx:
+            with patch.object(catalog, 'fetch_json', side_effect=fetch):
+                with self.assertRaises(ValueError):
+                    list(catalog.catalog_pages(ctx, MagicMock(), 'phu-kien'))
+            ctx.mark_catalog_end.assert_not_called()
+
     def test_catalog_larger_than_offset_limit_is_partitioned_without_loss(self):
         products = [dict(code=str(i), slug=f'phu-kien/product-{i}',
                          currentPrice=i) for i in range(1200)]
@@ -204,6 +238,24 @@ class PricePartitionTests(unittest.TestCase):
             self.assertEqual(sum(len(items) for _, items in pages), 75)
             self.assertTrue(any(body['skipCount'] > 0 for body in calls))
             self.assertEqual(ctx.expected_catalog_count, 75)
+
+    def test_equal_price_ranking_overlap_is_recovered_only_when_all_upcs_are_observed(self):
+        products = [dict(code=str(i), slug=f'phu-kien/product-{i}', currentPrice=100)
+                    for i in range(75)]
+        fetch, calls = self.fake_api(products)
+        def unstable_pages(*args):
+            data = fetch(*args)
+            body = args[-1]
+            if body.get('filter') and body['skipCount'] and body['sortMethod'] == 'gia-cao-dan':
+                data['items'] = products[:len(data['items'])]
+            return data
+        with tempfile.TemporaryDirectory() as directory, self.context(Path(directory)) as ctx:
+            with patch.object(catalog, 'fetch_json', side_effect=unstable_pages):
+                pages = list(catalog.catalog_pages(ctx, MagicMock(), 'phu-kien'))
+            self.assertEqual(len({item['code'] for _, items in pages for item in items}), 75)
+            self.assertTrue(any(body['sortMethod'] != 'gia-cao-dan' for body in calls))
+            self.assertEqual(ctx.expected_catalog_count, 75)
+            ctx.mark_catalog_end.assert_called_once()
 
     def test_single_price_pagination_rejects_duplicate_identity(self):
         products = [dict(code=str(i), slug=f'phu-kien/product-{i}',

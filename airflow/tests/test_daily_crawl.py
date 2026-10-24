@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dags'))
 from crawler_orchestration import Settings, build_plan
-from daily_crawl import daily_units, initialize_batch, execute_unit, finalize_batch, read_ingest_manifest
+from crawler_batch import daily_units, initialize_batch, execute_unit, finalize_batch, read_ingest_manifest
 
 CRAWLERS = Path(os.getenv('LAKEHOUSE_CRAWLERS_ROOT', str(Path(__file__).resolve().parents[2] / 'crawlers')))
 
@@ -44,7 +44,7 @@ class DailyCrawlTests(unittest.TestCase):
         return {'records': 1, 'summary': {'status': 'success', 'mode': 'full', 'pages': 1}}
 
     def execute(self, job):
-        with patch('daily_crawl.preflight', return_value=[job]), patch('daily_crawl.run_job', side_effect=self.produce):
+        with patch('crawler_batch.preflight', return_value=[job]), patch('crawler_batch.run_job', side_effect=self.produce):
             return execute_unit(self.settings, job)
 
     def test_daily_selection_all_enabled_vietnam_only(self):
@@ -67,7 +67,7 @@ class DailyCrawlTests(unittest.TestCase):
                          coverage_complete=True, records=1, pages=1, termination='html_no_next_link',
                          delisting_enabled=False)
             (Path(job['output_dir']) / f'_CATALOG_{job["category"]}.json').write_text(json.dumps(proof))
-            with patch('daily_crawl.preflight'), patch('daily_crawl.run_job', return_value={'records':1}):
+            with patch('crawler_batch.preflight'), patch('crawler_batch.run_job', return_value={'records':1}):
                 execute_unit(self.settings,job)
         result = finalize_batch(self.settings, self.jobs)
         manifest = read_ingest_manifest(result['manifest'], self.settings.output_root)
@@ -98,7 +98,7 @@ class DailyCrawlTests(unittest.TestCase):
     def test_failed_or_missing_unit_writes_report_without_ready_manifest(self):
         initialize_batch(self.settings, self.jobs)
         self.execute(self.jobs[0])
-        with patch('daily_crawl.preflight', side_effect=ValueError('unavailable')):
+        with patch('crawler_batch.preflight', side_effect=ValueError('unavailable')):
             with self.assertRaises(ValueError): execute_unit(self.settings, self.jobs[1])
         with self.assertRaises(RuntimeError): finalize_batch(self.settings, self.jobs)
         reports = list(self.settings.output_root.glob('_manifests/**/report.json'))

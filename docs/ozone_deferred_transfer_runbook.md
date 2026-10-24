@@ -44,7 +44,7 @@ runs also check actual wall-clock time, so a run queued until after 23:00 cannot
 start uploads. Crawler completion at 23:30 stays pending until a later window.
 
 Each probe uses the existing `ozone_s3` Connection/client factory, path style,
-SigV4 and `HeadBucket(lakehouse-landing)`: 3-second connect/read timeouts and **one
+SigV4 and `HeadBucket(lakehouse-bronze)`: 3-second connect/read timeouts and **one
 total S3 attempt**. It uploads nothing. Structured results contain status, UTC
 timestamp, latency and sanitized reason, never keys, passwords or SDK exception
 strings. Network/connectivity, DNS, timeouts, closed connections and temporary

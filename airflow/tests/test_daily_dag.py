@@ -7,9 +7,9 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dags'))
-from lakehouse_crawlers_batch import dag
+from lakehouse_crawler import dag
 from crawler_orchestration import Settings, discover, build_plan, command_for
-from daily_crawl import VIETNAM_SOURCES, daily_units
+from crawler_batch import VIETNAM_SOURCES, daily_units
 
 
 class DailyDagTests(unittest.TestCase):

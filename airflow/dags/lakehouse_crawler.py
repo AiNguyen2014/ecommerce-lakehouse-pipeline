@@ -8,13 +8,14 @@ from airflow.sdk.exceptions import AirflowSkipException
 from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 from crawler_orchestration import Settings, build_plan, discover
-from daily_crawl import VIETNAM_SOURCES, daily_units, initialize_batch, execute_unit, finalize_batch, read_ingest_manifest
+from crawler_batch import VIETNAM_SOURCES, daily_units, initialize_batch, execute_unit, finalize_batch, read_ingest_manifest
 
 VN_TZ = pendulum.timezone('Asia/Ho_Chi_Minh')
 
 with DAG(
     dag_id='lakehouse_crawlers_daily_batch',
-    description='Daily enabled Vietnam categories; serial crawlers and verified Spark input manifests',
+    dag_display_name='lakehouse_crawler',
+    description='Vietnam categories every three days; serial crawlers and verified input manifests',
     start_date=pendulum.datetime(2026, 10, 18, 9, 0, tz=VN_TZ),
     schedule=timedelta(days=3),  # 09:00 Asia/Ho_Chi_Minh; current pause state is managed in UI.
     catchup=False,
