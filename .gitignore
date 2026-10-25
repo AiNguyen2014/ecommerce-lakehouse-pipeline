@@ -2,4 +2,6 @@
 compose.yaml
 Dockerfile
 README.md
-airflow\logs\*
+airflow/logs/*
+data/*
+agent_rules/*
