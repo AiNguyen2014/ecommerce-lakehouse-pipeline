@@ -1,0 +1,4 @@
+services:
+  silver-submit:
+    cap_add:
+      - CHOWN
