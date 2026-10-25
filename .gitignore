@@ -11,7 +11,7 @@ docs/airflow_docs/*
 docs/crawler_docs/*
 
 # Airflow runtime
-airflow/logs/
+airflow/logs/*
 airflow/data/
 airflow/config/
 airflow/.env
