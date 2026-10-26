@@ -2,6 +2,29 @@
 compose.yaml
 Dockerfile
 README.md
-airflow/logs/*
-data/*
+ETL_test/*
 agent_rules/*
+graphify-out/*
+**/__pycache__/
+**/.runtime/
+**/state/
+**/_work_*.sqlite3*
+**/_inprogress_*
+docs/product_update_research/*
+docs/airflow_docs/*
+docs/crawler_docs/*
+
+# Airflow runtime
+airflow/logs/*
+airflow/data/
+airflow/config/
+airflow/.env
+# Central crawler runtime; keep storage documentation only.
+/data/*
+!/data/README.md
+eda/*
+airflow/tests/*
+silver_dev/*
+explore_data/*
+airflow/*
+crawlers/*
