@@ -11,12 +11,14 @@ import argparse
 import base64
 from collections import Counter, defaultdict
 from contextlib import contextmanager
+import csv
 from datetime import date, datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import tempfile
 from decimal import Decimal, InvalidOperation
 from urllib.parse import urlsplit
 from pyspark.sql import SparkSession, types as T
@@ -1151,6 +1153,147 @@ def merge_outcomes(spark, incoming, descriptors):
                 "history_observations": sum(o["status"] == "retained" for o in combined)}
 
 
+def preview_json(value):
+    """JSON for inspection: Decimal stays a JSON number without float conversion.
+
+    stable_json is intentionally left unchanged: its tagged Decimal encoding is
+    part of existing hashing/evidence behavior, not the preview product schema.
+    """
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("preview:nonfinite_decimal")
+        return str(value)
+    if isinstance(value, datetime):
+        # Normalization already guarantees naive canonical timestamps are UTC.
+        stamp = value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value
+        return json.dumps(stamp.isoformat(timespec="microseconds"))
+    if isinstance(value, dict):
+        if any(not isinstance(key, str) for key in value):
+            raise TypeError("preview:json_object_keys_must_be_strings")
+        return "{" + ",".join(json.dumps(key, ensure_ascii=False) + ":" + preview_json(item)
+                              for key, item in value.items()) + "}"
+    if isinstance(value, (list, tuple)):
+        return "[" + ",".join(preview_json(item) for item in value) + "]"
+    return json.dumps(value, ensure_ascii=False, allow_nan=False)
+
+
+def preview_csv_cell(value):
+    """CSV NULL is \\N; a literal leading backslash is escaped with another.
+
+    Numbers retain their exact decimal text. Nested cells are JSON. Read CSV as
+    strings and decode this NULL convention to avoid notebook type inference.
+    """
+    if value is None:
+        return "\\N"
+    if isinstance(value, str):
+        return "\\" + value if value.startswith("\\") else value
+    return preview_json(value)
+
+
+def specification_preview_rows(outcomes):
+    """One row per typed attribute value or raw/unmapped path; no new mapping.
+
+    The normalizer deliberately retains mapped source values in unmapped too.
+    raw_also_mapped makes that overlap explicit; coverage counts are copied from
+    the existing observation and are not recalculated by this exporter.
+    """
+    for o in outcomes:
+        if o["status"] != "retained":
+            continue
+        common = {"observation_id": o["observation_id"], "source": o["source"],
+                  "logical_path": o["logical_path"], "line_number": o["line_number"],
+                  "identity_status": o["identity_status"], "recognized_paths": o["mapping"][0],
+                  "total_paths": o["mapping"][1]}
+        specs = o["product"]["specifications"]
+        if not specs or not (specs["attributes"] or specs["unmapped"]):
+            yield dict(common, mapping_status="NULL" if specs is None else "EMPTY")
+            continue
+        mapped_paths = set()
+        for attribute, values in sorted(specs["attributes"].items()):
+            for value in values:
+                mapped_paths.update(value["raw_paths"])
+                yield dict(common, mapping_status="ATTRIBUTE", attribute=attribute, **value)
+        for path, raw_json in sorted(specs["unmapped"].items()):
+            yield dict(common, mapping_status="RAW_RETAINED", raw_paths=[path],
+                       raw_value_json=raw_json, raw_also_mapped=path in mapped_paths)
+
+
+def export_preview(outcomes, plan, report):
+    """Publish a complete preview directory using one same-filesystem rename.
+
+    Existing directories/files are refused, including an empty preview directory.
+    No cleanup of previous exports and no Iceberg access. On export failure only
+    this attempt's temporary directory is cleaned up. Export inputs are already
+    bounded by prepare_batches/publication_plan; rows stream to the five files.
+    """
+    destination = Path("/opt/silver/reports/silver_preview")
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError("preview:destination_exists_no_overwrite:" + str(destination))
+    if any(path.is_symlink() for path in destination.parents):
+        raise ValueError("preview:symlinked_report_directory")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    def write_jsonl(path, rows):
+        with path.open("x", encoding="utf-8", newline="\n") as stream:
+            for row in rows:
+                stream.write(preview_json(row) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def write_csv(path, columns, rows):
+        with path.open("x", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
+            writer.writeheader()
+            for row in rows:
+                writer.writerow({column: preview_csv_cell(row.get(column)) for column in columns})
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def history_rows():
+        for o in outcomes:
+            if o["status"] == "retained":
+                metadata = strict_json(plan[("HISTORY", o["observation_id"])]["payload_json"])
+                yield dict(metadata, identity_status=o["identity_status"], publication_status="PREVIEW_ONLY",
+                           crawler_at=o["product"]["crawler_at"], issue_codes=o["issues"],
+                           duplicate_of=o["duplicate_of"], raw_line_sha256=o["raw_line_sha256"],
+                           canonical_product_snapshot=o["product"])
+
+    def identity_rows():
+        for o in outcomes:
+            if o.get("identity_status") in ("REVIEW", "CONFLICT"):
+                yield {"observation_id": o["observation_id"], "listing_id": o["listing_id"],
+                       "identity_status": o["identity_status"], "publication_status": "PREVIEW_ONLY",
+                       "source": o["source"], "marketplace": o["product"]["marketplace"],
+                       "batch_id": o["batch_id"], "logical_path": o["logical_path"], "line_number": o["line_number"],
+                       **{key: o["raw"][key] for key in ("item_id", "sku", "product_url")}, "issue_codes": o["issues"]}
+
+    with tempfile.TemporaryDirectory(prefix=".silver_preview-", dir=destination.parent) as staging:
+        directory = Path(staging)
+        # Retain existing exact-duplicate handling for products; history includes
+        # every valid physical observation, including these duplicate products.
+        products = ({field: o["product"][field] for field in FIELDS} for o in outcomes
+                    if o["status"] == "retained" and o["duplicate_of"] is None)
+        write_jsonl(directory / "products_preview.jsonl", products)
+        write_jsonl(directory / "history_preview.jsonl", history_rows())
+        write_csv(directory / "identity_review.csv", (
+            "observation_id", "listing_id", "identity_status", "publication_status", "source", "marketplace",
+            "batch_id", "logical_path", "line_number", "item_id", "sku", "product_url", "issue_codes"), identity_rows())
+        with (directory / "quality_report.json").open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(preview_json(report) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        write_csv(directory / "specifications_coverage.csv", (
+            "observation_id", "source", "logical_path", "line_number", "identity_status", "recognized_paths", "total_paths",
+            "mapping_status", "attribute", "text_value", "number_value", "boolean_value", "unit", "raw_paths",
+            "raw_value_json", "raw_also_mapped"), specification_preview_rows(outcomes))
+        if destination.exists() or destination.is_symlink():
+            raise FileExistsError("preview:destination_created_concurrently_no_overwrite")
+        # POSIX rename cannot replace a nonempty directory; Windows refuses an
+        # existing destination. Never use replace(), which could overwrite files.
+        directory.rename(destination)
+    return {"status": "PREVIEW_EXPORTED_NOT_PUBLISHED", "directory": str(destination), "files": 5}
+
+
 def run(args):
     for value, ceiling in ((args.max_lines, MAX_TOTAL_LINES), (args.max_total_lines, MAX_TOTAL_LINES),
                            (args.max_bytes, MAX_TOTAL_BYTES), (args.max_line_bytes, MAX_LINE_BYTES)):
@@ -1171,6 +1314,8 @@ def run(args):
     if not VERIFIED_IDENTITY_POLICIES:
         report["current_identity_blocker"] = "reviewed_supplier_identifier_uniqueness_stability_and_variant_evidence_missing"
     print(stable_json(report))
+    if args.export_preview:
+        print(stable_json(export_preview(outcomes, plan, report)))
     for o in outcomes:
         if o["status"] != "retained":
             print(stable_json({"kind": "rejected_evidence", **{k: o[k] for k in (
@@ -1203,6 +1348,8 @@ def argument_parser():
     parser.add_argument("--max-bytes", type=int, default=MAX_TOTAL_BYTES)
     parser.add_argument("--max-line-bytes", type=int, default=MAX_LINE_BYTES)
     parser.add_argument("--write-iceberg", action="store_true", help="Require existing local store/views and shared publisher lock")
+    parser.add_argument("--export-preview", action="store_true",
+                        help="Export five inspection files to /opt/silver/reports/silver_preview; refuse existing output")
     return parser
 
 
