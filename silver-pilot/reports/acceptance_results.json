@@ -1,0 +1,370 @@
+{
+  "version": "atomic-silver-v2.0.0",
+  "date": "2026-10-29",
+  "timezone": "Asia/Bangkok",
+  "branch": "silver-test",
+  "execution": "IMPLEMENTED_AND_EXECUTED_ISOLATED_ASUS_LAB",
+  "tests": {
+    "v2_host_passed": 18,
+    "existing_g0_host_passed": 12,
+    "asus_distributed_passed": 5
+  },
+  "coverage": {
+    "configured_units": 72,
+    "verified_units": 61,
+    "diagnostic_only_units": 11,
+    "missing_units": [
+      [
+        "cellphones",
+        "audio_devices"
+      ],
+      [
+        "cellphones",
+        "televisions"
+      ],
+      [
+        "fptshop",
+        "accessories"
+      ],
+      [
+        "fptshop",
+        "cameras"
+      ],
+      [
+        "fptshop",
+        "computer_components"
+      ],
+      [
+        "fptshop",
+        "computer_monitors"
+      ],
+      [
+        "fptshop",
+        "laptops"
+      ],
+      [
+        "fptshop",
+        "mobile_devices"
+      ],
+      [
+        "phucanh",
+        "computer_components"
+      ],
+      [
+        "phucanh",
+        "desktop_computers"
+      ],
+      [
+        "phucanh",
+        "gaming_computers"
+      ]
+    ],
+    "eligible_files": 178,
+    "excluded_files": 126,
+    "excluded_file_tiers": {
+      "partial_unvalidated": 108,
+      "finalized_unvalidated": 17,
+      "incident_affected": 1
+    },
+    "selected_files": 178,
+    "selected_units": 61,
+    "selected_expected_observations": 93404,
+    "processing_scan": "COMPLETE_SELECTED_FILES",
+    "representative": false
+  },
+  "counts": {
+    "observations": 93404,
+    "valid": 93334,
+    "raw_specifications_preserved": 93334,
+    "taxonomy_unknown": 86008,
+    "products_with_attributes": 1901,
+    "attribute:display.resolution_width_px": 94,
+    "attribute:display.resolution_height_px": 94,
+    "attribute:display.refresh_rate_hz": 1073,
+    "attribute:display.panel": 672,
+    "attribute:memory.technology": 683,
+    "NULL_specifications_preserved": 4371,
+    "normalization_quarantine": 70,
+    "attribute:software.operating_system": 461,
+    "attribute:manufacturer.brand": 416,
+    "attribute:cpu.base_power": 75,
+    "attribute:cpu.threads": 508,
+    "attribute:cpu.cores": 552,
+    "attribute:display.size_inches": 694
+  },
+  "logical_dataset_counts": {
+    "current_products": 0,
+    "observation_history": 93334,
+    "normalized_product_attributes": 5322,
+    "unmapped_specifications": 88963,
+    "quarantine": 11151,
+    "quality_reports": 178,
+    "processing_ledger": 178
+  },
+  "dictionary": {
+    "definitions": 73,
+    "legacy_ids_retained": 54,
+    "conditional_source_mappings": 67,
+    "new_atomic_source_bindings_enabled": 0
+  },
+  "taxonomy_evaluation": {
+    "confirmed_verified_labels": 327,
+    "actual_results": 327,
+    "prediction_pairs": 120,
+    "correct": 120,
+    "incorrect": 0,
+    "abstentions": 207,
+    "end_to_end_accuracy": 0.3669724770642202,
+    "selective_accuracy": 1.0,
+    "abstention_rate": 0.6330275229357798,
+    "diagnostic_in_accuracy_denominator": 0,
+    "no_actual_result": 0,
+    "by_supplier": {
+      "cellphones": {
+        "CORRECT": 8,
+        "ABSTENTION": 50
+      },
+      "fptshop": {
+        "ABSTENTION": 17
+      },
+      "hoanghamobile": {
+        "ABSTENTION": 22,
+        "CORRECT": 33
+      },
+      "phongvu": {
+        "ABSTENTION": 58
+      },
+      "phucanh": {
+        "CORRECT": 33,
+        "ABSTENTION": 18
+      },
+      "thuancomputer": {
+        "CORRECT": 46,
+        "ABSTENTION": 42
+      }
+    },
+    "attribute_semantic_accuracy": "NOT_MEASURABLE",
+    "attribute_expected_value_unit_pairs": 0
+  },
+  "attribute_semantic_accuracy": "NOT_MEASURABLE",
+  "confirmed_attribute_expected_value_unit_pairs": 0,
+  "by_supplier": {
+    "cellphones": {
+      "processed": 9583,
+      "valid_history": 9583,
+      "normalization_invalid": 0,
+      "identity_conflicts": 514,
+      "identity_reviews": 9069,
+      "products_with_attributes": 34,
+      "mapped_source_paths": 84,
+      "raw_scalar_paths": 584479,
+      "taxonomy_unknown": 9422
+    },
+    "fptshop": {
+      "processed": 444,
+      "valid_history": 444,
+      "normalization_invalid": 0,
+      "identity_conflicts": 0,
+      "identity_reviews": 444,
+      "products_with_attributes": 0,
+      "mapped_source_paths": 0,
+      "raw_scalar_paths": 10382,
+      "taxonomy_unknown": 444
+    },
+    "hoanghamobile": {
+      "processed": 4676,
+      "valid_history": 4606,
+      "normalization_invalid": 70,
+      "identity_conflicts": 4157,
+      "identity_reviews": 449,
+      "products_with_attributes": 242,
+      "mapped_source_paths": 497,
+      "raw_scalar_paths": 39380,
+      "taxonomy_unknown": 3485
+    },
+    "phongvu": {
+      "processed": 66987,
+      "valid_history": 66987,
+      "normalization_invalid": 0,
+      "identity_conflicts": 6392,
+      "identity_reviews": 60595,
+      "products_with_attributes": 0,
+      "mapped_source_paths": 0,
+      "raw_scalar_paths": 66987,
+      "taxonomy_unknown": 66987
+    },
+    "phucanh": {
+      "processed": 6688,
+      "valid_history": 6688,
+      "normalization_invalid": 0,
+      "identity_conflicts": 18,
+      "identity_reviews": 6670,
+      "products_with_attributes": 1094,
+      "mapped_source_paths": 3937,
+      "raw_scalar_paths": 82021,
+      "taxonomy_unknown": 3202
+    },
+    "thuancomputer": {
+      "processed": 5026,
+      "valid_history": 5026,
+      "normalization_invalid": 0,
+      "identity_conflicts": 0,
+      "identity_reviews": 5026,
+      "products_with_attributes": 531,
+      "mapped_source_paths": 710,
+      "raw_scalar_paths": 41258,
+      "taxonomy_unknown": 2468
+    }
+  },
+  "publication": {
+    "table": "silver_v2_local.silver_v2_test_20261028.publication_v2",
+    "snapshot_id": 6064449025761976515,
+    "snapshots_observed": 1,
+    "physical_rows": 93760,
+    "payload_hashes_checked": 93760,
+    "policy_hash": "1b8a5c5f7aa39fb22defd3cc0f7582f0cd277ebc737d888fcde8266d7978caea",
+    "postflight": "PASS"
+  },
+  "rerun": {
+    "status": "IDEMPOTENT_RECONCILED_NO_WRITE",
+    "pending_files_processed": 0,
+    "skipped_committed_files": 178,
+    "same_snapshot": true
+  },
+  "acceptance": [
+    {
+      "criterion": "22_top_level_product_fields",
+      "status": "PASS",
+      "evidence": "Explicit Spark schema, valid observations and nonempty synthetic current projection",
+      "numerator": 22,
+      "denominator": 22
+    },
+    {
+      "criterion": "taxonomy_9_main_43_subcategories",
+      "status": "PASS",
+      "evidence": "Frozen approved IDs; classification rules remain subject to evidence review",
+      "numerator": 43,
+      "denominator": 43
+    },
+    {
+      "criterion": "atomic_dictionary_v2_and_legacy_compatibility",
+      "status": "PASS",
+      "evidence": "73 required-field definitions, all 54 legacy IDs retained; same-claim compatibility tests",
+      "numerator": 54,
+      "denominator": 54
+    },
+    {
+      "criterion": "raw_specification_preservation",
+      "status": "PASS",
+      "evidence": "Before and after Iceberg; independent pinned-snapshot readback",
+      "numerator": 93334,
+      "denominator": 93334
+    },
+    {
+      "criterion": "NULL_specifications_preservation",
+      "status": "PASS",
+      "evidence": "NULL stays NULL; all emitted attribute raw paths verified",
+      "numerator": 4371,
+      "denominator": 4371
+    },
+    {
+      "criterion": "missing_zero_and_exact_numeric_semantics",
+      "status": "PASS",
+      "evidence": "Strict input schema; Decimal arithmetic; no rounding; invalid originals retained"
+    },
+    {
+      "criterion": "idempotence",
+      "status": "PASS",
+      "evidence": "0 pending files; same snapshot, counts and datasets; no Iceberg write",
+      "numerator": 178,
+      "denominator": 178
+    },
+    {
+      "criterion": "identity_history_gates",
+      "status": "PASS",
+      "evidence": "All valid observations retained; zero unverified current; synthetic temporal/conflict contracts",
+      "numerator": 93334,
+      "denominator": 93334
+    },
+    {
+      "criterion": "quarantine",
+      "status": "PASS",
+      "evidence": "11081 valid identity conflicts plus 70 rating precision rejects; conflicts also remain in history",
+      "numerator": 11151,
+      "denominator": 93404
+    },
+    {
+      "criterion": "supplier_and_unit_reconciliation",
+      "status": "PASS",
+      "evidence": "72 registry rows, 61 verified-data units, 6 suppliers, 11 no-verified-input units",
+      "numerator": 72,
+      "denominator": 72
+    },
+    {
+      "criterion": "file_ledger_reconciliation",
+      "status": "PASS",
+      "evidence": "Per-file actual observation counts equal ledger; original and copied Bronze hashes validated",
+      "numerator": 178,
+      "denominator": 178
+    },
+    {
+      "criterion": "source_specific_attribute_coverage_reporting",
+      "status": "PASS",
+      "evidence": "5322 values over 11 IDs; source and unit denominators reported without a target",
+      "numerator": 1901,
+      "denominator": 93334
+    },
+    {
+      "criterion": "classification_measurement_validity",
+      "status": "PASS",
+      "evidence": "327 independently confirmed labels, actual predictions; 120 correct, 0 incorrect, 207 abstain; zero diagnostic denominator",
+      "numerator": 327,
+      "denominator": 327
+    },
+    {
+      "criterion": "attribute_semantic_accuracy",
+      "status": "NOT_MEASURABLE",
+      "evidence": "No independently confirmed attribute expected-value/unit pairs",
+      "numerator": 0,
+      "denominator": 0
+    },
+    {
+      "criterion": "guard_match_rate_and_parser_success_rate",
+      "status": "NOT_MEASURABLE",
+      "evidence": "No separate all-attempt denominator; emitted counts are not guard or parser rates"
+    },
+    {
+      "criterion": "real_verified_identity_chronology_accuracy",
+      "status": "NOT_MEASURABLE",
+      "evidence": "No reviewed supplier identity policies; real observations stay REVIEW/CONFLICT"
+    },
+    {
+      "criterion": "single_atomic_test_publication",
+      "status": "PASS",
+      "evidence": "One owned table and one pinned snapshot, duplicate-key check and independent payload hashes",
+      "numerator": 93760,
+      "denominator": 93760
+    },
+    {
+      "criterion": "existing_resource_limits",
+      "status": "PASS",
+      "evidence": "Six successful resource preflights; sequential existing-cluster runs; fixed CPU/RAM/JAR",
+      "numerator": 6,
+      "denominator": 6
+    },
+    {
+      "criterion": "source_and_original_pilot_safety",
+      "status": "PASS",
+      "evidence": "178 original local input checks and 178 copied postflight checks; original pilot hash unchanged; evidence provenance intact"
+    }
+  ],
+  "business_readiness": {
+    "current_products": "BLOCKED_UNVERIFIED_SUPPLIER_IDENTITY_POLICIES",
+    "attribute_semantic_validation": "BLOCKED_NO_CONFIRMED_EXPECTED_VALUES_UNITS",
+    "production_deployed": false
+  },
+  "original_pilot_sha256": "07e91853ddf2431ea4667487dc5857ab6cde6eb746d5be4d9897521c8cf9ba7d",
+  "evidence_archive_sha256": "d587a316fef729e3f6beb0c4072a9342eb745d5e8cc7dfcf4786e2ad23deb395",
+  "evidence_directory": "silver-pilot/reports/v2_20261029_asus_evidence/evidence_20261029_e",
+  "report": "silver-pilot/reports/V2_IMPLEMENTATION_REPORT.md"
+}

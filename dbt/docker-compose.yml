@@ -1,0 +1,29 @@
+name: lakehouse-dbt
+
+x-dbt: &dbt
+  build: .
+  image: lakehouse-dbt:dev
+  working_dir: /workspace/demo
+  volumes:
+    - ./demo_docs:/workspace/demo
+  environment:
+    DBT_PROFILES_DIR: /workspace/demo
+    PYTHONUNBUFFERED: "1"
+  mem_limit: 1g
+  cpus: 1.0
+  restart: "no"
+
+services:
+  dbt:
+    <<: *dbt
+    profiles: [cli]
+    entrypoint: ["dbt"]
+    command: ["--version"]
+
+  dbt-docs:
+    <<: *dbt
+    entrypoint: ["dbt"]
+    command: ["docs", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "8085:8080"
+

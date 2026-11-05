@@ -32,6 +32,28 @@ def _number(value: Any) -> float | int | None:
     return int(result) if result.is_integer() else result
 
 
+def _rating(value: Any) -> float | int | None:
+    """Rating is a decimal magnitude, not a VND price.
+
+    _number() treats '.' as a Vietnamese thousands separator ("26.490.000"),
+    which is correct for prices but corrupts scores: "4.9" became 49. Preserve
+    the decimal point here. No range clamping - out-of-scale values stay as-is
+    so the Silver DQ layer can flag them (fail-closed contract).
+    """
+    if value in (None, ""):
+        return None
+    if isinstance(value, (int, float)):
+        return value
+    match = re.search(r"\d+(?:[.,]\d+)?", str(value))
+    if not match:
+        return None
+    try:
+        result = float(match.group(0).replace(",", "."))
+    except ValueError:
+        return None
+    return int(result) if result.is_integer() else result
+
+
 def _discount(value: Any, original: Any, current: Any) -> float | None:
     parsed = _number(value)
     if parsed is not None:
@@ -67,7 +89,7 @@ def map_product(product: dict[str, Any], fetched_at: datetime | None = None) -> 
         "stock_quantity": _number(product.get("stock_quantity")),
         "specifications": _none(product.get("specifications")),
         "description": _none(product.get("description")),
-        "rating": _number(product.get("rating")),
+        "rating": _rating(product.get("rating")),
         "review_count": _number(product.get("review_count")),
         "is_pre_order": bool(product.get("is_pre_order", False)),
         "buying_options": ["FIXED_PRICE"],

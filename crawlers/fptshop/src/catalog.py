@@ -174,9 +174,13 @@ def run(ctx):
                 new += 1
                 path = ctx.raw_dir / 'details' / (sha256(url.encode()).hexdigest() + '.html')
                 missing = path.with_suffix('.404.json')
+                # Delisted products: 404 (removed) and 410 (Gone, permanently
+                # removed) are both confirmed "no detail page" signals. Keep
+                # the public API listing record, persist evidence, never
+                # invent HTML facts. 5xx and transient errors still raise.
                 if missing.exists():
                     evidence = json.loads(missing.read_text(encoding='utf-8'))
-                    if evidence != {'url': url, 'status': 404}:
+                    if evidence.get('url') != url or evidence.get('status') not in (404, 410):
                         raise ValueError('FPT missing detail evidence does not match product')
                     ctx.emit(map_product(listing))
                     ctx.check()
@@ -189,11 +193,13 @@ def run(ctx):
                         html = fetch_html(url, session=session, timeout=args.timeout,
                                           max_retries=args.max_retries, raise_on_not_found=True)
                     except requests.HTTPError as error:
-                        if error.response is None or error.response.status_code != 404:
+                        if error.response is None or error.response.status_code not in (404, 410):
                             raise
+                        delist_status = error.response.status_code
                         product = listing
-                        ctx.save_raw(missing, json.dumps({'url': url, 'status': 404}))
-                        logging.getLogger(__name__).warning('FPT detail returned 404; retaining public API product: %s', url)
+                        ctx.save_raw(missing, json.dumps({'url': url, 'status': delist_status}))
+                        logging.getLogger(__name__).warning('FPT detail returned %s; retaining public API product: %s',
+                                                            delist_status, url)
                         ctx.emit(map_product(product))
                         ctx.check()
                         continue

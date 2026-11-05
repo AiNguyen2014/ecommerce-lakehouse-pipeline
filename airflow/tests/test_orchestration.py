@@ -214,6 +214,30 @@ class OrchestrationTests(unittest.TestCase):
             else:
                 self.assertEqual(validate_output(job)['records'],2)
 
+    def test_catalog_proof_accepts_all_known_termination_tokens(self):
+        """Guard against the fptshop incident: 'api_price_partitions' was emitted
+        by the fptshop catalog walker but missing from the validator allowlist,
+        so valid fptshop catalog runs were rejected at validate_output.
+        """
+        sys.path.insert(0, str(CRAWLERS))
+        from common.writer import SCHEMA_FIELDS, StreamingWriter
+        terminations = ('api_empty_page', 'api_declared_total', 'html_no_next_link',
+                       'grouped_api_total', 'grouped_api_empty_page', 'api_price_partitions')
+        for token in terminations:
+            with self.subTest(termination=token):
+                job = self.plan(crawl_scope='catalog') | {'output_dir': str(self.root / f'term-{token}')}
+                with StreamingWriter(job['output_dir'], 'laptop') as writer:
+                    row = dict.fromkeys(SCHEMA_FIELDS)
+                    row.update(source=job['source'], category='laptop', item_id=456, sku=token,
+                               product_url='https://example.test/shared-parent')
+                    writer.append(row)
+                    writer.finalize()
+                proof = dict(source=job['source'], category='laptop', batch_id=job['batch_id'],
+                             coverage_complete=True, records=1, pages=1, termination=token,
+                             delisting_enabled=False)
+                (Path(job['output_dir']) / '_CATALOG_laptop.json').write_text(json.dumps(proof))
+                self.assertEqual(validate_output(job)['records'], 1)
+
     def test_retry_partial_attempt_rebuilds_without_appending(self):
         job = self.plan()
         def interrupted(*args, **kwargs):

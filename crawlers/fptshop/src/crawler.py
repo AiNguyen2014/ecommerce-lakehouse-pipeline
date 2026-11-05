@@ -67,7 +67,8 @@ def fetch_html(
     for attempt in range(max_retries + 1):
         try:
             response = session.get(url, timeout=timeout)
-            if response.status_code == 404:
+            if response.status_code in (404, 410):
+                # 410 Gone is a permanent delist; never retry it.
                 if raise_on_not_found:
                     response.raise_for_status()
                 logger.warning("Product/page not found: %s", url)
@@ -76,7 +77,7 @@ def fetch_html(
             response.encoding = response.encoding or response.apparent_encoding or "utf-8"
             return response.text
         except requests.RequestException as exc:
-            if exc.response is not None and exc.response.status_code == 404:
+            if exc.response is not None and exc.response.status_code in (404, 410):
                 raise
             last_error = exc
             if attempt < max_retries:

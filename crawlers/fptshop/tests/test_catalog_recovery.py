@@ -1,6 +1,8 @@
 """Regression for a product listed by FPT whose detail URL returned HTTP 404."""
 import copy
 from contextlib import contextmanager
+from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -101,6 +103,36 @@ class MissingDetailTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
                 self.run_listing(Path(directory), self.ITEM, [''])
+
+    # 410 Gone is the same "permanently delisted" signal as 404 for a detail
+    # URL: keep the public listing record, never invent HTML, never retry.
+    def test_confirmed_410_preserves_valid_public_listing_record(self):
+        response = requests.Response()
+        response.status_code = 410
+        with tempfile.TemporaryDirectory() as directory:
+            ctx = self.run_listing(Path(directory), copy.deepcopy(self.ITEM),
+                                   requests.HTTPError('gone', response=response))
+        record = ctx.emit.call_args.args[0]
+        self.assertEqual(record['item_id'], '231788430624')
+        self.assertEqual(record['price'], 22290000)
+        self.assertIsNone(record['description'])
+
+    def test_410_evidence_is_persisted(self):
+        response = requests.Response()
+        response.status_code = 410
+        with tempfile.TemporaryDirectory() as directory:
+            ctx = self.run_listing(Path(directory), copy.deepcopy(self.ITEM),
+                                   requests.HTTPError('gone', response=response))
+        evidence = [json.loads(call.args[1]) for call in ctx.save_raw.call_args_list]
+        self.assertIn({'url': catalog.product_url(self.ITEM), 'status': 410}, evidence)
+
+    def test_503_still_raises(self):
+        response = requests.Response()
+        response.status_code = 503
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(requests.HTTPError):
+                self.run_listing(Path(directory), self.ITEM,
+                                 requests.HTTPError('unavailable', response=response))
 
 
 class PricePartitionTests(unittest.TestCase):

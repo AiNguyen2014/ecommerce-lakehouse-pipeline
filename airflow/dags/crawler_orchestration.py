@@ -374,11 +374,17 @@ def validate_output(job, fields=None, *, crawler_root=None):
             if not proof_path.is_file():
                 raise ValueError('Catalog terminal proof missing')
             proof = json.loads(proof_path.read_text(encoding='utf-8'))
+            # Termination tokens are emitted per-crawler by the catalog
+            # walker: 'api_price_partitions' is fptshop's exhaustive price-range
+            # traversal (see fptshop catalog.py) and was missing from this
+            # allowlist, so valid fptshop catalog runs were rejected.
+            _TERMINATIONS = ('api_empty_page','api_declared_total','html_no_next_link',
+                             'grouped_api_total','grouped_api_empty_page','api_price_partitions')
             if (proof.get('source') != job['source'] or proof.get('category') != category or
                     proof.get('batch_id') != job['batch_id'] or proof.get('coverage_complete') is not True or
                     proof.get('records') != verified['records'] or proof.get('delisting_enabled') is not False or
                     type(proof.get('pages')) is not int or proof['pages'] < 0 or
-                    proof.get('termination') not in ('api_empty_page','api_declared_total','html_no_next_link','grouped_api_total','grouped_api_empty_page')):
+                    proof.get('termination') not in _TERMINATIONS):
                 raise ValueError('Catalog proof identity/count/termination mismatch')
             verified.update(output_kind='catalog_snapshot', coverage_complete=True, catalog_proof=str(proof_path))
         if job.get('mode') == 'incremental':

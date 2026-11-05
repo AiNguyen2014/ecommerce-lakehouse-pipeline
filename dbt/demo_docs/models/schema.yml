@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_products
+    description: "Dữ liệu sản phẩm giả lập để khám phá dbt Docs; không phải Bronze/Silver thật."
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: price
+        data_tests: [not_null]
+  - name: mart_product_prices
+    description: "Bảng xếp hạng giá cho ví dụ minh họa lineage."
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]

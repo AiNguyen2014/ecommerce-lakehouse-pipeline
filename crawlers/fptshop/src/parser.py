@@ -56,6 +56,26 @@ def _parse_price(value: Any) -> float | None:
     return None
 
 
+def _parse_rating(value: Any) -> float | None:
+    """Parse a star-rating magnitude while preserving the decimal point.
+
+    _parse_price eats '.' as a thousands separator ("4.9" -> 49), which is
+    right for VND prices but corrupts scores. No range clamping: the value is
+    kept as-extracted and the Silver DQ layer flags out-of-scale values.
+    """
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    match = re.search(r"\d+(?:[.,]\d+)?", str(value))
+    if not match:
+        return None
+    try:
+        return float(match.group(0).replace(",", "."))
+    except ValueError:
+        return None
+
+
 def _find_first_key(data: Any, keys: set[str]) -> Any:
     if isinstance(data, dict):
         for key in keys:
@@ -435,7 +455,7 @@ def parse_product_detail_page(html: str, product_url: str, category: str) -> dic
     if product_data["rating"] is None:
         raw_rating = _selector_text(soup, selectors["rating"])
         if raw_rating is not None:
-            product_data["rating"] = _parse_price(raw_rating)
+            product_data["rating"] = _parse_rating(raw_rating)
 
     if product_data["review_count"] is None:
         raw_reviews = _selector_text(soup, selectors["review_count"])
