@@ -36,13 +36,14 @@ with DAG(
         from lakehouse_transfer.readiness import ReadinessConfigurationError
         from airflow.sdk.exceptions import AirflowFailException
         from lakehouse_transfer.planner import plan_batch
+        ctx = get_current_context()
         config = TransferConfig.from_env()
         try:
-            if not batch_ready(config, context, dry_run=get_current_context()['params']['dry_run']):
+            if not batch_ready(config, context, dry_run=ctx['params']['dry_run'], run_id=ctx['run_id']):
                 return []
         except ReadinessConfigurationError as error:
             raise AirflowFailException(str(error)) from None
-        return plan_batch(config, context, selected=get_current_context()['params']['units'])
+        return plan_batch(config, context, selected=ctx['params']['units'])
 
     @task(task_id='persist_or_update_ledger')
     def persist_or_update_ledger(units):

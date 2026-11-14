@@ -7,6 +7,7 @@ from lakehouse_transfer.ledger import Ledger, utcnow
 
 class DispatchStore:
     def __init__(self, config):
+        self.config = config
         self.ledger = Ledger(config.state_path)
         with self.ledger.connect() as db:
             db.execute('''CREATE TABLE IF NOT EXISTS transfer_dispatch_batches (
@@ -21,6 +22,7 @@ class DispatchStore:
             db.execute('INSERT OR IGNORE INTO transfer_dispatch_health(id) VALUES(1)')
 
     def register(self, context):
+        self.config.ensure_ingest_date_allowed(context['ingest_date'])
         root = Path(context['manifest_root'])
         token = json.dumps([(p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else None
                             for p in (root / 'plan.json', root / 'report.json', root / 'units')])
@@ -38,10 +40,11 @@ class DispatchStore:
     def batches(self, limit):
         cutoff = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
         with self.ledger.connect() as db:
-            return [dict(row) for row in db.execute("""SELECT * FROM transfer_dispatch_batches
+            rows = [dict(row) for row in db.execute("""SELECT * FROM transfer_dispatch_batches
                 WHERE (state='PENDING' OR run_id IS NOT NULL) AND
                 (run_id IS NOT NULL OR last_decision IS NULL OR last_decision!='INVALID_LOCAL' OR updated_at_utc<=?)
                 ORDER BY ingest_date,batch_id LIMIT ?""", (cutoff, limit))]
+        return [row for row in rows if not self.config.is_excluded_ingest_date(row['ingest_date'])]
 
     def active(self):
         with self.ledger.connect() as db:
@@ -49,10 +52,12 @@ class DispatchStore:
             return dict(row) if row else None
 
     def requeue(self, context):
+        self.config.ensure_ingest_date_allowed(context['ingest_date'])
         with self.ledger.connect() as db:
             db.execute("UPDATE transfer_dispatch_batches SET state='PENDING' WHERE manifest_root=?", (context['manifest_root'],))
 
     def claim(self, row):
+        self.config.ensure_ingest_date_allowed(row['ingest_date'])
         with self.ledger.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             active = db.execute('SELECT * FROM transfer_dispatch_batches WHERE run_id IS NOT NULL LIMIT 1').fetchone()

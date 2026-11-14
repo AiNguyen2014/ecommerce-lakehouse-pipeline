@@ -1,5 +1,6 @@
 """One runtime configuration surface; reading configuration never touches storage."""
 from dataclasses import dataclass
+from datetime import date
 import os
 from pathlib import Path
 
@@ -12,22 +13,23 @@ class TransferConfig:
     bucket: str = 'lakehouse-bronze'
     connection_id: str = 'ozone_s3'
     pool: str = 'ozone_transfer'
-    multipart_bytes: int = 64 * 1024 * 1024
+    multipart_bytes: int = 8 * 1024 * 1024
     lookback_days: int = 14
     reconcile_limit: int = 512
     raw_days: int = 7
     processed_days: int = 14
     task_timeout_hours: int = 3
-    connect_timeout: int = 10
-    read_timeout: int = 60
+    connect_timeout: int = 30
+    read_timeout: int = 180
     window_start: str = '19:00'
     window_end: str = '23:00'
     latest_start: str = '23:00'
     check_interval_minutes: int = 15
-    probe_connect_timeout: int = 3
-    probe_read_timeout: int = 3
+    probe_connect_timeout: int = 8
+    probe_read_timeout: int = 8
     dispatch_limit: int = 16
     max_active_runs: int = 1
+    excluded_ingest_dates: tuple[str, ...] = ('2026-11-11',)
 
     def __post_init__(self):
         if self.bucket == 'warehouse' or not self.bucket:
@@ -47,27 +49,39 @@ class TransferConfig:
                 raise ValueError(f'{name} must be positive')
         if self.multipart_bytes < 5 * 1024 * 1024:
             raise ValueError('Multipart chunks must be at least 5 MiB')
+        for value in self.excluded_ingest_dates:
+            if date.fromisoformat(value).isoformat() != value:
+                raise ValueError('Excluded ingest dates must use YYYY-MM-DD')
         if (self.state_path.resolve().is_relative_to((self.data_root / 'raw').resolve()) or
                 self.state_path.resolve().is_relative_to(self.processed_root.resolve())):
             raise ValueError('Transfer control state must be outside retained datasets')
 
+    def is_excluded_ingest_date(self, ingest_date: str) -> bool:
+        return ingest_date in self.excluded_ingest_dates
+
+    def ensure_ingest_date_allowed(self, ingest_date: str) -> None:
+        if self.is_excluded_ingest_date(ingest_date):
+            raise ValueError(f'Ingest date is excluded from transfer migration: {ingest_date}')
+
     @classmethod
     def from_env(cls):
         data = Path(os.getenv('LAKEHOUSE_DATA_ROOT', '/opt/airflow/data'))
+        excluded = os.getenv('LAKEHOUSE_TRANSFER_EXCLUDED_INGEST_DATES', '2026-11-11')
+        excluded_dates = tuple(sorted({value.strip() for value in excluded.split(',') if value.strip()}))
         return cls(data_root=data,
                    processed_root=Path(os.getenv('LAKEHOUSE_OUTPUT_ROOT', str(data / 'processed'))),
                    state_path=Path(os.getenv('LAKEHOUSE_TRANSFER_STATE_DB', str(data / 'state/transfer/transfer.sqlite3'))),
                    bucket=os.getenv('LAKEHOUSE_TRANSFER_BUCKET', 'lakehouse-bronze'),
                    connection_id=os.getenv('LAKEHOUSE_TRANSFER_CONNECTION', 'ozone_s3'),
                    pool=os.getenv('LAKEHOUSE_TRANSFER_POOL', 'ozone_transfer'),
-                   multipart_bytes=int(os.getenv('LAKEHOUSE_TRANSFER_MULTIPART_MIB', '64')) * 1024 * 1024,
+                   multipart_bytes=int(os.getenv('LAKEHOUSE_TRANSFER_MULTIPART_MIB', '8')) * 1024 * 1024,
                    lookback_days=int(os.getenv('LAKEHOUSE_TRANSFER_LOOKBACK_DAYS', '14')),
                    reconcile_limit=int(os.getenv('LAKEHOUSE_TRANSFER_RECONCILE_LIMIT', '512')),
                    raw_days=int(os.getenv('LAKEHOUSE_RAW_RETENTION_DAYS', '7')),
                    processed_days=int(os.getenv('LAKEHOUSE_PROCESSED_RETENTION_DAYS', '14')),
                    task_timeout_hours=int(os.getenv('LAKEHOUSE_TRANSFER_TIMEOUT_HOURS', '3')),
-                   connect_timeout=int(os.getenv('LAKEHOUSE_TRANSFER_CONNECT_TIMEOUT', '10')),
-                   read_timeout=int(os.getenv('LAKEHOUSE_TRANSFER_READ_TIMEOUT', '60')),
+                   connect_timeout=int(os.getenv('LAKEHOUSE_TRANSFER_CONNECT_TIMEOUT', '30')),
+                   read_timeout=int(os.getenv('LAKEHOUSE_TRANSFER_READ_TIMEOUT', '180')),
                    window_start=os.getenv('OZONE_TRANSFER_WINDOW_START', '19:00'),
                    window_end=os.getenv('OZONE_TRANSFER_WINDOW_END', '23:00'),
                    latest_start=os.getenv('OZONE_TRANSFER_LATEST_START') or os.getenv('OZONE_TRANSFER_WINDOW_END', '23:00'),
@@ -75,4 +89,5 @@ class TransferConfig:
                    probe_connect_timeout=int(os.getenv('OZONE_READINESS_CONNECT_TIMEOUT', '3')),
                    probe_read_timeout=int(os.getenv('OZONE_READINESS_READ_TIMEOUT', '3')),
                    dispatch_limit=int(os.getenv('OZONE_DISPATCH_BATCH_LIMIT', '16')),
-                   max_active_runs=int(os.getenv('OZONE_TRANSFER_MAX_ACTIVE_RUNS', '1')))
+                   max_active_runs=int(os.getenv('OZONE_TRANSFER_MAX_ACTIVE_RUNS', '1')),
+                   excluded_ingest_dates=excluded_dates or ('2026-11-11',))

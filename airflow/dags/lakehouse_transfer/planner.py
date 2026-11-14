@@ -5,6 +5,7 @@ from lakehouse_transfer.manifest_reader import BATCH, NAME, load_batch, read_jso
 
 
 def plan_batch(config, context: dict, *, selected=None, skip_ids=()) -> list:
+    config.ensure_ingest_date_allowed(context['ingest_date'])
     root = safe_path(Path(context['manifest_root']), config.processed_root)
     plan = read_json(safe_path(root / 'plan.json', config.processed_root))
     if plan.get('schema_version') != 1 or not isinstance(plan.get('jobs'), list) or not plan.get('run_id'):

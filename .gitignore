@@ -22,3 +22,5 @@ eda/*
 airflow/tests/*
 silver_dev/*
 explore_data/*
+./worktrees/silver-semantic-vnext/reports/*
+TLCN/.env

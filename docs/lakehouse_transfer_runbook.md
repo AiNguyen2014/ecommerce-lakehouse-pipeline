@@ -175,7 +175,7 @@ In FAB UI **Admin -> Connections**, create Generic Connection `ozone_s3`:
 
 | Field | Value |
 |---|---|
-| Host | `http://192.168.194.19:9878` |
+| Host | `http://s3g:9878` |
 | Login | Ozone-issued Access Key |
 | Password | Ozone-issued Secret Key |
 | Extra | `{"region_name":"us-east-1","addressing_style":"path"}` |
@@ -334,7 +334,8 @@ Defaults live in `lakehouse_transfer/config.py`:
 | Environment override | Default |
 |---|---|
 | `LAKEHOUSE_DATA_ROOT` / `LAKEHOUSE_OUTPUT_ROOT` | `/opt/airflow/data` / its `processed` directory |
-| `LAKEHOUSE_TRANSFER_STATE_DB` | `<data>/state/transfer/transfer.sqlite3` |
+| `LAKEHOUSE_TRANSFER_STATE_DB` | `<data>/state/transfer/transfer_ozone_docker.sqlite3` |
+| `LAKEHOUSE_TRANSFER_EXCLUDED_INGEST_DATES` | `2026-11-11` |
 | `LAKEHOUSE_TRANSFER_BUCKET` / `LAKEHOUSE_TRANSFER_CONNECTION` | `lakehouse-bronze` / `ozone_s3` |
 | `LAKEHOUSE_TRANSFER_POOL` | `ozone_transfer` |
 | `LAKEHOUSE_TRANSFER_MULTIPART_MIB` | `64` |
@@ -383,7 +384,7 @@ downstream summary/guard in Airflow. Do not clear successful siblings to fix one
 Operator-only Windows AWS CLI checks (never called by DAG code):
 
 ```powershell
-$endpoint = 'http://192.168.194.19:9878'
+$endpoint = 'http://s3g:9878'
 $prefix = 'source=phongvu/ingest_date=2026-10-17/batch_id=20261017T020000Z/category=pc'
 aws s3api list-objects-v2 --profile ozone --endpoint-url $endpoint --bucket lakehouse-bronze --prefix "$prefix/"
 aws s3api head-object --profile ozone --endpoint-url $endpoint --bucket lakehouse-bronze --key "$prefix/products.jsonl"

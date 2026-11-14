@@ -15,6 +15,8 @@ x-airflow-common: &airflow-common
     OZONE_READINESS_READ_TIMEOUT: ${OZONE_READINESS_READ_TIMEOUT:-3}
     OZONE_DISPATCH_BATCH_LIMIT: ${OZONE_DISPATCH_BATCH_LIMIT:-16}
     OZONE_TRANSFER_MAX_ACTIVE_RUNS: ${OZONE_TRANSFER_MAX_ACTIVE_RUNS:-1}
+    LAKEHOUSE_TRANSFER_STATE_DB: ${LAKEHOUSE_TRANSFER_STATE_DB:-/opt/airflow/data/state/transfer/transfer_ozone_docker.sqlite3}
+    LAKEHOUSE_TRANSFER_EXCLUDED_INGEST_DATES: ${LAKEHOUSE_TRANSFER_EXCLUDED_INGEST_DATES:-2026-11-11}
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api-server:8080/execution/
@@ -42,7 +44,7 @@ services:
     container_name: airflow-postgres
 
     ports:
-      - "127.0.0.1:5432:5432"
+      - "5432:5432"
 
     environment:
       POSTGRES_USER: airflow
@@ -96,6 +98,9 @@ services:
       postgres:
         condition: service_healthy
     mem_limit: 1200m
+    networks:
+      - default
+      - lakehouse-network
 
   airflow-dag-processor:
     <<: *airflow-common
@@ -108,3 +113,10 @@ services:
 
 volumes:
   postgres_data:
+
+networks:
+  default:
+    name: airflow_default
+  lakehouse-network:
+    external: true
+    name: lakehouse-network

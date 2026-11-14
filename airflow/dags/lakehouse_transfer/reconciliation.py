@@ -11,7 +11,11 @@ def reconciliation_units(config, *, now: datetime | None = None, audit_committed
     now = now or datetime.now(timezone.utc)
     ledger = Ledger(config.state_path)
     rows = ledger.rows(pending_only=True, limit=config.reconcile_limit)
-    units = {row['id']: json.loads(row['unit_json']) for row in rows if row['status'] != 'COMMITTED'}
+    units = {
+        row['id']: json.loads(row['unit_json'])
+        for row in rows
+        if row['status'] != 'COMMITTED' and not config.is_excluded_ingest_date(row['ingest_date'])
+    }
     # Only metadata in a fixed set of date directories is inspected, regardless of history size.
     committed = set()
     if not audit_committed:
@@ -21,6 +25,8 @@ def reconciliation_units(config, *, now: datetime | None = None, audit_committed
             committed = {row[0] for row in db.execute("SELECT id FROM transfer_units WHERE status='COMMITTED' AND ingest_date>=?", (cutoff,))}
     for offset in range(config.lookback_days):
         day = (now.date() - timedelta(days=offset)).isoformat()
+        if config.is_excluded_ingest_date(day):
+            continue
         directory = safe_path(config.processed_root / '_manifests' / f'ingest_date={day}', config.processed_root)
         if not directory.is_dir():
             continue

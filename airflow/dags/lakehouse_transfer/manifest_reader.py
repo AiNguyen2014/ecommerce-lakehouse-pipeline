@@ -40,6 +40,7 @@ def batch_context(config, conf: dict) -> dict:
     day, batch = conf.get('ingest_date'), conf.get('batch_id')
     if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
         raise ValueError('Exact ingest_date is required')
+    config.ensure_ingest_date_allowed(day)
     if not isinstance(batch, str) or not BATCH.fullmatch(batch):
         raise ValueError('Exact batch_id is required')
     root = config.processed_root / '_manifests' / f'ingest_date={day}' / f'batch={batch}'
@@ -68,6 +69,7 @@ def check_local(unit: dict, config) -> None:
 
 
 def load_batch(config, context: dict, *, selected: list | None = None, skip_ids=(), _plan=None) -> list:
+    config.ensure_ingest_date_allowed(context['ingest_date'])
     root = safe_path(Path(context['manifest_root']), config.processed_root)
     plan = _plan or read_json(safe_path(root / 'plan.json', config.processed_root))
     if plan.get('schema_version') != 1 or not plan.get('run_id') or not isinstance(plan.get('jobs'), list):

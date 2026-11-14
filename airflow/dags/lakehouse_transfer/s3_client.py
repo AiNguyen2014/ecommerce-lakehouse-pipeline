@@ -31,7 +31,7 @@ def create_client(config=None, *, readiness=False):
         config=Config(signature_version='s3v4', s3={'addressing_style': style},
                       connect_timeout=settings.probe_connect_timeout if readiness else settings.connect_timeout,
                       read_timeout=settings.probe_read_timeout if readiness else settings.read_timeout,
-                      retries={'mode': 'standard', 'total_max_attempts': 1 if readiness else 4},
+                      retries={'mode': 'standard', 'total_max_attempts': 2 if readiness else 4},
                       request_checksum_calculation='when_required',
                       response_checksum_validation='when_required'))
 

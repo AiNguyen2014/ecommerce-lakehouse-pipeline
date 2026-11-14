@@ -197,7 +197,7 @@ docker compose -f airflow/compose.yaml up -d --no-build airflow-api-server airfl
 ```
 
 6. In the FAB Connection UI verify `ozone_s3`: Generic, Host
-   `http://192.168.194.19:9878`, Login=Ozone Access Key, Password=Secret Key,
+   `http://s3g:9878`, Login=Ozone Access Key, Password=Secret Key,
    Extra `{"region_name":"us-east-1","addressing_style":"path"}`. Never print
    connection listings, secret values or full SDK diagnostics. No SSH/kinit needed.
 7. Verify crawler still shows its unchanged three-day/09:00 schedule. Reconcile

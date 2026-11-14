@@ -9,6 +9,8 @@ LOGGER = logging.getLogger(__name__)
 
 
 def persist_units(config, units: list) -> list:
+    for unit in units:
+        config.ensure_ingest_date_allowed(unit['ingest_date'])
     ledger = Ledger(config.state_path)
     refs = []
     for unit in units:
@@ -31,11 +33,13 @@ def transfer_ref(config, ref: dict, *, run_id: str, attempt: int, dry_run: bool,
     row = ledger.get(ref['id'])
     if row is None:
         raise ValueError('Transfer unit is absent from persistent ledger')
+    config.ensure_ingest_date_allowed(row['ingest_date'])
     if not dry_run:
-        from lakehouse_transfer.window import allows_start
+        from lakehouse_transfer.window import allows_start, is_manual_run
         from lakehouse_transfer.readiness import probe, ReadinessConfigurationError
         reason = None
-        if not allows_start(config, now):
+        manual = is_manual_run(run_id)
+        if not manual and not allows_start(config, now):
             reason = 'OUTSIDE_WINDOW'
         else:
             readiness = probe(config)
@@ -86,6 +90,7 @@ def summarize(config, refs: list, results: list, started_at_utc: str) -> dict:
     seconds = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(started_at_utc)).total_seconds())
     summary = {'planned_units': len(refs), 'transferred_units': 0, 'skipped_units': 0,
                'failed_units': 0, 'deferred_units': 0, 'planned_bytes': 0, 'uploaded_bytes': 0, 'duration_seconds': seconds}
+    reasons = {}
     for ref, result in zip(refs, results):
         row = ledger.get(ref['id'])
         summary['planned_bytes'] += row['local_size_bytes'] if row else 0
@@ -97,9 +102,12 @@ def summarize(config, refs: list, results: list, started_at_utc: str) -> dict:
             summary[status + '_units'] += 1
         elif status == 'deferred':
             summary['deferred_units'] += 1
+            reason = result.get('reason') or 'UNKNOWN'
+            reasons[reason] = reasons.get(reason, 0) + 1
         elif status != 'planned':
             summary['failed_units'] += 1
         summary['uploaded_bytes'] += result['uploaded_bytes']
+    summary['deferred_reasons'] = reasons
     summary['throughput_mb_s'] = summary['uploaded_bytes'] / (1024 * 1024 * seconds) if seconds else 0
     summary.update(ledger.backlog())
     LOGGER.info('transfer_summary=%s', summary)
@@ -113,6 +121,9 @@ def crawler_transfer_event(settings, jobs: list) -> dict | None:
     if not jobs:
         return None
     config = TransferConfig(processed_root=settings.output_root)
+    if config.is_excluded_ingest_date(jobs[0]['ingest_date']):
+        LOGGER.info('TRANSFER_EVENT status=SKIPPED_EXCLUDED_DATE ingest_date=%s', jobs[0]['ingest_date'])
+        return None
     context = batch_context(config, jobs[0])
     root = settings.output_root / '_manifests' / f'ingest_date={jobs[0]["ingest_date"]}' / f'batch={jobs[0]["batch_id"]}'
     report = read_json(safe_path(root / 'report.json', settings.output_root))

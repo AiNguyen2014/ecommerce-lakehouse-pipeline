@@ -10,7 +10,7 @@ from lakehouse_transfer.manifest_reader import batch_context, safe_path
 from lakehouse_transfer.planner import plan_batch
 from lakehouse_transfer.orchestration import persist_units
 from lakehouse_transfer.readiness import probe, ReadinessConfigurationError
-from lakehouse_transfer.window import allows_start
+from lakehouse_transfer.window import allows_start, is_manual_run
 
 LOGGER = logging.getLogger(__name__)
 DAG_ID = 'lakehouse_transfer_batch'
@@ -23,13 +23,16 @@ def register_recovery(config, store, now):
             LEFT JOIN transfer_dispatch_batches b ON b.ingest_date=u.ingest_date AND b.batch_id=u.batch_id
             WHERE u.status!='COMMITTED' AND (b.manifest_root IS NULL OR b.state='COMPLETE')
             GROUP BY u.ingest_date,u.batch_id ORDER BY u.ingest_date,u.batch_id LIMIT ?""", (config.reconcile_limit,)).fetchall()
-    contexts = [batch_context(config, dict(row)) for row in identities]
+    contexts = [batch_context(config, dict(row)) for row in identities
+                if not config.is_excluded_ingest_date(row['ingest_date'])]
     for context in contexts:
         store.register(context)
         store.requeue(context)
     contexts = []
     for offset in range(config.lookback_days):
         day = (now.date() - timedelta(days=offset)).isoformat()
+        if config.is_excluded_ingest_date(day):
+            continue
         directory = safe_path(config.processed_root / '_manifests' / f'ingest_date={day}', config.processed_root)
         if directory.is_dir():
             for plan in sorted(directory.glob('batch=*/plan.json')):
@@ -39,6 +42,7 @@ def register_recovery(config, store, now):
 
 
 def pending_units(config, store, context):
+    config.ensure_ingest_date_allowed(context['ingest_date'])
     with store.ledger.connect() as db:
         committed = {row[0] for row in db.execute("SELECT id FROM transfer_units WHERE ingest_date=? AND batch_id=? AND status='COMMITTED'", (context['ingest_date'], context['batch_id']))}
     units = plan_batch(config, context, skip_ids=committed)
@@ -57,6 +61,8 @@ def dispatch(config, ti, *, event=None, recover=False, now=None, readiness_probe
     An unacknowledged claim is retried with the same run ID, including after crash.
     """
     now = now or datetime.now(timezone.utc)
+    if event:
+        config.ensure_ingest_date_allowed(event['ingest_date'])
     store = DispatchStore(config)
     if event:
         context = batch_context(config, event)
@@ -145,13 +151,21 @@ def note_triggered(config, ti):
         LOGGER.info('TRANSFER_DISPATCH status=TRIGGERED batch_id=%s run_id=%s', row['batch_id'], row['run_id'])
 
 
-def batch_ready(config, context, *, dry_run=False, now=None):
-    """Gate manual/queued main runs too; never materialize an offline category map."""
+def batch_ready(config, context, *, dry_run=False, now=None, run_id=None):
+    """Gate scheduled runs; manual runs always materialize the unit map.
+
+    Scheduled runs keep the original policy: outside the window, or with Ozone
+    offline, they stay deferred (empty map). Manual runs bypass both gates;
+    units then defer per category inside the mapped task with a visible
+    reason, so the run never ends as a silent all-skipped map.
+    """
+    config.ensure_ingest_date_allowed(context['ingest_date'])
     if dry_run:
         return True
     store = DispatchStore(config)
     store.register(context)
-    if not allows_start(config, now):
+    manual = is_manual_run(run_id)
+    if not manual and not allows_start(config, now):
         store.decision('OUTSIDE_WINDOW')
         LOGGER.info('TRANSFER_DISPATCH status=DEFERRED reason=OUTSIDE_WINDOW batch_id=%s', context['batch_id'])
         return False
@@ -159,7 +173,8 @@ def batch_ready(config, context, *, dry_run=False, now=None):
     store.record_probe(result)
     if result['status'] == 'ERROR':
         raise ReadinessConfigurationError(f'Ozone readiness failure: {result["reason"]}')
-    if result['status'] != 'READY':
+    if result['status'] != 'READY' and not manual:
         store.decision('OZONE_OFFLINE')
+        LOGGER.info('TRANSFER_DISPATCH status=DEFERRED reason=OZONE_OFFLINE batch_id=%s', context['batch_id'])
         return False
     return True
