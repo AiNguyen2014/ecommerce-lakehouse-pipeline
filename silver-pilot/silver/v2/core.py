@@ -10,6 +10,8 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from normalizers.common.value_parser import clean_description
+
 VERSION = 'atomic-silver-v2.0.0'
 FIELDS = ('source marketplace category item_id brand sku product_name original_price discount_percent '
           'price currency condition stock_quantity specifications description rating review_count '
@@ -154,7 +156,6 @@ def classify(raw,config):
     name=raw.get('product_name')
     if not isinstance(name,str) or not name.strip(): return {'subcategory':None,'reason':'MISSING_NAME','evidence':[]}
     name=norm(name)
-    if raw.get('source')=='fptshop': return {'subcategory':None,'reason':'INSUFFICIENT_PRODUCT_SECTION_EXTRACTION','evidence':[]}
     candidates=[]; evidence=[]
     for rule in config['taxonomy']['classification_rules']:
         sid=rule['target_subcategory']
@@ -444,6 +445,10 @@ def normalize(raw,descriptor,config,observation_id):
     product['category']=classification['subcategory']
     if product['category'] is None: issues.append('taxonomy:UNKNOWN')
     product['specifications'],spec_issues,mapped,total=normalize_specs(raw,descriptor,classification,config,observation_id)
+    raw_description = raw.get('description')
+    product['description'] = clean_description(raw_description)
+    if raw_description is not None:
+        product['specifications']['unmapped']['/description'] = json_text(raw_description)
     issues.extend(spec_issues)
     if raw['source']=='fptshop': issues.append('specifications:insufficient_product_section_extraction')
     if raw['source']=='phongvu': issues.append('specifications:metadata_is_not_hardware')

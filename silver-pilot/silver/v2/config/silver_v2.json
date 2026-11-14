@@ -4392,7 +4392,11 @@
         "data_type": "decimal",
         "canonical_unit": "W",
         "applicable_subcategories": [
-          "power_supplies"
+          "power_supplies",
+          "desktop_pcs",
+          "all_in_one_pcs",
+          "mini_pcs",
+          "workstations"
         ],
         "value_shape": "atomic typed value; composite legacy claims retained as evidence",
         "qualifier_policy": "Preserve object role, installed/supported/max/peak/typical/approximate and relationships in raw evidence; reject promotion if the target cannot preserve their meaning",
@@ -4901,10 +4905,54 @@
         "data_type": "string",
         "canonical_unit": null,
         "applicable_subcategories": [
-          "motherboards"
+          "motherboards",
+          "desktop_pcs",
+          "all_in_one_pcs",
+          "mini_pcs",
+          "workstations"
         ],
         "value_shape": "atomic typed value; composite legacy claims retained as evidence",
         "qualifier_policy": "Preserve object role, installed/supported/max/peak/typical/approximate and relationships in raw evidence; reject promotion if the target cannot preserve their meaning",
+        "cardinality": "many, with explicit relationship_id; no implicit aggregation",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "motherboard.socket",
+        "semantic_definition": "Motherboard CPU socket explicitly stated by the source",
+        "data_type": "string",
+        "canonical_unit": null,
+        "applicable_subcategories": [
+          "motherboards",
+          "desktop_pcs",
+          "all_in_one_pcs",
+          "mini_pcs",
+          "workstations"
+        ],
+        "value_shape": "atomic typed value; composite legacy claims retained as evidence",
+        "qualifier_policy": "Preserve explicit socket wording; never infer socket from chipset or CPU model",
+        "cardinality": "many, with explicit relationship_id; no implicit aggregation",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "motherboard.form_factor",
+        "semantic_definition": "Motherboard physical form factor explicitly stated by the source",
+        "data_type": "string",
+        "canonical_unit": null,
+        "applicable_subcategories": [
+          "motherboards",
+          "desktop_pcs",
+          "all_in_one_pcs",
+          "mini_pcs",
+          "workstations"
+        ],
+        "value_shape": "atomic typed value; composite legacy claims retained as evidence",
+        "qualifier_policy": "Preserve explicit form-factor wording; never derive it from dimensions",
         "cardinality": "many, with explicit relationship_id; no implicit aggregation",
         "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
         "normalization_rule": "guarded_parser_or_preserve_unmapped",
@@ -4921,6 +4969,22 @@
         ],
         "value_shape": "atomic typed value; composite legacy claims retained as evidence",
         "qualifier_policy": "Preserve object role, installed/supported/max/peak/typical/approximate and relationships in raw evidence; reject promotion if the target cannot preserve their meaning",
+        "cardinality": "many, with explicit relationship_id; no implicit aggregation",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "mouse.button_count",
+        "semantic_definition": "Number of physical mouse buttons explicitly stated by the source",
+        "data_type": "integer",
+        "canonical_unit": "count",
+        "applicable_subcategories": [
+          "mice"
+        ],
+        "value_shape": "atomic typed value; composite legacy claims retained as evidence",
+        "qualifier_policy": "Preserve button-role qualifiers in raw evidence; do not count programmable functions unless explicitly stated as buttons",
         "cardinality": "many, with explicit relationship_id; no implicit aggregation",
         "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
         "normalization_rule": "guarded_parser_or_preserve_unmapped",

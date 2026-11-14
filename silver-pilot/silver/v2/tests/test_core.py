@@ -37,6 +37,25 @@ class AtomicContracts(unittest.TestCase):
         with self.assertRaises(ValueError): core.parse_atomic('resolution', '2K', {})
         with self.assertRaises(ValueError): core.parse_atomic('memory_rate', '3200 MHz', {'target_unit': 'MT/s'})
 
+    def test_description_is_cleaned_and_raw_is_retained(self):
+        config = core.load_config()
+        raw = {
+            'source': 's', 'marketplace': 'VN', 'category': 'x',
+            'item_id': '1', 'brand': 'B', 'sku': 'S',
+            'product_name': 'Product', 'original_price': None,
+            'discount_percent': None, 'price': 1, 'currency': 'VND',
+            'condition': 'New', 'stock_quantity': None,
+            'specifications': {}, 'description': '<p>CPU: i5<br/>RAM: 16GB</p>',
+            'rating': None, 'review_count': None, 'is_pre_order': None,
+            'buying_options': None, 'image_url': None, 'product_url': None,
+            'crawler_at': '2026-11-14T00:00:00Z',
+        }
+        descriptor = {'source': 's', 'category': 'x', 'schema_version': '1',
+                      'file_id': 'f', 'sha256': 'h'}
+        product, _, _, _, _ = core.normalize(raw, descriptor, config, 'obs')
+        self.assertEqual(product['description'], 'CPU: i5\nRAM: 16GB')
+        self.assertIn('/description', product['specifications']['unmapped'])
+
     def test_decimal_null_and_duplicate_keys(self):
         self.assertEqual(core.json_text(core.strict_json('{"x":0.000001,"y":null}')), '{"x":0.000001,"y":null}')
         with self.assertRaises(ValueError): core.strict_json('{"x":1,"x":2}')
