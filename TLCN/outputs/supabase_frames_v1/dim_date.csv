@@ -1,0 +1,5 @@
+date_key,full_date,year,quarter,month,week_of_year,day_of_month,day_name,is_weekend
+20261016,2026-10-16,2026,4,10,42,16,Friday,FALSE
+20261017,2026-10-17,2026,4,10,42,17,Saturday,TRUE
+20261020,2026-10-20,2026,4,10,43,20,Tuesday,FALSE
+20261023,2026-10-23,2026,4,10,43,23,Friday,FALSE

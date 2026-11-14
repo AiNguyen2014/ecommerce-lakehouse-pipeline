@@ -1,0 +1,116 @@
+source            records
+cellphones          37607
+fptshop              4565
+hoanghamobile        8820
+phucanh             20280
+thuancomputer        8119
+
+=== claims by source x attribute (OK+COMPOSITE) ===
+cellphones      battery.capacity_wh                  401 ok   289 composite
+cellphones      connectivity.interfaces             2919 ok     0 composite
+cellphones      connectivity.wireless              19304 ok     0 composite
+cellphones      cpu.manufacturer                    2869 ok     0 composite
+cellphones      cpu.model                          12510 ok     0 composite
+cellphones      display.panel                      10736 ok     0 composite
+cellphones      display.resolution                  5178 ok     0 composite
+cellphones      display.size_inches                 6102 ok    60 composite
+cellphones      gpu.model                           2918 ok     0 composite
+cellphones      memory.installed_capacity_gb        2705 ok     0 composite
+cellphones      software.operating_system           9309 ok     0 composite
+cellphones      storage.capacity_gb                10922 ok     0 composite
+fptshop         battery.capacity_wh                    2 ok     2 composite
+fptshop         display.panel                        148 ok     0 composite
+fptshop         physical.weight                       85 ok     3 composite
+fptshop         software.operating_system            104 ok     0 composite
+fptshop         storage.capacity_gb                  302 ok     0 composite
+hoanghamobile   battery.capacity_wh                   42 ok     6 composite
+hoanghamobile   connectivity.interfaces             2569 ok     0 composite
+hoanghamobile   connectivity.wireless               2637 ok     0 composite
+hoanghamobile   cpu.base_frequency_ghz                12 ok     0 composite
+hoanghamobile   cpu.cache_capacity                    18 ok     0 composite
+hoanghamobile   cpu.model                           1046 ok     0 composite
+hoanghamobile   display.aspect_ratio                 950 ok     0 composite
+hoanghamobile   display.brightness                  1051 ok   362 composite
+hoanghamobile   display.panel                       2330 ok     0 composite
+hoanghamobile   display.refresh_rate_hz               66 ok     0 composite
+hoanghamobile   display.resolution                  1326 ok     0 composite
+hoanghamobile   display.response_time                 72 ok    12 composite
+hoanghamobile   display.size_inches                  848 ok    54 composite
+hoanghamobile   gpu.model                            689 ok     0 composite
+hoanghamobile   manufacturer.brand                   246 ok     0 composite
+hoanghamobile   memory.installed_capacity_gb           6 ok     6 composite
+hoanghamobile   physical.dimensions                 2502 ok     0 composite
+hoanghamobile   physical.weight                      531 ok    84 composite
+hoanghamobile   software.operating_system           1619 ok     0 composite
+hoanghamobile   storage.capacity_gb                   30 ok     6 composite
+phucanh         battery.capacity_wh                 1018 ok   746 composite
+phucanh         connectivity.interfaces            17522 ok     0 composite
+phucanh         connectivity.wireless               7142 ok     0 composite
+phucanh         cpu.base_frequency_ghz              2306 ok    81 composite
+phucanh         cpu.cache_capacity                   351 ok     0 composite
+phucanh         cpu.cores                           3711 ok   458 composite
+phucanh         cpu.max_frequency_ghz               2185 ok     0 composite
+phucanh         cpu.model                          14915 ok     0 composite
+phucanh         cpu.threads                         2831 ok     0 composite
+phucanh         display.aspect_ratio                1601 ok     0 composite
+phucanh         display.brightness                  1625 ok  1622 composite
+phucanh         display.panel                       5883 ok     0 composite
+phucanh         display.resolution                  7533 ok     0 composite
+phucanh         display.response_time                 56 ok     0 composite
+phucanh         display.size_inches                 5169 ok   309 composite
+phucanh         gpu.model                           9564 ok     0 composite
+phucanh         memory.installed_capacity_gb          32 ok    28 composite
+phucanh         memory.module_count                 2259 ok     0 composite
+phucanh         memory.supported_maximum              72 ok    72 composite
+phucanh         memory.technology                   2865 ok     0 composite
+phucanh         network.lan_speed                    651 ok     0 composite
+phucanh         network.wifi_bands                   635 ok     0 composite
+phucanh         physical.dimensions                 8965 ok     0 composite
+phucanh         physical.weight                     5366 ok   952 composite
+phucanh         power.input_voltage                  552 ok     0 composite
+phucanh         software.operating_system           5036 ok     0 composite
+phucanh         storage.device_type                 4823 ok     0 composite
+phucanh         storage.protocol                    2397 ok     0 composite
+thuancomputer   connectivity.interfaces             3275 ok     0 composite
+thuancomputer   connectivity.wireless                138 ok     0 composite
+thuancomputer   cpu.base_frequency_ghz               335 ok   191 composite
+thuancomputer   cpu.base_power                       288 ok   197 composite
+thuancomputer   cpu.cache_capacity                    31 ok     0 composite
+thuancomputer   cpu.cores                            561 ok   561 composite
+thuancomputer   cpu.max_frequency_ghz                357 ok     0 composite
+thuancomputer   cpu.model                            343 ok     0 composite
+thuancomputer   cpu.socket                          1269 ok     0 composite
+thuancomputer   display.aspect_ratio                 541 ok     0 composite
+thuancomputer   display.brightness                   483 ok   122 composite
+thuancomputer   display.color_gamut                  481 ok     0 composite
+thuancomputer   display.panel                       1071 ok     0 composite
+thuancomputer   display.refresh_rate_hz              203 ok     0 composite
+thuancomputer   display.resolution                   540 ok     0 composite
+thuancomputer   display.response_time                110 ok    22 composite
+thuancomputer   display.size_inches                  540 ok     0 composite
+thuancomputer   gpu.model                            543 ok     0 composite
+thuancomputer   gpu.vram_capacity                     81 ok    72 composite
+thuancomputer   manufacturer.brand                  2299 ok     0 composite
+thuancomputer   memory.frequency_mhz                   5 ok     0 composite
+thuancomputer   memory.installed_capacity_gb           4 ok     0 composite
+thuancomputer   memory.slot_count                    480 ok   475 composite
+thuancomputer   memory.supported_maximum             274 ok     0 composite
+thuancomputer   memory.technology                    235 ok     0 composite
+thuancomputer   motherboard.chipset                  207 ok     0 composite
+thuancomputer   physical.dimensions                 4383 ok     0 composite
+thuancomputer   physical.weight                      293 ok    63 composite
+thuancomputer   power.efficiency_claim               276 ok     0 composite
+thuancomputer   power.input_voltage                  234 ok     0 composite
+thuancomputer   product.model                       2269 ok     0 composite
+thuancomputer   storage.device_type                  121 ok     0 composite
+thuancomputer   storage.endurance                     74 ok     0 composite
+thuancomputer   storage.protocol                     126 ok     0 composite
+thuancomputer   storage.sequential_read              125 ok     0 composite
+thuancomputer   storage.sequential_write             125 ok     0 composite
+
+total OK-family claims by source: {'cellphones': 85873, 'fptshop': 641, 'hoanghamobile': 18590, 'phucanh': 117065, 'thuancomputer': 22720}
+
+=== suspicious mappings: mapped keys where <25% of non-empty values parse (top 20 by volume) ===
+
+wrote D:\lakehouse-pipelines\_analysis/trial_summary.json
+!! could not write trial_samples.csv (file locked? close it in the IDE)

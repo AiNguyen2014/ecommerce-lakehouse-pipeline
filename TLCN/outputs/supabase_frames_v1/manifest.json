@@ -1,0 +1,19 @@
+{
+  "version": "silver-to-supabase-v1",
+  "input_path": "D:\\lakehouse-pipelines\\TLCN\\outputs\\silver_v2_full\\products_preview.jsonl",
+  "input_sha256": "beae445dc62590195ca86022e2ae544ff695b62afecf34a34576c3c9a5fe6030",
+  "input_records": 93334,
+  "groups": 29061,
+  "products": 29061,
+  "listings": 30873,
+  "snapshots": 77438,
+  "specs": 558786,
+  "ratings": 73662,
+  "identity_policy": "A1_EXACT_BRAND_MODEL_PROVISIONAL",
+  "spec_policy": "B1_VERBATIM_SPLIT_NO_SEMANTIC_CONFIDENCE",
+  "out_of_scope": [
+    "product_embeddings",
+    "recommendations",
+    "webui_events"
+  ]
+}

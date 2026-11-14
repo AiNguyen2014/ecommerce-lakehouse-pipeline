@@ -1,0 +1,335 @@
+CELLPHONES: value-type per tech key (nulls / scalars / lists/dicts)
+  laptop_cpu: {'str': 116}
+      ex: "Intel Core i7"
+      ex: "Intel Core i5"
+      ex: "Intel Core i3"
+      ex: "AMD Ryzen 3"
+  laptop_ram: {'str': 114}
+      ex: "32GB"
+      ex: "8GB"
+      ex: "8GB"
+      ex: "8GB"
+  laptop_vga_filter: {'str': 112}
+      ex: "NVIDIA GeForce Series"
+      ex: "NVIDIA GeForce Series"
+      ex: "NVIDIA GeForce Series"
+      ex: "Card Onboard"
+  hdd_sdd: {'str': 111}
+      ex: "1TB"
+      ex: "256GB"
+      ex: "256GB"
+      ex: "256GB"
+  pc_lap_rap_cpu: {'str': 98}
+      ex: "Intel Core i7-14700KF(Tray)"
+      ex: "CPU Intel Core i5-12400F"
+      ex: "CPU Intel Core i3 13100F"
+      ex: "CPU AMD Ryzen 3 3200G"
+  pc_lap_rap_ram: {'str': 98}
+      ex: "Ram PC Kingston Fury DDR5 5600MHz 32GB (2*16) KF556C40BBK2-32WP"
+      ex: "RAM PC ADATA XPG D50 RGB 8GB (1x8GB) 3200MHz DDR4"
+      ex: "RAM PC VSP DDR4 3200MHZ 8GB (1*8GB)"
+      ex: "Ram PC VSP DDR4 3200MHZ 8GB (1*8GB)"
+  pc_lap_rap_ssd: {'str': 98}
+      ex: "Ổ cứng SSD Kingston NV3 PCIe 4.0 NVMe 1TB"
+      ex: "Ổ cứng SSD Transcend 110S NVMe PCIe Gen3 x4 256GB"
+      ex: "Ổ cứng SSD Transcend 110S NVMe PCIe Gen3 x4 256GB"
+      ex: "Ổ cứng SSD VSP 860G SATA III 2.5\" 256GB"
+  pc_lap_rap_nguon: {'str': 97}
+      ex: "Nguồn máy tính MSI Mag A750BN PCIe5 III 750W (80 Plus Bronze)"
+      ex: "Nguồn máy tính Xigmatek X-Power III 500 450W"
+      ex: "Nguồn máy tính MSI Mag A500N-H 500W"
+      ex: "Nguồn máy tính Jetek Elite V6 E350 350W"
+  pc_lap_rap_chip_set: {'str': 95}
+      ex: "B760M"
+      ex: "H610M"
+      ex: "H610M"
+      ex: "A520M"
+  pc_lap_rap_main: {'str': 94}
+      ex: "ASUS TUF Gaming B760M-Plus WiFi D5 (SN)"
+      ex: "Mainboard ASRock H610M-HVS/M.2 R2.0"
+      ex: "Mainboard ASRock H610M-HVS/M.2 R2.0"
+      ex: "Mainboard MSI A520M-A Pro D4 AM4"
+  pc_lap_rap_vga: {'str': 88}
+      ex: "VGA MSI GeForce RTX 5070 12GB VENTUS 2X OC"
+      ex: "VGA Gigabyte Radeon RX 6500 XT Eagle 4GB GV-R65XTEAGLE-4GD"
+      ex: "MSI GeForce RTX 3050 VENTUS 2X 6G OC"
+      ex: "Onboard"
+  pc_lap_rap_tan_nhiet: {'str': 61}
+      ex: "Tản nhiệt nước MSI Mag Coreliquid A13 360<br>x3 Quạt LED Xigmatek Infinity Pro 8"
+      ex: "Tản nhiệt khí CPU Jonsbo CR-1200E RGB"
+      ex: "Tản nhiệt khí CPU Jonsbo CR-1200E RGB"
+      ex: "Tản Nhiệt Nước Corsair iCUE Link Titan 360 RX RGB Đen <br>Fan Case Corsair RS120 ARGB Black (3 Pack)"
+  pc_lap_rap_cong_io_mat_sau: {'str': 44}
+      ex: "2 cổng USB 2.0/1.1<br>1 cổng bàn phím/chuột PS/2<br>2 x SMA (2T2R)<br>1 x HDMI<br>2 x DisplayPorts<br>3 x USB 3.2 Gen 1<br>1 x USB Type-C<br>1 x RJ-45<br>3 x jack âm thanh"
+      ex: "1 x Cổng chuột/bàn phím PS/2<br>1 x Cổng D-Sub<br>1 x Cổng HDMI<br>2 x Cổng USB 3.2 Gen1 (Hỗ trợ bảo vệ ESD)<br>4 x Cổng USB 2.0 (Hỗ trợ bảo vệ ESD)<br>1 x RJ- 45 Cổng LAN có đèn LED (Đèn LED ACT/LINK và đèn LED TỐC ĐỘ)
+      ex: "1 x bàn phím PS / 2 (màu tím)<br>1 x chuột PS / 2 (màu xanh)<br>1 x D-Sub<br>1 x HDMI<br>1 x cổng LAN (RJ45)<br>4 x USB 3.1 thế hệ thứ 1 (màu xanh)<br>2 x USB 2.0<br>3 x giắc cắm âm thanh"
+      ex: "2 x Antenna Mounting Points<br>1 x PS/2 Mouse/Keyboard Port<br>1 x D-Sub Port<br>1 x HDMI Port<br>1 x DisplayPort 1.4<br>2 x USB 3.2 Gen1 Ports (Supports ESD Protection)<br>2 x USB 2.0 Ports (Supports ESD Protection)<br
+  pc_lap_rap_cong_io_mat_truoc: {}
+  loai_pc: {'str': 96}
+      ex: "PC Intel"
+      ex: "PC Intel"
+      ex: "PC Intel"
+      ex: "PC AMD"
+  pc_lap_rap_cong_io_mat_truoc: {}
+  cpu: {'str': 60}
+      ex: "Intel Core i5-12400F"
+      ex: "Intel Core i3-12100F"
+      ex: "RYZEN 3 4300G"
+      ex: "Intel Core i3-12100F"
+  vga: {'str': 60}
+      ex: "GEFORCE GTX 1650 4GB"
+      ex: "GeForce RTX 3050 VENTUS 2X 6G OC"
+      ex: "Onboard"
+      ex: "NVIDIA GeForce GTX 1650"
+  os_version: {'str': 32}
+      ex: "FreeOS"
+      ex: "Windows 11 Pro"
+      ex: "Windows 11 Home"
+      ex: "Window 11 Pro"
+  wlan: {'str': 45}
+      ex: "Không"
+      ex: "Không"
+      ex: "Không"
+      ex: "Có"
+  bluetooth: {'str': 42}
+      ex: "Không"
+      ex: "Không"
+      ex: "Không"
+      ex: "Có"
+  pc_socket: {'str': 42}
+      ex: "LGA 1700"
+      ex: "LGA 1700"
+      ex: "AM4"
+      ex: "LGA 1700"
+  man_hinh_pc_cps: {'str': 21}
+      ex: "Màn hình Gaming ASUS ROG Swift OLED PG27AQWP-G EDITION 20TH 27 inch"
+      ex: "Màn hình VSP IP2404S 24 (FHD/IPS/120HZ/1MS)"
+      ex: "Màn hình VSP V2204H 120HZ 22 inch"
+      ex: "Màn hình Gaming MSI MAG 245PF X24 24 inch"
+  maytinhdeban_hang_san_xuat: {'str': 15}
+      ex: "ASUS"
+      ex: "ASUS"
+      ex: "ASUS"
+      ex: "ASUS"
+  dimensions: {'str': 46}
+      ex: "360 x 200 x 450 mm"
+      ex: "365 x 200 x 426 mm"
+      ex: "297 x 188 x 413 mm"
+      ex: "365 x 200 x 426 mm"
+  weight: {'str': 35}
+      ex: "167.0000"
+      ex: "480.0000"
+      ex: "387.0000"
+      ex: "637.0000"
+  color: {'str': 35}
+      ex: "Đen"
+      ex: "Đen"
+      ex: "Đen"
+      ex: "Đen"
+  key_selling_points: {'str': 105}
+      ex: "<ul><li>PC CPS Creator AI A147 được trang bị CPU Intel Core i7-14700KF, mang lại hiệu suất xử l&yacute; mạnh mẽ, l&yacute; tưởng cho c&aacute;c t&aacute;c vụ nặng v&agrave; s&aacute;ng tạo nội dung.</li><li>Mainboard hỗ
+      ex: "<ul><li>PC CPS Đồ Hoạ D01 trang bị bộ vi xử l&yacute; Intel Core i5-12400F mạnh mẽ, ph&ugrave; hợp cho c&aacute;c t&aacute;c vụ đồ họa v&agrave; chơi game.</li><li>Với 8GB RAM, thiết bị cung cấp hiệu suất mượt m&agrave;
+      ex: "<ul><li>PC G02 được chế t&aacute;c từ linh kiện chất lượng cao</li><li>Cấu h&igrave;nh đủ đ&aacute;p ứng cho những tựa game mạnh</li><li>Hỗ trợ card m&agrave;n h&igrave;nh <span>RTX 305</span>0 cho việc đồ họa</li><li>T
+      ex: "<ul><li>PC văn ph&ograve;ng mạnh mẽ với CPU AMD Ryzen 3 3200G t&iacute;ch hợp GPU, đ&aacute;p ứng tốt nhu cầu c&ocirc;ng việc.</li><li>Hiệu suất mượt m&agrave; nhờ RAM 8GB v&agrave; SSD 256GB, đảm bảo đa nhiệm v&agrave;
+  nhu_cau_su_dung: {'str': 109}
+      ex: "Đồ họa - Kỹ thuật, Gaming, Cao cấp - Sang trọng"
+      ex: "Đồ họa - Kỹ thuật"
+      ex: "Gaming"
+      ex: "Học tập - Văn phòng"
+  display_resolution: {'str': 8}
+      ex: "1920 x 1080 pixels (FullHD)"
+      ex: "1920 x 1080 pixels (FullHD)"
+      ex: "1920 x 1080 pixels (FullHD)"
+      ex: "1920 x 1080 pixels (FullHD)"
+  display_size: {'str': 8}
+      ex: "24 inches"
+      ex: "24 inches"
+      ex: "23.8 inches"
+      ex: "22 inches"
+  display_type: {'str': 4}
+      ex: "MSI Anti-Flicker<br>Less Blue Light<br>Góc nhìn 178°"
+      ex: "Màn hình chống chói"
+      ex: "100 Hz<br>100% sRGB<br>Chống chói Anti Glare<br>Màn hình Wide View"
+      ex: "Độ sáng 250nits<br> Màn hình chống chói"
+  npu: {'str': 2}
+      ex: "Lên tới 11 NPU TOPS"
+      ex: "Intel AI Boost NPU<br>Hiệu năng tối đa 13 TOPS"
+  included_accessories: {'str': 15}
+      ex: "PC + màn hình + hướng dẫn sử dụng"
+      ex: "Bộ PC, Dây nguồn, Sách hướng dẫn"
+      ex: "PC + Màn"
+      ex: "Máy tính AIO, Dây nguồn, Sách hướng dẫn sử dụng"
+  ports_slots: {'str': 15}
+      ex: "1 x USB-C 10Gbps<br>2 x USB-A 10Gbps<br>2 x Thunderbolt 4<br>2 x HDMI 2.1<br>2 x RJ45 LAN 2.5GbE"
+      ex: "Trước:<br><br>2 x USB-A 3.2<br><br>Sau:<br><br>2 x USB-A<br>1 x HDMI v2.1<br>1 x DisplayPort v1.4<br>1 x Kensington"
+      ex: "1 x USB Type C<br>3 x USB 3.2<br>1 x USB 2.0<br>Audio combo<br>1 x LAN 1 Gb/s"
+      ex: "Mặt trước:<br><br>1 x jack 3.5mm<br>1 x jack 3.5mm combo<br>1 x USB-C 3.2 Gen <br>2 x USB-A 3.2 Gen 1<br>2 x USB-A 3.2 Gen 2<br><br>Mặt sau:<br><br>1 x RJ45<br>1 x HDMI 1.4<br>1 x DisplayPort 1.4<br>1 x âm thanh 7.1 kên
+  laptop_loai_ram: {'str': 63}
+      ex: "2 x 8GB DDR4 3200Mhz"
+      ex: "DDR4"
+      ex: "DDR4 3200Mhz"
+      ex: "2 x 8GB DDR4 3200Mhz"
+  laptop_so_khe_ram: {'str': 51}
+      ex: "DDR4"
+      ex: "2 x DDR4"
+      ex: "2 x DDR4"
+      ex: "2 x DDR4"
+  o_cung_laptop: {'str': 59}
+      ex: "SSD 256GB M2 PCIe"
+      ex: "SSD 256GB Sata III"
+      ex: "SSD 256GB SATA III"
+      ex: "SSD 256GB Sata III"
+  macbook_anh_dong_chip: {'str': 85}
+      ex: "no_selection"
+      ex: "no_selection"
+      ex: "no_selection"
+      ex: "no_selection"
+  macbook_anh_intelligence: {'str': 60}
+      ex: "no_selection"
+      ex: "no_selection"
+      ex: "no_selection"
+      ex: "no_selection"
+  laptop_special_feature: {'str': 23}
+      ex: "Ổ cứng SSD"
+      ex: "Wi-Fi 6"
+      ex: "Wi-Fi 6"
+      ex: "Ổ cứng SSD"
+  laptop_filter_tac_vu_su_dung: {'str': 17}
+      ex: "Đồ hoạ 2D, edit hình ảnh"
+      ex: "Đồ hoạ 2D, edit hình ảnh"
+      ex: "Đồ hoạ 2D, edit hình ảnh"
+      ex: "Đồ hoạ 3D, chỉnh sửa video"
+CELLPHONES desc: 75 strings, len(min/max/avg)=493/643/495; containing tech tokens: 0
+desc sample: "<div class=\"cps-additional-note\">\r\n<p>Ưu đ&atilde;i <span style=\"color: #ff0000;\">TẾT \"ANt\"&nbsp;</span>từ ng&agrave;y <span style=\"color: #ff0000;\">04.02 - 25.02</span>&nbsp;Nhập m&atilde;<span style=\"color:
+CELLPHONES FULL RECORD (first with dict specs):
+{
+ "source": "cellphones",
+ "marketplace": "VN",
+ "category": "desktop_computers",
+ "item_id": 105566,
+ "brand": "intel",
+ "sku": "PC.CPS.118",
+ "product_name": "PC CPS Creator AI A147 i7-14700KF / RTX 5070",
+ "original_price": 88890000.0,
+ "discount_percent": null,
+ "price": 61090000.0,
+ "currency": "VND",
+ "condition": "New",
+ "stock_quantity": 2000,
+ "specifications": {
+  "ads_base_image": "/p/c/pc-cps-creator-ai-a147.jpg",
+  "allow_cart_types": "Cart Normal, Cart Trả Góp",
+  "bao_hanh_1_doi_1": true,
+  "basic": [],
+  "change_layout_preorder": "Liên hệ CSKH",
+  "fe_minimum_down_payment": "0.1",
+  "flash_sale_from": "2019-01-01 00:00:00",
+  "flash_sale_price": "0.0000",
+  "full_by_group": [],
+  "hc_maximum_down_payment": "0.7",
+  "hc_minimum_down_payment": "0.3",
+  "hdd_sdd": "1TB",
+  "id": 105566,
+  "image": "/p/c/pc-cps-creator-ai-a147.jpg",
+  "image_label": "PC CPS Creator AI A147 i7-14700KF / RTX 5070",
+  "is_imported": true,
+  "key_selling_points": "<ul><li>PC CPS Creator AI A147 được trang bị CPU Intel Core i7-14700KF, mang lại hiệu suất xử l&yacute; mạnh mẽ, l&yacute; tưởng cho c&aacute;c t&aacute;c vụ nặng v&agrave; s&aacute;ng tạo nội dung.</li><li>Mainboard hỗ trợ WiFi, gi&uacute;p kết nối ổn định v&agrave; nhanh ch&oacute;ng, ph&ugrave; hợp cho c&aacute;c t&aacute;c vụ y&ecirc;u cầu băng th&ocirc;ng cao.</li><li>VGA RTX 5070 OC 12GB cung cấp khả năng xử l&yacute; đồ họa xuất sắc, rất th&iacute;ch hợp cho gaming v&agrave; c&aacute;c ứng dụng đồ họa chuy&ecirc;n s&acirc;u.</li><li>RAM 32GB DDR5 với tốc độ 6000MHz gi&uacute;p n&acirc;ng cao hiệu suất v&agrave; tạo điểm nhấn thẩm mỹ với đ&egrave;n RGB.</li><li>Ổ cứng SSD 1TB mang lại tốc độ truy xuất dữ liệu nhanh ch&oacute;ng, gi&uacute;p khởi động hệ thống v&agrave; tải ứng dụng tức th&igrave;.</li></ul>",
+  "laptop_cpu": "Intel Core i7",
+  "laptop_ram": "32GB",
+  "laptop_vga_filter": "NVIDIA GeForce Series",
+  "loai_pc": "PC Intel",
+  "loaisp": "Chính hãng",
+  "macbook_anh_bao_mat": "no_selection",
+  "macbook_anh_dong_chip": "no_selection",
+  "manufacturer": "intel",
+  "meta_image": "/p/c/pc-cps-creator-ai-a147.jpg",
+  "meta_title": "PC CPS Creator AI A147 i7-14700K / RTX 5070 | Giá rẻ, trả góp 0%",
+  "mobile_accessory_type": "-",
+  "msrp_display_actual_price_type": "4",
+  "msrp_enabled": "2",
+  "nhu_cau_su_dung": "Đồ họa - Kỹ thuật, Gaming, Cao cấp - Sang trọng",
+  "options_container": "container2",
+  "pc_lap_rap_chip_set": "B760M",
+  "pc_lap_rap_cpu": "Intel Core i7-14700KF(Tray)",
+  "pc_lap_rap_main": "ASUS TUF Gaming B760M-Plus WiFi D5 (SN)",
+  "pc_lap_rap_nguon": "Nguồn máy tính MSI Mag A750BN PCIe5 III 750W (80 Plus Bronze)",
+  "pc_lap_rap_ram": "Ram PC Kingston Fury DDR5 5600MHz 32GB (2*16) KF556C40BBK2-32WP",
+  "pc_lap_rap_ssd": "Ổ cứng SSD Kingston NV3 PCIe 4.0 NVMe 1TB",
+  "pc_lap_rap_tan_nhiet": "Tản nhiệt nước MSI Mag Coreliquid A13 360<br>x3 Quạt LED Xigmatek Infinity Pro 8",
+  "pc_lap_rap_vga": "VGA MSI GeForce RTX 5070 12GB VENTUS 2X OC",
+  "pc_loai_case": "Case máy tính Corsair 3500X",
+  "product_condition": "Mới",
+  "product_feed_type": "Normal",
+  "product_id": 105566,
+  "product_state": "Mới, đầy đủ phụ kiện từ nhà sản xuất",
+  "short_description": "<div class=\"cps-additional-note\">\r\n<p>Ưu đ&atilde;i <span style=\"color: #ff0000;\">TẾT \"ANt\"&nbsp;</span>từ ng&agrave;y <span style=\"color: #ff0000;\">04.02 - 25.02</span>&nbsp;Nhập m&atilde;<span style=\"color: #ff0000;\">&nbsp;TET_PC800K&nbsp;</span>giảm th&ecirc;m 5% tối đa 800.000đ (Kh&ocirc;ng &aacute;p dụng k&egrave;m gi&aacute; Flashsale)</p>\r\n<p>Ng&agrave;y cuối chương tr&igrave;nh, chỉ &aacute;p dụng thanh to&aacute;n online 100% hoặc thanh to&aacute;n tại cửa h&agrave;ng</p>\r\n</div>",
+  "short_description_hidden_time": "2026-02-25 00:00:00",
+  "short_description_show_time": "2026-02-03 00:00:00",
+  "sim_special_group": "GỌI THẢ GA, DATA KHỦNG",
+  "small_image": "/p/c/pc-cps-creator-ai-a147.jpg",
+  "small_image_label": "PC CPS Creator AI A147 i7-14700KF / RTX 5070",
+  "smember_sms
+
+FPTSHOP gaming_devices: all product names: ['Tay cầm chơi game IINE Athena L969', 'Tay cầm chơi game IINE Bastet L977', 'Tay cầm chơi game Rapoo V610M', 'Máy chơi game cầm tay Asus ROG Xbox Ally RC73YA-NH002W AMD Z2A', 'Máy chơi game Sony PlayStation 5 Slim (PS5 Slim)', 'Máy chơi game cầm tay MSI Claw 7 AI+ A2VM Ultra7-258V/32GB/512GB/7"FHD/Win11', 'Máy chơi game cầm tay Asus ROG Xbox Ally X RC73XA-NH011W AMD AI Z2']
+desc lens: [34, 34, 29, 62, 232, 162, 66]
+desc sample #0: "Tay cầm chơi game IINE Athena L969"
+
+FPTSHOP laptops n=395, specs type=dict
+laptops spec top keys: ['Tư vấn ngay', 'Màu sắc Đen', 'Đen', 'Cách tải game miễn phí trên laptop', 'Cách quay màn hình trên Windows', 'Cách tắt nguồn laptop siêu nhanh', 'RTX và GTX khác nhau như thế nào?', 'Đánh giá sản phẩm', 'Gửi bình luận', 'AL', 'HM', 'TB', 'ĐA', 'Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng', 'Hệ thống FPT Shop trên toàn quốc', 'Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store', 'Xem danh sách cửa hàng', 'TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )', 'TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )', 'VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop', 'Chứng nhận', 'WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:', 'Cửa hàng uỷ quyền bởi Apple:', 'Trung tâm bảo hành uỷ quyền Apple:', 'Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.']
+laptops spec sample: {"Tư vấn ngay": "+ 3.072 12.290.000đ Tư vấn ngay", "Màu sắc Đen": "Laptop MSI Modern 14 C7M-221VN R7 7730U/8GB/512GB/14\" FHD IPS/Win 11 No. 00895154 Chưa có đánh giá Thông số So sánh Hàng sắp về 12.290.000đ Màu sắc Đen Ưu đãi được hưởng: 12.290.000đ Trả góp 0% (bấm \"Trả góp\" để xem chi tiết) Tặng phiếu mua hàng 200,000đ mua Microsoft® 365 Personal/Family khi mua kèm Máy tính xách tay/Macbook/iPad/PC Tặng mã ưu đãi 300,000đ mua màn hình LCD Xem thêm 3 ưu đãi Xác thực - giảm thêm Xem tất cả HSSV - Giáo viên • Giảm đến 3% tương đương 368.700đ Tháng sinh nhật • Giảm đến 3% tương đương 368.700đ Khuyến mãi thanh toán Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ NCB (Áp dụng sản phẩm Apple và MTXT, không áp dụng iPhone 18 Series) Đăng ký tư vấn Để lại thông tin liên hệ khi chúng tôi có hàng Tư vấn ngay Gọi 1800-6601 để được tư vấn mua hàng (Miễn phí)", "Đen": "Đen", "Cách tải game miễn phí trên laptop": "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?", "Cách quay màn hình trên Windows": "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?", "Cách tắt nguồn laptop siêu nhanh": "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?", "RTX và GTX khác nhau như thế nào?": "Cách tải game miễn phí trên laptop Cách qu
+
+PHONGVU pc_components full record #0:
+{
+ "source": "phongvu",
+ "marketplace": "VN",
+ "category": "pc_components",
+ "item_id": "261001676",
+ "brand": "Dareu",
+ "sku": "261001676",
+ "product_name": "Chuột không dây DAREU EM910G AIM-WL (Trắng)",
+ "original_price": 699000,
+ "discount_percent": 0,
+ "price": 699000,
+ "currency": "VND",
+ "condition": "New",
+ "stock_quantity": null,
+ "specifications": {
+  "parent_product_id": 901092
+ },
+ "description": "<p>Kết nối: Wireless 2.4GHz / Bluetooth / Có dây<br>Cảm biến (Sensor): AIM-WL<br>DPI tối đa: 12000 DPI<br>Số nút bấm: 6 nút<br>Dung lượng pin: 500mAh</p>",
+ "rating": 0,
+ "review_count": null,
+ "is_pre_order": false,
+ "buying_options": [
+  "FIXED_PRICE"
+ ],
+ "image_url": "https://lh3.googleusercontent.com/hXeK5TnJzdCXxtCqQYMaodkagP8Bp7_Gr51767TtJGPAD-o9fwurHc_gv5JUHl0lcmgCGPQ4hmgHV-Y5pkr_-rrWqXjpxB8=s0",
+ "product_url": "https://phongvu.vn/chuot-khong-day-dareu-em910g-aim-wl-trang--s261001676",
+ "crawler_at": "2026-11-01T07:47:27.489285+00:00"
+}
+
+PHONGVU description samples:
+  [0] type=str len=153: "<p>Kết nối: Wireless 2.4GHz / Bluetooth / Có dây<br>Cảm biến (Sensor): AIM-WL<br>DPI tối đa: 12000 DPI<br>Số nút bấm: 6 nút<br>Dung lượng pin: 500mAh</p>"
+  [1] type=str len=153: "<p>Kết nối: Wireless 2.4GHz / Bluetooth / Có dây<br>Cảm biến (Sensor): AIM-WL<br>DPI tối đa: 12000 DPI<br>Số nút bấm: 6 nút<br>Dung lượng pin: 500mAh</p>"
+  [2] type=str len=127: "<p>Kết nối chuột: 2.4 GHz Wireless, USB Type C<br>DPI tối đa: 42000DPI<br>Tên cảm biến: Corsair Marksman X<br>Số nút bấm: 6</p>"
+spec keys other than parent_product_id: {}
+
+PHONGVU 'components' n=2179 specs keys: ['parent_product_id']
+components rec0 specs: {"parent_product_id": 900631}
+components desc #0: "- Chip đồ họa: AMD Radeon™ AI PRO R9700<br/>- Bộ nhớ: 32GB GDDR6 (256-bit)<br/>- Boost Frequency: 2920<br> Game Frequency: 2350<br/>- Nguồn phụ: 1 x 16-pin"
+
+HOANGHA: value-type stats for top keys + nulls anywhere + nested values
+total null values: 0 nested(list/dict) values: 0
+keys with list/dict values: []
+HOANGHA desc strings n=205, len avg=144
+desc sample: "Màn hình Xiaomi Gaming G24i (ELA5625EU) là màn hình chơi game thuộc dòng sản phẩm gaming của Xiaomi, nổi bật với nhiều tính năng đặc biệt."
+
+PHUCANH total null values: 0, nested: 0
+PHUCANH keys w/ list-dict: []
+PHUCANH desc strings n=401, avg len=67
+desc sample: "Cáp mạng Commscope/AMP CAT6 1427254 (Mét)"
+
+THUAN total null values: 0, nested: 0
+THUAN keys w/ list-dict: []
+THUAN desc strings n=97, avg len=311
+desc sample: "Socket: Supports Intel® Core™ Ultra Processors (Series 2) LGA 1851\r\n \tKích thước: ATX\r\n \tKhe cắm RAM: 4 khe (Tối đa 256GB) DDR5\r\n \tKhe cắm mở rộng: 3x PCI-E x16 slot ,1x PCI-E x1 slot\r\n \tKhe cắm ổ cứng: 4 x 

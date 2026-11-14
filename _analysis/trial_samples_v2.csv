@@ -1,0 +1,301 @@
+﻿source,category,product,spec_key,attribute,raw_value,parsed,status
+cellphones,desktop_computers,PC CPS Gaming G02 i3 12100F / 8GB - 256GB / RTX 3050,cpu,cpu.model,Intel Core i3-12100F,Intel Core i3-12100F,OK
+cellphones,desktop_computers,PC CPS Gaming G02 i3 12100F / 8GB - 256GB / RTX 3050,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Gaming G02 i3 12100F / 8GB - 256GB / RTX 3050,laptop_cpu,cpu.model,Intel Core i3,Intel Core i3,OK
+cellphones,desktop_computers,PC CPS Đồ Hoạ D01 i5 12400F / 8GB - 256GB / RX 6500,cpu,cpu.model,Intel Core i5-12400F,Intel Core i5-12400F,OK
+cellphones,desktop_computers,PC CPS Đồ Hoạ D01 i5 12400F / 8GB - 256GB / RX 6500,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Đồ Hoạ D01 i5 12400F / 8GB - 256GB / RX 6500,laptop_cpu,cpu.model,Intel Core i5,Intel Core i5,OK
+cellphones,desktop_computers,PC CPS Creator AI A147 i7-14700KF / RTX 5070,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Creator AI A147 i7-14700KF / RTX 5070,laptop_cpu,cpu.model,Intel Core i7,Intel Core i7,OK
+cellphones,desktop_computers,PC CPS x Gigabyte Gaming Ultra U5505,manufacturer,cpu.manufacturer,Gigabyte,Gigabyte,OK
+cellphones,desktop_computers,PC CPS x Gigabyte Gaming Ultra U5505,laptop_cpu,cpu.model,Intel Core U5,Intel Core U5,OK
+cellphones,desktop_computers,PC CPS Gaming G13 i7 12700 / 16GB - 256GB / RTX 5060,bluetooth,connectivity.wireless,Có,Có,OK
+cellphones,desktop_computers,PC CPS Gaming G13 i7 12700 / 16GB - 256GB / RTX 5060,wlan,connectivity.wireless,Có,Có,OK
+cellphones,desktop_computers,PC CPS Gaming G13 i7 12700 / 16GB - 256GB / RTX 5060,cpu,cpu.model,Intel Core i7-12700F,Intel Core i7-12700F,OK
+cellphones,desktop_computers,PC CPS Gaming G13 i7 12700 / 16GB - 256GB / RTX 5060,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Gaming G13 i7 12700 / 16GB - 256GB / RTX 5060,laptop_cpu,cpu.model,Intel Core i7,Intel Core i7,OK
+cellphones,desktop_computers,PC CPS Văn Phòng S09,manufacturer,cpu.manufacturer,Hãng khác,Hãng khác,OK
+cellphones,desktop_computers,PC CPS Văn Phòng S09,laptop_cpu,cpu.model,Intel Core U5,Intel Core U5,OK
+cellphones,desktop_computers,PC CPS X ASUS ROG Edition 20 Full Set,manufacturer,cpu.manufacturer,Gigabyte,Gigabyte,OK
+cellphones,desktop_computers,PC CPS X ASUS ROG Edition 20 Full Set,laptop_cpu,cpu.model,Intel Core U5,Intel Core U5,OK
+cellphones,desktop_computers,PC CPS văn phòng S01 R3 3200G / 8GB - 256GB,cpu,cpu.model,RYZEN 3 4300G,RYZEN 3 4300G,OK
+cellphones,desktop_computers,PC CPS văn phòng S01 R3 3200G / 8GB - 256GB,manufacturer,cpu.manufacturer,AMD,AMD,OK
+cellphones,desktop_computers,PC CPS văn phòng S01 R3 3200G / 8GB - 256GB,laptop_cpu,cpu.model,AMD Ryzen 3,AMD Ryzen 3,OK
+cellphones,desktop_computers,PC CPS Creator Ultra AI A149 i9-14900KF / RTX 5070 Ti,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Creator Ultra AI A149 i9-14900KF / RTX 5070 Ti,laptop_cpu,cpu.model,Intel Core i9,Intel Core i9,OK
+cellphones,desktop_computers,PC CPS Gaming G01 i3 13100F / 8GB - 256GB / RX 6500 XT,cpu,cpu.model,Intel Core i3-12100F,Intel Core i3-12100F,OK
+cellphones,desktop_computers,PC CPS Gaming G01 i3 13100F / 8GB - 256GB / RX 6500 XT,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Gaming G01 i3 13100F / 8GB - 256GB / RX 6500 XT,laptop_cpu,cpu.model,Intel Core i3,Intel Core i3,OK
+cellphones,desktop_computers,PC CPS Core Work X147F406T i7-14700F / RTX 5060 Ti / WIN11 PRO,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Core Work X147F406T i7-14700F / RTX 5060 Ti / WIN11 PRO,os_version,software.operating_system,Windows 11 Pro,Windows 11 Pro,OK
+cellphones,desktop_computers,PC CPS Core Work X147F406T i7-14700F / RTX 5060 Ti / WIN11 PRO,laptop_cpu,cpu.model,Intel Core i7,Intel Core i7,OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 12 - Kèm màn hình,display_resolution,display.resolution,1920 x 1080 pixels (FullHD),1920 x 1080 pixels (FullHD),OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 12 - Kèm màn hình,cpu,cpu.model,"Intel Core i5 12400 (6 lõi / 12 luồng, 2.50 GHz tối đa 4.40 GHz, 65 - 117 W)","Intel Core i5 12400 (6 lõi / 12 luồng, 2.50 GHz tối đa 4.40 GHz, 65 - 117 W)",OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 12 - Kèm màn hình,display_size,display.size_inches,24 inches,24,OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 12 - Kèm màn hình,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 12 - Kèm màn hình,laptop_cpu,cpu.model,Intel Core i5,Intel Core i5,OK
+cellphones,desktop_computers,PC CPS Creator AI H780 AMD Ryzen 7 7800X3D / RTX 5080,manufacturer,cpu.manufacturer,AMD,AMD,OK
+cellphones,desktop_computers,PC CPS Creator AI H780 AMD Ryzen 7 7800X3D / RTX 5080,laptop_cpu,cpu.model,AMD Ryzen 7,AMD Ryzen 7,OK
+cellphones,desktop_computers,PC CPS X MSI Gaming Intel i5 Gen 12 Kèm màn hình,manufacturer,cpu.manufacturer,MSI,MSI,OK
+cellphones,desktop_computers,PC CPS X MSI Gaming Intel i5 Gen 12 Kèm màn hình,laptop_cpu,cpu.model,Intel Core i5,Intel Core i5,OK
+cellphones,desktop_computers,PC CPS Creator Ultra AI H950 AMD Ryzen 9 9950X3D/ RTX 5090,manufacturer,cpu.manufacturer,AMD,AMD,OK
+cellphones,desktop_computers,PC CPS Creator Ultra AI H950 AMD Ryzen 9 9950X3D/ RTX 5090,laptop_cpu,cpu.model,AMD Ryzen 9,AMD Ryzen 9,OK
+cellphones,desktop_computers,PC CPS Văn Phòng AMD R3 3200G Kèm Màn Hình,manufacturer,cpu.manufacturer,AMD,AMD,OK
+cellphones,desktop_computers,PC CPS Văn Phòng AMD R3 3200G Kèm Màn Hình,laptop_cpu,cpu.model,AMD Ryzen 3,AMD Ryzen 3,OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,bluetooth,connectivity.wireless,5.3,5.3,OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,wlan,connectivity.wireless,"Wi-Fi 6E, Intel AX211","Wi-Fi 6E, Intel AX211",OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,cpu,cpu.model,"Intel Core Ultra 5 125H (lên tới 4.5 GHz / 18 MB / 8 nhân, 8 luồng)","Intel Core Ultra 5 125H (lên tới 4.5 GHz / 18 MB / 8 nhân, 8 luồng)",OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,manufacturer,cpu.manufacturer,MSI,MSI,OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,os_version,software.operating_system,FreeOS,FreeOS,OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,laptop_cpu,cpu.model,Intel Core U5,Intel Core U5,OK
+cellphones,desktop_computers,Mini PC MSI Cubi Nuc AI 1UMG-069BVN,ports_slots,connectivity.interfaces,1 x USB-C 10Gbps<br>2 x USB-A 10Gbps<br>2 x Thunderbolt 4<br>2 x HDMI 2.1<br>2 x RJ45 LAN 2.5GbE,1 x USB-C 10Gbps<br>2 x USB-A 10Gbps<br>2 x Thunderbolt 4<br>2 x HDMI 2.1<br>2 x RJ45 LAN 2.5GbE,OK
+cellphones,desktop_computers,PC CPS Quantum Blaze 5070 Ti,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Quantum Blaze 5070 Ti,laptop_cpu,cpu.model,Intel Core i9,Intel Core i9,OK
+cellphones,desktop_computers,PC CPS Đồ Hoạ D07 i5 14600K / 16GB - 512GB / RTX 5060,cpu,cpu.model,Intel Core i5-14600KF,Intel Core i5-14600KF,OK
+cellphones,desktop_computers,PC CPS Đồ Hoạ D07 i5 14600K / 16GB - 512GB / RTX 5060,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS Đồ Hoạ D07 i5 14600K / 16GB - 512GB / RTX 5060,laptop_cpu,cpu.model,Intel Core i5,Intel Core i5,OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 14 - Kèm màn hình,display_resolution,display.resolution,1920 x 1080 pixels (FullHD),1920 x 1080 pixels (FullHD),OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 14 - Kèm màn hình,cpu,cpu.model,"Intel Core i5 14400 (14 lõi / 20 luồng, 2.5 - 4.7 GHz, L2: 9.5 MB / L3: 20 MB, 65W)","Intel Core i5 14400 (14 lõi / 20 luồng, 2.5 - 4.7 GHz, L2: 9.5 MB / L3: 20 MB, 65W)",OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 14 - Kèm màn hình,display_size,display.size_inches,24 inches,24,OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 14 - Kèm màn hình,manufacturer,cpu.manufacturer,intel,intel,OK
+cellphones,desktop_computers,PC CPS văn phòng Intel i5 Gen 14 - Kèm màn hình,laptop_cpu,cpu.model,Intel Core i5,Intel Core i5,OK
+fptshop,desktop_computers,PC Mini E-Power 06 AMD Ryzen 7 5700G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,"Hỗ trợ Windows 11 64-bit, Windows 10 64-bit","Hỗ trợ Windows 11 64-bit, Windows 10 64-bit",OK
+fptshop,desktop_computers,PC Mini E-Power 04 AMD Ryzen 5 3400G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,Hỗ trợ Windows 10 / Windows 11 64-bit,Hỗ trợ Windows 10 / Windows 11 64-bit,OK
+fptshop,desktop_computers,PC Mini E-Power 06 AMD Ryzen 7 5700G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,"Hỗ trợ Windows 11 64-bit, Windows 10 64-bit","Hỗ trợ Windows 11 64-bit, Windows 10 64-bit",OK
+fptshop,desktop_computers,PC Mini E-Power 04 AMD Ryzen 5 3400G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,Hỗ trợ Windows 10 / Windows 11 64-bit,Hỗ trợ Windows 10 / Windows 11 64-bit,OK
+fptshop,cameras,Camera hành động DJI Osmo 360 II Adventure Combo,Màn hình,display.panel,"2,32 inch OLED","2,32 inch OLED",OK
+fptshop,cameras,Camera hành động DJI Osmo 360 II Adventure Combo,Trọng lượng,physical.weight,196 g,196,OK
+fptshop,cameras,Camera hành động DJI Osmo Pocket 4P Vlog Combo,Màn hình,display.panel,"OLED 2 inch, 700 nit","OLED 2 inch, 700 nit",OK
+fptshop,desktop_computers,PC Mini E-Power 04 AMD Ryzen 5 3400G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,Hỗ trợ Windows 10 / Windows 11 64-bit,Hỗ trợ Windows 10 / Windows 11 64-bit,OK
+fptshop,desktop_computers,PC Mini E-Power 06 AMD Ryzen 7 5700G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,"Hỗ trợ Windows 11 64-bit, Windows 10 64-bit","Hỗ trợ Windows 11 64-bit, Windows 10 64-bit",OK
+fptshop,laptops,MacBook Neo 13 8GB/256GB,Màn hình,display.panel,Liquid Retina 13.6 inch,Liquid Retina 13.6 inch,OK
+fptshop,laptops,MacBook Neo 13 8GB/256GB,Hệ điều hành,software.operating_system,macOS Tahoe,macOS Tahoe,OK
+fptshop,cameras,Camera hành động DJI Osmo 360 II Adventure Combo,Màn hình,display.panel,"2,32 inch OLED","2,32 inch OLED",OK
+fptshop,cameras,Camera hành động DJI Osmo 360 II Adventure Combo,Trọng lượng,physical.weight,196 g,196,OK
+fptshop,cameras,Camera hành động DJI Osmo Pocket 4P Vlog Combo,Màn hình,display.panel,"OLED 2 inch, 700 nit","OLED 2 inch, 700 nit",OK
+fptshop,desktop_computers,PC Mini E-Power 04 AMD Ryzen 5 3400G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,Hỗ trợ Windows 10 / Windows 11 64-bit,Hỗ trợ Windows 10 / Windows 11 64-bit,OK
+fptshop,desktop_computers,PC Mini E-Power 06 AMD Ryzen 7 5700G / RAM 16GB / SSD 512GB / 450W / WF6+BLT / W,Hệ điều hành,software.operating_system,"Hỗ trợ Windows 11 64-bit, Windows 10 64-bit","Hỗ trợ Windows 11 64-bit, Windows 10 64-bit",OK
+fptshop,laptops,MacBook Neo 13 8GB/256GB,Màn hình,display.panel,"Liquid Retina 13,6 inch, 2560 x 1664, 500 nit","Liquid Retina 13,6 inch, 2560 x 1664, 500 nit",OK
+fptshop,laptops,MacBook Neo 13 8GB/256GB,Hệ điều hành,software.operating_system,"macOS, cập nhật được lên macOS 27","macOS, cập nhật được lên macOS 27",OK
+fptshop,laptops,MacBook Neo 13 8GB/256GB,Trọng lượng,physical.weight,"1,23 kg",1.23,OK
+fptshop,laptops,MacBook Air 13 M5 2026 10CPU/8GPU/16GB/512GB,Màn hình,display.panel,"Liquid Retina 13,6 inch, IPS đèn nền LED, 2560 x 1664 pixel, 224 ppi, 500 nit, 1 tỷ màu, P3, True Tone","Liquid Retina 13,6 inch, IPS đèn nền LED, 2560 x 1664 pixel, 224 ppi, 500 nit, 1 tỷ màu, P3, True Tone",OK
+fptshop,laptops,MacBook Air 13 M5 2026 10CPU/8GPU/16GB/512GB,Hệ điều hành,software.operating_system,"macOS Tahoe, có Apple Intelligence","macOS Tahoe, có Apple Intelligence",OK
+fptshop,mobile_devices,Samsung Galaxy Z TriFold 5G 16GB,Hệ điều hành,software.operating_system,Android 14,Android 14,OK
+fptshop,mobile_devices,Samsung Galaxy Z TriFold 5G 16GB,512 GB,storage.capacity_gb,512 GB,512,OK
+fptshop,mobile_devices,Samsung Galaxy Z TriFold 5G 16GB,Trọng lượng,physical.weight,298 g,298,OK
+fptshop,mobile_devices,Nokia HMD 105 4G,Màn hình,display.panel,TFT LCD,TFT LCD,OK
+fptshop,mobile_devices,Nokia HMD 105 4G,Trọng lượng,physical.weight,"92,99 g",92.99,OK
+fptshop,mobile_devices,Masstel Fami 60S,Màn hình,display.panel,IPS,IPS,OK
+fptshop,mobile_devices,Nokia 110 DS Pro 4G,Màn hình,display.panel,QQVGA,QQVGA,OK
+fptshop,mobile_devices,Nokia 110 DS Pro 4G,Hệ điều hành,software.operating_system,S30+,S30+,OK
+fptshop,mobile_devices,Nokia 110 DS Pro 4G,Trọng lượng,physical.weight,94.5 g,94.5,OK
+fptshop,mobile_devices,Nokia 220 4G,Màn hình,display.panel,"TFT LCD 2,8 inch","TFT LCD 2,8 inch",OK
+fptshop,mobile_devices,Nubia A76 4GB (NFC),128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Tecno Spark Go 3 4GB,Màn hình,display.panel,"AMOLED cong 6,78 inch FHD+, 120 Hz","AMOLED cong 6,78 inch FHD+, 120 Hz",OK
+fptshop,mobile_devices,Tecno Spark Go 3 4GB,Hệ điều hành,software.operating_system,Android 13 Go Edition,Android 13 Go Edition,OK
+fptshop,mobile_devices,TCL 60R 5G 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Xiaomi Redmi A7 3GB,Màn hình,display.panel,"LCD 6.9 inch, tần số quét 120 Hz","LCD 6.9 inch, tần số quét 120 Hz",OK
+fptshop,mobile_devices,Xiaomi Redmi A7 3GB,Hệ điều hành,software.operating_system,HyperOS 3,HyperOS 3,OK
+fptshop,mobile_devices,Xiaomi Redmi A7 3GB,Trọng lượng,physical.weight,193 g,193,OK
+fptshop,mobile_devices,Nubia V70 Max 6GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Benco V91 Plus 6GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Nubia V80 Max 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Nubia V80 Design 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Nubia A56 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Itel P55 Plus NFC 8GB,256 GB,storage.capacity_gb,256 GB,256,OK
+fptshop,mobile_devices,Nubia V80 Max 6GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Benco S1 Pro 8GB,256 GB,storage.capacity_gb,256 GB,256,OK
+fptshop,mobile_devices,Nubia V70 Design 8GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Nubia V70 Design 8GB,256 GB,storage.capacity_gb,256 GB,256,OK
+fptshop,mobile_devices,Honor X5c Plus 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Honor X5c Plus 4GB,Màn hình,display.panel,"6.74 inch TFT LCD, 720 × 1600 pixel, 90Hz","6.74 inch TFT LCD, 720 × 1600 pixel, 90Hz",OK
+fptshop,mobile_devices,Honor Play 10 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Nubia V80 Max 8GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Nubia V80 Max 8GB,256 GB,storage.capacity_gb,256 GB,256,OK
+fptshop,mobile_devices,Xiaomi POCO C81 Pro 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Xiaomi POCO C81 Pro 4GB,Màn hình,display.panel,"IPS LCD 6.88 inch, 120Hz","IPS LCD 6.88 inch, 120Hz",OK
+fptshop,mobile_devices,Xiaomi Redmi 15C 4GB,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Tecno Spark 40 8GB,256 GB,storage.capacity_gb,256 GB,256,OK
+fptshop,mobile_devices,Samsung Galaxy A06 5G,128 GB,storage.capacity_gb,128 GB,128,OK
+fptshop,mobile_devices,Samsung Galaxy A06 5G,Màn hình,display.panel,"PLS LCD, 6,7 inch, HD+","PLS LCD, 6,7 inch, HD+",OK
+fptshop,mobile_devices,Samsung Galaxy A06 5G,Trọng lượng,physical.weight,195 g,195,OK
+hoanghamobile,accessories,Router Wifi 6 HUAWEI AX2 băng tần kép AX1500,Kích thước,physical.dimensions,257.6 × 163.5 × 29 mm,257.6 × 163.5 × 29 mm,OK
+hoanghamobile,accessories,Router Wifi 6 HUAWEI AX2 băng tần kép AX1500,Cổng kết nối,connectivity.interfaces,3× Gigabit WAN/LAN,3× Gigabit WAN/LAN,OK
+hoanghamobile,accessories,Router Wifi 6 HUAWEI AX2 băng tần kép AX1500,Trọng lượng,physical.weight,~216 g,216,OK
+hoanghamobile,accessories,Micro thu âm không dây Boya Link 2,Kết nối,connectivity.interfaces,"USB C, Lightning, jack 3.5mm tùy đầu nhận","USB C, Lightning, jack 3.5mm tùy đầu nhận",OK
+hoanghamobile,accessories,Bút cảm ứng Microsoft Surface Pen Stylet M1776,Thương hiệu,manufacturer.brand,Microsoft,Microsoft,OK
+hoanghamobile,audio_devices,Loa Marshall Acton IV,Kích thước,physical.dimensions,260 x 171 x 150 mm,260 x 171 x 150 mm,OK
+hoanghamobile,audio_devices,Loa Marshall Acton IV,Kết nối không dây,connectivity.wireless,"Bluetooth 5.3, Auracast, Bluetooth Multipoint","Bluetooth 5.3, Auracast, Bluetooth Multipoint",OK
+hoanghamobile,audio_devices,Loa Marshall Stanmore IV,Kích thước,physical.dimensions,350 x 203 x 185 mm,350 x 203 x 185 mm,OK
+hoanghamobile,audio_devices,Loa Marshall Stanmore IV,Kết nối không dây,connectivity.wireless,"Bluetooth 5.3, Auracast","Bluetooth 5.3, Auracast",OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER MAX (SRS-ULT3000),Bluetooth,connectivity.wireless,Phiên bản 5.3,Phiên bản 5.3,OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER MAX (SRS-ULT3000),Kích thước,physical.dimensions,534 x 1062 x 472 mm,534 x 1062 x 472 mm,OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER MAX (SRS-ULT3000),Cổng kết nối,connectivity.interfaces,"USB-C, USB-A, XLR IN/OUT, RCA IN, micro 6.3mm","USB-C, USB-A, XLR IN/OUT, RCA IN, micro 6.3mm",OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER 7 (SRS-ULT700),Bluetooth,connectivity.wireless,"Phiên bản 5.3; hỗ trợ SBC, AAC, LDAC","Phiên bản 5.3; hỗ trợ SBC, AAC, LDAC",OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER 7 (SRS-ULT700),Kích thước,physical.dimensions,Khoảng 421 x 710 x 347 mm,Khoảng 421 x 710 x 347 mm,OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER 7 (SRS-ULT700),Cổng kết nối,connectivity.interfaces,"RCA IN, XLR IN/OUT, USB-A, USB-C, micro 6.3mm","RCA IN, XLR IN/OUT, USB-A, USB-C, micro 6.3mm",OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER 5 (SRS-ULT500),Kích thước,physical.dimensions,~358 x 534 x 280 mm,~358 x 534 x 280 mm,OK
+hoanghamobile,audio_devices,Loa Sony ULT TOWER 5 (SRS-ULT500),Kết nối không dây,connectivity.wireless,"Bluetooth 5.3; codec SBC, AAC, LDAC; Multipoint, Fast Pair","Bluetooth 5.3; codec SBC, AAC, LDAC; Multipoint, Fast Pair",OK
+hoanghamobile,audio_devices,Tai nghe chụp tai Sony 1000X THE COLLEXION,Bluetooth,connectivity.wireless,Bluetooth 6.0,Bluetooth 6.0,OK
+hoanghamobile,audio_devices,Tai nghe không dây chống ồn Sony WF-1000XM6,Bluetooth,connectivity.wireless,5.3,5.3,OK
+hoanghamobile,audio_devices,Tai nghe chụp tai không dây SONY WH-CH730N,Bluetooth,connectivity.wireless,"Phiên bản 6.0, băng tần 2,4 GHz","Phiên bản 6.0, băng tần 2,4 GHz",OK
+hoanghamobile,audio_devices,Tai nghe chụp tai không dây SONY WH-CH730N,Trọng lượng,physical.weight,Khoảng 207 g,207,OK
+hoanghamobile,audio_devices,Tai nghe chụp tai không dây SONY WH-CH530,Trọng lượng,physical.weight,Khoảng 150 g,150,OK
+hoanghamobile,audio_devices,Tai nghe Bluetooth True Wireless JBL Live Beam 4,Bluetooth,connectivity.wireless,6.0,6.0,OK
+hoanghamobile,audio_devices,Tai nghe chống ồn không dây Sony WH-1000XM6,Hãng sản xuất,manufacturer.brand,Sony,Sony,OK
+hoanghamobile,audio_devices,Tai nghe bluetooth SoundPeats Air6 HS,Hãng sản xuất,manufacturer.brand,SoundPeats,SoundPeats,OK
+hoanghamobile,audio_devices,Tai nghe không dây Baseus Bass EP10 NC In-Ear,Kết nối,connectivity.interfaces,Bluetooth 6.0,Bluetooth 6.0,OK
+hoanghamobile,audio_devices,Tai nghe Tai nghe không dây Sony Clip WF-LC900,Kích thước,physical.dimensions,Hộp sạc: 50.4 x 50.4 x 32.6 mm,Hộp sạc: 50.4 x 50.4 x 32.6 mm,OK
+hoanghamobile,audio_devices,Tai nghe Tai nghe không dây Sony Clip WF-LC900,Kết nối không dây,connectivity.wireless,Phiên bản Bluetooth 5.3 Phạm vi hiệu lực 10m Băng tần 2.4GHz,Phiên bản Bluetooth 5.3 Phạm vi hiệu lực 10m Băng tần 2.4GHz,OK
+hoanghamobile,audio_devices,Tai nghe Tai nghe không dây Sony Clip WF-LC900,Cổng kết nối/sạc,connectivity.interfaces,USB Type-C,USB Type-C,OK
+hoanghamobile,audio_devices,Tai nghe Xiaomi Buds 6,Bluetooth,connectivity.wireless,Bluetooth 5.4,Bluetooth 5.4,OK
+hoanghamobile,audio_devices,Tai nghe HUAWEI FreeClip 2 - Chính hãng,Kết nối,connectivity.interfaces,Tương thích Bluetooth 6.0 Hỗ trợ ghép cặp nhanh (với điện thoại và máy tính bảng HUAWEI chạy EMUI 10.0 trở lên) Hỗ trợ k,Tương thích Bluetooth 6.0 Hỗ trợ ghép cặp nhanh (với điện thoại và máy tính bảng HUAWEI chạy EMUI 10.0 trở lên) Hỗ trợ kết nối Bluetooth đồng thời 2 thiết bị,OK
+hoanghamobile,audio_devices,Tai nghe HUAWEI FreeClip 2 - Chính hãng,Kích thước,physical.dimensions,Tai nghe: 25.4 x 26.7 x 18.8 mm Hộp sạc: 50 x 49.6 x 25 mm,Tai nghe: 25.4 x 26.7 x 18.8 mm Hộp sạc: 50 x 49.6 x 25 mm,OK
+hoanghamobile,audio_devices,Samsung Galaxy Buds4,Kích thước,physical.dimensions,Tai nghe: 18.3 x 19.3 x 30.5 mm Hộp sạc: 51 x 51 x 28.3 mm,Tai nghe: 18.3 x 19.3 x 30.5 mm Hộp sạc: 51 x 51 x 28.3 mm,OK
+hoanghamobile,audio_devices,Samsung Galaxy Buds4,Kết nối không dây,connectivity.wireless,Auto Switch Bluetooth 6.1 (LE Audio Ready),Auto Switch Bluetooth 6.1 (LE Audio Ready),OK
+hoanghamobile,audio_devices,Samsung Galaxy Buds4,Cổng kết nối/sạc,connectivity.interfaces,USB Type-C,USB Type-C,OK
+hoanghamobile,audio_devices,Tai nghe Samsung Galaxy Buds4 Pro,Kích thước,physical.dimensions,Tai nghe: 18.1 x 19.6 x 30.9 mm Hộp sạc: 51 x 51 x 28.3 mm,Tai nghe: 18.1 x 19.6 x 30.9 mm Hộp sạc: 51 x 51 x 28.3 mm,OK
+hoanghamobile,audio_devices,Tai nghe Samsung Galaxy Buds4 Pro,Kết nối không dây,connectivity.wireless,Auto Switch Bluetooth 6.1 (LE Audio Ready),Auto Switch Bluetooth 6.1 (LE Audio Ready),OK
+hoanghamobile,audio_devices,Tai nghe Samsung Galaxy Buds4 Pro,Cổng kết nối/sạc,connectivity.interfaces,USB Type-C,USB Type-C,OK
+hoanghamobile,audio_devices,Tai nghe HUAWEI FreeArc - Chính hãng,Kích thước,physical.dimensions,Tai nghe: 45.4 × 18.35 × 47.5 mm Hộp sạc: 67.8 × 67.8 × 26.5 mm,Tai nghe: 45.4 × 18.35 × 47.5 mm Hộp sạc: 67.8 × 67.8 × 26.5 mm,OK
+hoanghamobile,audio_devices,Tai nghe chụp tai Sennheiser Momentum 5 Wireless,Bluetooth,connectivity.wireless,"5.4, Class 1","5.4, Class 1",OK
+hoanghamobile,audio_devices,Tai nghe AirPods Pro 3 - Chính hãng Apple Việt Nam,Kết nối,connectivity.interfaces,Bluetooth 5.3,Bluetooth 5.3,OK
+hoanghamobile,audio_devices,Tai nghe AirPods Pro 3 - Chính hãng Apple Việt Nam,Kích thước,physical.dimensions,Tai nghe: 30.9 x 27 x 19.2 mm Hộp sạc: 62.2 x 47.2 x 21.8 mm,Tai nghe: 30.9 x 27 x 19.2 mm Hộp sạc: 62.2 x 47.2 x 21.8 mm,OK
+hoanghamobile,audio_devices,Tai nghe AirPods Pro 3 - Chính hãng Apple Việt Nam,Chip,cpu.model,Chip tai nghe Apple H2 Chip Apple U2 trong Hộp Sạc MagSafe (USB‑C),Chip tai nghe Apple H2 Chip Apple U2 trong Hộp Sạc MagSafe (USB‑C),OK
+hoanghamobile,audio_devices,Tai nghe SENNHEISER MOMENTUM TRUE WIRELESS 4 - Chính hãng,Thương hiệu,manufacturer.brand,SENNHEISER,SENNHEISER,OK
+hoanghamobile,audio_devices,Tai nghe Bluetooth chụp tai Sony ULT900N Wear - Chính hãng,Kích thước,physical.dimensions,"Chiều dài cáp (m): khoảng. 1,2 m","Chiều dài cáp (m): khoảng. 1,2 m",OK
+hoanghamobile,audio_devices,Tai nghe Bluetooth chụp tai Sony ULT900N Wear - Chính hãng,Hãng sản xuất,manufacturer.brand,Sony,Sony,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 4 bản Chủ Động Khử Tiếng Ồn - Chính hãng Apple Việt Nam,Kết nối,connectivity.interfaces,Công nghệ không dây Bluetooth 5.3,Công nghệ không dây Bluetooth 5.3,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 4 bản Chủ Động Khử Tiếng Ồn - Chính hãng Apple Việt Nam,Thương hiệu,manufacturer.brand,Mỹ,Mỹ,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 4 bản Chủ Động Khử Tiếng Ồn - Chính hãng Apple Việt Nam,Chip,cpu.model,H2,H2,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 5 - Sạc có dây - Chính hãng Việt Nam,Kết nối,connectivity.interfaces,Bluetooth 5.3,Bluetooth 5.3,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 5 - Sạc có dây - Chính hãng Việt Nam,Chip,cpu.model,Apple H2,Apple H2,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 5 - Sạc không dây - Chính hãng Apple,Kết nối,connectivity.interfaces,Bluetooth 5.3,Bluetooth 5.3,OK
+hoanghamobile,audio_devices,Tai nghe AirPods 5 - Sạc không dây - Chính hãng Apple,Chip,cpu.model,Apple H2,Apple H2,OK
+hoanghamobile,audio_devices,Tai nghe AirPods Max 2 - Chính hãng Apple Việt Nam,Vi xử lý,cpu.model,Chip Apple H2 (mỗi bên củ tai),Chip Apple H2 (mỗi bên củ tai),OK
+hoanghamobile,audio_devices,Tai nghe AirPods Max 2 - Chính hãng Apple Việt Nam,Kích thước,physical.dimensions,187.3 x 168.6 x 83.4 mm,187.3 x 168.6 x 83.4 mm,OK
+hoanghamobile,audio_devices,Tai nghe AirPods Max 2 - Chính hãng Apple Việt Nam,Kết nối không dây,connectivity.wireless,Bluetooth 5.3,Bluetooth 5.3,OK
+hoanghamobile,audio_devices,Tai nghe AirPods Max 2 - Chính hãng Apple Việt Nam,Cổng kết nối/sạc,connectivity.interfaces,USB Type-C,USB Type-C,OK
+hoanghamobile,audio_devices,Tai nghe Bluetooth chụp tai Marshall Major V - Chính Hãng ASH,Kết nối,connectivity.interfaces,Bluetooth + Dây,Bluetooth + Dây,OK
+hoanghamobile,audio_devices,Tai nghe Bluetooth chụp tai Marshall Major V - Chính Hãng ASH,Kết nối không dây,connectivity.wireless,Bluetooth 5.3,Bluetooth 5.3,OK
+hoanghamobile,audio_devices,Tai nghe chụp tai Marshall Milton A.N.C,Kết nối,connectivity.interfaces,Bluetooth 6.0,Bluetooth 6.0,OK
+phucanh,accessories,Chuột không dây Lenovo ThinkPad Wireless 4X30M56887 ,Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Chuột không dây Lenovo ThinkPad Wireless 4X30M56887 ,Độ phân giải tối đa,display.resolution,1200 DPI,1200 DPI,OK
+phucanh,accessories,Ổ cắm điện Philips CHP1130WB ( 3 ổ cắm-2 chân),Kích thước,physical.dimensions,225 x 130 x 50 mm,225 x 130 x 50 mm,OK
+phucanh,accessories,Webcam Hikvision DS-U02 1080p,Độ phân giải,display.resolution,Full HD (1920x1080),Full HD (1920x1080),OK
+phucanh,accessories,Webcam Hikvision DS-U02 1080p,Cổng kết nối,connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Tai nghe có dây Logitech H111 ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Ram Laptop Lexar 16G LD5S16G56C46ST-HGN (Tray) (5600 Mhz/ 3Y),Loại RAM,memory.technology,DDR5,DDR5,OK
+phucanh,accessories,Tai nghe có dây Rapoo H120 USB ,"Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Bàn phím Dell KB216B ,Kết nối,connectivity.interfaces,Có dây,Có dây,OK
+phucanh,accessories,Tai nghe có dây Logitech H390 USB - Màu đen ,"Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Bộ bàn phím chuột không dây Dell KM3322W (Đen),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Bộ bàn phím chuột không dây Dell KM3322W (Đen),Độ phân giải tối đa,display.resolution,Chuột Quang 1000 DPI,Chuột Quang 1000 DPI,OK
+phucanh,accessories,Ram Laptop Kingston 8Gb KVR56S46BS6-8 (DDR5/ 5600 Mhz/ 3Y),Loại RAM,memory.technology,DDR5,DDR5,OK
+phucanh,accessories,Tai nghe có dây Logitech H340 USB ,"Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Tai nghe có dây Gaming Asus ROG Cetra II Core ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Tai nghe có dây Logitech H110 ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đôi,3.5mm đôi,OK
+phucanh,accessories,Tai nghe có dây Genius HS-200C ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đôi,3.5mm đôi,OK
+phucanh,accessories,Tai nghe có dây Genius HS-220U ,"Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Chuột không dây Lenovo 350 Silent GY51S61913 (Bluetooth/ Breeze Moss),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Chuột không dây Lenovo 350 Silent GY51S61913 (Bluetooth/ Breeze Moss),Độ phân giải tối đa,display.resolution,Up to 2400 DPI,Up to 2400 DPI,OK
+phucanh,accessories,Webcam Logitech C270,Độ phân giải,display.resolution,Up to 1080 x 720 pixels,Up to 1080 x 720 pixels,OK
+phucanh,accessories,Webcam Logitech C270,Cổng kết nối,connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Bộ bàn phím chuột không dây Lenovo Essential Gen2 4X31N50708 (Đen),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Bộ bàn phím chuột không dây Lenovo Essential Gen2 4X31N50708 (Đen),Độ phân giải tối đa,display.resolution,Chuột quang 1600 DPI,Chuột quang 1600 DPI,OK
+phucanh,accessories,Ram Laptop Kingston 8Gb KVR32S22S8/8WP (3200 Mhz/ 3Y),Loại RAM,memory.technology,DDR4,DDR4,OK
+phucanh,accessories,Chuột không dây Lenovo 350 Silent GY51S61907 (Bluetooth/ Cloud Grey),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Chuột không dây Lenovo 350 Silent GY51S61907 (Bluetooth/ Cloud Grey),Độ phân giải tối đa,display.resolution,Up to 2400 DPI,Up to 2400 DPI,OK
+phucanh,accessories,Tai nghe có dây Gaming Logitech G333 Black ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Tai nghe có dây Lenovo Stereo Analog Headset 4XD0K25030 (black) ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Chuột không dây Lenovo ThinkBook Silent 4Y50X88824 (Grey/ Bluetooth),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Tai nghe có dây Gaming Corsair HS35 V2 Carbon ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Túi chống sốc laptop WIWU PILOT SLEVE 14 inch màu đen,Kích thước,physical.dimensions,14 inch,14 inch,OK
+phucanh,accessories,Tai nghe có dây Gaming HP HyperX Cloud Earbuds II Black 70N24AA ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Loa vi tính bluetooth Microlab M106BT  2.1 ,Kích thước,physical.dimensions,27.3 x 18.8 x 32.5 mm,27.3 x 18.8 x 32.5 mm,OK
+phucanh,accessories,Tai nghe không dây Gaming E-Dra EH440TW,"Jack cắm, Cổng sạc",connectivity.interfaces,Type-C,Type-C,OK
+phucanh,accessories,Tai nghe có dây Gaming Razer BlackShark V2 X ,Kết nối,connectivity.interfaces,Có dây,Có dây,OK
+phucanh,accessories,Chuột không dây Dell MS3320W Màu Hồng (Bluetooth/Wireless),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Chuột không dây Dell MS3320W Màu Hồng (Bluetooth/Wireless),Độ phân giải tối đa,display.resolution,4000 DPI,4000 DPI,OK
+phucanh,accessories,"Tai nghe call center Jabra Evolve 10 Stereo (chuẩn USB, 2 tai)","Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,"Đế tản nhiệt laptop Rapoo CF300 (8 quạt, 14-17 inch) ",Kích thước,physical.dimensions,36 x 25.5 x 2.7 cm,36 x 25.5 x 2.7 cm,OK
+phucanh,accessories,"Đế tản nhiệt laptop Rapoo CF300 (8 quạt, 14-17 inch) ",Cổng kết nối,connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Tai nghe có dây Gaming Asus TUF Gaming H3 Gun Metal ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Chuột có dây Dell MS116 Màu đen ,Kết nối,connectivity.interfaces,Có dây,Có dây,OK
+phucanh,accessories,Chuột có dây Dell MS116 Màu đen ,Độ phân giải tối đa,display.resolution,1000 DPI,1000 DPI,OK
+phucanh,accessories,"Đế tản nhiệt laptop Rapoo CF200 (2 quạt, 11-16 inch) ",Kích thước,physical.dimensions,31 x 23.5 x 3.65 cm,31 x 23.5 x 3.65 cm,OK
+phucanh,accessories,"Đế tản nhiệt laptop Rapoo CF200 (2 quạt, 11-16 inch) ",Cổng kết nối,connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Tai nghe có dây Gaming HP HyperX Cloud Stinger Core II 683L9AA ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Tai nghe có dây Logitech H151 ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đơn,3.5mm đơn,OK
+phucanh,accessories,Chuột không dây Dell Mobile MS300 ,Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Chuột không dây Dell Mobile MS300 ,Độ phân giải tối đa,display.resolution,1000 – 1600 – 2400 – 4000 DPI,1000 – 1600 – 2400 – 4000 DPI,OK
+phucanh,accessories,Chuột không dây Lenovo Pro Rechargeable 4Y51J62544 (Grey/ Bluetooth),Kết nối,connectivity.interfaces,Không dây,Không dây,OK
+phucanh,accessories,Loa soundbar Genius 100 ,Kích thước,physical.dimensions,32x6.5x7 cm,32x6.5x7 cm,OK
+phucanh,accessories,Tai nghe không dây Gaming E-Dra EH497W Triple Mode,"Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Tai nghe Bluetooth WIWU True Wireless Airbuds - Màu trắng,"Jack cắm, Cổng sạc",connectivity.interfaces,Type-C,Type-C,OK
+phucanh,accessories,"Tai nghe call center Jabra BIZ 1100 DUO (chuẩn USB, 2 tai) ","Jack cắm, Cổng sạc",connectivity.interfaces,USB,USB,OK
+phucanh,accessories,Cặp Laptop Coolbell 0106 14.0Inch (Đen),Kích thước,physical.dimensions,14 inch,14 inch,OK
+phucanh,accessories,Loa vi tính Microlab M105 2.1 ,Kích thước,physical.dimensions,135 x 215 x 165 mm,135 x 215 x 165 mm,OK
+phucanh,accessories,Tai nghe có dây Genius HS-05A ,"Jack cắm, Cổng sạc",connectivity.interfaces,3.5mm đôi,3.5mm đôi,OK
+phucanh,accessories,Loa vi tính bluetooth Microlab X3BT 2.1 ,Kích thước,physical.dimensions,Loa trầm: L414xW192xH320mm Loa vệ tinh: L102xW78xH157mm,Loa trầm: L414xW192xH320mm Loa vệ tinh: L102xW78xH157mm,OK
+phucanh,accessories,Tai nghe Bluetooth Genius HS-M905BT Màu đen ,"Jack cắm, Cổng sạc",connectivity.interfaces,Type-C,Type-C,OK
+thuancomputer,computer_cases,"Case Leopard AX 1 (Black, ATX)",Kích thước,physical.dimensions,432 x 238 x 381 mm,432 x 238 x 381 mm,OK
+thuancomputer,computer_cases,"Case Leopard AX 1 (Black, ATX)",Cổng kết nối,connectivity.interfaces,"USB 3.0 (2), USB 3.2 Gen 2 Type-C, HD Audio x1.","USB 3.0 (2), USB 3.2 Gen 2 Type-C, HD Audio x1.",OK
+thuancomputer,computer_cases,"Case NZXT H3 Flow All White M-ATX (White, ATX)",Kích thước,physical.dimensions,400 x 225 x 389 mm,400 x 225 x 389 mm,OK
+thuancomputer,computer_cases,"Case HYTE Y60 Case (White, ATX, 3 Fan ARGB, Cable PCIe 4.0)",Kích thước,physical.dimensions,355 x 210 x 475mm,355 x 210 x 475mm,OK
+thuancomputer,computer_cases,"Case HYTE Y60 Case (White, ATX, 3 Fan ARGB, Cable PCIe 4.0)",Cổng kết nối,connectivity.interfaces,"USB 3.0 (2), USB 3.2 Gen 2 Type-C, HD Audio x1.","USB 3.0 (2), USB 3.2 Gen 2 Type-C, HD Audio x1.",OK
+thuancomputer,computer_cases,"Case VSP V2897 Office (Đen/Black, USB 3.0)",Mã sản phẩm,product.model,V2897,V2897,OK
+thuancomputer,computer_cases,"Case Magic M07 (Đen/Black,M-ATX)",Kích thước,physical.dimensions,377 x 195 x 399mm,377 x 195 x 399mm,OK
+thuancomputer,computer_cases,"Case Magic M07 (Đen/Black,M-ATX)",Cổng kết nối,connectivity.interfaces,"1 x USB 1.0, 1 x HD Audio","1 x USB 1.0, 1 x HD Audio",OK
+thuancomputer,computer_cases,Case MAGIC M-06 Office (M-ATX/I-ATX),Kích thước,physical.dimensions,275 x 170 x 350 mm,275 x 170 x 350 mm,OK
+thuancomputer,computer_cases,Case MAGIC M-06 Office (M-ATX/I-ATX),Cổng kết nối,connectivity.interfaces,cổng I/O như 2x USB 2.0 và 1x HD Audio,cổng I/O như 2x USB 2.0 và 1x HD Audio,OK
+thuancomputer,computer_cases,"Case VSP V2801 Office (Đen/Black, USB 3.0)",Mã sản phẩm,product.model,V2801,V2801,OK
+thuancomputer,computer_cases,Case Magic MIX – Pink/Hồng (M-ATX),Kích thước,physical.dimensions,430*215*465 mm,430*215*465 mm,OK
+thuancomputer,computer_cases,Case Magic MIX – Pink/Hồng (M-ATX),Thương hiệu,manufacturer.brand,MAGIC,MAGIC,OK
+thuancomputer,computer_cases,Case Magic MIX – Pink/Hồng (M-ATX),Tên sản phẩm,product.model,Case Magic Mix-Full Tower White EATX,Case Magic Mix-Full Tower White EATX,OK
+thuancomputer,computer_cases,Case Magic MIX – Pink/Hồng (M-ATX),Kích thước sản phẩm,physical.dimensions,448*215*465 mm,448*215*465 mm,OK
+thuancomputer,computer_cases,Case Magic MIX – Pink/Hồng (M-ATX),Model,product.model,MIX Full Tower,MIX Full Tower,OK
+thuancomputer,computer_cases,Case Magic MIX – Pink/Hồng (M-ATX),Cổng kết nối,connectivity.interfaces,USB 3.0 *1 USB 2.0 *2 HD AUDIO *1,USB 3.0 *1 USB 2.0 *2 HD AUDIO *1,OK
+thuancomputer,computer_cases,Vỏ Case Jetek CSGO2 Chun Li White/Trắng ( NO FAN),Kích thước,physical.dimensions,385 x 280 x 377mm,385 x 280 x 377mm,OK
+thuancomputer,computer_cases,Vỏ Case Jetek CSGO2 Chun Li White/Trắng ( NO FAN),Tên sản phẩm,product.model,CSGO2 Chun Li,CSGO2 Chun Li,OK
+thuancomputer,computer_cases,Vỏ Case Jetek CSGO2 Chun Li White/Trắng ( NO FAN),Hãng sản xuất,manufacturer.brand,Jetek,Jetek,OK
+thuancomputer,computer_cases,CASE Xigmatek Sky II 3F Trắng (Kèm 3 Fan),Kích thước,physical.dimensions,360 x 200 x 450 mm,360 x 200 x 450 mm,OK
+thuancomputer,computer_cases,CASE Xigmatek Sky II 3F Trắng (Kèm 3 Fan),Tên sản phẩm,product.model,Xigmatek SKY II 3F,Xigmatek SKY II 3F,OK
+thuancomputer,computer_cases,CASE Xigmatek Sky II 3F Trắng (Kèm 3 Fan),Hãng sản xuất,manufacturer.brand,Xigmatek,Xigmatek,OK
+thuancomputer,computer_cases,CASE Xigmatek Sky II 3F Trắng (Kèm 3 Fan),Cổng kết nối,connectivity.interfaces,USB3.0 x 1 – USB2.0 x2 – Audio in/out x 1 (HD Audio),USB3.0 x 1 – USB2.0 x2 – Audio in/out x 1 (HD Audio),OK
+thuancomputer,computer_cases,Case Centaur Timber White (M-ATX – Kèm 3fan Led RGB),Kích thước,physical.dimensions,357 x 210 x 450 mm,357 x 210 x 450 mm,OK
+thuancomputer,computer_cases,Case Centaur Timber White (M-ATX – Kèm 3fan Led RGB),Cổng kết nối,connectivity.interfaces,1x USB 2.0; HD Audio; 1x USB 3.0,1x USB 2.0; HD Audio; 1x USB 3.0,OK
+thuancomputer,computer_cases,"Case Magic Aqua-M Ultra Black (M-ATX, Kèm 3Fan Led Rgb)",Kích thước,physical.dimensions,350*270*350 mm,350*270*350 mm,OK
+thuancomputer,computer_cases,"Case Magic Aqua-M Ultra Black (M-ATX, Kèm 3Fan Led Rgb)",Thương hiệu,manufacturer.brand,MAGIC,MAGIC,OK
+thuancomputer,computer_cases,"Case Magic Aqua-M Ultra Black (M-ATX, Kèm 3Fan Led Rgb)",Model,product.model,Aqua-M Ultra,Aqua-M Ultra,OK
+thuancomputer,computer_cases,"Case Magic Aqua-M Ultra Black (M-ATX, Kèm 3Fan Led Rgb)",Cổng kết nối,connectivity.interfaces,"1 x USB 2.0, 1 x USB 3.0, 1 x Audio","1 x USB 2.0, 1 x USB 3.0, 1 x Audio",OK
+thuancomputer,computer_cases,Case Magic Aqua-M Ultra White (M-ATX) (Kèm 3Fan Led Rgb),Kích thước,physical.dimensions,350*270*350 mm,350*270*350 mm,OK
+thuancomputer,computer_cases,Case Magic Aqua-M Ultra White (M-ATX) (Kèm 3Fan Led Rgb),Thương hiệu,manufacturer.brand,MAGIC,MAGIC,OK
+thuancomputer,computer_cases,Case Magic Aqua-M Ultra White (M-ATX) (Kèm 3Fan Led Rgb),Kích thước sản phẩm,physical.dimensions,350*270*350 mm,350*270*350 mm,OK
+thuancomputer,computer_cases,Case Magic Aqua-M Ultra White (M-ATX) (Kèm 3Fan Led Rgb),Model,product.model,AQUA-M Ultra SK,AQUA-M Ultra SK,OK
+thuancomputer,computer_cases,Case VSP Aqual X2-M (Kèm 3Fan Led RGB/ AIO 240 Top) – Black/Đen,Mã sản phẩm,product.model,Aqual X2-M,Aqual X2-M,OK
+thuancomputer,computer_cases,"Case Gaming Cooler Plus EB02 (E-ATX , Sẵn 3 Fan Led) – Black/Đen",Mã sản phẩm,product.model,EB02 (Sẵn 3FAN LED),EB02 (Sẵn 3FAN LED),OK
+thuancomputer,computer_cases,"Case Cooler Plus CPC-X34B (Kèm 3 Fan Led RGB, M-ATX, AIO 240 Top) – Black/Đen",Mã sản phẩm,product.model,CPC-X34B (Sẵn 3 FAN LED ),CPC-X34B (Sẵn 3 FAN LED ),OK
+thuancomputer,computer_cases,"Case COOLERPLUS X3 Lancer Black ( EATX, Kèm 3 Fan RGB  )",Mã sản phẩm,product.model,X3 Lancer,X3 Lancer,OK
+thuancomputer,computer_cases,"Case MIK AION WHITE 3FA (White, ATX, 3Fan ARGB)",Kích thước,physical.dimensions,385 x 195 x 447 mm,385 x 195 x 447 mm,OK
+thuancomputer,computer_cases,"Case MIK AION WHITE 3FA (White, ATX, 3Fan ARGB)",Cổng kết nối,connectivity.interfaces,1x USB 2.0; HD Audio; 1x USB 3.0,1x USB 2.0; HD Audio; 1x USB 3.0,OK
+thuancomputer,computer_cases,Case EMASTER ECG983P Pink Edition ( mATX – Kèm 3 Fan RGB ),Kích thước,physical.dimensions,315 x 190 x 388 mm,315 x 190 x 388 mm,OK
+thuancomputer,computer_cases,Case EMASTER ECG983P Pink Edition ( mATX – Kèm 3 Fan RGB ),Cổng kết nối,connectivity.interfaces,"1 x USB 3.0, 2 x USB 2.0-, 1 x Audio-out","1 x USB 3.0, 2 x USB 2.0-, 1 x Audio-out",OK
+thuancomputer,computer_cases,Case EDRA ECS1503 – Black/Đen (Kèm 3Fan Led RGB),Kích thước,physical.dimensions,340x270x380mm,340x270x380mm,OK
+thuancomputer,computer_cases,Case EDRA ECS1503 – Black/Đen (Kèm 3Fan Led RGB),Cổng kết nối,connectivity.interfaces,"USB 2.0*2, USB 3.0*1, cổng Audio, nút điều khiển chế độ LED","USB 2.0*2, USB 3.0*1, cổng Audio, nút điều khiển chế độ LED",OK
+thuancomputer,computer_cases,Case VSP X8 (M-ATX/ Kèm 3Fan RGB) – Black/Đen,Mã sản phẩm,product.model,VSP X8,VSP X8,OK
+thuancomputer,computer_cases,Vỏ Case Jetek CSGO2 – X5 Trắng/White (Kèm 3 Fan Led RGB),Model,product.model,CSGO2 – X5,CSGO2 – X5,OK
+thuancomputer,computer_cases,Case Xigmatek PURA MS Black EN48487 ( mATX ),Kích thước,physical.dimensions,370 x 220 x 408 mm,370 x 220 x 408 mm,OK
+thuancomputer,computer_cases,Case Xigmatek PURA MS Black EN48487 ( mATX ),Cổng kết nối,connectivity.interfaces,"1 x USB 3.0,  2 x USB 2.0, 1 x HD Audio","1 x USB 3.0,  2 x USB 2.0, 1 x HD Audio",OK
+thuancomputer,computer_cases,Case EDRA ECS1503 – White/Trắng (Kèm 3Fan Led RGB),Kích thước,physical.dimensions,340x270x380mm,340x270x380mm,OK
+thuancomputer,computer_cases,Case EDRA ECS1503 – White/Trắng (Kèm 3Fan Led RGB),Cổng kết nối,connectivity.interfaces,"USB 2.0*2, USB 3.0*1, cổng Audio, nút điều khiển chế độ LED","USB 2.0*2, USB 3.0*1, cổng Audio, nút điều khiển chế độ LED",OK
+thuancomputer,computer_cases,Case VSP X8 (M-ATX/ Kèm 3Fan RGB) – White/Trắng,Mã sản phẩm,product.model,VSP X8,VSP X8,OK
+thuancomputer,computer_cases,"Case Magic GM-06L PRO Black ( M-ATX, Dải Strip RGB/ARGB )",Kích thước,physical.dimensions,420 x 285 x 360 mm,420 x 285 x 360 mm,OK
+thuancomputer,computer_cases,"Case Magic GM-06L PRO Black ( M-ATX, Dải Strip RGB/ARGB )",Cổng kết nối,connectivity.interfaces,"cổng I/O như 1 x USB 3.0, 2 x USB 2.0 và HD Audio","cổng I/O như 1 x USB 3.0, 2 x USB 2.0 và HD Audio",OK
+thuancomputer,computer_cases,"Case Xigmatek Dynamic ML EN91134 (Đen/Black,M-ATX)",Kích thước,physical.dimensions,425 x 281 x 360mm,425 x 281 x 360mm,OK
+thuancomputer,computer_cases,"Case Xigmatek Dynamic ML EN91134 (Đen/Black,M-ATX)",Cổng kết nối,connectivity.interfaces,"1 x USB 3.0, 1 x USB 2.0, 1 x HD Audio","1 x USB 3.0, 1 x USB 2.0, 1 x HD Audio",OK
+thuancomputer,computer_cases,Case Xigmatek PURA MS ARCTIC EN48494 ( mATX ),Kích thước,physical.dimensions,370 x 220 x 408 mm,370 x 220 x 408 mm,OK
+thuancomputer,computer_cases,Case Xigmatek PURA MS ARCTIC EN48494 ( mATX ),Cổng kết nối,connectivity.interfaces,"1 x USB 3.0,  2 x USB 2.0, 1 x HD Audio","1 x USB 3.0,  2 x USB 2.0, 1 x HD Audio",OK
+thuancomputer,computer_cases,Case Jetek CSGO2 WUKONG (M-ATX) – Black/Đen,Thương hiệu,manufacturer.brand,Jetek,Jetek,OK
+thuancomputer,computer_cases,Case Jetek CSGO2 WUKONG (M-ATX) – Black/Đen,Model,product.model,CSGO2 WUKONG,CSGO2 WUKONG,OK
+thuancomputer,computer_cases,Case Ocypus Gamma C52 Black (mATX),Kích thước,physical.dimensions,434 x 218 x 414 mm,434 x 218 x 414 mm,OK

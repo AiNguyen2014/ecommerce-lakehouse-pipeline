@@ -1,0 +1,53 @@
+category_key,parent_category_code,category_code,category_name,level
+1,,computers,Computers,0
+2,computers,laptops,Laptops,1
+3,computers,desktop_pcs,Desktop Pcs,1
+4,computers,all_in_one_pcs,All In One Pcs,1
+5,computers,mini_pcs,Mini Pcs,1
+6,computers,workstations,Workstations,1
+7,,computer_components,Computer Components,0
+8,computer_components,cpus,Cpus,1
+9,computer_components,graphics_cards,Graphics Cards,1
+10,computer_components,ram_modules,Ram Modules,1
+11,computer_components,solid_state_drives,Solid State Drives,1
+12,computer_components,hard_disk_drives,Hard Disk Drives,1
+13,computer_components,motherboards,Motherboards,1
+14,computer_components,power_supplies,Power Supplies,1
+15,computer_components,computer_cases,Computer Cases,1
+16,computer_components,cpu_coolers,Cpu Coolers,1
+17,,displays,Displays,0
+18,displays,monitors,Monitors,1
+19,displays,monitor_accessories,Monitor Accessories,1
+20,displays,projectors,Projectors,1
+21,,office_equipment,Office Equipment,0
+22,office_equipment,printers,Printers,1
+23,office_equipment,scanners,Scanners,1
+24,office_equipment,office_peripherals,Office Peripherals,1
+25,,peripherals_accessories,Peripherals & Accessories,0
+26,peripherals_accessories,keyboards,Keyboards,1
+27,peripherals_accessories,mice,Mice,1
+28,peripherals_accessories,webcams,Webcams,1
+29,peripherals_accessories,docks,Docks,1
+30,peripherals_accessories,cables,Cables,1
+31,peripherals_accessories,computer_accessories,Computer Accessories,1
+32,,network_storage,Network & Storage,0
+33,network_storage,routers,Routers,1
+34,network_storage,network_switches,Network Switches,1
+35,network_storage,access_points,Access Points,1
+36,network_storage,nas_devices,Nas Devices,1
+37,network_storage,external_storage,External Storage,1
+38,,mobile_tablets,Mobile & Tablets,0
+39,mobile_tablets,smartphones,Smartphones,1
+40,mobile_tablets,tablets,Tablets,1
+41,mobile_tablets,mobile_accessories,Mobile Accessories,1
+42,,audio_video,Audio & Video,0
+43,audio_video,headphones,Headphones,1
+44,audio_video,speakers,Speakers,1
+45,audio_video,microphones,Microphones,1
+46,audio_video,cameras,Cameras,1
+47,audio_video,televisions,Televisions,1
+48,,other_electronics,Other Electronics,0
+49,other_electronics,smart_home,Smart Home,1
+50,other_electronics,gaming_devices,Gaming Devices,1
+51,other_electronics,home_appliances,Home Appliances,1
+52,other_electronics,software,Software,1

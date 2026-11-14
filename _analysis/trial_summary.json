@@ -1,0 +1,1122 @@
+{
+ "records": {
+  "cellphones": 37607,
+  "fptshop": 4565,
+  "hoanghamobile": 8820,
+  "phucanh": 20280,
+  "thuancomputer": 8119
+ },
+ "claims_by_source_attribute": {
+  "cellphones|cpu.manufacturer": {
+   "OK": 2869
+  },
+  "cellphones|cpu.model": {
+   "OK": 12510
+  },
+  "cellphones|connectivity.wireless": {
+   "OK": 19304
+  },
+  "cellphones|software.operating_system": {
+   "OK": 9309
+  },
+  "cellphones|display.size_inches": {
+   "OK": 6042,
+   "COMPOSITE": 60
+  },
+  "cellphones|display.resolution": {
+   "OK": 5178
+  },
+  "cellphones|connectivity.interfaces": {
+   "OK": 2919
+  },
+  "cellphones|display.panel": {
+   "OK": 10736
+  },
+  "cellphones|gpu.model": {
+   "OK": 2918
+  },
+  "cellphones|storage.capacity_gb": {
+   "OK": 10922
+  },
+  "cellphones|battery.capacity_wh": {
+   "OK": 112,
+   "COMPOSITE": 289
+  },
+  "cellphones|memory.installed_capacity_gb": {
+   "OK": 2705
+  },
+  "fptshop|software.operating_system": {
+   "OK": 104
+  },
+  "fptshop|display.panel": {
+   "OK": 148
+  },
+  "fptshop|physical.weight": {
+   "OK": 82,
+   "COMPOSITE": 3
+  },
+  "fptshop|battery.capacity_wh": {
+   "COMPOSITE": 2
+  },
+  "fptshop|storage.capacity_gb": {
+   "OK": 302
+  },
+  "hoanghamobile|physical.dimensions": {
+   "OK": 2502
+  },
+  "hoanghamobile|connectivity.interfaces": {
+   "OK": 2569
+  },
+  "hoanghamobile|physical.weight": {
+   "OK": 447,
+   "COMPOSITE": 84
+  },
+  "hoanghamobile|manufacturer.brand": {
+   "OK": 246
+  },
+  "hoanghamobile|connectivity.wireless": {
+   "OK": 2637
+  },
+  "hoanghamobile|cpu.model": {
+   "OK": 1046
+  },
+  "hoanghamobile|display.panel": {
+   "OK": 2330
+  },
+  "hoanghamobile|software.operating_system": {
+   "OK": 1619
+  },
+  "hoanghamobile|display.resolution": {
+   "OK": 1326
+  },
+  "hoanghamobile|gpu.model": {
+   "OK": 689
+  },
+  "hoanghamobile|display.brightness": {
+   "OK": 689,
+   "COMPOSITE": 362
+  },
+  "hoanghamobile|display.size_inches": {
+   "OK": 794,
+   "COMPOSITE": 54
+  },
+  "hoanghamobile|display.aspect_ratio": {
+   "OK": 950
+  },
+  "hoanghamobile|display.response_time": {
+   "OK": 60,
+   "COMPOSITE": 12
+  },
+  "hoanghamobile|display.refresh_rate_hz": {
+   "OK": 66
+  },
+  "hoanghamobile|cpu.cache_capacity": {
+   "OK": 18
+  },
+  "hoanghamobile|battery.capacity_wh": {
+   "COMPOSITE": 6,
+   "OK": 36
+  },
+  "hoanghamobile|storage.capacity_gb": {
+   "OK": 24,
+   "COMPOSITE": 6
+  },
+  "hoanghamobile|cpu.base_frequency_ghz": {
+   "OK": 12
+  },
+  "hoanghamobile|memory.installed_capacity_gb": {
+   "COMPOSITE": 6
+  },
+  "phucanh|connectivity.interfaces": {
+   "OK": 17522
+  },
+  "phucanh|physical.dimensions": {
+   "OK": 8965
+  },
+  "phucanh|display.resolution": {
+   "OK": 7533
+  },
+  "phucanh|memory.technology": {
+   "OK": 2865
+  },
+  "phucanh|physical.weight": {
+   "COMPOSITE": 952,
+   "OK": 4414
+  },
+  "phucanh|display.size_inches": {
+   "OK": 4860,
+   "COMPOSITE": 309
+  },
+  "phucanh|display.panel": {
+   "OK": 5883
+  },
+  "phucanh|display.brightness": {
+   "COMPOSITE": 1622,
+   "OK": 3
+  },
+  "phucanh|cpu.model": {
+   "OK": 14915
+  },
+  "phucanh|storage.protocol": {
+   "OK": 2397
+  },
+  "phucanh|gpu.model": {
+   "OK": 9564
+  },
+  "phucanh|software.operating_system": {
+   "OK": 5036
+  },
+  "phucanh|battery.capacity_wh": {
+   "OK": 272,
+   "COMPOSITE": 746
+  },
+  "phucanh|cpu.cores": {
+   "OK": 3253,
+   "COMPOSITE": 458
+  },
+  "phucanh|connectivity.wireless": {
+   "OK": 7142
+  },
+  "phucanh|storage.device_type": {
+   "OK": 4823
+  },
+  "phucanh|cpu.threads": {
+   "OK": 2831
+  },
+  "phucanh|cpu.base_frequency_ghz": {
+   "OK": 2225,
+   "COMPOSITE": 81
+  },
+  "phucanh|power.input_voltage": {
+   "OK": 552
+  },
+  "phucanh|network.wifi_bands": {
+   "OK": 635
+  },
+  "phucanh|display.aspect_ratio": {
+   "OK": 1601
+  },
+  "phucanh|display.response_time": {
+   "OK": 56
+  },
+  "phucanh|memory.module_count": {
+   "OK": 2259
+  },
+  "phucanh|cpu.max_frequency_ghz": {
+   "OK": 2185
+  },
+  "phucanh|cpu.cache_capacity": {
+   "OK": 351
+  },
+  "phucanh|memory.installed_capacity_gb": {
+   "COMPOSITE": 28,
+   "OK": 4
+  },
+  "phucanh|network.lan_speed": {
+   "OK": 651
+  },
+  "phucanh|memory.supported_maximum": {
+   "COMPOSITE": 72
+  },
+  "thuancomputer|physical.dimensions": {
+   "OK": 4383
+  },
+  "thuancomputer|connectivity.interfaces": {
+   "OK": 3275
+  },
+  "thuancomputer|product.model": {
+   "OK": 2269
+  },
+  "thuancomputer|manufacturer.brand": {
+   "OK": 2299
+  },
+  "thuancomputer|physical.weight": {
+   "OK": 230,
+   "COMPOSITE": 63
+  },
+  "thuancomputer|display.resolution": {
+   "OK": 540
+  },
+  "thuancomputer|display.brightness": {
+   "OK": 361,
+   "COMPOSITE": 122
+  },
+  "thuancomputer|display.panel": {
+   "OK": 1071
+  },
+  "thuancomputer|display.size_inches": {
+   "OK": 540
+  },
+  "thuancomputer|display.aspect_ratio": {
+   "OK": 541
+  },
+  "thuancomputer|display.refresh_rate_hz": {
+   "OK": 203
+  },
+  "thuancomputer|display.color_gamut": {
+   "OK": 481
+  },
+  "thuancomputer|display.response_time": {
+   "OK": 88,
+   "COMPOSITE": 22
+  },
+  "thuancomputer|cpu.socket": {
+   "OK": 1269
+  },
+  "thuancomputer|power.input_voltage": {
+   "OK": 234
+  },
+  "thuancomputer|cpu.base_frequency_ghz": {
+   "COMPOSITE": 191,
+   "OK": 144
+  },
+  "thuancomputer|cpu.cores": {
+   "COMPOSITE": 561
+  },
+  "thuancomputer|cpu.model": {
+   "OK": 343
+  },
+  "thuancomputer|cpu.base_power": {
+   "COMPOSITE": 197,
+   "OK": 91
+  },
+  "thuancomputer|cpu.max_frequency_ghz": {
+   "OK": 357
+  },
+  "thuancomputer|memory.supported_maximum": {
+   "OK": 274
+  },
+  "thuancomputer|cpu.cache_capacity": {
+   "OK": 31
+  },
+  "thuancomputer|motherboard.chipset": {
+   "OK": 207
+  },
+  "thuancomputer|connectivity.wireless": {
+   "OK": 138
+  },
+  "thuancomputer|gpu.model": {
+   "OK": 543
+  },
+  "thuancomputer|memory.slot_count": {
+   "COMPOSITE": 475,
+   "OK": 5
+  },
+  "thuancomputer|power.efficiency_claim": {
+   "OK": 276
+  },
+  "thuancomputer|memory.technology": {
+   "OK": 235
+  },
+  "thuancomputer|memory.frequency_mhz": {
+   "OK": 5
+  },
+  "thuancomputer|storage.sequential_read": {
+   "OK": 125
+  },
+  "thuancomputer|storage.device_type": {
+   "OK": 121
+  },
+  "thuancomputer|storage.sequential_write": {
+   "OK": 125
+  },
+  "thuancomputer|storage.protocol": {
+   "OK": 126
+  },
+  "thuancomputer|storage.endurance": {
+   "OK": 74
+  },
+  "thuancomputer|memory.installed_capacity_gb": {
+   "OK": 4
+  },
+  "thuancomputer|gpu.vram_capacity": {
+   "COMPOSITE": 72,
+   "OK": 9
+  }
+ },
+ "all_status_counts": {
+  "cellphones|battery|battery.capacity_wh": {
+   "NO_NUMBER": 214,
+   "UNVERIFIED_UNIT": 4435,
+   "UNVERIFIED_UNIT+COMPOSITE": 2105,
+   "OK": 112,
+   "COMPOSITE": 289
+  },
+  "cellphones|bluetooth|connectivity.wireless": {
+   "EMPTY": 168,
+   "OK": 5977
+  },
+  "cellphones|chipset|cpu.model": {
+   "OK": 4203
+  },
+  "cellphones|cpu|cpu.model": {
+   "OK": 5485
+  },
+  "cellphones|display_resolution|display.resolution": {
+   "OK": 5178
+  },
+  "cellphones|display_size|display.size_inches": {
+   "OK": 6042,
+   "COMPOSITE": 60
+  },
+  "cellphones|display_type|display.panel": {
+   "OK": 3533
+  },
+  "cellphones|gpu|gpu.model": {
+   "OK": 2918
+  },
+  "cellphones|laptop_cpu|cpu.model": {
+   "OK": 2822
+  },
+  "cellphones|loai_mang|connectivity.wireless": {
+   "OK": 2869
+  },
+  "cellphones|manufacturer|cpu.manufacturer": {
+   "OK": 2869
+  },
+  "cellphones|memory_internal|storage.capacity_gb": {
+   "OK": 3927,
+   "UNVERIFIED_UNIT+COMPOSITE": 27,
+   "UNVERIFIED_UNIT": 16
+  },
+  "cellphones|mobile_display_features|display.panel": {
+   "OK": 3579
+  },
+  "cellphones|mobile_nfc|connectivity.wireless": {
+   "EMPTY": 980,
+   "OK": 2071
+  },
+  "cellphones|mobile_ram_filter|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT": 155,
+   "UNVERIFIED_UNIT+COMPOSITE": 226,
+   "OK": 2705
+  },
+  "cellphones|mobile_storage_filter|storage.capacity_gb": {
+   "UNVERIFIED_UNIT+COMPOSITE": 120,
+   "OK": 2954,
+   "UNVERIFIED_UNIT": 184
+  },
+  "cellphones|mobile_type_of_display|display.panel": {
+   "OK": 3624
+  },
+  "cellphones|operating_system|software.operating_system": {
+   "OK": 3357
+  },
+  "cellphones|os_version|software.operating_system": {
+   "OK": 5952
+  },
+  "cellphones|ports_slots|connectivity.interfaces": {
+   "OK": 2919
+  },
+  "cellphones|sim|connectivity.wireless": {
+   "OK": 2827
+  },
+  "cellphones|storage|storage.capacity_gb": {
+   "OK": 4041,
+   "UNVERIFIED_UNIT": 282
+  },
+  "cellphones|wlan|connectivity.wireless": {
+   "EMPTY": 91,
+   "OK": 5560
+  },
+  "fptshop|128 GB|storage.capacity_gb": {
+   "OK": 109
+  },
+  "fptshop|256 GB|storage.capacity_gb": {
+   "OK": 124
+  },
+  "fptshop|512 GB|storage.capacity_gb": {
+   "OK": 69
+  },
+  "fptshop|Hệ điều hành|software.operating_system": {
+   "OK": 104
+  },
+  "fptshop|Màn hình|display.panel": {
+   "OK": 148
+  },
+  "fptshop|Pin|battery.capacity_wh": {
+   "UNVERIFIED_UNIT+COMPOSITE": 21,
+   "UNVERIFIED_UNIT": 66,
+   "COMPOSITE": 2,
+   "NO_NUMBER": 2
+  },
+  "fptshop|Trọng lượng|physical.weight": {
+   "OK": 82,
+   "COMPOSITE": 3,
+   "UNVERIFIED_UNIT": 6
+  },
+  "hoanghamobile|Bluetooth|connectivity.wireless": {
+   "OK": 564
+  },
+  "hoanghamobile|Bộ nhớ|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT": 138,
+   "UNVERIFIED_UNIT+COMPOSITE": 156
+  },
+  "hoanghamobile|Bộ nhớ trong|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 468,
+   "UNVERIFIED_UNIT+COMPOSITE": 243,
+   "OK": 18,
+   "COMPOSITE": 6
+  },
+  "hoanghamobile|Bộ nhớ đệm|cpu.cache_capacity": {
+   "UNVERIFIED_UNIT": 88,
+   "OK": 18,
+   "UNVERIFIED_UNIT+COMPOSITE": 12
+  },
+  "hoanghamobile|Bộ xử lý|cpu.model": {
+   "OK": 168
+  },
+  "hoanghamobile|Card đồ họa|gpu.model": {
+   "OK": 108
+  },
+  "hoanghamobile|Chip|cpu.model": {
+   "OK": 558
+  },
+  "hoanghamobile|Chipset|cpu.model": {
+   "OK": 123
+  },
+  "hoanghamobile|Công nghệ màn hình|display.panel": {
+   "OK": 236
+  },
+  "hoanghamobile|Cổng kết nối|connectivity.interfaces": {
+   "OK": 1533
+  },
+  "hoanghamobile|Cổng kết nối/sạc|connectivity.interfaces": {
+   "OK": 479
+  },
+  "hoanghamobile|Dung lượng lưu trữ|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 126,
+   "UNVERIFIED_UNIT+COMPOSITE": 342
+  },
+  "hoanghamobile|Dung lượng pin|battery.capacity_wh": {
+   "UNVERIFIED_UNIT+COMPOSITE": 78,
+   "UNVERIFIED_UNIT": 308,
+   "NO_NUMBER": 12,
+   "OK": 36
+  },
+  "hoanghamobile|GPU|gpu.model": {
+   "OK": 581
+  },
+  "hoanghamobile|Góc nhìn|display.aspect_ratio": {
+   "OK": 458
+  },
+  "hoanghamobile|Hãng sản xuất|manufacturer.brand": {
+   "OK": 85
+  },
+  "hoanghamobile|Hệ điều hành|software.operating_system": {
+   "OK": 1619
+  },
+  "hoanghamobile|Khối lượng|physical.weight": {
+   "UNVERIFIED_UNIT": 212,
+   "COMPOSITE": 12,
+   "OK": 38,
+   "UNVERIFIED_UNIT+COMPOSITE": 24
+  },
+  "hoanghamobile|Kích thước|physical.dimensions": {
+   "OK": 2502
+  },
+  "hoanghamobile|Kích thước màn hình|display.size_inches": {
+   "OK": 794,
+   "COMPOSITE": 54,
+   "UNVERIFIED_UNIT+COMPOSITE": 6
+  },
+  "hoanghamobile|Kết nối|connectivity.interfaces": {
+   "OK": 557
+  },
+  "hoanghamobile|Kết nối không dây|connectivity.wireless": {
+   "OK": 1204
+  },
+  "hoanghamobile|Màn hình|display.panel": {
+   "OK": 1270,
+   "LONG_TEXT": 228
+  },
+  "hoanghamobile|NFC|connectivity.wireless": {
+   "OK": 84,
+   "EMPTY": 12
+  },
+  "hoanghamobile|Pin|battery.capacity_wh": {
+   "NO_NUMBER": 19,
+   "UNVERIFIED_UNIT": 484,
+   "UNVERIFIED_UNIT+COMPOSITE": 499,
+   "COMPOSITE": 6
+  },
+  "hoanghamobile|RAM|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT+COMPOSITE": 416,
+   "UNVERIFIED_UNIT": 563,
+   "COMPOSITE": 6
+  },
+  "hoanghamobile|Thương hiệu|manufacturer.brand": {
+   "OK": 161
+  },
+  "hoanghamobile|Thời gian phản hồi|display.response_time": {
+   "UNVERIFIED_UNIT": 606,
+   "OK": 60,
+   "UNVERIFIED_UNIT+COMPOSITE": 80,
+   "COMPOSITE": 12
+  },
+  "hoanghamobile|Trọng lượng|physical.weight": {
+   "OK": 331,
+   "UNVERIFIED_UNIT": 1433,
+   "UNVERIFIED_UNIT+COMPOSITE": 529,
+   "COMPOSITE": 66,
+   "NO_NUMBER": 6
+  },
+  "hoanghamobile|Trọng lượng sản phẩm|physical.weight": {
+   "OK": 78,
+   "UNVERIFIED_UNIT": 36,
+   "COMPOSITE": 6
+  },
+  "hoanghamobile|Tấm nền|display.panel": {
+   "OK": 824
+  },
+  "hoanghamobile|Tần số quét|display.refresh_rate_hz": {
+   "UNVERIFIED_UNIT+COMPOSITE": 46,
+   "UNVERIFIED_UNIT": 1051,
+   "OK": 66
+  },
+  "hoanghamobile|Tỉ lệ màn hình|display.aspect_ratio": {
+   "OK": 162
+  },
+  "hoanghamobile|Tốc độ CPU|cpu.base_frequency_ghz": {
+   "OK": 12,
+   "UNVERIFIED_UNIT+COMPOSITE": 113,
+   "UNVERIFIED_UNIT": 6
+  },
+  "hoanghamobile|Tỷ lệ khung hình|display.aspect_ratio": {
+   "OK": 330
+  },
+  "hoanghamobile|Vi xử lý|cpu.model": {
+   "OK": 197,
+   "LONG_TEXT": 48
+  },
+  "hoanghamobile|Wi-Fi|connectivity.wireless": {
+   "OK": 258
+  },
+  "hoanghamobile|Định vị|connectivity.wireless": {
+   "OK": 527
+  },
+  "hoanghamobile|Độ phân giải|display.resolution": {
+   "OK": 1326
+  },
+  "hoanghamobile|Độ sáng|display.brightness": {
+   "OK": 548,
+   "COMPOSITE": 332,
+   "UNVERIFIED_UNIT": 42,
+   "UNVERIFIED_UNIT+COMPOSITE": 6
+  },
+  "hoanghamobile|Độ sáng tối đa|display.brightness": {
+   "OK": 141,
+   "COMPOSITE": 30
+  },
+  "hoanghamobile|Ổ cứng|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 54,
+   "UNVERIFIED_UNIT+COMPOSITE": 196,
+   "OK": 6
+  },
+  "phucanh|Bluetooth|connectivity.wireless": {
+   "OK": 943
+  },
+  "phucanh|Băng tần Wifi|network.wifi_bands": {
+   "OK": 635,
+   "EMPTY": 3
+  },
+  "phucanh|Bộ VXL|cpu.model": {
+   "OK": 3518
+  },
+  "phucanh|Bộ nhớ RAM|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT": 693,
+   "UNVERIFIED_UNIT+COMPOSITE": 2501,
+   "COMPOSITE": 28,
+   "NO_NUMBER": 66
+  },
+  "phucanh|Bộ nhớ trong|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 1503
+  },
+  "phucanh|Bộ nhớ đệm|cpu.cache_capacity": {
+   "UNVERIFIED_UNIT": 2374,
+   "OK": 351
+  },
+  "phucanh|CPU|cpu.model": {
+   "OK": 62
+  },
+  "phucanh|Card màn hình|gpu.model": {
+   "OK": 2249
+  },
+  "phucanh|Card tích hợp|gpu.model": {
+   "OK": 2701
+  },
+  "phucanh|Card đồ họa|gpu.model": {
+   "OK": 3223,
+   "LONG_TEXT": 1
+  },
+  "phucanh|Chi tiết Vga|gpu.model": {
+   "OK": 476,
+   "LONG_TEXT": 35
+  },
+  "phucanh|Chip đồ họa|gpu.model": {
+   "OK": 915
+  },
+  "phucanh|Chipset|cpu.model": {
+   "OK": 1177
+  },
+  "phucanh|Chipset/ CPU|cpu.model": {
+   "OK": 1295
+  },
+  "phucanh|Chuẩn giao tiếp ổ cứng|storage.protocol": {
+   "OK": 2013
+  },
+  "phucanh|Chuẩn kết nối|storage.protocol": {
+   "OK": 384
+  },
+  "phucanh|Công nghệ CPU|cpu.model": {
+   "OK": 2329
+  },
+  "phucanh|Công nghệ màn hình|display.panel": {
+   "OK": 3675
+  },
+  "phucanh|Công nghệ sạc|battery.capacity_wh": {
+   "NO_NUMBER": 48,
+   "UNVERIFIED_UNIT+COMPOSITE": 448
+  },
+  "phucanh|Cổng giao tiếp|connectivity.interfaces": {
+   "OK": 6251,
+   "LONG_TEXT": 106
+  },
+  "phucanh|Cổng giao tiếp sau|connectivity.interfaces": {
+   "OK": 652,
+   "LONG_TEXT": 12
+  },
+  "phucanh|Cổng giao tiếp trước|connectivity.interfaces": {
+   "OK": 633
+  },
+  "phucanh|Cổng kết nối|connectivity.interfaces": {
+   "OK": 816
+  },
+  "phucanh|Cổng sạc|connectivity.interfaces": {
+   "OK": 1353
+  },
+  "phucanh|Cổng tai nghe|connectivity.interfaces": {
+   "OK": 719
+  },
+  "phucanh|Dung lượng|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 1252
+  },
+  "phucanh|Dung lượng RAM|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT": 2576,
+   "UNVERIFIED_UNIT+COMPOSITE": 331,
+   "OK": 4
+  },
+  "phucanh|Dung lượng pin|battery.capacity_wh": {
+   "UNVERIFIED_UNIT": 398,
+   "COMPOSITE": 365,
+   "NO_NUMBER": 484,
+   "UNVERIFIED_UNIT+COMPOSITE": 114
+  },
+  "phucanh|Dung lượng ổ cứng|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 3420,
+   "NO_NUMBER": 72,
+   "UNVERIFIED_UNIT+COMPOSITE": 10
+  },
+  "phucanh|Dòng CPU|cpu.model": {
+   "OK": 3351
+  },
+  "phucanh|Góc nhìn|display.aspect_ratio": {
+   "OK": 1601
+  },
+  "phucanh|Hệ điều hành|software.operating_system": {
+   "OK": 5036
+  },
+  "phucanh|Hỗ trợ RAM tối đa|memory.supported_maximum": {
+   "NO_NUMBER": 1092,
+   "UNVERIFIED_UNIT": 1614,
+   "UNVERIFIED_UNIT+COMPOSITE": 327,
+   "COMPOSITE": 72
+  },
+  "phucanh|Hỗ trợ thẻ nhớ|storage.device_type": {
+   "OK": 1452
+  },
+  "phucanh|Jack cắm, Cổng sạc|connectivity.interfaces": {
+   "OK": 723
+  },
+  "phucanh|Khe cắm RAM|memory.module_count": {
+   "NO_NUMBER": 715,
+   "OK": 2259
+  },
+  "phucanh|Kích thước|physical.dimensions": {
+   "OK": 8965
+  },
+  "phucanh|Kích thước màn hình|display.size_inches": {
+   "OK": 4860,
+   "COMPOSITE": 309,
+   "NO_NUMBER": 15
+  },
+  "phucanh|Kết nối|connectivity.interfaces": {
+   "OK": 3404,
+   "EMPTY": 12
+  },
+  "phucanh|Kết nối di động|connectivity.wireless": {
+   "OK": 1295
+  },
+  "phucanh|Kết nối không dây|connectivity.wireless": {
+   "OK": 3792,
+   "LONG_TEXT": 1
+  },
+  "phucanh|Loại Pin|battery.capacity_wh": {
+   "NO_NUMBER": 1344
+  },
+  "phucanh|Loại RAM|memory.technology": {
+   "OK": 2865
+  },
+  "phucanh|Loại ổ cứng|storage.device_type": {
+   "OK": 3371
+  },
+  "phucanh|Màn hình cảm ứng|display.panel": {
+   "OK": 523,
+   "EMPTY": 127
+  },
+  "phucanh|Mã CPU|cpu.model": {
+   "OK": 3183
+  },
+  "phucanh|Nguồn điện|power.input_voltage": {
+   "OK": 552
+  },
+  "phucanh|Pin|battery.capacity_wh": {
+   "UNVERIFIED_UNIT+COMPOSITE": 152,
+   "UNVERIFIED_UNIT": 2
+  },
+  "phucanh|RAM|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT": 1085,
+   "NO_NUMBER": 234
+  },
+  "phucanh|Sim|connectivity.wireless": {
+   "OK": 1112,
+   "EMPTY": 333
+  },
+  "phucanh|Số luồng|cpu.threads": {
+   "OK": 2831
+  },
+  "phucanh|Số lõi CPU|cpu.cores": {
+   "OK": 3253,
+   "COMPOSITE": 458
+  },
+  "phucanh|Thông số (Lan/Wireless)|connectivity.interfaces": {
+   "OK": 2971,
+   "EMPTY": 15,
+   "LONG_TEXT": 12
+  },
+  "phucanh|Thông số pin|battery.capacity_wh": {
+   "OK": 272,
+   "UNVERIFIED_UNIT": 620,
+   "UNVERIFIED_UNIT+COMPOSITE": 866,
+   "COMPOSITE": 381,
+   "NO_NUMBER": 3
+  },
+  "phucanh|Thời gian đáp ứng|display.response_time": {
+   "UNVERIFIED_UNIT": 1545,
+   "OK": 56
+  },
+  "phucanh|Trọng lượng|physical.weight": {
+   "UNVERIFIED_UNIT": 2365,
+   "COMPOSITE": 952,
+   "NO_NUMBER": 76,
+   "OK": 4414,
+   "UNVERIFIED_UNIT+COMPOSITE": 226
+  },
+  "phucanh|Tấm nền|display.panel": {
+   "OK": 1685
+  },
+  "phucanh|Tần số quét|display.refresh_rate_hz": {
+   "NO_NUMBER": 1219,
+   "UNVERIFIED_UNIT": 3765,
+   "UNVERIFIED_UNIT+COMPOSITE": 21
+  },
+  "phucanh|Tần số turbo tối đa|cpu.max_frequency_ghz": {
+   "OK": 2185,
+   "UNVERIFIED_UNIT": 526
+  },
+  "phucanh|Tốc độ|printer.print_speed": {
+   "UNVERIFIED_UNIT": 284,
+   "UNVERIFIED_UNIT+COMPOSITE": 209
+  },
+  "phucanh|Tốc độ Bus RAM|memory.data_rate_mt_s": {
+   "UNVERIFIED_UNIT": 2145,
+   "UNVERIFIED_UNIT+COMPOSITE": 62
+  },
+  "phucanh|Tốc độ CPU|cpu.base_frequency_ghz": {
+   "UNVERIFIED_UNIT": 1150,
+   "NO_NUMBER": 451,
+   "OK": 2225,
+   "UNVERIFIED_UNIT+COMPOSITE": 96,
+   "COMPOSITE": 81
+  },
+  "phucanh|Tốc độ LAN|network.lan_speed": {
+   "OK": 651
+  },
+  "phucanh|Tốc độ in|printer.print_speed": {
+   "UNVERIFIED_UNIT+COMPOSITE": 449,
+   "UNVERIFIED_UNIT": 141
+  },
+  "phucanh|Độ phân giải|display.resolution": {
+   "OK": 7533
+  },
+  "phucanh|Độ phân giải tối đa|mouse.sensor_dpi": {
+   "UNVERIFIED_UNIT": 664,
+   "UNVERIFIED_UNIT+COMPOSITE": 374,
+   "NO_NUMBER": 39
+  },
+  "phucanh|Độ sáng|display.brightness": {
+   "COMPOSITE": 1622,
+   "OK": 3,
+   "NO_NUMBER": 38,
+   "UNVERIFIED_UNIT": 208
+  },
+  "phucanh|Ổ cứng|storage.capacity_gb": {
+   "UNVERIFIED_UNIT": 2997,
+   "UNVERIFIED_UNIT+COMPOSITE": 14,
+   "NO_NUMBER": 181
+  },
+  "thuancomputer|Bus|memory.data_rate_mt_s": {
+   "UNVERIFIED_UNIT+COMPOSITE": 65,
+   "UNVERIFIED_UNIT": 249
+  },
+  "thuancomputer|Bộ nhớ đệm|cpu.cache_capacity": {
+   "UNVERIFIED_UNIT+COMPOSITE": 6,
+   "UNVERIFIED_UNIT": 17,
+   "OK": 31
+  },
+  "thuancomputer|Card đồ họa|gpu.model": {
+   "OK": 174
+  },
+  "thuancomputer|Chipset|motherboard.chipset": {
+   "OK": 207
+  },
+  "thuancomputer|Chuẩn RAM|memory.technology": {
+   "OK": 108
+  },
+  "thuancomputer|Chuẩn kết nối|storage.protocol": {
+   "OK": 126
+  },
+  "thuancomputer|Chuẩn nguồn|power.efficiency_claim": {
+   "OK": 37
+  },
+  "thuancomputer|Chỉ số màu sắc|display.color_gamut": {
+   "EMPTY": 42,
+   "OK": 481
+  },
+  "thuancomputer|Chứng nhận hiệu suất|power.efficiency_claim": {
+   "EMPTY": 26,
+   "OK": 148
+  },
+  "thuancomputer|Công nghệ tấm nền|display.panel": {
+   "OK": 525
+  },
+  "thuancomputer|Công suất|power.psu_rating": {
+   "UNVERIFIED_UNIT+COMPOSITE": 26,
+   "UNVERIFIED_UNIT": 321
+  },
+  "thuancomputer|Công suất cơ bản của bộ xử lý|cpu.base_power": {
+   "COMPOSITE": 197,
+   "OK": 76,
+   "UNVERIFIED_UNIT": 42,
+   "UNVERIFIED_UNIT+COMPOSITE": 25
+  },
+  "thuancomputer|Cổng cắm kết nối|connectivity.interfaces": {
+   "OK": 535
+  },
+  "thuancomputer|Cổng kết nối|connectivity.interfaces": {
+   "OK": 1325,
+   "EMPTY": 68
+  },
+  "thuancomputer|Cổng xuất hình|connectivity.interfaces": {
+   "OK": 293
+  },
+  "thuancomputer|DPI|mouse.sensor_dpi": {
+   "UNVERIFIED_UNIT+COMPOSITE": 262,
+   "UNVERIFIED_UNIT": 42
+  },
+  "thuancomputer|Dung lượng|memory.installed_capacity_gb": {
+   "UNVERIFIED_UNIT": 176,
+   "UNVERIFIED_UNIT+COMPOSITE": 250,
+   "OK": 4
+  },
+  "thuancomputer|Dung lượng bộ nhớ|gpu.vram_capacity": {
+   "UNVERIFIED_UNIT+COMPOSITE": 393,
+   "COMPOSITE": 72,
+   "UNVERIFIED_UNIT": 12,
+   "OK": 9
+  },
+  "thuancomputer|Dung lượng bộ nhớ tối đa|memory.supported_maximum": {
+   "OK": 274,
+   "UNVERIFIED_UNIT": 9
+  },
+  "thuancomputer|Dòng Chip|gpu.model": {
+   "OK": 96
+  },
+  "thuancomputer|Form Factor|storage.device_type": {
+   "OK": 121
+  },
+  "thuancomputer|Giao tiếp|connectivity.interfaces": {
+   "OK": 145
+  },
+  "thuancomputer|Hiệu suất|power.efficiency_claim": {
+   "OK": 91
+  },
+  "thuancomputer|Hãng sản xuất|manufacturer.brand": {
+   "OK": 738
+  },
+  "thuancomputer|Hỗ trợ socket|cpu.socket": {
+   "OK": 491
+  },
+  "thuancomputer|Khe cắm RAM|memory.slot_count": {
+   "COMPOSITE": 475,
+   "OK": 5
+  },
+  "thuancomputer|Khối lượng|physical.weight": {
+   "UNVERIFIED_UNIT+COMPOSITE": 45,
+   "COMPOSITE": 17,
+   "OK": 55,
+   "NO_NUMBER": 102,
+   "UNVERIFIED_UNIT": 91
+  },
+  "thuancomputer|Kiểu dáng màn hình|display.panel": {
+   "OK": 546
+  },
+  "thuancomputer|Kích thước|physical.dimensions": {
+   "OK": 3790,
+   "EMPTY": 227
+  },
+  "thuancomputer|Kích thước mặc định|display.size_inches": {
+   "OK": 540
+  },
+  "thuancomputer|Kích thước sản phẩm|physical.dimensions": {
+   "OK": 121
+  },
+  "thuancomputer|Kích thước tản|physical.dimensions": {
+   "OK": 472,
+   "EMPTY": 41
+  },
+  "thuancomputer|Kết nối|connectivity.interfaces": {
+   "OK": 977
+  },
+  "thuancomputer|Loại RAM|memory.technology": {
+   "OK": 127
+  },
+  "thuancomputer|Model|product.model": {
+   "OK": 1355,
+   "EMPTY": 33
+  },
+  "thuancomputer|Mã sản phẩm|product.model": {
+   "OK": 235
+  },
+  "thuancomputer|Phân giải điểm ảnh|display.resolution": {
+   "OK": 540
+  },
+  "thuancomputer|Socket|cpu.socket": {
+   "OK": 641
+  },
+  "thuancomputer|Socket hỗ trợ|cpu.socket": {
+   "OK": 137
+  },
+  "thuancomputer|Số P-core|cpu.cores": {
+   "COMPOSITE": 216
+  },
+  "thuancomputer|Số lõi|cpu.cores": {
+   "COMPOSITE": 345
+  },
+  "thuancomputer|TDP|cpu.base_power": {
+   "UNVERIFIED_UNIT": 262,
+   "NO_NUMBER": 295,
+   "OK": 15
+  },
+  "thuancomputer|Thương hiệu|manufacturer.brand": {
+   "OK": 1561
+  },
+  "thuancomputer|Thời gian đáp ứng|display.response_time": {
+   "UNVERIFIED_UNIT": 382,
+   "UNVERIFIED_UNIT+COMPOSITE": 104,
+   "OK": 88,
+   "COMPOSITE": 11,
+   "NO_NUMBER": 6
+  },
+  "thuancomputer|Trọng lượng|physical.weight": {
+   "UNVERIFIED_UNIT": 266,
+   "UNVERIFIED_UNIT+COMPOSITE": 270,
+   "OK": 175,
+   "NO_NUMBER": 243,
+   "COMPOSITE": 46
+  },
+  "thuancomputer|Tên mã|cpu.model": {
+   "OK": 343
+  },
+  "thuancomputer|Tên sản phẩm|product.model": {
+   "OK": 679
+  },
+  "thuancomputer|Tần số cơ sở|cpu.base_frequency_ghz": {
+   "OK": 128,
+   "UNVERIFIED_UNIT": 6
+  },
+  "thuancomputer|Tần số cơ sở của P-core|cpu.base_frequency_ghz": {
+   "COMPOSITE": 191,
+   "OK": 16,
+   "UNVERIFIED_UNIT+COMPOSITE": 9
+  },
+  "thuancomputer|Tần số quét màn|display.refresh_rate_hz": {
+   "UNVERIFIED_UNIT+COMPOSITE": 6,
+   "OK": 203,
+   "UNVERIFIED_UNIT": 337
+  },
+  "thuancomputer|Tần số turbo tối đa|cpu.max_frequency_ghz": {
+   "OK": 357,
+   "UNVERIFIED_UNIT": 6
+  },
+  "thuancomputer|Tỉ lệ khung hình|display.aspect_ratio": {
+   "OK": 541
+  },
+  "thuancomputer|Tốc độ bộ nhớ|memory.frequency_mhz": {
+   "OK": 5,
+   "UNVERIFIED_UNIT": 219,
+   "NO_NUMBER": 15
+  },
+  "thuancomputer|Tốc độ ghi tuần tự|storage.sequential_write": {
+   "OK": 125,
+   "UNVERIFIED_UNIT": 5
+  },
+  "thuancomputer|Tốc độ phản hồi|display.response_time": {
+   "NO_NUMBER": 42,
+   "UNVERIFIED_UNIT": 192,
+   "UNVERIFIED_UNIT+COMPOSITE": 6,
+   "COMPOSITE": 11
+  },
+  "thuancomputer|Tốc độ đọc tuần tự|storage.sequential_read": {
+   "OK": 125,
+   "UNVERIFIED_UNIT": 5
+  },
+  "thuancomputer|WIFI|connectivity.wireless": {
+   "OK": 138
+  },
+  "thuancomputer|Xung nhịp Cơ bản|cpu.base_frequency_ghz": {
+   "UNVERIFIED_UNIT+COMPOSITE": 27,
+   "UNVERIFIED_UNIT": 12
+  },
+  "thuancomputer|Xử lý đồ họa|gpu.model": {
+   "OK": 144,
+   "EMPTY": 3
+  },
+  "thuancomputer|Điện áp|power.input_voltage": {
+   "OK": 234
+  },
+  "thuancomputer|Đơn vị xử lý đồ họa (GPU)|gpu.model": {
+   "OK": 129
+  },
+  "thuancomputer|Độ bền (TBW)|storage.endurance": {
+   "EMPTY": 24,
+   "OK": 74
+  },
+  "thuancomputer|Độ sáng hiển thị|display.brightness": {
+   "OK": 361,
+   "NO_NUMBER": 6,
+   "COMPOSITE": 122,
+   "UNVERIFIED_UNIT": 12
+  }
+ }
+}

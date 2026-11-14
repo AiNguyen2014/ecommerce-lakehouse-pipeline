@@ -1,0 +1,464 @@
+{
+  "dictionary_attribute_count": 73,
+  "per_source": {
+    "cellphones": {
+      "distinct_spec_keys": 1501,
+      "keys_in_map": 26,
+      "keys_missed": 1475,
+      "total_leaf_values": 2374205,
+      "mapped_leaf_values_pct": 4.31,
+      "missed_leaf_values_pct": 95.41,
+      "top_missed": [
+        [
+          "ads_base_image",
+          37422
+        ],
+        [
+          "basic",
+          37422
+        ],
+        [
+          "full_by_group",
+          37422
+        ],
+        [
+          "id",
+          37422
+        ],
+        [
+          "image",
+          37422
+        ],
+        [
+          "msrp_display_actual_price_type",
+          37422
+        ],
+        [
+          "msrp_enabled",
+          37422
+        ],
+        [
+          "options_container",
+          37422
+        ],
+        [
+          "product_condition",
+          37422
+        ],
+        [
+          "product_id",
+          37422
+        ],
+        [
+          "small_image",
+          37422
+        ],
+        [
+          "status",
+          37422
+        ],
+        [
+          "url_key",
+          37422
+        ],
+        [
+          "url_path",
+          37422
+        ],
+        [
+          "meta_title",
+          37402
+        ],
+        [
+          "meta_image",
+          37382
+        ],
+        [
+          "flash_sale_price",
+          37228
+        ],
+        [
+          "product_feed_type",
+          37228
+        ],
+        [
+          "tag_sforum",
+          37165
+        ],
+        [
+          "tien_coc",
+          37078
+        ]
+      ]
+    },
+    "fptshop": {
+      "distinct_spec_keys": 4260,
+      "keys_in_map": 7,
+      "keys_missed": 4253,
+      "total_leaf_values": 126655,
+      "mapped_leaf_values_pct": 0.58,
+      "missed_leaf_values_pct": 99.42,
+      "top_missed": [
+        [
+          "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng",
+          4564
+        ],
+        [
+          "Hệ thống FPT Shop trên toàn quốc",
+          4564
+        ],
+        [
+          "Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store",
+          4564
+        ],
+        [
+          "Xem danh sách cửa hàng",
+          4564
+        ],
+        [
+          "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )",
+          4564
+        ],
+        [
+          "TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )",
+          4564
+        ],
+        [
+          "VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop",
+          4564
+        ],
+        [
+          "Chứng nhận",
+          4564
+        ],
+        [
+          "WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:",
+          4564
+        ],
+        [
+          "Cửa hàng uỷ quyền bởi Apple:",
+          4564
+        ],
+        [
+          "Trung tâm bảo hành uỷ quyền Apple:",
+          4564
+        ],
+        [
+          "Đánh giá sản phẩm",
+          4558
+        ],
+        [
+          "Gửi bình luận",
+          4558
+        ],
+        [
+          "Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+          4400
+        ],
+        [
+          "Xem AR",
+          2994
+        ],
+        [
+          "Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng",
+          2695
+        ],
+        [
+          "Đen",
+          2205
+        ],
+        [
+          "Màu sắc Đen",
+          1820
+        ],
+        [
+          "Tư vấn ngay",
+          1556
+        ],
+        [
+          "1/5",
+          978
+        ]
+      ]
+    },
+    "hoanghamobile": {
+      "distinct_spec_keys": 2370,
+      "keys_in_map": 53,
+      "keys_missed": 2317,
+      "total_leaf_values": 75732,
+      "mapped_leaf_values_pct": 36.05,
+      "missed_leaf_values_pct": 53.69,
+      "top_missed": [
+        [
+          "CPU",
+          517
+        ],
+        [
+          "Tiện ích",
+          450
+        ],
+        [
+          "Công nghệ âm thanh",
+          409
+        ],
+        [
+          "Khả năng hiển thị màu sắc",
+          390
+        ],
+        [
+          "Pin & Sạc",
+          389
+        ],
+        [
+          "SIM",
+          345
+        ],
+        [
+          "Thiết kế",
+          335
+        ],
+        [
+          "Tính năng đặc biệt",
+          324
+        ],
+        [
+          "Tỷ lệ tương phản",
+          324
+        ],
+        [
+          "Góc nhìn (H/V)",
+          312
+        ],
+        [
+          "Bảo mật",
+          306
+        ],
+        [
+          "Thời gian sử dụng",
+          306
+        ],
+        [
+          "Tiện ích khác",
+          306
+        ],
+        [
+          "Bàn phím",
+          270
+        ],
+        [
+          "Công suất",
+          254
+        ],
+        [
+          "Hỗ trợ màn hình",
+          252
+        ],
+        [
+          "Sạc",
+          251
+        ],
+        [
+          "Chip xử lý",
+          245
+        ],
+        [
+          "Chuẩn kháng nước/bụi",
+          240
+        ],
+        [
+          "Cổng sạc",
+          234
+        ]
+      ]
+    },
+    "phongvu": {
+      "distinct_spec_keys": 1,
+      "keys_in_map": 1,
+      "keys_missed": 0,
+      "total_leaf_values": 99879,
+      "mapped_leaf_values_pct": 0.0,
+      "missed_leaf_values_pct": 0.0,
+      "top_missed": []
+    },
+    "phucanh": {
+      "distinct_spec_keys": 401,
+      "keys_in_map": 95,
+      "keys_missed": 306,
+      "total_leaf_values": 283093,
+      "mapped_leaf_values_pct": 58.02,
+      "missed_leaf_values_pct": 21.04,
+      "top_missed": [
+        [
+          "Phụ kiện",
+          1656
+        ],
+        [
+          "Camera Trước",
+          1295
+        ],
+        [
+          "Camera Sau",
+          1295
+        ],
+        [
+          "Quay phim",
+          1246
+        ],
+        [
+          "Tiện ích, tính năng",
+          1132
+        ],
+        [
+          "Switch",
+          1107
+        ],
+        [
+          "Bộ nguồn",
+          918
+        ],
+        [
+          "Bộ nhớ",
+          829
+        ],
+        [
+          "Công nghệ",
+          820
+        ],
+        [
+          "Phím, chuột",
+          812
+        ],
+        [
+          "Thiết kế",
+          792
+        ],
+        [
+          "Chuẩn ổ cứng",
+          755
+        ],
+        [
+          "Loại tai nghe",
+          729
+        ],
+        [
+          "Chuẩn giao tiếp",
+          696
+        ],
+        [
+          "Cảm biến",
+          668
+        ],
+        [
+          "Kết nối cùng lúc",
+          619
+        ],
+        [
+          "Công nghệ âm thanh",
+          617
+        ],
+        [
+          "Nhu cầu sử dụng",
+          610
+        ],
+        [
+          "Tính năng",
+          608
+        ],
+        [
+          "Tính năng camera",
+          593
+        ]
+      ]
+    },
+    "thuancomputer": {
+      "distinct_spec_keys": 1260,
+      "keys_in_map": 109,
+      "keys_missed": 1151,
+      "total_leaf_values": 68672,
+      "mapped_leaf_values_pct": 41.52,
+      "missed_leaf_values_pct": 34.62,
+      "top_missed": [
+        [
+          "Màu sắc",
+          994
+        ],
+        [
+          "Kích thước bơm",
+          401
+        ],
+        [
+          "Bộ nhớ đệm",
+          342
+        ],
+        [
+          "Bo mạch đề nghị",
+          292
+        ],
+        [
+          "Cảm biến",
+          286
+        ],
+        [
+          "Các loại bộ nhớ (tùy vào bo mạch chủ)",
+          283
+        ],
+        [
+          "Màu",
+          282
+        ],
+        [
+          "Khối lượng tịnh",
+          278
+        ],
+        [
+          "Kích thước LCD",
+          269
+        ],
+        [
+          "Vật liệu",
+          217
+        ],
+        [
+          "Pin",
+          213
+        ],
+        [
+          "Màn hình",
+          208
+        ],
+        [
+          "Loại sản phẩm",
+          193
+        ],
+        [
+          "RAM",
+          175
+        ],
+        [
+          "Bộ xử lý",
+          174
+        ],
+        [
+          "Ổ cứng",
+          174
+        ],
+        [
+          "Switch",
+          172
+        ],
+        [
+          "Sản phẩm",
+          144
+        ],
+        [
+          "Loa",
+          144
+        ],
+        [
+          "Chuẩn giao tiếp",
+          140
+        ]
+      ]
+    }
+  }
+}

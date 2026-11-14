@@ -1,0 +1,2114 @@
+{
+ "cellphones": {
+  "desktop_computers": {
+   "file": "data/processed/cellphones\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_desktop_computers.json",
+   "n_records": 127,
+   "spec_types": {
+    "dict": 127
+   },
+   "desc_types": {
+    "str": 76,
+    "NoneType": 51
+   },
+   "desc_with_text": 76,
+   "paths": {
+    "/specifications/ads_base_image": {
+     "count": 127,
+     "samples": [
+      "/p/c/pc-cps-gaming-g2_1.png",
+      "/p/c/pc-cps-do-hoa-d1_1.png",
+      "/p/c/pc-cps-creator-ai-a147.jpg"
+     ]
+    },
+    "/specifications/bao_hanh_1_doi_1": {
+     "count": 127,
+     "samples": [
+      true,
+      true,
+      true
+     ]
+    },
+    "/specifications/basic[]": {
+     "count": 127,
+     "samples": [
+      [],
+      [],
+      []
+     ]
+    },
+    "/specifications/change_layout_preorder": {
+     "count": 127,
+     "samples": [
+      "Liên hệ CSKH",
+      "Liên hệ CSKH",
+      "Liên hệ CSKH"
+     ]
+    },
+    "/specifications/flash_sale_from": {
+     "count": 127,
+     "samples": [
+      "2019-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+     ]
+    },
+    "/specifications/flash_sale_price": {
+     "count": 127,
+     "samples": [
+      "480.0000",
+      "167.0000",
+      "0.0000"
+     ]
+    },
+    "/specifications/full_by_group[]": {
+     "count": 127,
+     "samples": [
+      [],
+      [],
+      []
+     ]
+    },
+    "/specifications/id": {
+     "count": 127,
+     "samples": [
+      59497,
+      59508,
+      105566
+     ]
+    },
+    "/specifications/image": {
+     "count": 127,
+     "samples": [
+      "/p/c/pc-cps-gaming-g2-1026.jpg",
+      "/p/c/pc-cps-d01-26101.jpg",
+      "/p/c/pc-cps-creator-ai-a147.jpg"
+     ]
+    },
+    "/specifications/is_imported": {
+     "count": 127,
+     "samples": [
+      true,
+      true,
+      true
+     ]
+    },
+    "/specifications/laptop_cpu": {
+     "count": 127,
+     "samples": [
+      "Intel Core i3",
+      "Intel Core i5",
+      "Intel Core i7"
+     ]
+    },
+    "/specifications/loaisp": {
+     "count": 127,
+     "samples": [
+      "Chính hãng",
+      "Chính hãng",
+      "Chính hãng"
+     ]
+    },
+    "/specifications/manufacturer": {
+     "count": 127,
+     "samples": [
+      "intel",
+      "intel",
+      "intel"
+     ]
+    },
+    "/specifications/meta_image": {
+     "count": 127,
+     "samples": [
+      "/p/c/pc-cps-gaming-g2-1026.jpg",
+      "/p/c/pc-cps-d01-26101.jpg",
+      "/p/c/pc-cps-creator-ai-a147.jpg"
+     ]
+    },
+    "/specifications/meta_title": {
+     "count": 127,
+     "samples": [
+      "PC CPS Gaming G2 | Giá rẻ, cấu hình vượt trội, trả góp 0%\t",
+      "PC CPS đồ họa D1 | Giá rẻ, cấu hình vượt trội, trả góp 0%\t",
+      "PC CPS Creator AI A147 i7-14700K / RTX 5070 | Giá rẻ, trả góp 0%"
+     ]
+    },
+    "/specifications/mobile_accessory_type": {
+     "count": 127,
+     "samples": [
+      "Bàn",
+      "Bàn",
+      "-"
+     ]
+    },
+    "/specifications/msrp_display_actual_price_type": {
+     "count": 127,
+     "samples": [
+      "4",
+      "4",
+      "4"
+     ]
+    },
+    "/specifications/msrp_enabled": {
+     "count": 127,
+     "samples": [
+      "2",
+      "2",
+      "2"
+     ]
+    },
+    "/specifications/options_container": {
+     "count": 127,
+     "samples": [
+      "container2",
+      "container2",
+      "container2"
+     ]
+    },
+    "/specifications/product_condition": {
+     "count": 127,
+     "samples": [
+      "Mới",
+      "Mới",
+      "Mới"
+     ]
+    },
+    "/specifications/product_feed_type": {
+     "count": 127,
+     "samples": [
+      "Normal",
+      "Normal",
+      "Normal"
+     ]
+    },
+    "/specifications/product_id": {
+     "count": 127,
+     "samples": [
+      59497,
+      59508,
+      105566
+     ]
+    },
+    "/specifications/short_description_hidden_time": {
+     "count": 127,
+     "samples": [
+      "2026-02-25 00:00:00",
+      "2026-02-25 00:00:00",
+      "2026-02-25 00:00:00"
+     ]
+    },
+    "/specifications/short_description_show_time": {
+     "count": 127,
+     "samples": [
+      "2026-02-03 00:00:00",
+      "2026-02-03 00:00:00",
+      "2026-02-03 00:00:00"
+     ]
+    },
+    "/specifications/sim_special_group": {
+     "count": 127,
+     "samples": [
+      "GỌI THẢ GA, DATA KHỦNG",
+      "GỌI THẢ GA, DATA KHỦNG",
+      "GỌI THẢ GA, DATA KHỦNG"
+     ]
+    },
+    "/specifications/small_image": {
+     "count": 127,
+     "samples": [
+      "/p/c/pc-cps-gaming-g2-1026.jpg",
+      "/p/c/pc-cps-d01-26101.jpg",
+      "/p/c/pc-cps-creator-ai-a147.jpg"
+     ]
+    },
+    "/specifications/smember_sms": {
+     "count": 127,
+     "samples": [
+      "SMS",
+      "SMS",
+      "SMS"
+     ]
+    },
+    "/specifications/status": {
+     "count": 127,
+     "samples": [
+      true,
+      true,
+      true
+     ]
+    },
+    "/specifications/tax_vat": {
+     "count": 127,
+     "samples": [
+      true,
+      true,
+      true
+     ]
+    },
+    "/specifications/tien_coc": {
+     "count": 127,
+     "samples": [
+      "480.0000",
+      "167.0000",
+      "500000.0000"
+     ]
+    },
+    "/specifications/title_price": {
+     "count": 127,
+     "samples": [
+      "Giá chính thức",
+      "Giá chính thức",
+      "Giá chính thức"
+     ]
+    },
+    "/specifications/url_key": {
+     "count": 127,
+     "samples": [
+      "pc-cps-gaming-g2",
+      "pc-cps-do-hoa-d1",
+      "pc-cps-creator-ai-a147"
+     ]
+    },
+    "/specifications/url_path": {
+     "count": 127,
+     "samples": [
+      "pc-cps-gaming-g2.html",
+      "pc-cps-do-hoa-d1.html",
+      "pc-cps-creator-ai-a147.html"
+     ]
+    },
+    "/specifications/warranty_information": {
+     "count": 127,
+     "samples": [
+      "Bảo hành theo linh kiện",
+      "Bảo hành theo linh kiện",
+      "Bảo hành theo linh kiện"
+     ]
+    },
+    "/specifications/tag_sforum": {
+     "count": 126,
+     "samples": [
+      "PC Gaming",
+      "PC Gaming",
+      "pc-cps"
+     ]
+    },
+    "/specifications/laptop_vga_filter": {
+     "count": 125,
+     "samples": [
+      "NVIDIA GeForce Series",
+      "NVIDIA GeForce Series",
+      "NVIDIA GeForce Series"
+     ]
+    },
+    "/specifications/laptop_ram": {
+     "count": 123,
+     "samples": [
+      "8GB",
+      "8GB",
+      "32GB"
+     ]
+    },
+    "/specifications/image_label": {
+     "count": 120,
+     "samples": [
+      "PC Gaming CPS 001",
+      "PC Gaming CPS 001",
+      "PC CPS Creator AI A147 i7-14700KF / RTX 5070"
+     ]
+    },
+    "/specifications/small_image_label": {
+     "count": 120,
+     "samples": [
+      "PC Gaming CPS 001",
+      "PC Gaming CPS 001",
+      "PC CPS Creator AI A147 i7-14700KF / RTX 5070"
+     ]
+    },
+    "/specifications/thumbnail_label": {
+     "count": 120,
+     "samples": [
+      "PC Gaming CPS 001",
+      "PC Gaming CPS 001",
+      "PC CPS Creator AI A147 i7-14700KF / RTX 5070"
+     ]
+    },
+    "/specifications/product_state": {
+     "count": 119,
+     "samples": [
+      "Mới, đầy đủ phụ kiện từ nhà sản xuất",
+      "Mới, đầy đủ phụ kiện từ nhà sản xuất",
+      "Mới, đầy đủ phụ kiện từ nhà sản xuất"
+     ]
+    },
+    "/specifications/hdd_sdd": {
+     "count": 118,
+     "samples": [
+      "256GB",
+      "256GB",
+      "1TB"
+     ]
+    },
+    "/specifications/nhu_cau_su_dung": {
+     "count": 118,
+     "samples": [
+      "Gaming",
+      "Đồ họa - Kỹ thuật",
+      "Đồ họa - Kỹ thuật, Gaming, Cao cấp - Sang trọng"
+     ]
+    },
+    "/specifications/key_selling_points": {
+     "count": 114,
+     "samples": [
+      "<ul><li>PC G02 được chế t&aacute;c từ linh kiện chất lượng cao</li><li>Cấu h&igrave;nh đủ đ&aacute;p ứng cho những tựa game mạnh</li><li>Hỗ trợ card m&agrave;n h&igrave;nh <span>RTX 305</span>0 cho việc đồ họa</li><li>Thiết kế case gọn nhẹ ph&ugrave; hợp đặt mọi kh&ocirc;ng gian</li></ul>",
+      "<ul><li>PC CPS Đồ Hoạ D01 trang bị bộ vi xử l&yacute; Intel Core i5-12400F mạnh mẽ, ph&ugrave; hợp cho c&aacute;c t&aacute;c vụ đồ họa v&agrave; chơi game.</li><li>Với 8GB RAM, thiết bị cung cấp hiệu suất mượt m&agrave; trong đa nhiệm.</li><li>Lưu trữ SSD 256GB gi&uacute;p khởi động nhanh v&agrave; truy cập dữ liệu hiệu quả.</li><li>Card đồ họa RX 6500 mang lại khả năng xử l&yacute; h&igrave;nh ảnh tốt cho c&aacute;c ứng dụng đồ họa cơ bản.</li></ul>",
+      "<ul><li>PC CPS Creator AI A147 được trang bị CPU Intel Core i7-14700KF, mang lại hiệu suất xử l&yacute; mạnh mẽ, l&yacute; tưởng cho c&aacute;c t&aacute;c vụ nặng v&agrave; s&aacute;ng tạo nội dung.</li><li>Mainboard hỗ trợ WiFi, gi&uacute;p kết nối ổn định v&agrave; nhanh ch&oacute;ng, ph&ugrave; hợp cho c&aacute;c t&aacute;c vụ y&ecirc;u cầu băng th&ocirc;ng cao.</li><li>VGA RTX 5070 OC 12GB cung cấp khả năng xử l&yacute; đồ họa xuất sắc, rất th&iacute;ch hợp cho gaming v&agrave; c&aacute;c ứng dụng đồ họa chuy&ecirc;n s&acirc;u.</li><li>RAM 32GB DDR5 với tốc độ 6000MHz gi&uacute;p n&acirc;ng cao hiệu suất v&agrave; tạo điểm nhấn thẩm mỹ với đ&egrave;n RGB.</li><li>Ổ cứng SSD 1TB mang lại tốc độ truy xuất dữ liệu nhanh ch&oacute;ng, gi&uacute;p khởi động hệ thống v&agrave; tải ứng dụng tức th&igrave;.</li></ul>"
+     ]
+    },
+    "/specifications/pc_lap_rap_cpu": {
+     "count": 99,
+     "samples": [
+      "CPU Intel Core i3 13100F",
+      "CPU Intel Core i5-12400F",
+      "Intel Core i7-14700KF(Tray)"
+     ]
+    },
+    "/specifications/pc_lap_rap_ram": {
+     "count": 99,
+     "samples": [
+      "RAM PC VSP DDR4 3200MHZ 8GB (1*8GB)",
+      "RAM PC ADATA XPG D50 RGB 8GB (1x8GB) 3200MHz DDR4",
+      "Ram PC Kingston Fury DDR5 5600MHz 32GB (2*16) KF556C40BBK2-32WP"
+     ]
+    },
+    "/specifications/pc_lap_rap_nguon": {
+     "count": 98,
+     "samples": [
+      "Nguồn máy tính MSI Mag A500N-H 500W",
+      "Nguồn máy tính Xigmatek X-Power III 500 450W",
+      "Nguồn máy tính MSI Mag A750BN PCIe5 III 750W (80 Plus Bronze)"
+     ]
+    },
+    "/specifications/loai_pc": {
+     "count": 97,
+     "samples": [
+      "PC Intel",
+      "PC Intel",
+      "PC Intel"
+     ]
+    },
+    "/specifications/pc_lap_rap_ssd": {
+     "count": 97,
+     "samples": [
+      "Ổ cứng SSD Transcend 110S NVMe PCIe Gen3 x4 256GB",
+      "Ổ cứng SSD Transcend 110S NVMe PCIe Gen3 x4 256GB",
+      "Ổ cứng SSD Kingston NV3 PCIe 4.0 NVMe 1TB"
+     ]
+    },
+    "/specifications/pc_lap_rap_chip_set": {
+     "count": 93,
+     "samples": [
+      "H610M",
+      "H610M",
+      "B760M"
+     ]
+    },
+    "/specifications/pc_lap_rap_main": {
+     "count": 92,
+     "samples": [
+      "Mainboard ASRock H610M-HVS/M.2 R2.0",
+      "Mainboard ASRock H610M-HVS/M.2 R2.0",
+      "ASUS TUF Gaming B760M-Plus WiFi D5 (SN)"
+     ]
+    },
+    "/specifications/macbook_anh_bao_mat": {
+     "count": 91,
+     "samples": [
+      "no_selection",
+      "no_selection",
+      "no_selection"
+     ]
+    },
+    "/specifications/macbook_anh_dong_chip": {
+     "count": 91,
+     "samples": [
+      "no_selection",
+      "no_selection",
+      "no_selection"
+     ]
+    },
+    "/specifications/pc_loai_case": {
+     "count": 91,
+     "samples": [
+      "Case máy tính VSP V3 3F ATX ",
+      "Case máy tính VSP V3 3F ATX",
+      "Case máy tính Corsair 3500X"
+     ]
+    },
+    "/specifications/pc_lap_rap_vga": {
+     "count": 89,
+     "samples": [
+      "MSI GeForce RTX 3050 VENTUS 2X 6G OC",
+      "VGA Gigabyte Radeon RX 6500 XT Eagle 4GB GV-R65XTEAGLE-4GD",
+      "VGA MSI GeForce RTX 5070 12GB VENTUS 2X OC"
+     ]
+    },
+    "/specifications/short_description": {
+     "count": 76,
+     "samples": [
+      "<div class=\"cps-additional-note\">\r\n<p>Ưu đ&atilde;i <span style=\"color: #ff0000;\">TẾT \"ANt\"&nbsp;</span>từ ng&agrave;y <span style=\"color: #ff0000;\">04.02 - 25.02</span>&nbsp;Nhập m&atilde;<span style=\"color: #ff0000;\">&nbsp;TET_PC800K&nbsp;</span>giảm th&ecirc;m 5% tối đa 800.000đ (Kh&ocirc;ng &aacute;p dụng k&egrave;m gi&aacute; Flashsale)</p>\r\n<p>Ng&agrave;y cuối chương tr&igrave;nh, chỉ &aacute;p dụng thanh to&aacute;n online 100% hoặc thanh to&aacute;n tại cửa h&agrave;ng</p>\r\n</div>",
+      "<div class=\"cps-additional-note\">\r\n<p>Ưu đ&atilde;i <span style=\"color: #ff0000;\">TẾT \"ANt\"&nbsp;</span>từ ng&agrave;y <span style=\"color: #ff0000;\">04.02 - 25.02</span>&nbsp;Nhập m&atilde;<span style=\"color: #ff0000;\">&nbsp;TET_PC800K&nbsp;</span>giảm th&ecirc;m 5% tối đa 800.000đ (Kh&ocirc;ng &aacute;p dụng k&egrave;m gi&aacute; Flashsale)</p>\r\n<p>Ng&agrave;y cuối chương tr&igrave;nh, chỉ &aacute;p dụng thanh to&aacute;n online 100% hoặc thanh to&aacute;n tại cửa h&agrave;ng</p>\r\n</div>",
+      "<div class=\"cps-additional-note\">\r\n<p>Ưu đ&atilde;i <span style=\"color: #ff0000;\">TẾT \"ANt\"&nbsp;</span>từ ng&agrave;y <span style=\"color: #ff0000;\">04.02 - 25.02</span>&nbsp;Nhập m&atilde;<span style=\"color: #ff0000;\">&nbsp;TET_PC800K&nbsp;</span>giảm th&ecirc;m 5% tối đa 800.000đ (Kh&ocirc;ng &aacute;p dụng k&egrave;m gi&aacute; Flashsale)</p>\r\n<p>Ng&agrave;y cuối chương tr&igrave;nh, chỉ &aacute;p dụng thanh to&aacute;n online 100% hoặc thanh to&aacute;n tại cửa h&agrave;ng</p>\r\n</div>"
+     ]
+    },
+    "/specifications/laptop_loai_ram": {
+     "count": 74,
+     "samples": [
+      "DDR4",
+      "2 x 8GB DDR4 3200Mhz",
+      "1 x 16GB DDR4 3200MHz"
+     ]
+    },
+    "/specifications/cpu": {
+     "count": 72,
+     "samples": [
+      "Intel Core i3-12100F",
+      "Intel Core i5-12400F",
+      "Intel Core i7-12700F"
+     ]
+    },
+    "/specifications/vga": {
+     "count": 72,
+     "samples": [
+      "GeForce RTX 3050 VENTUS 2X 6G OC",
+      "GEFORCE GTX 1650 4GB",
+      "Geforce RTX 4060"
+     ]
+    },
+    "/specifications/o_cung_laptop": {
+     "count": 70,
+     "samples": [
+      "SSD 256GB Sata III",
+      "SSD 256GB M2 PCIe",
+      "SSD 256GB M2 PCIe"
+     ]
+    }
+   }
+  },
+  "_all_categories_present": {
+   "products_camera.json": 7,
+   "products_computer_monitors.json": 6,
+   "products_desktop_computers.json": 8,
+   "products_laptop.json": 4,
+   "products_mobile_devices.json": 5,
+   "products_printers.json": 8,
+   "products_recording_microphone.json": 7,
+   "products_tablet.json": 6,
+   "products_accessories.json": 4,
+   "products_tech_toys.json": 4,
+   "products_audio_devices.json": 3,
+   "products_televisions.json": 2
+  }
+ },
+ "fptshop": {
+  "gaming_devices": {
+   "file": "data/processed/fptshop\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_gaming_devices.json",
+   "n_records": 8,
+   "spec_types": {
+    "dict": 8
+   },
+   "desc_types": {
+    "str": 8
+   },
+   "desc_with_text": 8,
+   "paths": {
+    "/specifications/Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng": {
+     "count": 8,
+     "samples": [
+      "Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết",
+      "Ưu đãi được hưởng: 990.000đ Giảm ngay 250,000đ khi mua kèm Điện thoại di động/Máy tính bảng/MTXT Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết",
+      "Ưu đãi được hưởng: 25.490.000đ Trả góp 0% (bấm \"Trả góp\" để xem chi tiết) Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết"
+     ]
+    },
+    "/specifications/Đánh giá sản phẩm": {
+     "count": 8,
+     "samples": [
+      "Điểm đánh giá 4.9 /5 18 lượt đánh giá Đánh giá sản phẩm",
+      "Trở thành người đầu tiên đánh giá về sản phẩm. Đánh giá sản phẩm",
+      "Điểm đánh giá 5 /5 7 lượt đánh giá Đánh giá sản phẩm"
+     ]
+    },
+    "/specifications/Gửi bình luận": {
+     "count": 8,
+     "samples": [
+      "Đánh giá sản phẩm Gửi bình luận",
+      "Đánh giá sản phẩm Gửi bình luận",
+      "Đánh giá sản phẩm Gửi bình luận"
+     ]
+    },
+    "/specifications/Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng": {
+     "count": 8,
+     "samples": [
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên."
+     ]
+    },
+    "/specifications/Hệ thống FPT Shop trên toàn quốc": {
+     "count": 8,
+     "samples": [
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store"
+     ]
+    },
+    "/specifications/Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store": {
+     "count": 8,
+     "samples": [
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store"
+     ]
+    },
+    "/specifications/Xem danh sách cửa hàng": {
+     "count": 8,
+     "samples": [
+      "Xem danh sách cửa hàng",
+      "Xem danh sách cửa hàng",
+      "Xem danh sách cửa hàng"
+     ]
+    },
+    "/specifications/TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )": {
+     "count": 8,
+     "samples": [
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng",
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng",
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng"
+     ]
+    },
+    "/specifications/TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )": {
+     "count": 8,
+     "samples": [
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )",
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )",
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )"
+     ]
+    },
+    "/specifications/VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop": {
+     "count": 8,
+     "samples": [
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng",
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng",
+      "TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng"
+     ]
+    },
+    "/specifications/Chứng nhận": {
+     "count": 8,
+     "samples": [
+      "Hỗ trợ thanh toán Chứng nhận",
+      "Hỗ trợ thanh toán Chứng nhận",
+      "Hỗ trợ thanh toán Chứng nhận"
+     ]
+    },
+    "/specifications/WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:": {
+     "count": 8,
+     "samples": [
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên."
+     ]
+    },
+    "/specifications/Cửa hàng uỷ quyền bởi Apple:": {
+     "count": 8,
+     "samples": [
+      "Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:",
+      "Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:",
+      "Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:"
+     ]
+    },
+    "/specifications/Trung tâm bảo hành uỷ quyền Apple:": {
+     "count": 8,
+     "samples": [
+      "Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:",
+      "Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:",
+      "Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:"
+     ]
+    },
+    "/specifications/Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.": {
+     "count": 8,
+     "samples": [
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.",
+      "Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 ) VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop CHÍNH SÁCH Chính sách bảo hành Chính sách đổi trả Chính sách trả góp Chính sách kiểm hàng, khui hộp sản phẩm Chính sách giao hàng & lắp đặt Chính sách mạng di động FPT Chính sách bảo mật dữ liệu cá nhân Quy định về hỗ trợ kỹ thuật & sao lưu dữ liệu Chính sách chương trình khách hàng thân thiết Chính sách thanh toán Chính sách giá Các điều kiện hoặc hạn chế trong việc cung cấp hàng hóa/dịch vụ Quy trình giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng Hỗ trợ thanh toán Chứng nhận WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc: Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên."
+     ]
+    },
+    "/specifications/Xem AR": {
+     "count": 6,
+     "samples": [
+      "1/5 Xem AR",
+      "1/1 Xem AR",
+      "1/6 Xem AR"
+     ]
+    },
+    "/specifications/Màu sắc Đen": {
+     "count": 4,
+     "samples": [
+      "Máy chơi game cầm tay MSI Claw 7 AI+ A2VM Ultra7-258V/32GB/512GB/7\"FHD/Win11 No. 00925203 5 ( 7 đánh giá) Thông số So sánh 25.490.000đ Hoặc 1.144.000đ /tháng Trả góp 0% - 18 tháng › Màu sắc Đen Ưu đãi được hưởng: 25.490.000đ Trả góp 0% (bấm \"Trả góp\" để xem chi tiết) Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 1.144.000đ )",
+      "Tay cầm chơi game Rapoo V610M No. 00920591 5 ( 9 đánh giá) Thông số So sánh 999.000đ 1.199.000đ 17 % Màu sắc Đen Ưu đãi được hưởng: 1.199.000đ 999.000đ Giảm ngay 200,000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 0đ )",
+      "Máy chơi game cầm tay Asus ROG Xbox Ally X RC73XA-NH011W AMD AI Z2/24GB/1TB/7\" Touch 120Hz/Win11 No. 00922751 Chưa có đánh giá Thông số So sánh 28.490.000đ Hoặc 1.278.000đ /tháng Trả góp 0% - 18 tháng › Màu sắc Đen Ưu đãi được hưởng: 28.490.000đ Trả góp 0% (bấm \"Trả góp\" để xem chi tiết) Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 1.278.000đ )"
+     ]
+    },
+    "/specifications/Đen": {
+     "count": 4,
+     "samples": [
+      "Đen",
+      "Đen",
+      "Đen"
+     ]
+    },
+    "/specifications/Màu sắc Trắng": {
+     "count": 3,
+     "samples": [
+      "Tay Cầm Không Dây Sony DualSense No. 00905382 4.9 ( 18 đánh giá) Thông số So sánh 2.090.000đ Hoặc 148.000đ /tháng Trả góp 1.67% - 12 tháng › Màu sắc Trắng Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 148.000đ )",
+      "Máy chơi game cầm tay Asus ROG Xbox Ally RC73YA-NH002W AMD Z2A/16GB/512GB/7\" Touch 120Hz/Win11 No. 00922752 4.8 ( 12 đánh giá) Thông số So sánh 15.490.000đ 15.990.000đ 3 % Hoặc 722.000đ /tháng Trả góp 0% - 18 tháng › Màu sắc Trắng Khuyến mãi chính Chọn 1 trong những khuyến mãi sau: Khuyến mãi 1 15.990.000đ 15.490.000đ Giảm ngay 500,000đ Khuyến mãi 2 15.990.000đ 15.590.000đ Giảm ngay 400,000đ Trả góp 0% (bấm \"Trả góp\" để xem chi tiết) Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 722.000đ )",
+      "Tay cầm chơi game IINE Athena L969 No. 00928477 Chưa có đánh giá Thông số So sánh 690.000đ Màu sắc Trắng Ưu đãi được hưởng: 690.000đ Giảm ngay 150,000đ khi mua kèm Điện thoại di động/Máy tính bảng/MTXT Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 0đ )"
+     ]
+    },
+    "/specifications/Trắng": {
+     "count": 3,
+     "samples": [
+      "Trắng",
+      "Trắng",
+      "Trắng"
+     ]
+    },
+    "/specifications/1/5": {
+     "count": 2,
+     "samples": [
+      "1/5 Xem AR",
+      "1/5 Xem AR"
+     ]
+    },
+    "/specifications/NN": {
+     "count": 2,
+     "samples": [
+      "NN",
+      "NN"
+     ]
+    },
+    "/specifications/1/1": {
+     "count": 2,
+     "samples": [
+      "1/1 Xem AR",
+      "1/1 Xem AR"
+     ]
+    },
+    "/specifications/1/6": {
+     "count": 2,
+     "samples": [
+      "1/6 Xem AR",
+      "1/6 Xem AR"
+     ]
+    },
+    "/specifications/BV": {
+     "count": 2,
+     "samples": [
+      "BV",
+      "BV"
+     ]
+    },
+    "/specifications/TT": {
+     "count": 2,
+     "samples": [
+      "TT",
+      "TT"
+     ]
+    },
+    "/specifications/+4": {
+     "count": 2,
+     "samples": [
+      "+4 Video",
+      "+4 Video"
+     ]
+    },
+    "/specifications/Cách tải game miễn phí trên laptop": {
+     "count": 2,
+     "samples": [
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?",
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?"
+     ]
+    },
+    "/specifications/Cách quay màn hình trên Windows": {
+     "count": 2,
+     "samples": [
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?",
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?"
+     ]
+    },
+    "/specifications/Cách tắt nguồn laptop siêu nhanh": {
+     "count": 2,
+     "samples": [
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?",
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?"
+     ]
+    },
+    "/specifications/RTX và GTX khác nhau như thế nào?": {
+     "count": 2,
+     "samples": [
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?",
+      "Cách tải game miễn phí trên laptop Cách quay màn hình trên Windows Cách tắt nguồn laptop siêu nhanh RTX và GTX khác nhau như thế nào?"
+     ]
+    },
+    "/specifications/TĐ": {
+     "count": 1,
+     "samples": [
+      "TĐ"
+     ]
+    },
+    "/specifications/CA": {
+     "count": 1,
+     "samples": [
+      "CA"
+     ]
+    },
+    "/specifications/Màu sắc Trong suốt": {
+     "count": 1,
+     "samples": [
+      "Tay cầm chơi game IINE Bastet L977 No. 00928476 Chưa có đánh giá Thông số So sánh 990.000đ Màu sắc Trong suốt Ưu đãi được hưởng: 990.000đ Giảm ngay 250,000đ khi mua kèm Điện thoại di động/Máy tính bảng/MTXT Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 800,000đ cho đơn từ 20 triệu khi trả góp 100% qua thẻ tín dụng Techcombank Xem chi tiết Mua ngay Trả góp (Chỉ từ 0đ )"
+     ]
+    },
+    "/specifications/Trong suốt": {
+     "count": 1,
+     "samples": [
+      "Trong suốt"
+     ]
+    },
+    "/specifications/NP": {
+     "count": 1,
+     "samples": [
+      "NP"
+     ]
+    },
+    "/specifications/NK": {
+     "count": 1,
+     "samples": [
+      "NK"
+     ]
+    },
+    "/specifications/DV": {
+     "count": 1,
+     "samples": [
+      "DV"
+     ]
+    },
+    "/specifications/ĐV": {
+     "count": 1,
+     "samples": [
+      "ĐV"
+     ]
+    },
+    "/specifications/BN": {
+     "count": 1,
+     "samples": [
+      "BN"
+     ]
+    },
+    "/specifications/MV": {
+     "count": 1,
+     "samples": [
+      "MV"
+     ]
+    },
+    "/specifications/NT": {
+     "count": 1,
+     "samples": [
+      "NT"
+     ]
+    },
+    "/specifications/Khuyến mãi 1 15.990.000đ 15.490.000đ Giảm ngay 500,000đ": {
+     "count": 1,
+     "samples": [
+      "Khuyến mãi 1 15.990.000đ 15.490.000đ Giảm ngay 500,000đ Khuyến mãi 2 15.990.000đ 15.590.000đ Giảm ngay 400,000đ Trả góp 0% (bấm \"Trả góp\" để xem chi tiết)"
+     ]
+    },
+    "/specifications/CT": {
+     "count": 1,
+     "samples": [
+      "CT"
+     ]
+    },
+    "/specifications/HM": {
+     "count": 1,
+     "samples": [
+      "HM"
+     ]
+    },
+    "/specifications/NV": {
+     "count": 1,
+     "samples": [
+      "NV"
+     ]
+    },
+    "/specifications/AD": {
+     "count": 1,
+     "samples": [
+      "AD"
+     ]
+    },
+    "/specifications/+5": {
+     "count": 1,
+     "samples": [
+      "+5"
+     ]
+    }
+   }
+  },
+  "_all_categories_present": {
+   "products_software.json": 5,
+   "products_desktop_computers.json": 5,
+   "products_gaming_devices.json": 6,
+   "products_networking_devices.json": 6,
+   "products_printers.json": 5,
+   "products_smart_home.json": 6,
+   "products_projectors.json": 5,
+   "products_cameras.json": 3,
+   "products_computer_components.json": 3,
+   "products_computer_monitors.json": 3,
+   "products_laptops.json": 3,
+   "products_mobile_devices.json": 2
+  }
+ },
+ "hoanghamobile": {
+  "computer_monitors": {
+   "file": "data/processed/hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+   "n_records": 208,
+   "spec_types": {
+    "NoneType": 58,
+    "dict": 150
+   },
+   "desc_types": {
+    "str": 205,
+    "NoneType": 3
+   },
+   "desc_with_text": 205,
+   "paths": {
+    "/specifications/Độ phân giải": {
+     "count": 133,
+     "samples": [
+      "FHD (1920x1080)",
+      "FHD (1920x1080)",
+      "2560 x 1440 (WQHD)"
+     ]
+    },
+    "/specifications/Tấm nền": {
+     "count": 126,
+     "samples": [
+      "Fast IPS",
+      "VA",
+      "VA"
+     ]
+    },
+    "/specifications/Thời gian phản hồi": {
+     "count": 126,
+     "samples": [
+      "0.5ms (GtG, Min.)",
+      "1ms (MPRT)",
+      "0.5 ms (GtG, nhỏ nhất)"
+     ]
+    },
+    "/specifications/Tần số quét": {
+     "count": 120,
+     "samples": [
+      "48 to 300Hz",
+      "100Hz",
+      "200 Hz"
+     ]
+    },
+    "/specifications/Độ sáng": {
+     "count": 116,
+     "samples": [
+      "250 Nits",
+      "250 cd/m²",
+      "SDR: 300 cd/m²"
+     ]
+    },
+    "/specifications/Cổng kết nối": {
+     "count": 115,
+     "samples": [
+      "1 x DisplayPort 1.4a 2 x HDMI™ 2.0b (FHD@240Hz) 1 x Headphone-out",
+      "1 x HDMI 1.4 1 x VGA 1 x Audio Out (3.5mm)",
+      "1x DP 1.4, 1x HDMI 2.0, 1x Cổng nguồn DC"
+     ]
+    },
+    "/specifications/Kích thước màn hình": {
+     "count": 108,
+     "samples": [
+      "24.5 inch",
+      "34 inch (Đường chéo)",
+      "23.8 inch"
+     ]
+    },
+    "/specifications/Kích thước": {
+     "count": 73,
+     "samples": [
+      "27 inch",
+      "34 inch",
+      "808.6 x 424.1 x 250.6 mm"
+     ]
+    },
+    "/specifications/Góc nhìn": {
+     "count": 70,
+     "samples": [
+      "178° (Ngang) / 178° (Dọc)",
+      "178°/178°",
+      "178° (Ngang) / 178° (Dọc)"
+     ]
+    },
+    "/specifications/Trọng lượng": {
+     "count": 66,
+     "samples": [
+      "8.05 kg",
+      "8.05 kg",
+      "6.95 kg, cả hộp 10.75 kg"
+     ]
+    },
+    "/specifications/Khả năng hiển thị màu sắc": {
+     "count": 60,
+     "samples": [
+      "16.7 triệu màu (8 bit)",
+      "16.7 triệu màu",
+      "16.7 triệu màu"
+     ]
+    },
+    "/specifications/Tỷ lệ tương phản": {
+     "count": 54,
+     "samples": [
+      "1.000:1",
+      "3000:1",
+      "1200:1"
+     ]
+    },
+    "/specifications/Tỷ lệ khung hình": {
+     "count": 53,
+     "samples": [
+      "16:9",
+      "16:9",
+      "16:9"
+     ]
+    },
+    "/specifications/Góc nhìn (H/V)": {
+     "count": 52,
+     "samples": [
+      "178°(H) / 178°(V)",
+      "178°/178°",
+      "178°(H) / 178°(V)"
+     ]
+    },
+    "/specifications/Tính năng đặc biệt": {
+     "count": 47,
+     "samples": [
+      "HDR Ready Anti-glare Adobe RGB / DCI-P3 / sRGB: 87% / 90% / 120% AMD FreeSync™ Premium",
+      "Công nghệ Eye-Care (Flicker Free và Blue Light Filter) Hỗ trợ FreeSync Chế độ xem ViewMode (Game, Movie, Web, Text, Mono) Chế độ tiêu thụ năng lượng thấp",
+      "Màn hình chống lóa Công nghệ chống nhấp nháy, ánh sáng xanh thấp (giải pháp phần mềm) HDR Ready Công nghệ AI Vision Chế độ MSI Console"
+     ]
+    },
+    "/specifications/Thiết kế": {
+     "count": 35,
+     "samples": [
+      "3 cạnh tràn viền, chân đế chữ L tối giản",
+      "-5°~20°",
+      "Chân đế công thái học có thể điều chỉnh góc nghiêng"
+     ]
+    },
+    "/specifications/Đế treo màn hình": {
+     "count": 28,
+     "samples": [
+      "Hỗ trợ treo tường chuẩn VESA: 100 x 100 mm",
+      "Hỗ trợ treo tường chuẩn VESA: 75 x 75 mm",
+      "Hỗ trợ treo tường chuẩn VESA: 100 x 100 mm"
+     ]
+    },
+    "/specifications/Điều chỉnh": {
+     "count": 27,
+     "samples": [
+      "Độ nghiêng: -5º - 20º",
+      "Nghiêng: -5 độ ~ 20 độ",
+      "Độ nghiêng: -5º - 20º"
+     ]
+    },
+    "/specifications/Tỉ lệ màn hình": {
+     "count": 27,
+     "samples": [
+      "16:9",
+      "16:9",
+      "16:9"
+     ]
+    },
+    "/specifications/Màu sắc": {
+     "count": 24,
+     "samples": [
+      "Black",
+      "Đen",
+      "1.07 tỷ màu (8bit + FRC)"
+     ]
+    },
+    "/specifications/HDR": {
+     "count": 24,
+     "samples": [
+      "HDR Ready",
+      "HDR10, HDR Effect",
+      "HDR10, HDR Effect"
+     ]
+    },
+    "/specifications/Tên sản phẩm": {
+     "count": 24,
+     "samples": [
+      "LG UltraGear 25G550B-B",
+      "LG UltraGear",
+      "MSI Modern MD342CQPW"
+     ]
+    },
+    "/specifications/Tỉ lệ khung hình": {
+     "count": 23,
+     "samples": [
+      "16:9",
+      "16:9",
+      "16:9"
+     ]
+    },
+    "/specifications/Hạng mục": {
+     "count": 21,
+     "samples": [
+      "Thông số",
+      "Thông số",
+      "Thông số"
+     ]
+    },
+    "/specifications/Âm thanh": {
+     "count": 18,
+     "samples": [
+      "1x Cổng xuất âm thanh 3.5mm, 2x Loa tích hợp 2W",
+      "1 cổng headphone out",
+      "Loa tích hợp 2 × 1W, 8Ω"
+     ]
+    },
+    "/specifications/Trọng lượng sản phẩm": {
+     "count": 17,
+     "samples": [
+      "3.24kg",
+      "2.89 kg",
+      "4.2 kg"
+     ]
+    },
+    "/specifications/Độ sâu màu": {
+     "count": 17,
+     "samples": [
+      "16.7 triệu màu",
+      "10 bit, 8 bit cộng FRC",
+      "10 bit, 8 bit cộng FRC"
+     ]
+    },
+    "/specifications/Độ tương phản": {
+     "count": 15,
+     "samples": [
+      "3500:1",
+      "1000:1 typ.; 700:1 min.",
+      "3500:1"
+     ]
+    },
+    "/specifications/Độ phủ màu": {
+     "count": 15,
+     "samples": [
+      "100% DCI-P3",
+      "NTSC 72% (Typ) • sRGB 102% (Typ)",
+      "DCI P3 95% (CIE1976)"
+     ]
+    },
+    "/specifications/Phiên bản": {
+     "count": 14,
+     "samples": [
+      "Giá bán",
+      "Giá tham khảo",
+      "Giá tham khảo"
+     ]
+    },
+    "/specifications/Phụ kiện": {
+     "count": 14,
+     "samples": [
+      "Có cáp DisplayPort",
+      "Có cáp DisplayPort",
+      "Cáp DisplayPort 1.2a, cáp USB Type-B sang Type-A, adapter nguồn, dây nguồn, hướng dẫn nhanh, vít VESA"
+     ]
+    },
+    "/specifications/Kiểu màn hình": {
+     "count": 14,
+     "samples": [
+      "Màn hình phẳng",
+      "Phẳng",
+      "Màn hình phẳng"
+     ]
+    },
+    "/specifications/Nguồn cấp điện": {
+     "count": 13,
+     "samples": [
+      "100~240V, 50/60Hz",
+      "100~240V, 50/60Hz",
+      "100 – 240V (50/60Hz)"
+     ]
+    },
+    "/specifications/Kích thước có chân đế": {
+     "count": 13,
+     "samples": [
+      "492 x 377 x 188 mm",
+      "557.6 x 501.3 x 220mm",
+      "613,54 × 206,8 × 456,47mm"
+     ]
+    },
+    "/specifications/Màu sắc hiển thị": {
+     "count": 13,
+     "samples": [
+      "16.7 Triệu màu (8-bit: 6-bit + FRC)",
+      "16,7 triệu màu",
+      "16.7 triệu màu"
+     ]
+    },
+    "/specifications/Loại màn hình": {
+     "count": 13,
+     "samples": [
+      "Phẳng",
+      "Màn hình phẳng",
+      "Màn hình di động, portable monitor"
+     ]
+    },
+    "/specifications/Cổng âm thanh": {
+     "count": 12,
+     "samples": [
+      "1 x Headphone-out",
+      "Jack tai nghe 3.5mm",
+      "Headphone-out"
+     ]
+    },
+    "/specifications/Độ tương phản tĩnh": {
+     "count": 12,
+     "samples": [
+      "3500:1",
+      "1500:1",
+      "1500:1"
+     ]
+    },
+    "/specifications/Sản phẩm": {
+     "count": 12,
+     "samples": [
+      "Mức giá",
+      "Giá tham khảo",
+      "Giá tham khảo"
+     ]
+    },
+    "/specifications/Nguồn điện": {
+     "count": 12,
+     "samples": [
+      "100–240V, 50/60Hz",
+      "100 – 240 V / 50 – 60 Hz",
+      "AC 100–240V ~ 50/60Hz; 11W"
+     ]
+    },
+    "/specifications/Kích thước riêng sản phẩm": {
+     "count": 11,
+     "samples": [
+      "557.1 x 66.4 x 326.9 mm",
+      "514.9x231.9x424.2mm",
+      "229.8 x 363.4 x 9.9 mm"
+     ]
+    },
+    "/specifications/Kết nối": {
+     "count": 11,
+     "samples": [
+      "2x HDMI 2.0, 1x DP 1.4",
+      "1 x HDMI 1 x D-Sub (VGA) 1 x Jack tai nghe 3 đầu cắm",
+      "- 2 x HDMI - 1 x DisplayPort 1.4 - Jack tai nghe 3.5mm"
+     ]
+    },
+    "/specifications/Dải màu": {
+     "count": 11,
+     "samples": [
+      "sRGB 99% typ.; sRGB 95% min., CIE1931",
+      "sRGB 99% điển hình",
+      "Adobe RGB 92%, DCI-P3 95%, sRGB 119%"
+     ]
+    },
+    "/specifications/Treo tường": {
+     "count": 11,
+     "samples": [
+      "VESA 100 x 100mm",
+      "Có, chuẩn 100 x 100 mm",
+      "Chuẩn VESA 100 x 100 mm"
+     ]
+    },
+    "/specifications/Loa tích hợp": {
+     "count": 11,
+     "samples": [
+      "2 × 2W",
+      "2 loa x 1W, 8Ω",
+      "2 loa x 1W, 8Ω"
+     ]
+    },
+    "/specifications/Bề mặt màn hình": {
+     "count": 11,
+     "samples": [
+      "Chống chói (Anti-glare)",
+      "Chống chói Anti-Glare",
+      "Chống chói Anti-Glare"
+     ]
+    },
+    "/specifications/Kích thước không chân đế": {
+     "count": 10,
+     "samples": [
+      "492 x 282 x 38 mm",
+      "557.6 x 324.3 x 46.9mm",
+      "612.6 x 51.8 x 364.8 mm"
+     ]
+    },
+    "/specifications/Số màu hiển thị": {
+     "count": 10,
+     "samples": [
+      "1.07 tỷ màu, 10-bit (8-bit + FRC)",
+      "16.7 triệu màu",
+      "16.7 triệu màu, 6bit + FRC"
+     ]
+    },
+    "/specifications/Độ sáng tối đa": {
+     "count": 10,
+     "samples": [
+      "300 nits",
+      "250 nit",
+      "250 cd/m2"
+     ]
+    },
+    "/specifications/Tỷ lệ màn hình": {
+     "count": 10,
+     "samples": [
+      "16:9",
+      "21:9",
+      "21:9"
+     ]
+    },
+    "/specifications/Điều chỉnh chân đế": {
+     "count": 10,
+     "samples": [
+      "Nghiêng, nâng hạ, xoay ngang, xoay dọc Pivot",
+      "Hỗ trợ nghiêng",
+      "Tilt: −5° đến +15°"
+     ]
+    },
+    "/specifications/Nguồn": {
+     "count": 10,
+     "samples": [
+      "Adapter rời",
+      "Adapter rời, AC 100–240V, 50/60Hz",
+      "Adapter ngoài 19V 3.42A"
+     ]
+    },
+    "/specifications/Bề mặt": {
+     "count": 10,
+     "samples": [
+      "Chống chói",
+      "Anti-Glare",
+      "Chống chói Anti-glare"
+     ]
+    },
+    "/specifications/Tốc độ phản hồi": {
+     "count": 9,
+     "samples": [
+      "1ms (MPRT) / 4ms (GtG)",
+      "1ms (MPRT)/4ms (GTG)",
+      "1ms"
+     ]
+    },
+    "/specifications/Công suất tiêu thụ": {
+     "count": 9,
+     "samples": [
+      "24W",
+      "24W",
+      "36W"
+     ]
+    },
+    "/specifications/Tính năng khác": {
+     "count": 9,
+     "samples": [
+      "Color Weakness, User Defined Key, Auto Input Switch, Smart Energy Saving",
+      "Được chứng nhận Calman Verified và hiệu chuẩn tại nhà máy, cho độ chính xác màu tuyệt vời với Delta E < 2. Giải pháp ASUS Light Sync với cảm biến ánh sáng môi trường (Ambient Light Sensor) tự động điều chỉnh dải màu của màn hình dựa trên ánh sáng xung quanh. Hỗ trợ gắn tường VESA và thiết kế công thái học",
+      "HDMI CEC, không hỗ trợ KVM, không hỗ trợ PIP/PBP"
+     ]
+    },
+    "/specifications/Kích thước sản phẩm": {
+     "count": 9,
+     "samples": [
+      "557.2 x 419.3 x 182.4 mm",
+      "356.5 x 224.5 x 12mm",
+      "356.5 x 224.5 x 12 mm"
+     ]
+    },
+    "/specifications/Phụ kiện đi kèm": {
+     "count": 9,
+     "samples": [
+      "Màn hình, Chân đế, Đế chân, Adapter nguồn, Cáp HDMI, HDSD, Bộ ốc vít",
+      "Dây nguồn / Cáp HDMI / Hướng dẫn sử dụng nhanh / Thẻ bảo hành",
+      "Cáp Mini HDMI to HDMI, cáp Type-C, tài liệu hướng dẫn"
+     ]
+    },
+    "/specifications/Đặc điểm": {
+     "count": 9,
+     "samples": [
+      "Thông số",
+      "Thông số",
+      "Thông số"
+     ]
+    },
+    "/specifications/Nguồn cấp": {
+     "count": 9,
+     "samples": [
+      "PD 20V – 1.0A",
+      "Adapter nguồn rời",
+      "Adapter rời"
+     ]
+    }
+   }
+  },
+  "_all_categories_present": {
+   "products_accessories.json": 6,
+   "products_audio_devices.json": 6,
+   "products_computer_components.json": 6,
+   "products_computer_monitors.json": 6,
+   "products_laptop.json": 6,
+   "products_mobile_devices.json": 6,
+   "products_smart_home.json": 6,
+   "products_tablet.json": 6
+  }
+ },
+ "phongvu": {
+  "pc_components": {
+   "file": "data/processed/phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_pc_components.json",
+   "n_records": 1503,
+   "spec_types": {
+    "dict": 1503
+   },
+   "desc_types": {
+    "str": 1491,
+    "NoneType": 12
+   },
+   "desc_with_text": 1491,
+   "paths": {
+    "/specifications/parent_product_id": {
+     "count": 1503,
+     "samples": [
+      901092,
+      901092,
+      901088
+     ]
+    }
+   }
+  },
+  "_all_categories_present": {
+   "products_laptop.json": 7,
+   "products_accessories.json": 6,
+   "products_accessories_.json": 6,
+   "products_apple.json": 6,
+   "products_clearance_items.json": 6,
+   "products_components.json": 6,
+   "products_home_appliances.json": 6,
+   "products_mobile_devices_and_tablets.json": 6,
+   "products_monitor.json": 6,
+   "products_pc.json": 6,
+   "products_pc_components.json": 6
+  }
+ },
+ "phucanh": {
+  "networking_devices": {
+   "file": "data/processed/phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_networking_devices.json",
+   "n_records": 408,
+   "spec_types": {
+    "NoneType": 131,
+    "dict": 277
+   },
+   "desc_types": {
+    "str": 408
+   },
+   "desc_with_text": 408,
+   "paths": {
+    "/specifications/Mô tả khác": {
+     "count": 272,
+     "samples": [
+      "Wi-Fi Băng Tần Kép – Băng tần 2.4GHz và 5GHz cho kết nối linh hoạt, nâng cấp thiết bị bạn hoạt động với router WiFi băng tần kép mới nhất để có tốc độ nhanh hơn và rộng hơn. Bluetooth 4.2 - Chuyển PC hoặc máy tính xách tay không có bluetooth của bạn thành có khả năng kết nối bluetooth Thiết kế Nano – Thiết kế nhỏ, gọn gàng thuận tiện cắm và sử dụng Hệ Điều Hành – Đối với Wi-Fi hỗ trợ Windows 11/10/8.1/8/7, Đối với Bluetooth hỗ trợ Windows 11/10/8.1/7 Bảo mật nâng cao – Hỗ trợ các tiêu chuẩn mã hóa WEP,",
+      "Điều khiển lưu lượng chuẩn IEEE 802.3x cung cấp sự truyền dữ liệu đáng tin cậy. Vỏ bằng thép,thiết kế để bàn  hay khay đựng treo tường. Hộ trợ  tính năng QoS (IEEE 802.1p) Thiết kế cắm và xài làm đơn giản hóa sự cài đặt",
+      "Hỗ trợ phát trực tuyến 4K mượt mà với Wi-Fi AC1200 4 ăng ten ngoài cung cấp kết nối Wi-Fi ổn định và vùng phủ rộng lớn Quản lý mạng dễ dàng trong lòng bàn tay bạn qua ứng dụng Tether của TP-Link Hỗ trợ IGMP Proxy/Snooping, Cầu nối và Tag VLAN để tối ưu hóa luồng IPTV Hỗ trợ chế độ Điểm Truy Cập để tạo ra Điểm Truy Cập Wi-Fi mới"
+     ]
+    },
+    "/specifications/Tốc độ LAN": {
+     "count": 221,
+     "samples": [
+      "Gigabit 1000Mbps",
+      "10/100Mbps",
+      "Gigabit 1000Mbps"
+     ]
+    },
+    "/specifications/Cổng kết nối": {
+     "count": 216,
+     "samples": [
+      "8 cổng 10/100/1000Mbps RJ45 Giegabit tính năng tự động đàm phán, hỗ trợ Auto MDI/MDIX.",
+      "1 cổng WAN 10/100 Mbps 4 cổng LAN 10/100 Mbps",
+      "16x cổng RJ45 10/100/1000 Mbps (Tự động thỏa thuận/MDI tự động/MDIX)"
+     ]
+    },
+    "/specifications/Băng tần Wifi": {
+     "count": 151,
+     "samples": [
+      "WiFi tốc độ cao - Tốc độ lên tới 600Mbps với 200Mbps trên băng tần 2.4GHz và 433 Mbps trên băng tần 5GHz, nâng thiết bị của bạn lên tốc độ Wi-Fi AC cao hơn.",
+      "AC1200Mbps",
+      "Wi-Fi Tốc Độ Cao: Hỗ trợ 256QAM tăng tốc độ dữ liệu, 200 Mbps trên băng tần 2.4 GHz và 433 Mbps trên băng tần 5 GHz, giúp bạn tận hưởng trọn vẹn Wi-Fi chuẩn AC tốc độ cao."
+     ]
+    },
+    "/specifications/Angten": {
+     "count": 149,
+     "samples": [
+      "Ăng-ten ngầm",
+      "4 Ăng-ten ngoài",
+      "Ăng-ten ngoài"
+     ]
+    },
+    "/specifications/Chuẩn kết nối": {
+     "count": 139,
+     "samples": [
+      "Chuẩn AC",
+      "Chuẩn AC",
+      "Chuẩn AC"
+     ]
+    },
+    "/specifications/Nhu cầu sử dụng": {
+     "count": 111,
+     "samples": [
+      "Gia đình",
+      "Gia đình",
+      "Gia đình"
+     ]
+    },
+    "/specifications/Số thiết bị truy cập": {
+     "count": 105,
+     "samples": [
+      "20-30 User",
+      "20-30 User",
+      "10-20 User"
+     ]
+    },
+    "/specifications/Số cổng": {
+     "count": 104,
+     "samples": [
+      "8 Cổng",
+      "16 Cổng",
+      "5 Cổng"
+     ]
+    },
+    "/specifications/Switch POE": {
+     "count": 104,
+     "samples": [
+      "Không tích hợp",
+      "Không tích hợp",
+      "Không tích hợp"
+     ]
+    },
+    "/specifications/Chất liệu vỏ": {
+     "count": 99,
+     "samples": [
+      "Vỏ Thép",
+      "Vỏ Thép",
+      "Vỏ Thép"
+     ]
+    },
+    "/specifications/Switch cổng quang": {
+     "count": 96,
+     "samples": [
+      "Không tích hợp",
+      "Không tích hợp",
+      "Không tích hợp"
+     ]
+    },
+    "/specifications/Switch quản lý": {
+     "count": 96,
+     "samples": [
+      "Unmanaged Switch",
+      "Unmanaged Switch",
+      "Unmanaged Switch"
+     ]
+    },
+    "/specifications/Kiểu Switch": {
+     "count": 96,
+     "samples": [
+      "Switch Gigabit 1000Mbps",
+      "Switch Gigabit 1000Mbps",
+      "Switch Gigabit 1000Mbps"
+     ]
+    },
+    "/specifications/Công nghệ Mesh": {
+     "count": 92,
+     "samples": [
+      "EasyMesh",
+      "Không",
+      "Không"
+     ]
+    },
+    "/specifications/Lắp đặt": {
+     "count": 79,
+     "samples": [
+      "Để bàn",
+      "Để bàn",
+      "Để bàn"
+     ]
+    },
+    "/specifications/Chuẩn cắm": {
+     "count": 32,
+     "samples": [
+      "USB",
+      "USB",
+      "PCI-E"
+     ]
+    },
+    "/specifications/Tính năng Bluetooth": {
+     "count": 25,
+     "samples": [
+      "Tích hợp Bluetooth",
+      "Không",
+      "Tích hợp Bluetooth"
+     ]
+    },
+    "/specifications/Cổng giao tiếp": {
+     "count": 23,
+     "samples": [
+      "RJ45 for Gigabits BaseT for WAN x 1, RJ45 for Gigabits BaseT for LAN x 4",
+      "3 port x Giga Lan, 1x Giga Wan, RAM 256MB, 128 Flash.",
+      "8 cổng RJ45 10/100/1000 Mbps với tự động thương lượng và hỗ trợ Auto-MDI/MDIX"
+     ]
+    },
+    "/specifications/Hỗ trợ Sim": {
+     "count": 13,
+     "samples": [
+      "Hỗ trợ sim đa mạng",
+      "Hỗ trợ sim đa mạng",
+      "Hỗ trợ sim đa mạng"
+     ]
+    },
+    "/specifications/Kích thước": {
+     "count": 8,
+     "samples": [
+      "cao 350 * rộng 600 * sâu 400 mm",
+      "cao 600 * rộng 550 sâu 600 mm",
+      "30 × 17.7 × 107 mm"
+     ]
+    },
+    "/specifications/Rack": {
+     "count": 7,
+     "samples": [
+      "6U",
+      "10U",
+      "10U"
+     ]
+    },
+    "/specifications/Vật liệu": {
+     "count": 7,
+     "samples": [
+      "Tôn mạ kẽm dày 1,2mm - 1,8 mm, sơn tĩnh điện",
+      "Tôn mạ kẽm dày 1,2mm - 1,8 mm, sơn tĩnh điện",
+      "Tôn mạ kẽm dày 1,2mm - 1,8 mm, sơn tĩnh điện"
+     ]
+    },
+    "/specifications/Quạt thông gió": {
+     "count": 7,
+     "samples": [
+      "01 Quạt thông gió",
+      "01 Quạt thông gió",
+      "01 Quạt thông gió"
+     ]
+    },
+    "/specifications/Ổ cắm điện": {
+     "count": 7,
+     "samples": [
+      "Ổ cắm nguồn 3 chấu đa năng.",
+      "Ổ cắm nguồn 3 chấu đa năng.",
+      "Ổ cắm nguồn 3 chấu đa năng."
+     ]
+    },
+    "/specifications/Cửa mở": {
+     "count": 7,
+     "samples": [
+      "Cửa trước dạng mica+ Ổ khóa tròn, Cửa sau và hai cánh hông được làm liền khung",
+      "Cửa trước dạng mica+ Ổ khóa tròn, Cửa sau và hai cánh hông được làm liền khung",
+      "Cửa trước dạng mica+ Ổ khóa tròn, Cửa sau và hai cánh hông được làm liền khung"
+     ]
+    },
+    "/specifications/Bánh xe": {
+     "count": 7,
+     "samples": [
+      "4 bánh xe chịu tải",
+      "4 bánh xe chịu tải",
+      "4 bánh xe chịu tải"
+     ]
+    },
+    "/specifications/Màu sắc": {
+     "count": 7,
+     "samples": [
+      "Màu đen sần hoặc Ghi sần",
+      "Màu đen sần hoặc Ghi sần",
+      "Màu đen sần hoặc Ghi sần"
+     ]
+    },
+    "/specifications/Thương hiệu": {
+     "count": 4,
+     "samples": [
+      "TP-Link",
+      "TP-Link",
+      "TP-Link"
+     ]
+    },
+    "/specifications/Kiểm soát của phụ huynh": {
+     "count": 3,
+     "samples": [
+      "Youtube Restriction SafeSearch Hồ sơ tùy chỉnh Bộ lọc nội dung chuyên nghiệp Thư viện Thời gian gia đình Giờ đi ngủ Giờ Nghỉ Giải thưởng thời gian Thời gian trực tuyến của gia đình Xếp hạng Tạm dừng Internet Báo cáo hàng tuần và hàng tháng",
+      "Youtube Restriction SafeSearch Hồ sơ tùy chỉnh Bộ lọc nội dung chuyên nghiệp Thư viện Thời gian gia đình Giờ đi ngủ Giờ Nghỉ Giải thưởng thời gian Thời gian trực tuyến của gia đình Xếp hạng Tạm dừng Internet Báo cáo hàng tuần và hàng tháng",
+      "Youtube Restriction SafeSearch Hồ sơ tùy chỉnh Bộ lọc nội dung chuyên nghiệp Thư viện Thời gian gia đình Giờ đi ngủ Giờ Nghỉ Giải thưởng thời gian Thời gian trực tuyến của gia đình Xếp hạng Tạm dừng Internet Báo cáo hàng tuần và hàng tháng"
+     ]
+    },
+    "/specifications/Tính năng đặc biệt": {
+     "count": 3,
+     "samples": [
+      "Hoạt động đa liên kết (MLO) • Kênh 320 MHz • 4K-QAM • Nhiều RU • Hoạt động với Alexa và Google Assistant Phần mềm • Lịch trình khởi động lại • Tapo/Kasa Onboarding • Mạng IoT và cách ly thiết bị • Chức năng định tuyến tĩnh • Tùy chọn kết nối nút/băng tần",
+      "Hoạt động đa liên kết (MLO) • Kênh 320 MHz • 4K-QAM • Nhiều RU • Hoạt động với Alexa và Google Assistant Phần mềm • Lịch trình khởi động lại • Tapo/Kasa Onboarding • Mạng IoT và cách ly thiết bị • Chức năng định tuyến tĩnh • Tùy chọn kết nối nút/băng tần",
+      "Hoạt động đa liên kết (MLO) • Kênh 320 MHz • 4K-QAM • Nhiều RU • Hoạt động với Alexa và Google Assistant Phần mềm • Lịch trình khởi động lại • Tapo/Kasa Onboarding • Mạng IoT và cách ly thiết bị • Chức năng định tuyến tĩnh • Tùy chọn kết nối nút/băng tần"
+     ]
+    },
+    "/specifications/Tốc độ WIFI": {
+     "count": 2,
+     "samples": [
+      "AC1200Mbps",
+      "300Mbps"
+     ]
+    },
+    "/specifications/Bluetooth": {
+     "count": 1,
+     "samples": [
+      "Bluetooth 5.3"
+     ]
+    },
+    "/specifications/Hỗ trợ hệ điều hành": {
+     "count": 1,
+     "samples": [
+      "Windows 11/10/8.1/7"
+     ]
+    },
+    "/specifications/Tương thích": {
+     "count": 1,
+     "samples": [
+      "UniFi U6 LR, NanoHD Wave2, U6 Pro, U6 PLUS, UAP AC PRO UniFi U7 PRO, U7 PRO MAX"
+     ]
+    },
+    "/specifications/Phụ kiện trong hộp": {
+     "count": 1,
+     "samples": [
+      "1 × Bộ phát TL-MR100-Outdoor Unit 1 × Cáp Ethernet RJ45 dài 10 mét 1 × Bộ đổi nguồn 1 × Hướng dẫn cài đặt nhanh Bộ phụ kiện lắp đặt cho cửa sổ / cột / tường"
+     ]
+    }
+   }
+  },
+  "_all_categories_present": {
+   "products_accessories.json": 2,
+   "products_apple.json": 3,
+   "products_cameras.json": 3,
+   "products_computer_monitors.json": 3,
+   "products_gaming_devices.json": 3,
+   "products_laptop.json": 3,
+   "products_mobile_devices_and_tablets.json": 3,
+   "products_networking_devices.json": 3,
+   "products_office_equipment.json": 2,
+   "products_projectors.json": 2,
+   "products_storage_devices.json": 3,
+   "products_desktop_computers.json": 2,
+   "products_gaming_computers.json": 2,
+   "products_computer_components.json": 1
+  }
+ },
+ "thuancomputer": {
+  "motherboards": {
+   "file": "data/processed/thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_motherboards.json",
+   "n_records": 105,
+   "spec_types": {
+    "dict": 102,
+    "NoneType": 3
+   },
+   "desc_types": {
+    "str": 97,
+    "NoneType": 8
+   },
+   "desc_with_text": 97,
+   "paths": {
+    "/specifications/Kích thước": {
+     "count": 97,
+     "samples": [
+      "ATX",
+      "ATX",
+      "n/a"
+     ]
+    },
+    "/specifications/Socket": {
+     "count": 92,
+     "samples": [
+      "Supports Intel® Core™ Ultra Processors (Series 2) LGA 1851",
+      "AM5",
+      "AM4"
+     ]
+    },
+    "/specifications/Khe cắm RAM": {
+     "count": 90,
+     "samples": [
+      "4 khe (Tối đa 256GB) DDR5",
+      "4 khe (Tối đa 256GB) DDR5",
+      "2 khe cắm DDR4 UDIMM"
+     ]
+    },
+    "/specifications/Khe cắm ổ cứng": {
+     "count": 89,
+     "samples": [
+      "4 x M.2 slots and 4x SATA 6Gb/s ports",
+      "2 x M.2 slots and 4x SATA 6Gb/s ports",
+      "1x M.2, 4x SATA 6G"
+     ]
+    },
+    "/specifications/Khe cắm mở rộng": {
+     "count": 81,
+     "samples": [
+      "3x PCI-E x16 slot ,1x PCI-E x1 slot",
+      "3x PCI-E x16 slot ,1x PCI-E x1 slot",
+      "1x PCI-E x16 slot, 1x PCI-E x1 slot"
+     ]
+    },
+    "/specifications/Chipset": {
+     "count": 34,
+     "samples": [
+      "AMD A520",
+      "Intel® B760M",
+      "Intel B760 Chipset"
+     ]
+    },
+    "/specifications/Model": {
+     "count": 27,
+     "samples": [
+      "PRO A520M-S",
+      "PRO B760M-B DDR4",
+      "PRIME B760M-F"
+     ]
+    },
+    "/specifications/Cổng xuất hình": {
+     "count": 23,
+     "samples": [
+      "1 x HDMI™",
+      "1 x HDMI™",
+      "1 x HDMI"
+     ]
+    },
+    "/specifications/Hỗ trợ socket": {
+     "count": 5,
+     "samples": [
+      "AMD Ryzen™ Socket AM5 cho dòng 7000, 8000 và 9000",
+      "AMD Ryzen™ Socket AM5 cho dòng 7000, 8000 và 9000",
+      "Supports 14th, 13th & 12th Gen Intel® Core™ Processors (LGA1700)"
+     ]
+    },
+    "/specifications/USB": {
+     "count": 5,
+     "samples": [
+      "Phía sau 8 cổng, phía trước 7 cổng",
+      "Phía sau 8 cổng, phía trước 7 cổng",
+      "2 x USB 3.2 Gen1 Type-C; 5 x USB 3.2 Gen1 Type-A; 6 x USB 2.0"
+     ]
+    },
+    "/specifications/Hỗ trợ": {
+     "count": 5,
+     "samples": [
+      "1 x PCIe 5.0 x16 slot (supports x16 mode); 1 x PCIe 4.0 x16 slot (supports x8/x4 mode); 1 x PCIe 4.0 x1 slot",
+      "1 x khe cắm PCIe 4.0 x16 (hỗ trợ chế độ x16); 1 x PCIe 4.0 x16 slot (supports x8/x4 mode); 2 x khe PCIe 4.0 x1",
+      "2x PCIe 4.0 x16, 1x PCIe 4.0 x1"
+     ]
+    },
+    "/specifications/Cổng kết nối": {
+     "count": 4,
+     "samples": [
+      "1 x HDMI port",
+      "1 x VGA port; 1 x HDMI port",
+      "1 x DisplayPort; 1 x VGA port; 1 x HDMI port"
+     ]
+    },
+    "/specifications/Thương hiệu": {
+     "count": 4,
+     "samples": [
+      "MSI",
+      "Colorful",
+      "Colorful"
+     ]
+    },
+    "/specifications/Hỗ trợ CPU": {
+     "count": 4,
+     "samples": [
+      "Intel 12th,13th,14th",
+      "Intel 12th,13th,14th",
+      "LGA 1700 Support 14th,13th and 12th Gen Series Processors"
+     ]
+    },
+    "/specifications/Số khe RAM": {
+     "count": 4,
+     "samples": [
+      "4",
+      "2 Khe DDR4 Tối đa 64GB",
+      "2 (max 64GB)"
+     ]
+    },
+    "/specifications/Wifi & Bluetooth": {
+     "count": 2,
+     "samples": [
+      "Wi-Fi 6E, Hỗ trợ Bluetooth ® 5.3**",
+      "Wi-Fi 7; Bluetooth v5.4"
+     ]
+    },
+    "/specifications/Kết nối không dây & Bluetooth": {
+     "count": 2,
+     "samples": [
+      "Wi-Fi 6; Bluetooth 5.3",
+      "Wi-Fi 6; Bluetooth v5.3"
+     ]
+    },
+    "/specifications/Hỗ trợ RAM": {
+     "count": 2,
+     "samples": [
+      "2 x DDR5 (Max 96GB)",
+      "2 khe DDR4, tối đa 64GB"
+     ]
+    },
+    "/specifications/LAN": {
+     "count": 2,
+     "samples": [
+      "2.5 Gigabit LAN 10/100/1000/2500 Mb/giây",
+      "1 x RJ45"
+     ]
+    },
+    "/specifications/Mainboard Form Factor": {
+     "count": 2,
+     "samples": [
+      "mATX",
+      "ATX"
+     ]
+    },
+    "/specifications/Socket CPU": {
+     "count": 2,
+     "samples": [
+      "LGA AM4",
+      "LGA 1851"
+     ]
+    },
+    "/specifications/CPU Hỗ trợ": {
+     "count": 2,
+     "samples": [
+      "AMD Ryzen 3000, 4000, 5000 Series",
+      "Intel Core Ultra Processor (Series 2)"
+     ]
+    },
+    "/specifications/RAM Hỗ trợ": {
+     "count": 2,
+     "samples": [
+      "2x DDR4 DIMM Slot",
+      "4x DDR5 DIMM Slot"
+     ]
+    },
+    "/specifications/Thời gian bảo hành": {
+     "count": 2,
+     "samples": [
+      "36 tháng",
+      "36 tháng"
+     ]
+    },
+    "/specifications/CPU hỗ trợ": {
+     "count": 2,
+     "samples": [
+      "Intel",
+      "Intel 13th and 12th Core, Pentium Gold and Celeron"
+     ]
+    },
+    "/specifications/Kết nối không dây": {
+     "count": 1,
+     "samples": [
+      "802.11ax (WiFi 6E) + Bluetooth 5.3"
+     ]
+    },
+    "/specifications/WIRELESS LAN & BLUETOOTH": {
+     "count": 1,
+     "samples": [
+      "Wi-Fi 7"
+     ]
+    },
+    "/specifications/Chiipset": {
+     "count": 1,
+     "samples": [
+      "Intel H610"
+     ]
+    },
+    "/specifications/LAN không dây": {
+     "count": 1,
+     "samples": [
+      "802.11axe Wi-Fi 6E Module; Hỗ trợ Bluetooth 5.3 + Lớp II tốc độ cao"
+     ]
+    },
+    "/specifications/Card âm thanh": {
+     "count": 1,
+     "samples": [
+      "7.1 CH HD Audio (Realtek ALC897 Audio Codec)"
+     ]
+    },
+    "/specifications/Loại sản phẩm": {
+     "count": 1,
+     "samples": [
+      "Bo mạch chủ – Mainboard"
+     ]
+    },
+    "/specifications/Mã sản phẩm": {
+     "count": 1,
+     "samples": [
+      "M.CLF.b760M.MEOW.ORANGE.D5"
+     ]
+    },
+    "/specifications/Cổng SATA": {
+     "count": 1,
+     "samples": [
+      "2 khe M.2 và 4 giao diện ổ cứng SATA 6Gb/s, hỗ trợ tạo RAID 0, RAID 1, RAID 5 và RAID 10 bằng các thiết bị ổ cứng SATA"
+     ]
+    },
+    "/specifications/Dòng sản phẩm": {
+     "count": 1,
+     "samples": [
+      "Dòng BATTLE-AX"
+     ]
+    },
+    "/specifications/RAM hỗ trợ": {
+     "count": 1,
+     "samples": [
+      "2 x DIMM, Max. 64GB, DDR4 3200/3000/2933/2800/2666/2400/2133 Non-ECC, Un-buffered Memory"
+     ]
+    },
+    "/specifications/Ổ cứng hỗ trợ": {
+     "count": 1,
+     "samples": [
+      "Total supports 1 x M.2 slot and 4 x SATA 6Gb/s ports Intel ® H610 Chipset M.2 slot (Key M), type 2242/2260/2280 (supports PCIe 3.0 x4 & SATA modes) 4 x SATA 6Gb/s ports"
+     ]
+    },
+    "/specifications/Cổng kết nối (Internal)": {
+     "count": 1,
+     "samples": [
+      "Fan and Cooling related 1 x 4-pin CPU Fan header 1 x 4-pin Chassis Fan header Power related 1 x 24-pin Main Power connector 1 x 8-pin +12V Power connector Storage related 1 x M.2 slot (Key M) 4 x SATA 6Gb/s ports USB 1 x USB 3.2 Gen 1 header supports additional 2 USB 3.2 Gen 1 ports 1 x USB 2.0 header supports additional 2 USB 2.0 ports Miscellaneous 1 x RGB header 1 x Clear CMOS header 1 x COM Port header 1 x Front Panel Audio header (AAFP) 1 x S/PDIF Out header 1 x Speaker header 1 x SPI TPM header (14-1pin) 1 x 10-1 pin System Panel header"
+     ]
+    },
+    "/specifications/Cổng kết nối (Back Panel)": {
+     "count": 1,
+     "samples": [
+      "2 x USB 3.2 Gen 1 ports (2 x Type-A) 4 x USB 2.0 ports (4 x Type-A) 1 x D-Sub port 1 x HDMI ® port 1 x Realtek 1Gb Ethernet port 3 x Audio jacks 1 x PS/2 Keyboard/Mouse combo port"
+     ]
+    },
+    "/specifications/Kích cỡ": {
+     "count": 1,
+     "samples": [
+      "mATX Form Factor 9.2 inch x 8.0 inch ( 23.4 cm x 20.3 cm )"
+     ]
+    },
+    "/specifications/CPU": {
+     "count": 1,
+     "samples": [
+      "Intel Socket 1700 12th Gen Intel Core"
+     ]
+    },
+    "/specifications/Khe cắm": {
+     "count": 1,
+     "samples": [
+      "1 x M.2 2280 PCIe 3.0 x4, 4 x SATA 6Gb/s"
+     ]
+    },
+    "/specifications/Loại Ram": {
+     "count": 1,
+     "samples": [
+      "DDR4"
+     ]
+    },
+    "/specifications/Dung lượng Ram hỗ trợ tối đa": {
+     "count": 1,
+     "samples": [
+      "64GB"
+     ]
+    },
+    "/specifications/Hỗ trợ Ram": {
+     "count": 1,
+     "samples": [
+      "4 x DDR5 (Max 128GB) 6400MHz"
+     ]
+    },
+    "/specifications/Kích thước Main": {
+     "count": 1,
+     "samples": [
+      "M-ATX"
+     ]
+    },
+    "/specifications/Loại RAM": {
+     "count": 1,
+     "samples": [
+      "DDR4"
+     ]
+    },
+    "/specifications/Supports": {
+     "count": 1,
+     "samples": [
+      "DDR5 7200MHz (OC)"
+     ]
+    },
+    "/specifications/BIOS": {
+     "count": 1,
+     "samples": [
+      "128Mb AMI UEFI Legal BIOS"
+     ]
+    },
+    "/specifications/Form": {
+     "count": 1,
+     "samples": [
+      "ATX Form Factor: 9.6-in x 9.6-in, 24.4 cm x 24.4 cm"
+     ]
+    },
+    "/specifications/Chuẩn mainboard": {
+     "count": 1,
+     "samples": [
+      "Micro-ATX"
+     ]
+    },
+    "/specifications/Lưu trữ": {
+     "count": 1,
+     "samples": [
+      "4 x SATA 3 6Gb/s, Hỗ trợ Intel Optane, 1 x M.2 SATA/NVMe"
+     ]
+    }
+   }
+  },
+  "_all_categories_present": {
+   "products_computer_cases.json": 5,
+   "products_computer_monitors.json": 6,
+   "products_cpus.json": 6,
+   "products_cpu_coolers.json": 6,
+   "products_desktop_computers.json": 3,
+   "products_gaming_computers.json": 5,
+   "products_gaming_devices.json": 6,
+   "products_laptop.json": 6,
+   "products_motherboards.json": 6,
+   "products_office_computers.json": 6,
+   "products_power_supplies.json": 6,
+   "products_ram.json": 6,
+   "products_storage_devices.json": 5,
+   "products_graphics_cards.json": 3
+  }
+ }
+}

@@ -1,0 +1,4323 @@
+===== cellphones / accessories  (50050532 records, 551 keys) =====
+ 20006  ads_base_image
+ 20006  basic
+ 20006  full_by_group
+ 20006  id
+ 20006  image
+ 20006  meta_title
+ 20006  msrp_display_actual_price_type
+ 20006  msrp_enabled
+ 20006  options_container
+ 20006  product_condition
+ 20006  product_id
+ 20006  small_image
+ 20006  status
+ 20006  url_key
+ 20006  url_path
+ 19994  meta_image
+ 19986  phone_accessory_brands
+ 19927  flash_sale_price
+ 19911  product_feed_type
+ 19906  tag_sforum
+ 19874  tien_coc
+ 19693  flash_sale_from
+ 19553  change_layout_preorder
+ 19553  title_price
+ 19416  smember_sms
+ 19283  short_description_hidden_time
+ 19202  warranty_information
+ 19159  short_description_show_time
+ 19131  loaisp
+ 18953  bao_hanh_1_doi_1
+ 18953  sim_special_group
+ 18953  tax_vat
+ 18463  is_imported
+ 18325  product_state
+ 17616  mobile_accessory_type
+ 16753  use_smd_colorswatch
+ 15819  image_label
+ 15819  thumbnail_label
+ 15818  small_image_label
+ 14209  gia_vo_doi
+ 14183  msrp
+ 11758  promotion_percent
+ 11512  weight
+  9530  key_selling_points
+  9039  included_accessories
+  8124  case_dung_duoc
+  7569  tinh_nang_dac_biet
+  7049  discount_price
+  7046  special_price
+  7009  for_product
+  7003  best_discount_price
+  7002  final_sale_price
+  6944  coupon_value
+  5323  tinh_nang
+  4949  related_name
+  4877  special_from_date
+  4415  dimensions
+  4394  visibility
+  4327  short_description
+  4278  op_dan_dong_iphone
+  3910  product_weight
+  3152  maychieu_tien_ich
+  2784  additional_information
+  2770  fe_minimum_down_payment
+  2770  hc_maximum_down_payment
+  2770  hc_minimum_down_payment
+  2727  allow_cart_types
+  2660  cost
+  2396  chat_lieu
+  2162  dan_man_hinh_loai
+  2119  capsac_dong_sp
+  2013  op_dan_chat_lieu
+  2009  charger_tinh_nang
+  1993  capsac_tien_ich
+  1949  sac_cong_suat
+  1935  capsac_tuong_thich
+  1931  charge_cong_suat
+  1892  tinh_nang_khac
+  1884  capsac_dau_ra
+  1817  chuot_ban_phim_ket_noi
+
+===== cellphones / audio_devices  (1427403 records, 228 keys) =====
+  2925  ads_base_image
+  2925  basic
+  2925  full_by_group
+  2925  id
+  2925  image
+  2925  meta_image
+  2925  msrp_display_actual_price_type
+  2925  msrp_enabled
+  2925  options_container
+  2925  phone_accessory_brands
+  2925  product_condition
+  2925  product_id
+  2925  small_image
+  2925  status
+  2925  url_key
+  2925  url_path
+  2913  meta_title
+  2901  use_smd_colorswatch
+  2898  product_feed_type
+  2889  mobile_accessory_type
+  2881  warranty_information
+  2871  title_price
+  2867  short_description_hidden_time
+  2865  change_layout_preorder
+  2864  short_description_show_time
+  2862  flash_sale_price
+  2858  tien_coc
+  2840  tag_sforum
+  2838  flash_sale_from
+  2838  smember_sms
+  2832  loaisp
+  2792  product_state
+  2780  image_label
+  2780  small_image_label
+  2780  thumbnail_label
+  2749  bao_hanh_1_doi_1
+  2749  sim_special_group
+  2749  tax_vat
+  2730  key_selling_points
+  2539  is_imported
+  2365  included_accessories
+  2034  promotion_percent
+  1505  gia_vo_doi
+  1464  msrp
+  1370  short_description
+  1303  tai_nghe_nhu_cau_su_dung
+  1266  tai_nghe_tinh_nang
+  1256  tai_nghe_micro
+  1169  tai_nghe_thiet_ke
+  1107  loa_cong_suat
+  1096  tai_nghe_bluetooth
+  1040  special_from_date
+  1037  sound_capacity
+  1020  loa_bluetooth
+   999  tai_nghe_ket_noi
+   981  tai_nghe_cong_sac
+   970  loa_nhu_cau_su_dung
+   939  loa_trong_luong
+   935  am_thanh_cong_nghe_am_thanh
+   923  tai_nghe_tinh_nang_khac
+   896  tai_nghe_thoi_luong_dung_pin
+   887  related_name
+   874  loa_kich_thuoc
+   845  loa_cong_ket_noi
+   841  tai_nghe_thoi_gian_sac
+   824  tai_nghe_pin
+   820  tai_nghe_loa
+   816  trong_luong_tai_nghe
+   802  weight
+   792  tai_nghe_dieu_khien
+   786  loa_cau_tao
+   758  final_sale_price
+   755  special_price
+   737  best_discount_price
+   734  discount_price
+   722  loa_cong_nghe_am_thanh
+   722  coupon_value
+   713  fe_minimum_down_payment
+   713  hc_maximum_down_payment
+   713  hc_minimum_down_payment
+
+===== cellphones / camera  (206702 records, 404 keys) =====
+  1570  ads_base_image
+  1570  basic
+  1570  full_by_group
+  1570  id
+  1570  image
+  1570  meta_image
+  1570  meta_title
+  1570  msrp_display_actual_price_type
+  1570  msrp_enabled
+  1570  options_container
+  1570  phone_accessory_brands
+  1570  product_condition
+  1570  product_feed_type
+  1570  product_id
+  1570  small_image
+  1570  status
+  1570  url_key
+  1570  url_path
+  1566  flash_sale_from
+  1566  flash_sale_price
+  1566  tien_coc
+  1564  tag_sforum
+  1560  change_layout_preorder
+  1560  smember_sms
+  1560  title_price
+  1540  warranty_information
+  1536  bao_hanh_1_doi_1
+  1536  sim_special_group
+  1536  tax_vat
+  1524  short_description_hidden_time
+  1524  short_description_show_time
+  1516  image_label
+  1516  small_image_label
+  1516  thumbnail_label
+  1469  loaisp
+  1459  product_state
+  1433  is_imported
+  1422  use_smd_colorswatch
+  1405  mobile_accessory_type
+  1347  key_selling_points
+  1297  included_accessories
+   893  cam_an_dong
+   887  cam_an_do_phan_giai
+   887  cam_an_tien_ich
+   881  cam_an_bo_nho
+   881  cam_an_phan_giai_filter
+   857  cam_an_nen_video
+   857  cam_an_tien_ich_filter
+   851  cam_an_ket_noi
+   840  cam_an_nguon
+   839  cam_an_tam_nhin
+   767  cam_an_clhanh
+   761  cam_an_app
+   742  cam_an_goc_nhin
+   735  short_description
+   722  cam_an_cam_bien
+   714  cam_an_goc_xoay
+   645  cam_an_kich_thuoc
+   635  cam_an_nhiet_do
+   582  gia_vo_doi
+   582  msrp
+   577  related_name
+   556  dimensions
+   531  cam_an_trong_luong
+   508  product_weight
+   486  weight
+   478  promotion_percent
+   427  cam_an_khang_nuoc
+   409  discount_price
+   407  cam_an_bao_mat
+   403  best_discount_price
+   399  special_price
+   393  final_sale_price
+   392  cam_an_tuong_thich
+   391  coupon_value
+   363  fe_minimum_down_payment
+   363  hc_maximum_down_payment
+   363  hc_minimum_down_payment
+   313  tinh_nang_khac
+   292  cam_ht_video
+
+===== cellphones / computer_monitors  (279155 records, 151 keys) =====
+  1667  ads_base_image
+  1667  basic
+  1667  flash_sale_from
+  1667  flash_sale_price
+  1667  full_by_group
+  1667  id
+  1667  image
+  1667  key_selling_points
+  1667  loaisp
+  1667  meta_image
+  1667  meta_title
+  1667  msrp_display_actual_price_type
+  1667  msrp_enabled
+  1667  options_container
+  1667  product_condition
+  1667  product_id
+  1667  short_description_hidden_time
+  1667  small_image
+  1667  status
+  1667  tag_sforum
+  1667  tax_vat
+  1667  tien_coc
+  1667  title_price
+  1667  url_key
+  1667  url_path
+  1667  warranty_information
+  1662  change_layout_preorder
+  1662  product_state
+  1662  short_description_show_time
+  1662  smember_sms
+  1660  is_imported
+  1655  bao_hanh_1_doi_1
+  1655  mobile_accessory_type
+  1655  product_feed_type
+  1655  sim_special_group
+  1641  included_accessories
+  1602  additional_information
+  1592  man_hinh_do_phan_giai
+  1592  man_hinh_do_phan_giai_new
+  1592  manufacturer
+  1592  monitor_phan_hoi
+  1592  monitor_size_man_hinh
+  1592  monitor_tan_so
+  1592  monitor_type
+  1592  nhu_cau_su_dung_monitor
+  1587  monitor_cong_ket_noi_text
+  1587  monitor_response_time_filter
+  1587  monitor_tam_nen_filter
+  1582  monitor_aspect_ratio
+  1582  monitor_cong_ket_noi
+  1582  monitor_resolution
+  1562  monitor_do_sang
+  1475  monitor_tan_so_quet_new
+  1475  monitor_tien_ich_filter
+  1450  monitor_arm
+  1437  related_name
+  1433  monitor_so_luong_mau
+  1417  monitor_do_phu_mau
+  1416  monitor_trong_luong
+  1402  monitor_goc_nhin
+  1399  monitor_kich_thuoc
+  1389  monitor_tuong_phan_tinh
+  1341  fe_minimum_down_payment
+  1341  hc_maximum_down_payment
+  1341  hc_minimum_down_payment
+  1268  man_hinh_nghieng
+  1224  monitor_cong_nghe_mh
+  1125  monitor_cong_suat_tieu_thu
+  1109  macbook_anh_bao_mat
+  1109  macbook_anh_dong_chip
+   835  monitor_tien_ich
+   694  macbook_anh_intelligence
+   605  man_hinh_dieu_chinh_do_cao
+   585  monitor_am_thanh
+   533  short_description
+   525  studio_display_kich_thuoc
+   471  monitor_xoay
+   464  monitor_tuong_phan_dong
+   384  man_hinh_do_chinh_xac_mau
+   233  discount_price
+
+===== cellphones / desktop_computers  (50520 records, 148 keys) =====
+   835  ads_base_image
+   835  bao_hanh_1_doi_1
+   835  basic
+   835  change_layout_preorder
+   835  flash_sale_from
+   835  flash_sale_price
+   835  full_by_group
+   835  id
+   835  image
+   835  is_imported
+   835  loaisp
+   835  manufacturer
+   835  meta_image
+   835  meta_title
+   835  mobile_accessory_type
+   835  msrp_display_actual_price_type
+   835  msrp_enabled
+   835  options_container
+   835  product_condition
+   835  product_feed_type
+   835  product_id
+   835  short_description_hidden_time
+   835  short_description_show_time
+   835  sim_special_group
+   835  small_image
+   835  smember_sms
+   835  status
+   835  tax_vat
+   835  tien_coc
+   835  title_price
+   835  url_key
+   835  url_path
+   835  warranty_information
+   833  laptop_cpu
+   828  tag_sforum
+   814  laptop_vga_filter
+   812  laptop_ram
+   796  image_label
+   796  small_image_label
+   796  thumbnail_label
+   786  hdd_sdd
+   775  nhu_cau_su_dung
+   770  product_state
+   747  key_selling_points
+   690  pc_lap_rap_cpu
+   690  pc_lap_rap_ram
+   683  pc_lap_rap_nguon
+   682  pc_lap_rap_ssd
+   676  loai_pc
+   658  pc_lap_rap_chip_set
+   650  pc_lap_rap_main
+   643  pc_loai_case
+   621  macbook_anh_bao_mat
+   621  macbook_anh_dong_chip
+   620  pc_lap_rap_vga
+   530  short_description
+   463  laptop_loai_ram
+   444  cpu
+   444  vga
+   438  allow_cart_types
+   435  o_cung_laptop
+   415  macbook_anh_intelligence
+   413  pc_lap_rap_tan_nhiet
+   381  fe_minimum_down_payment
+   381  hc_maximum_down_payment
+   381  hc_minimum_down_payment
+   376  laptop_so_khe_ram
+   349  wlan
+   346  dimensions
+   328  bluetooth
+   328  pc_lap_rap_cong_io_mat_sau
+   281  pc_socket
+   260  os_version
+   256  msrp
+   256  promotion_percent
+   256  weight
+   249  color
+   230  additional_information
+   216  best_discount_price
+   216  coupon_value
+
+===== cellphones / laptop  (691294 records, 150 keys) =====
+  2034  ads_base_image
+  2034  basic
+  2034  full_by_group
+  2034  id
+  2034  image
+  2034  loaisp
+  2034  manufacturer
+  2034  meta_image
+  2034  meta_title
+  2034  msrp_display_actual_price_type
+  2034  msrp_enabled
+  2034  options_container
+  2034  product_condition
+  2034  product_id
+  2034  small_image
+  2034  status
+  2034  tag_sforum
+  2034  url_key
+  2034  url_path
+  2034  use_smd_colorswatch
+  2031  flash_sale_from
+  2031  flash_sale_price
+  2031  tax_vat
+  2031  warranty_information
+  2028  cpu
+  2025  title_price
+  2022  change_layout_preorder
+  2022  smember_sms
+  2022  vga
+  2021  short_description_hidden_time
+  2021  short_description_show_time
+  2020  product_weight
+  2019  product_state
+  2016  o_cung_laptop
+  2005  nhu_cau_su_dung
+  2002  os_version
+  1999  wlan
+  1995  laptop_ram
+  1993  tien_coc
+  1989  laptop_cpu
+  1989  ports_slots
+  1988  display_type
+  1985  bao_hanh_1_doi_1
+  1985  mobile_accessory_type
+  1985  product_feed_type
+  1985  sim_special_group
+  1984  dimensions
+  1983  hdd_sdd
+  1972  laptop_vga_filter
+  1967  bluetooth
+  1950  display_size
+  1940  display_resolution
+  1934  laptop_resolution_filter
+  1921  is_imported
+  1921  laptop_screen_size_filter
+  1907  laptop_cong_nghe_am_thanh
+  1891  battery
+  1875  laptop_special_feature
+  1872  laptop_camera_webcam
+  1755  included_accessories
+  1735  laptop_loai_ram
+  1704  key_selling_points
+  1699  additional_information
+  1698  laptop_tam_nen_man_hinh
+  1676  laptop_loai_den_ban_phim
+  1673  laptop_nganh_hoc
+  1670  laptop_filter_tac_vu_su_dung
+  1590  laptop_bao_mat
+  1561  laptop_chat_lieu
+  1409  laptop_tan_so_quet
+  1302  laptop_so_khe_ram
+  1300  laptop_khe_doc_the_nho
+  1282  laptop_bottom_case
+  1270  laptop_top_case
+  1118  fe_minimum_down_payment
+  1118  hc_maximum_down_payment
+  1118  hc_minimum_down_payment
+  1022  macbook_anh_bao_mat
+  1022  macbook_anh_dong_chip
+   999  short_description
+
+===== cellphones / mobile_devices  (1517560 records, 538 keys) =====
+  3481  ads_base_image
+  3481  basic
+  3481  full_by_group
+  3481  id
+  3481  image
+  3481  meta_image
+  3481  meta_title
+  3481  msrp_display_actual_price_type
+  3481  msrp_enabled
+  3481  options_container
+  3481  product_condition
+  3481  product_id
+  3481  small_image
+  3481  status
+  3481  url_key
+  3481  url_path
+  3481  use_smd_colorswatch
+  3477  tag_sforum
+  3474  product_feed_type
+  3469  manufacturer
+  3466  loaisp
+  3463  tax_vat
+  3451  change_layout_preorder
+  3440  flash_sale_from
+  3440  flash_sale_price
+  3423  smember_sms
+  3409  tien_coc
+  3389  bao_hanh_1_doi_1
+  3380  title_price
+  3352  ipad_am_thanh
+  3352  ipad_apple_pencil
+  3352  ipad_camera_truoc
+  3352  ipad_magic_keyboard
+  3352  ipad_wifi_6e
+  3352  iphone_5g
+  3352  iphone_anh_chat_lieu
+  3352  iphone_anh_cong_sac
+  3352  iphone_bao_mat
+  3352  iphone_camera
+  3352  iphone_chedo_camera
+  3352  iphone_chip
+  3352  iphone_cong_sac
+  3352  iphone_dynamic_island_image
+  3352  iphone_pin
+  3352  iphone_sos_vacham
+  3350  anh_chong_nuoc
+  3350  anh_dieu_khien_camera
+  3350  anh_intelligence
+  3350  anh_sac_khong_day
+  3350  anh_thu_phong_quang_hoc
+  3308  warranty_information
+  3230  short_description_hidden_time
+  3230  short_description_show_time
+  3225  product_state
+  3197  storage
+  3193  mobile_storage_filter
+  3179  mobile_accessory_type
+  3179  sim_special_group
+  3061  is_imported
+  3051  battery
+  3041  display_size
+  3035  chipset
+  3021  camera_primary
+  3021  mobile_ram_filter
+  3006  small_image_label
+  3006  thumbnail_label
+  3006  memory_internal
+  3002  image_label
+  2878  camera_secondary
+  2702  mobile_type_of_display
+  2672  mobile_nfc
+  2670  os_version
+  2588  mobile_display_features
+  2581  mobile_cong_nghe_sac
+  2496  promotion_percent
+  2443  loai_mang
+  2436  sim
+  2434  operating_system
+  2384  dimensions
+  2376  bluetooth
+
+===== cellphones / printers  (26962 records, 148 keys) =====
+   608  ads_base_image
+   608  bao_hanh_1_doi_1
+   608  basic
+   608  change_layout_preorder
+   608  flash_sale_from
+   608  flash_sale_price
+   608  full_by_group
+   608  id
+   608  image
+   608  is_imported
+   608  loaisp
+   608  meta_image
+   608  meta_title
+   608  msrp_display_actual_price_type
+   608  msrp_enabled
+   608  options_container
+   608  product_condition
+   608  product_feed_type
+   608  product_id
+   608  short_description_hidden_time
+   608  short_description_show_time
+   608  sim_special_group
+   608  small_image
+   608  smember_sms
+   608  status
+   608  tag_sforum
+   608  tax_vat
+   608  tien_coc
+   608  title_price
+   608  url_key
+   608  url_path
+   601  product_state
+   573  mobile_accessory_type
+   552  manufacturer
+   517  printer_hdh
+   496  warranty_information
+   489  included_accessories
+   455  key_selling_points
+   455  printer_kho_giay
+   434  printer_chat_luong_in
+   420  printer_speed
+   406  printer_khay_nap
+   391  fe_minimum_down_payment
+   391  hc_maximum_down_payment
+   391  hc_minimum_down_payment
+   385  printer_kich_thuoc
+   385  printer_trong_luong
+   371  printer_chuc_nang
+   371  printer_ket_noi
+   364  printer_nhu_cau_su_dung
+   364  printer_cong_ket_noi
+   357  printer_khay_chua
+   356  macbook_anh_bao_mat
+   356  macbook_anh_dong_chip
+   350  printer_kho_giay_ho_tro
+   336  printer_loai_giay
+   336  printer_loai_may_in
+   315  printer_bo_nho
+   308  printer_man_hinh
+   301  printer_loai_may
+   294  loai_may_in
+   294  printer_tinh_nang
+   294  printer_cong_suat
+   245  priter_binh_muc
+   238  best_discount_price
+   238  coupon_value
+   238  discount_price
+   238  final_sale_price
+   238  msrp
+   238  weight
+   238  printer_cong_nghe_in
+   237  printer_ink_type
+   231  printer_first_page
+   231  printer_tuoi_tho_in
+   231  printer_chat_luong_scan
+   224  special_price
+   210  image_label
+   210  small_image_label
+   210  thumbnail_label
+   203  printer_cong_suat_in
+
+===== cellphones / recording_microphone  (15582 records, 100 keys) =====
+   463  ads_base_image
+   463  bao_hanh_1_doi_1
+   463  basic
+   463  change_layout_preorder
+   463  flash_sale_from
+   463  flash_sale_price
+   463  full_by_group
+   463  id
+   463  image
+   463  image_label
+   463  is_imported
+   463  loaisp
+   463  meta_image
+   463  meta_title
+   463  mobile_accessory_type
+   463  msrp_display_actual_price_type
+   463  msrp_enabled
+   463  options_container
+   463  phone_accessory_brands
+   463  product_condition
+   463  product_feed_type
+   463  product_id
+   463  product_state
+   463  short_description_hidden_time
+   463  short_description_show_time
+   463  sim_special_group
+   463  small_image
+   463  small_image_label
+   463  smember_sms
+   463  status
+   463  tax_vat
+   463  thumbnail_label
+   463  tien_coc
+   463  title_price
+   463  url_key
+   463  url_path
+   463  use_smd_colorswatch
+   457  nhu_cau_su_dung_mic
+   442  warranty_information
+   420  micro_tan_so_dap_ung
+   414  tag_sforum
+   386  included_accessories
+   380  micro_trong_luong
+   352  micro_kich_thuoc
+   350  micro_loai
+   345  key_selling_points
+   326  micro_tien_ich
+   308  micro_dung_luong_pin
+   284  micro_thoi_luong_pin
+   275  micro_pham_vi_su_dung
+   261  short_description
+   260  micro_ty_le_tin_hieu
+   250  micro_ty_le_lay_mau
+   235  micro_do_nhay
+   221  micro_spl
+   187  micro_ket_noi
+   161  micro_thoi_gian_sac
+   159  micro_cong_sac
+   154  micro_dau_ra
+   133  gia_vo_doi
+   133  msrp
+   133  promotion_percent
+   112  micro_bluetooth
+   112  weight
+   105  best_discount_price
+   105  coupon_value
+   105  discount_price
+   105  final_sale_price
+   103  micro_ung_dung
+    98  special_price
+    84  micro_chat_lieu
+    81  fe_minimum_down_payment
+    81  hc_maximum_down_payment
+    81  hc_minimum_down_payment
+    77  micro_dau_vao
+    63  battery
+    61  micro_bang_tan
+    57  deposit_amount
+    56  additional_information
+    56  visibility
+
+===== cellphones / tablet  (100485 records, 158 keys) =====
+  1095  ads_base_image
+  1095  basic
+  1095  change_layout_preorder
+  1095  flash_sale_from
+  1095  flash_sale_price
+  1095  full_by_group
+  1095  id
+  1095  image
+  1095  meta_image
+  1095  meta_title
+  1095  msrp_display_actual_price_type
+  1095  msrp_enabled
+  1095  options_container
+  1095  product_condition
+  1095  product_feed_type
+  1095  product_id
+  1095  small_image
+  1095  smember_sms
+  1095  status
+  1095  tax_vat
+  1095  tien_coc
+  1095  title_price
+  1095  url_key
+  1095  url_path
+  1095  use_smd_colorswatch
+  1090  bao_hanh_1_doi_1
+  1090  loaisp
+  1089  tag_sforum
+  1082  warranty_information
+  1076  mobile_accessory_type
+  1076  sim_special_group
+  1053  manufacturer
+  1023  product_state
+  1022  storage
+  1020  short_description_hidden_time
+  1020  short_description_show_time
+  1012  mobile_cong_sac
+  1010  battery
+  1008  display_size
+  1006  os_version
+   990  bluetooth
+   990  product_weight
+   984  dimensions
+   980  wlan
+   979  mobile_display_features
+   977  iphone_5g
+   977  iphone_bao_mat
+   977  iphone_camera
+   977  iphone_chedo_camera
+   977  iphone_chip
+   977  iphone_dynamic_island_image
+   977  iphone_pin
+   977  iphone_sos_vacham
+   967  camera_primary
+   960  is_imported
+   953  iphone_anh_chat_lieu
+   953  iphone_anh_cong_sac
+   953  iphone_cong_sac
+   952  chipset
+   944  camera_secondary
+   944  memory_internal
+   923  anh_chong_nuoc
+   923  anh_dieu_khien_camera
+   923  anh_intelligence
+   923  anh_sac_khong_day
+   923  anh_thu_phong_quang_hoc
+   923  ipad_am_thanh
+   923  ipad_apple_pencil
+   923  ipad_camera_truoc
+   923  ipad_magic_keyboard
+   923  ipad_wifi_6e
+   914  mobile_type_of_display
+   892  cpu
+   883  operating_system
+   873  key_selling_points
+   870  display_resolution
+   835  mobile_am_thanh
+   818  tablet_bo_nho_trong_filter
+   810  image_label
+   810  small_image_label
+
+===== cellphones / tech_toys  (439457 records, 146 keys) =====
+  1873  ads_base_image
+  1873  basic
+  1873  full_by_group
+  1873  id
+  1873  image
+  1873  msrp_display_actual_price_type
+  1873  msrp_enabled
+  1873  options_container
+  1873  phone_accessory_brands
+  1873  product_condition
+  1873  product_id
+  1873  small_image
+  1873  status
+  1873  tag_sforum
+  1873  url_key
+  1873  url_path
+  1873  use_smd_colorswatch
+  1869  flash_sale_price
+  1869  product_feed_type
+  1865  change_layout_preorder
+  1865  flash_sale_from
+  1865  meta_title
+  1865  title_price
+  1845  meta_image
+  1845  tien_coc
+  1833  smember_sms
+  1825  short_description_hidden_time
+  1825  short_description_show_time
+  1817  loaisp
+  1813  mobile_accessory_type
+  1773  bao_hanh_1_doi_1
+  1773  product_state
+  1773  sim_special_group
+  1773  tax_vat
+  1677  warranty_information
+  1595  is_imported
+  1439  included_accessories
+  1358  smart_watch_chong_nuoc
+  1356  smart_watch_tinh_nang_dac_biet
+  1340  smart_watch_tien_ich_suc_khoe
+  1336  smart_watch_pin
+  1332  display_type
+  1332  smart_watch_thiet_ke
+  1328  smart_watch_do_phan_giai
+  1304  strap_material
+  1300  smart_watch_ket_noi
+  1297  smart_watch_he_dieu_hanh
+  1260  smart_watch_bo_nho_trong
+  1250  smart_watch_nghe_goi
+  1241  smart_watch_tinh_nang_khac
+  1226  smart_watch_co_the_thay_day
+  1224  key_selling_points
+  1224  watch_conection
+  1195  smart_watch_kich_trong_luong
+  1195  smart_watch_filter_sport_mode
+  1189  smart_watch_cong_sac
+  1180  smart_watch_tuong_thich
+  1173  case_material
+  1155  smart_watch_ram
+  1151  smart_watch_filter_chong_nuoc
+  1123  smart_watch_ung_dung_ket_noi
+  1097  short_description
+  1087  smart_watch_kich_thuoc_man
+  1069  watch_size
+  1064  smart_watch_thong_bao
+  1037  smart_watch_chat_lieu_mat
+  1010  smart_watch_cpu
+  1008  related_name
+   968  smart_watch_kich_thuoc_co_tay
+   963  smart_watch_duong_kinh_mat
+   945  smart_watch_tinh_nang_the_thao
+   940  watch_camera
+   912  smart_watch_thoi_gian_sac
+   858  smart_watch_be_rong_day
+   824  watch_cam_bien
+   801  smart_watch_ngon_ngu
+   751  smart_watch_thoi_gian_ra_mat
+   739  smart_watch_dung_luong_pin
+   671  hc_maximum_down_payment
+   671  hc_minimum_down_payment
+
+===== cellphones / televisions  (187491 records, 145 keys) =====
+   865  ads_base_image
+   865  bao_hanh_1_doi_1
+   865  basic
+   865  change_layout_preorder
+   865  flash_sale_from
+   865  flash_sale_price
+   865  full_by_group
+   865  id
+   865  image
+   865  loaisp
+   865  meta_image
+   865  meta_title
+   865  msrp_display_actual_price_type
+   865  msrp_enabled
+   865  options_container
+   865  product_condition
+   865  product_feed_type
+   865  product_id
+   865  short_description_hidden_time
+   865  short_description_show_time
+   865  sim_special_group
+   865  small_image
+   865  smember_sms
+   865  status
+   865  tag_sforum
+   865  tax_vat
+   865  tien_coc
+   865  title_price
+   865  url_key
+   865  url_path
+   863  is_imported
+   863  product_state
+   861  warranty_information
+   855  additional_information
+   852  image_label
+   852  small_image_label
+   852  thumbnail_label
+   848  mobile_accessory_type
+   846  key_selling_points
+   834  manufacturer
+   832  tv_cong_nghe_am_thanh
+   832  tv_do_phan_giai_man_hinh
+   832  tv_loai_sp
+   832  tv_size_man_hinh
+   830  tv_cn_hinh_anh
+   824  tv_nhu_cau_sd
+   820  tv_tien_ich
+   818  tv_internet
+   818  tv_tan_so_quet
+   817  tv_kich_thuoc
+   816  tv_he_dieu_hanh_tivi
+   813  tv_khong_day
+   803  included_accessories
+   801  tv_loa
+   800  tv_khoi_luong
+   798  tv_cong_nhan
+   786  tv_chieu_man_hinh
+   760  tv_chip
+   756  tv_tinh_nang_khac
+   755  tv_thuong_hieu
+   751  tv_loai_man_hinh
+   745  related_name
+   740  tv_khoang_cach_xem
+   734  tv_cong_usb
+   686  tv_ungdung_pb
+   673  tv_cong_xuat
+   666  macbook_anh_bao_mat
+   666  macbook_anh_dong_chip
+   656  tv_ung_dung_dk
+   604  allow_cart_types
+   594  tv_time_ra_mat
+   511  tv_san_xuat
+   437  tv_game_feature
+   300  tv_chat_lieu
+   270  promotion_percent
+   185  color
+   168  short_description
+   144  msrp
+   141  tv_tren_85_inch
+   140  weight
+
+===== fptshop / cameras  (38167 records, 764 keys) =====
+   477  Đánh giá sản phẩm
+   477  Gửi bình luận
+   477  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   477  Hệ thống FPT Shop trên toàn quốc
+   477  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   477  Xem danh sách cửa hàng
+   477  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   477  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   477  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   477  Chứng nhận
+   477  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   477  Cửa hàng uỷ quyền bởi Apple:
+   477  Trung tâm bảo hành uỷ quyền Apple:
+   477  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   288  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   273  Đen
+   246  Trắng
+   232  Xem AR
+   213  Màu sắc Đen
+   195  Màu sắc Trắng
+   137  Tư vấn ngay
+   108  1/5
+    52  Trải nghiệm một ngày làm Vlogger cùng Camera 360 độ!
+    52  POV: Một ngày làm Content Creator tại FPT Shop
+    49  1/6
+    48  Mua camera giám sát cũng vô dụng nếu bạn bỏ qua điều này!
+    48  Sử dụng camera giám sát như nào hiệu quả?
+    45  Màu sắc Đen Trắng
+    40  PT
+    36  Thông tin vận chuyển Sản phẩm chỉ giao tận nơi Nhập địa chỉ để xem thông tin giao hàng
+    34  TT
+    33  799.000đ 499.000đ Giảm 300.000đ Máy hút bụi cầm tay Deerma DX115 Pro Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    30  899.000đ 699.000đ Giảm 200.000đ Máy hút bụi cầm tay Deerma DX900 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    28  ĐT
+    28  950.000đ 640.000đ Giảm 310.000đ Camera giám sát ngoài trời IP 3MP Tiandy TC-H333N Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    27  1.049.000đ 829.000đ Giảm 220.000đ Máy hút bụi đệm giường Deerma EX919 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    27  VT
+    27  1.190.000đ 849.000đ Giảm 341.000đ Máy hút bụi không dây Magic A-062 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    27  1.890.000đ 999.000đ Giảm 891.000đ Dock xả rác tự động Ecovacs N8 Pro/ T9/ T8/ T8 AIVI/ N10 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    26  1.290.000đ 990.000đ Giảm 300.000đ Máy lọc không khí mini Cuckoo CAC-AG0110FW/WHCKV 5W Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    25  1.049.000đ 749.000đ Giảm 300.000đ Máy hút bụi đệm giường Deerma CM800 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  NT
+    24  769.000đ 499.000đ Giảm 270.000đ Máy hút bụi cầm tay Deerma DX118C Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  929.000đ 749.000đ Giảm 180.000đ Camera IP ngoài trời 5MP Imou IPC-F52P Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  CT
+    24  +1
+    24  1.990.000đ 990.000đ Giảm 1.000.000đ Máy hút bụi không dây IRIS OHYAMA IC-SLDC 8 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  1.990.000đ 1.590.000đ Giảm 400.000đ Robot hút bụi Takdir X6 VC Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  HT
+    23  749.000đ 499.000đ Giảm 250.000đ Máy hút bụi cầm tay Deerma DX115C Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  749.000đ 499.000đ Giảm 250.000đ Máy hút bụi cầm tay Deerma DX115C 600W Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  1.049.000đ 899.000đ Giảm 150.000đ Máy hút bụi cầm tay Deerma DX810 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  NV
+    23  1.300.000đ 699.000đ Giảm 601.000đ Camera IP ngoài trời 3MP FPT SE 3S Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  1.890.000đ 1.590.000đ Giảm 300.000đ Robot hút bụi Takdir V6S VC Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  MV
+    22  849.000đ 739.000đ Giảm 110.000đ Camera IP 360 độ 5MP 365 Selection C2 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  AH
+    22  1.290.000đ 989.000đ Giảm 301.000đ Camera IP ngoài trời 360 độ 3MP Ezviz H8C Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  1.290.000đ 1.030.000đ Giảm 260.000đ Camera IP ngoài trời 360 độ 4MP Xiaomi CW300 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  1.190.000đ 990.000đ Giảm 200.000đ Camera giám sát ngoài trời 4MP TP-Link Tapo C520WS Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  1.890.000đ 999.000đ Giảm 891.000đ Dock xả rác tự động Ecovacs T10 (T10 AES) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  1.990.000đ 1.490.000đ Giảm 500.000đ Máy hút bụi cầm tay Tineco Go Mini Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  799.000đ 699.000đ Giảm 100.000đ Bộ phụ kiện cho robot hút bụi Ecovacs T30 Series DKT080142 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  1/1
+    21  799.000đ 590.000đ Giảm 209.000đ Camera giám sát ngoài trời 3MP TP-Link Tapo TC65 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  MT
+    21  999.000đ 669.000đ Giảm 330.000đ Camera IP 360 độ 5MP Ezviz H6C G1 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  1.890.000đ 1.690.000đ Giảm 200.000đ Camera IP 360 độ 5MP Imou REX VT PRO IPC-S2VBP-5M0WR Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  Top 3 Camera hành động DJI ra mắt trong 2026 mà các Content Creator không thể bỏ qua
+    20  839.000đ 669.000đ Giảm 170.000đ Camera IP 360 độ 3MP Xiaomi C300 (BHR6540GL) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    20  799.000đ 700.000đ Giảm 99.000đ Camera giám sát ngoài trời 2MP TP-Link Tapo TC40 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    20  890.000đ 490.000đ Giảm 400.000đ Máy hút bụi dạng hộp Samsung VC18M2120SB/SV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    20  1.190.000đ 849.000đ Giảm 341.000đ Camera IP ngoài trời 360 độ 3MP Imou IPC-S31FEP Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    20  1.190.000đ 959.000đ Giảm 231.000đ Camera IP ngoài trời 360 độ 5MP Imou IPC-S51FEP Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    20  1.299.000đ 1.090.000đ Giảm 209.000đ Camera giám sát ngoài trời 5MP TP-Link Tapo C530WS Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    19  TV
+    19  1.049.000đ 829.000đ Giảm 220.000đ Máy hút bụi cầm tay Deerma DX700S Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    19  1.190.000đ 989.000đ Giảm 201.000đ Camera IP 360 độ 3MP + 3MP Imou Ranger IPC-S2XP-6M0WED Dual Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    19  1.990.000đ 1.390.000đ Giảm 600.000đ Camera IP 360 độ 4MP Ezviz CS-C6 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+
+===== fptshop / computer_components  (217595 records, 283 keys) =====
+  1141  Xem AR
+  1141  Đánh giá sản phẩm
+  1141  Gửi bình luận
+  1141  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+  1141  Hệ thống FPT Shop trên toàn quốc
+  1141  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+  1141  Xem danh sách cửa hàng
+  1141  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+  1141  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+  1141  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+  1141  Chứng nhận
+  1141  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+  1141  Cửa hàng uỷ quyền bởi Apple:
+  1141  Trung tâm bảo hành uỷ quyền Apple:
+  1141  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   963  Tư vấn ngay
+   758  Màu sắc Đen
+   758  Đen
+   332  1/5
+   307  1/3
+   230  1/5 Xem AR Hàng chính hãng - Bảo hành 36 tháng
+   179  1/1
+   178  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+   178  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   172  3.190.000đ Ổ Cứng SSD AITC Kingsman 256GB 2.5" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (256SK350) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   163  3.390.000đ Ổ Cứng SSD AITC Kingsman 256GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (256KM600ULTRA) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   159  4.290.000đ RAM Laptop Kingsman by AITC 8GB DDR4 2666 MHz KSD48G26C19SOD Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   156  6.090.000đ Ổ Cứng SSD AITC Kingsman 512GB 2.5" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (512SK350) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   145  1.890.000đ Ổ Cứng SSD AITC Kingsman 128GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (128KM600ULTRA) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   145  4.290.000đ RAM Laptop Kingsman by AITC 8GB DDR4 3200 MHz KSD48G32C22SOD Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   137  1.790.000đ Ổ Cứng SSD AITC Kingsman 128GB 2.5" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (128SK350) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   126  1.990.000đ RAM laptop Kingsman by AITC 8GB DDR3L 1600MHz KSD38G16C11SOL Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   126  6.290.000đ Ổ Cứng SSD AITC Kingsman 512GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (512KM600ULTRA) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   119  Màu sắc Trắng
+   119  Trắng
+   116  2.499.000đ CPU Desktop AMD Ryzen 3 3200G Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   116  2.890.000đ SSD Kingston 250GB M.2 NVMe Đọc: 3000 MB/s - Ghi: 1300 MB/s (SNV2S/250G) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   116  3.190.000đ SSD Kingston 500GB M.2 NVMe Đọc: 3500 MB/s - Ghi: 2100 MB/s (SNV2S/500G) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   116  366.300đ Bộ nguồn MIK S-Power 350 (350W) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   114  6.990.000đ RAM Laptop Kingsman by AITC 16GB DDR4 3200 MHz KSD416G32C22SOD Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   111  1.750.000đ Ổ cứng trong WD SSD 250GB PCIe SN750 M.2-2280 Đen (WDS250G3X0C) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+   110  1/3 Xem AR Hàng chính hãng - Bảo hành 36 tháng
+   101  1.990.000đ Mainboard Asus PRIME H510M-K (LGA 1200 - m-ATX Form Factor - DDR4) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    96  1/2
+    84  2.999.000đ Mainboard Asus Prime B660M-K D4-CSM ( LGA1700 - m-ATX Form Factor - DDR4 ) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    83  2.890.000đ Ổ Cứng SSD Kingston 250 GB M.2 NVMe Đọc: 3000 MB/s - Ghi: 1300 MB/s (SNV2S/250G) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    80  14.900.000đ RAM PC Kingsman by AITC 16GB DDR5 5600MHz KSD516G56C46UBD Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    80  1/4
+    80  Màu sắc Bạc
+    80  Bạc
+    80  3.190.000đ Ổ Cứng SSD Kingston 500 GB M.2 NVMe Đọc: 3500 MB/s - Ghi: 2100 MB/s (SNV2S/500G) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    76  1.990.000đ RAM PC Kingsman by AITC 8GB DDR3 1600MHz KSD38G16C11UBD Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    68  2.490.000đ CPU AMD Ryzen 5 3400G (AMD AM4/4 Core-8 Thread/3.7 GHz-4.2 GHz/6 MB/65 W) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    66  2.899.000đ Tản nhiệt nước Xigmatek FROZR-O 240 ARGB Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    64  2.990.000đ SSD WD 500 GB M.2 NVMe - Đọc: 2400 MB/s - Ghi: 1750 MB/s Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    62  6.990.000đ RAM Laptop Kingsman by AITC 16GB DDR4 2666MHz KSD416G26C19SOD Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    58  1.070.000đ Ram laptop Kingston 8G D4-2666S19 1Rx16 SODIMM(KVR26S19S6/8) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    58  2.590.000đ Ổ Cứng SSD Kingston 480 GB 2.5" Đọc: 500 MB/s - Ghi: 450 MB/s Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    58  2.690.000đ Mainboard MSI PRO H610M-B DDR4 (LGA1700 - mATX From Factor - DDR4) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    57  2.190.000đ Mainboard Asus Prime H610M-K D4 ( LGA1700 - ATX motherboard - DDR4 ) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    54  990.000đ Bộ nguồn Antec Atom B550 EC 550W 80 plus Bronze Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    53  6.190.000đ CPU AMD Ryzen 7 5700G Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    53  2.590.000đ RAM Kingston Fury 8 GB-DDR4-3200 MHz (KF432C16BB/8) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    51  979.000đ Vỏ Case MIK LV12 Mini Elite - Black Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    48  649.000đ Bộ Nguồn MIK SPOWER 500 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    48  1.890.000đ RAM Lexar LD4AS008G-B2666GSSC 8 GB-DDR4-2666 MHz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    47  1/1 Xem AR Hàng chính hãng - Bảo hành 36 tháng
+    47  2.399.000đ Tản nhiệt nước Xigmatek Aurora 360 ARGB Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    45  3.599.000đ CPU Intel Core i5 12400F (LGA 1700/6 Core-12 Thread/2.5 GHz-4.4 GHz/18 MB/65 W) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    45  1/5 Xem AR Hàng chính hãng - Bảo hành 12 tháng
+    45  1/2 Xem AR Hàng chính hãng - Bảo hành 36 tháng
+    44  399.000đ Tản nhiệt khí Jonbo CR-1000 Evo RGB Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    44  4.990.000đ Bộ vi xử lý AMD Ryzen 7 5700X Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    44  1/4 Xem AR Hàng chính hãng - Bảo hành 36 tháng
+    42  1/3 Xem AR Hàng chính hãng - Bảo hành 60 tháng
+    39  1/7
+    39  +1
+    38  1.699.000đ Vỏ Case MSI MAG FORGE 100R Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    34  NM
+    33  649.000đ Vỏ cây máy tính Xigmatek NYX 3F Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+
+===== fptshop / computer_monitors  (40263 records, 633 keys) =====
+   490  Đánh giá sản phẩm
+   490  Gửi bình luận
+   490  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   490  Hệ thống FPT Shop trên toàn quốc
+   490  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   490  Xem danh sách cửa hàng
+   490  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   490  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   490  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   490  Chứng nhận
+   490  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   490  Cửa hàng uỷ quyền bởi Apple:
+   490  Trung tâm bảo hành uỷ quyền Apple:
+   490  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   434  Màu sắc Đen
+   434  Đen
+   400  Cách xuất laptop ra màn hình thứ 2
+   400  Tại sao bạn dùng laptop nên có thêm một màn hình rời
+   400  Cách gập laptop mà màn hình rời vẫn sáng
+   400  Các loại cổng phổ biến trên màn hình
+   360  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   328  CÁCH CHỌN MÀN HÌNH CHO HSSV VÀ DÂN VĂN PHÒNG
+   328  3 Lý do nên chọn màn hình bảo vệ mắt!
+   319  Xem AR
+   170  1/5
+   128  1/6
+    96  +1
+    92  Tư vấn ngay
+    48  6.390.000đ 5.250.000đ Giảm 1.140.000đ Màn hình Đồ họa Dell Ultrasharp U2424H/23.8 inch/FullHD (1920x1080)/IPS 120hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    47  3.090.000đ 1.790.000đ Giảm 1.300.000đ Màn hình EDRA EGM24F144S 24 inch Full HD (1920 x 1080)/IPS 144Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    45  2.790.000đ 2.590.000đ Giảm 200.000đ Màn hình Lenovo L24-4C 23.8 inch Full HD/IPS/144Hz/Loa Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    44  5.490.000đ 4.790.000đ Giảm 700.000đ Màn hình Gaming Acer Nitro VG271U M3/27inch QHD(2560x1440)/IPS 180Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    41  +2
+    40  3.190.000đ 2.290.000đ Giảm 900.000đ Màn hình Gaming Gigabyte GS25F14 24.5 inch Full HD/IPS/144Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    40  4.690.000đ 3.890.000đ Giảm 800.000đ Màn hình Gaming MSI MAG 274CXF/27inch FHD (1920x1080)/VA 280Hz/Cong 1500R Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    38  Thông tin vận chuyển Sản phẩm chỉ giao tận nơi Nhập địa chỉ để xem thông tin giao hàng
+    38  4.990.000đ 3.390.000đ Giảm 1.600.000đ Màn hình Gaming AOC 27G50Z 27 inch Full HD/IPS/260Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    37  3.190.000đ 2.790.000đ Giảm 400.000đ Màn hình Asus VY279HGR 27 inch Full HD (1920 x 1080)/IPS/120Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    37  4.290.000đ 3.690.000đ Giảm 600.000đ Màn hình Xiaomi A27Qi EU (ELA5812EU)/27inch QHD (2560x1440)/IPS 100Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    35  NT
+    35  3.090.000đ 2.050.000đ Giảm 1.040.000đ Màn hình ViewSonic VA2532-H 24.5 inch Full HD/IPS/100Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    35  5.190.000đ 3.990.000đ Giảm 1.200.000đ Màn hình Gaming LG 27GS65F-B.ATV/27inch FHD (1920x1080)/IPS 180Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    34  4.290.000đ 2.990.000đ Giảm 1.300.000đ Màn hình Gaming Gigabyte GS27FA 27 inch Full HD/IPS/180Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    33  LT
+    33  PT
+    32  3.996.000đ 2.990.000đ Giảm 1.006.000đ Màn hình cong Gaming VSP VA2718G/27 inch FHD ( 1920 X 1080 )/VA 180Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    31  5.190.000đ 4.990.000đ Giảm 200.000đ Màn hình Gaming MSI MAG 274QPF E20/27 inch WQHD(2560x1440)/IPS 200Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    30  ĐT
+    30  TT
+    30  HT
+    30  4.090.000đ 2.690.000đ Giảm 1.400.000đ Màn hình di động ASUS ZenScreen MB169CK 16 inch Full HD (1920x1080)/ IPS 60Hz/ USB Type-C Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    30  +3
+    30  4.500.000đ 2.790.000đ Giảm 1.710.000đ Màn hình Samsung LS24HG320EEXXV 23.8 inch Full HD (1920 x 1080)/ IPS 144Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    30  7.490.000đ 6.760.000đ Giảm 730.000đ Màn hình Xiaomi A27Ui EU 27 inch 4K/IPS/60Hz (ELA6221EU) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    29  3.690.000đ Màn hình Gaming Acer Nitro KG270 X1/27inch FHD(1920x1080)/IPS 200Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    29  4.190.000đ Màn Hình Di động VSP GP1612WS1/16 inch /WQXGA(2560 x 1600)/IPS 120 Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    29  2.990.000đ 2.290.000đ Giảm 700.000đ Màn hình Gaming Gigabyte GS24F14 23.8 inch Full HD/IPS/144Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    29  3.990.000đ 3.490.000đ Giảm 500.000đ Màn hình di động Viewsonic VA1655/15.6 inch/FullHD (1920x1080)/IPS 60Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    29  5.990.000đ 4.990.000đ Giảm 1.000.000đ Màn hình Đồ họa Asus ProArt PA248QFV 24.1 inch Full HD/IPS/100Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    28  2.870.000đ 2.290.000đ Giảm 580.000đ Màn hình Gaming VSP IP2510W2/25 inch FHD ( 1920 x 1080 )/IPS 200Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    28  3.189.000đ 2.790.000đ Giảm 399.000đ Màn hình Samsung LS27F320GAEXXV/27inch FHD(1920x1080)/IPS 120Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    27  NH
+    27  2.990.000đ 2.290.000đ Giảm 700.000đ Màn hình cong Gaming MSI MAG 244C/23.8inch FHD (1920x1080)/VA 180Hz/ Cong 1500R Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    27  HN
+    26  7.789.000đ 5.090.000đ Giảm 2.699.000đ Màn hình Gaming Samsung Odyssey G5 27 inch QHD/IPS/180Hz (LS27DG502EEXXV) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    25  4.390.000đ 3.890.000đ Giảm 500.000đ Màn hình cong Gaming ViewSonic VX2719-PC-MHD/27inch FHD (1920x1080)/VA 240Hz/1500R Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    25  5.590.000đ 3.590.000đ Giảm 2.000.000đ Màn hình Gaming ViewSonic VX2779A-HD-PRO 27 inch Full HD/IPS/240Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  2.490.000đ 1.590.000đ Giảm 900.000đ Màn hình di động VSP VP1560FS1 15.6 inch/Full HD/IPS/60 Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  3.949.000đ 3.749.000đ Giảm 200.000đ Màn hình Gaming MSI MAG 272F X24/27 inch FHD(1920x1080)/IPS 240Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  5.590.000đ 4.690.000đ Giảm 900.000đ Màn hình Dell P2425H 23.8 inch Full HD/IPS/100Hz/Type C 15W Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  8.990.000đ 8.190.000đ Giảm 800.000đ Màn hình Gaming Xiaomi G Pro 27i Mini Led 27 inch 2K/IPS/180Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  7.090.000đ 4.790.000đ Giảm 2.300.000đ Màn hình Gaming Samsung Odyssey G5 G50F LS27FG502EEXXV 27 inch QHD/IPS/180Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  7.090.000đ 4.390.000đ Giảm 2.700.000đ Màn hình LG 27U631A-B 27 inch QHD/IPS/100Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  Màu sắc Bạc
+    23  Bạc
+    22  3.390.000đ 2.790.000đ Giảm 600.000đ Màn hình Gaming Asus VG259Q5A 24.5 inch Full HD /IPS 200Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  3.390.000đ 2.790.000đ Giảm 600.000đ Màn hình Gaming MSI MAG 244F/23.8inch FHD (1920x1080)/IPS 200Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  4.599.000đ 2.890.000đ Giảm 1.709.000đ Màn hình LG 27U411B-B 27 inch Full HD (1920 × 1080)/IPS/144Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  4.990.000đ 3.890.000đ Giảm 1.100.000đ Màn hình Gaming ViewSonic VA2708-2K-MHD 27 inch QHD/IPS/100Hz Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    22  5.650.000đ 4.990.000đ Giảm 660.000đ Màn hình cong Gaming MSI MAG 32C6X/32inch FHD (1920x1080)/VA 250Hz/Cong 1500R Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+
+===== fptshop / desktop_computers  (3523 records, 178 keys) =====
+   185  Đánh giá sản phẩm
+   185  Gửi bình luận
+   185  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   185  Hệ thống FPT Shop trên toàn quốc
+   185  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   185  Xem danh sách cửa hàng
+   185  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   185  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   185  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   185  Chứng nhận
+   185  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   185  Cửa hàng uỷ quyền bởi Apple:
+   185  Trung tâm bảo hành uỷ quyền Apple:
+   163  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   149  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   106  Màu Đen
+   106  Đen
+    87  Xem AR
+    78  Bạc
+    51  Màu Bạc
+    36  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    29  Bo mạch chủ (Mainboard)
+    29  1/9
+    29  +3
+    27  Màu Bạc Hồng Xanh dương Xanh lá
+    27  Hồng
+    27  Xanh dương
+    27  Xanh lá
+    25  NT
+    24  Bộ vi xử lý ( CPU )
+    24  Bộ nhớ trong (RAM)
+    24  Ổ cứng lưu trữ (SSD)
+    24  Kết nối không dây
+    22  Tư vấn ngay
+    21  1/6
+    20  +2
+    19  Thành phần linh kiện
+    19  Tản nhiệt CPU
+    17  1/5
+    15  5 sự thật về Macbook
+    15  Lý do mua Macbook
+    15  Top những thứ Macbook ăn đứt Windows
+    15  Study with Me
+    14  Đồ họa tích hợp (iGPU)
+    14  HT
+    12  HĐ
+    10  1/4
+    10  HS
+    10  AD
+    10  CN
+    10  1/8
+    10  Cổng kết nối có dây
+    10  TT
+    10  ĐV
+    10  Nguồn máy tính (PSU)
+    10  Vỏ thùng máy (Case)
+    10  Cổng xuất hình
+    10  Hệ điều hành
+    10  Phiên bản
+     9  PT
+     9  Giới hạn phần cứng bên trong
+     9  ĐT
+     9  Bộ nguồn (PSU)
+     9  Vỏ máy tính (Case)
+     8  Giảm thêm đến 10 % 1.059.000đ
+     7  NV
+     7  Giảm thêm đến 10 % 1.599.000đ
+     6  AL
+     6  24.990.000đ 24.490.000đ Giảm 500.000đ Mac mini M6 12CPU/12GPU/16GB/256GB Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+     5  NN
+     5  PC E-Power Office 31 AMD Ryzen 5 4600G: Sự lựa chọn tuyệt vời dành cho Dân Văn Phòng!!!
+     5  + 1
+     5  LA
+     5  BN
+     5  LT
+     5  VN
+     5  PC E-Power Office 36, Hiệu Năng Mạnh Mẽ - Vừa Túi Tiền
+     5  HY
+     5  AT
+     5  PM
+
+===== fptshop / gaming_devices  (176 records, 67 keys) =====
+    43  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+    43  Đánh giá sản phẩm
+    43  Gửi bình luận
+    43  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+    43  Hệ thống FPT Shop trên toàn quốc
+    43  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+    43  Xem danh sách cửa hàng
+    43  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+    43  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+    43  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+    43  Chứng nhận
+    43  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+    43  Cửa hàng uỷ quyền bởi Apple:
+    43  Trung tâm bảo hành uỷ quyền Apple:
+    35  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    31  Xem AR
+    21  Màu sắc Đen
+    21  Đen
+    16  Trắng
+    13  Màu sắc Trắng
+    12  1/1
+    12  1/6
+    12  BV
+    12  +4
+    12  Cách tải game miễn phí trên laptop
+    12  Cách quay màn hình trên Windows
+    12  Cách tắt nguồn laptop siêu nhanh
+    12  RTX và GTX khác nhau như thế nào?
+     9  TT
+     8  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+     7  1/5
+     7  NN
+     6  Màu sắc Trong suốt
+     6  Trong suốt
+     6  NP
+     6  NK
+     6  DV
+     6  ĐV
+     6  BN
+     6  MV
+     6  NT
+     6  CT
+     6  HM
+     6  NV
+     6  AD
+     4  Khuyến mãi 1 15.990.000đ 15.490.000đ Giảm ngay 500,000đ
+     3  +5
+     3  Màu sắc Trắng Trắng Sữa
+     3  Trắng Sữa
+     3  NC
+     2  Ưu đãi được hưởng: Tặng thêm 6 tháng bảo hành tại TTBH hãng (Chỉ áp dụng cho Khách hàng kích hoạt bảo hành tại thời điểm mua hàng) Xem chi tiết Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     2  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  TĐ
+     1  CA
+     1  Khuyến mãi chính Chọn 1 trong những khuyến mãi sau: Khuyến mãi 1 690.000đ 590.000đ Giảm ngay 100,000đ Khuyến mãi 2 690.000đ Giảm ngay 150,000đ khi mua kèm Điện thoại di động/Máy tính bảng/MTXT Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Khuyến mãi 1 690.000đ 590.000đ Giảm ngay 100,000đ
+     1  Khuyến mãi chính Chọn 1 trong những khuyến mãi sau: Khuyến mãi 1 990.000đ 790.000đ Giảm ngay 200,000đ Khuyến mãi 2 990.000đ Giảm ngay 250,000đ khi mua kèm Điện thoại di động/Máy tính bảng/MTXT Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Khuyến mãi 1 990.000đ 790.000đ Giảm ngay 200,000đ
+     1  Ưu đãi được hưởng: 1.199.000đ 999.000đ Giảm ngay 200,000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Khuyến mãi chính Chọn 1 trong những khuyến mãi sau: Khuyến mãi 1 690.000đ 590.000đ Khuyến mãi 2 690.000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Khuyến mãi 1 690.000đ 590.000đ
+     1  Khuyến mãi chính Chọn 1 trong những khuyến mãi sau: Khuyến mãi 1 990.000đ 790.000đ Khuyến mãi 2 990.000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Khuyến mãi 1 990.000đ 790.000đ
+     1  Giá khuyến mãi: 1.199.000đ 999.000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Khuyến mãi 1 15.990.000đ 15.490.000đ
+     1  Ưu đãi được hưởng: 690.000đ 590.000đ Giảm ngay 100,000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+     1  Ưu đãi được hưởng: 990.000đ 790.000đ Giảm ngay 200,000đ Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+
+===== fptshop / laptops  (221881 records, 1358 keys) =====
+  1151  Đánh giá sản phẩm
+  1151  Gửi bình luận
+  1151  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+  1151  Hệ thống FPT Shop trên toàn quốc
+  1151  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+  1151  Xem danh sách cửa hàng
+  1151  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+  1151  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+  1151  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+  1151  Chứng nhận
+  1151  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+  1151  Cửa hàng uỷ quyền bởi Apple:
+  1151  Trung tâm bảo hành uỷ quyền Apple:
+  1151  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+  1067  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   854  Cách tải game miễn phí trên laptop
+   854  Cách quay màn hình trên Windows
+   854  Cách tắt nguồn laptop siêu nhanh
+   854  RTX và GTX khác nhau như thế nào?
+   516  Xem AR
+   423  Bạc
+   347  Xám
+   344  Màu sắc Xám
+   305  Màu sắc Bạc
+   290  +1
+   267  +3
+   259  +2
+   249  Đen
+   243  1/6
+   237  Màu sắc Đen
+   197  1/5
+   112  5 sự thật về Macbook
+   112  Lý do mua Macbook
+   112  Top những thứ Macbook ăn đứt Windows
+   112  Study with Me
+   102  41.490.000đ 39.990.000đ Giảm 1.500.000đ MacBook Air 13 M5 2026 10CPU/10GPU/24GB/512GB/70W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    93  37.890.000đ 30.990.000đ Giảm 6.900.000đ MacBook Air 15 M2 2023 8CPU 10GPU/8GB/512GB/Sạc 70W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    85  Đen Không Gian
+    85  36.590.000đ 35.590.000đ Giảm 1.000.000đ MacBook Air 13 M5 2026 10CPU/8GPU/16GB/512GB/70W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    82  49.790.000đ 42.990.000đ Giảm 6.800.000đ MacBook Air 13 M5 2026 10CPU/10GPU/24GB/1TB/35W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    81  NT
+    76  TT
+    75  42.990.000đ 38.990.000đ Giảm 4.000.000đ MacBook Air M3 15 2024 8CPU 10GPU/16GB/512GB Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    73  21.990.000đ 21.290.000đ Giảm 700.000đ MacBook Neo 13 8GB/512GB/Touch ID/20W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    72  Tư vấn ngay
+    69  ĐT
+    67  Giảm ngay - 3.000.000đ
+    67  41.990.000đ 40.990.000đ Giảm 1.000.000đ MacBook Air 15 M5 2026 10CPU/10GPU/16GB/512GB/35W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    66  PT
+    66  29.390.000đ 28.990.000đ Giảm 400.000đ Laptop MSI Venture A16 AI+ A3HMG-017VN Ryzen AI 7 350/16GB/512GB/16"2K OLED/Win11_Túi Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    66  36.990.000đ 35.990.000đ Giảm 1.000.000đ Laptop Gigabyte Gaming A16 CTHI3VN893SH i7 13620H/16GB/512GB/16"FHD/RTX 5050 8GB/Win11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    66  44.290.000đ 36.990.000đ Giảm 7.300.000đ MacBook Air 13 M5 10CPU/10GPU/16GB/1TB/35W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    65  Vật phẩm khuyến mãi Balo Gaming Acer SUV 1 (LN.AC.SU01)
+    61  Màu sắc Bạc Đen Không Gian
+    60  28.990.000đ 26.990.000đ Giảm 2.000.000đ Laptop Dell Inspiron 14 5441 X1-26-100/AI/16GB/512GB/14.0"FHD+/Win11/Office Home 2024/Microsoft 365 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    57  55.290.000đ 45.990.000đ Giảm 9.300.000đ MacBook Air 13 M5 2026 10CPU/10GPU/32GB/1TB/70W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    55  Màu sắc Xanh
+    55  Xanh
+    55  47.490.000đ 44.990.000đ Giảm 2.500.000đ MacBook Air 15 M5 2026 10CPU/10GPU/24GB/512GB/70W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    52  27.990.000đ 26.990.000đ Giảm 1.000.000đ Laptop Acer Aspire 7 Gaming A715-59G-53GZ Core 5 210H/16GB/512GB/15.6 FHD/RTX3050 6GB/Win 11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    52  37.990.000đ 36.990.000đ Giảm 1.000.000đ Laptop MSI VenturePro 16 AI A1VEG-003VN Ultra7 155H/16GB/512GB/16" 2K OLED/Nvidia GeForce RTX4050 6GB/Balo Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    52  41.490.000đ 37.990.000đ Giảm 3.500.000đ MacBook Air 13 M5 2026 10CPU/10GPU/24GB/512GB/70W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    51  27.990.000đ 26.990.000đ Giảm 1.000.000đ Laptop Dell 14 DC14250 Core 5 120U/16GB/512GB/14"FHD+/Win11/Office Home 2024/Microsoft 365 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    51  29.990.000đ 28.990.000đ Giảm 1.000.000đ Laptop Gigabyte EAGLE 9LJR2VNF93SH R5 7533HS/AI/16GB/512GB/16"FHD/RTX3050 6GB/Win11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    48  LT
+    48  Xanh Da Trời
+    46  38.990.000đ 37.990.000đ Giảm 1.000.000đ Laptop Acer Gaming Nitro ProPanel ANV15-52-59AA i5 13420H/AI/16GB/512GB/15.6"FHD/RTX 5050 8GB/Win11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    46  58.590.000đ 55.590.000đ Giảm 3.000.000đ Laptop HP OmniBook Ultra Flip 14-fh0097TU U7-258V/AI/32GB/1TB/14" OLED/Win11/Office HS24 (BZ7S3PA) Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    45  35.990.000đ 33.490.000đ Giảm 2.500.000đ MacBook Air 13 M5 2026 10CPU/8GPU/16GB/512GB/30W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    43  59.990.000đ 55.490.000đ Giảm 4.500.000đ Laptop Asus TUF Gaming A14 FA401EA-RG041W AMD AI MAX+ 392/32GB/512GB/14" WQXGA/Win11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    42  43.490.000đ 41.490.000đ Giảm 2.000.000đ Laptop Gigabyte Gaming A16 CWHI3VNC94SH i7 13620H/AI/16GB/1TB/16'WQXGA 165Hz/RTX 5070 8GB/W11SL Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    42  34.490.000đ 33.990.000đ Giảm 500.000đ Laptop MSI Gaming Cyborg 15 B13WEKG-676VN i5 13420H/AI/16GB/512GB/15.6"/Nvidia GeForce RTX5050 8GB/Win11/Balo Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    41  25.990.000đ 23.990.000đ Giảm 2.000.000đ Laptop Acer Swift Air 14 AI SFA14-I31-54A2 Core 5 320/12GB/512GB/14" 120Hz/Win 11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    41  25.990.000đ 23.990.000đ Giảm 2.000.000đ Laptop Acer Swift Air 14 AI SFA14-I31-52BV Core 5 320/12GB/512GB/14" 120Hz/Win 11 Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    41  35.990.000đ 35.190.000đ Giảm 800.000đ MacBook Air 13 M5 2026 10CPU/8GPU/16GB/512GB/30W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    40  24.990.000đ 21.390.000đ Giảm 3.600.000đ Laptop Lenovo IdeaPad Slim 3 16IWC11 Core 3 304/AI/8GB/512GB/16"WUXGA/Win11SL (83RS0063VN) Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    39  44.990.000đ 42.590.000đ Giảm 2.400.000đ Laptop Gigabyte Gaming AERO X16 1VH93VNC94AH R7 Al 350/16GB/1TB/16"WQXGA/RTX 5060 8GB Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    38  HV
+    38  21.990.000đ 21.490.000đ Giảm 500.000đ MacBook Neo 13 8GB/512GB/Touch ID/20W Chủ thẻ NCB: Giảm ngay 1,000,000đ cho đơn từ 10 triệu
+    37  QK
+
+===== fptshop / mobile_devices  (19460 records, 1339 keys) =====
+   278  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   278  Hệ thống FPT Shop trên toàn quốc
+   278  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   278  Xem danh sách cửa hàng
+   278  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   278  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   278  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   278  Chứng nhận
+   278  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   278  Cửa hàng uỷ quyền bởi Apple:
+   278  Trung tâm bảo hành uỷ quyền Apple:
+   278  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   272  Đánh giá sản phẩm
+   272  Gửi bình luận
+   249  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   207  Đen
+   137  Màn hình
+   124  256 GB
+   119  Camera trước
+   109  128 GB
+   107  Camera sau
+    99  Tiêu chí
+    93  Xanh
+    89  Hệ điều hành
+    86  Trọng lượng
+    83  Pin
+    79  Thông số
+    69  Kích thước
+    69  512 GB
+    65  Tím
+    64  Bộ nhớ trong
+    60  Quay video
+    56  RAM
+    55  Chip xử lý
+    55  Trắng
+    53  Vi xử lý
+    51  Kết nối
+    48  Kháng nước, bụi
+    46  Xem AR
+    46  Phiên bản
+    46  Camera chính
+    44  NT
+    42  Độ phân giải
+    42  Vàng
+    42  Bạc
+    39  Sạc
+    38  Xám
+    37  Xanh lá
+    37  Tần số quét
+    33  Chip
+    33  Sạc nhanh
+    32  Cách bật 2 Wifi cùng lúc
+    32  Cách lấy video tiktok làm hình nền điện thoại Android
+    30  Màu sắc
+    29  Hệ điều hành khi ra mắt
+    28  Xanh dương
+    28  AT
+    28  Cách lọc bạn bè ít tương tác trên điện thoại
+    28  Cài dynamic island trên Android
+    28  Pin và sạc
+    28  Camera tele
+    27  Dung lượng pin
+    27  Giảm ngay - 150.000đ
+    26  Hồng
+    26  SIM
+    26  CT
+    26  Kính bảo vệ
+    24  QK
+    24  TT
+    22  1/5
+    22  3.990.000đ 3.490.000đ Giảm 500.000đ Itel P55 Plus NFC 8GB 256GB Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  Tư vấn ngay
+    21  3.920.000đ Samsung Galaxy A06 5G 4GB 128GB Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    21  Giảm ngay - 1.000.000đ
+    20  Thiết kế
+    20  LT
+    20  ĐT
+    20  GPU
+    19  4.090.000đ 3.890.000đ Giảm 200.000đ Xiaomi POCO C81 Pro 4GB 128GB Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    19  Giảm ngay - 600.000đ
+
+===== fptshop / networking_devices  (2296 records, 153 keys) =====
+   163  Xem AR
+   163  Đánh giá sản phẩm
+   163  Gửi bình luận
+   163  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   163  Hệ thống FPT Shop trên toàn quốc
+   163  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   163  Xem danh sách cửa hàng
+   163  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   163  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   163  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   163  Chứng nhận
+   163  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   163  Cửa hàng uỷ quyền bởi Apple:
+   163  Trung tâm bảo hành uỷ quyền Apple:
+   139  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   136  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    66  1/1
+    54  Màu sắc Trắng
+    54  Trắng
+    49  Màu sắc Đen
+    49  Đen
+    48  VT
+    42  1/5
+    36  ĐT
+    34  TT
+    30  PT
+    27  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    25  ĐV
+    24  1/6
+    24  HV
+    24  NT
+    24  PH
+    24  HT
+    24  Tư vấn ngay
+    19  BT
+    18  PN
+    12  DT
+    12  BV
+    12  ĐH
+    12  1/3
+    12  AT
+    12  HN
+    12  NH
+    12  350.000đ 315.000đ Giảm 35.000đ Cáp Lightning Belkin Playa MFI 1m vỏ nhựa PVC Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  350.000đ 259.000đ Giảm 91.000đ Cáp Lightning Aukey CB-BAL7 MFI 0.9m Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  350.000đ 259.000đ Giảm 91.000đ Cáp USB-A to Lightning Bagi C89 MFI 1m Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  350.000đ 315.000đ Giảm 35.000đ Cáp Lightning Belkin MFI 1m vỏ nhựa PVC Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  319.000đ 279.000đ Giảm 40.000đ Cáp USB-C to USB-C 1m 240W từ tính dây bện dù CMC610 Cuktech Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     8  350.000đ 315.000đ Giảm 35.000đ Cáp Lightning Innostyle Jazzy MFI 1.5m Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     7  1/7
+     7  +1
+     7  TV
+     7  VM
+     6  BQ
+     6  DV
+     6  TQ
+     6  TA
+     6  LA
+     6  CH
+     6  AK
+     6  HH
+     6  NK
+     6  TH
+     6  LĐ
+     6  TN
+     6  ĐB
+     6  CX
+     6  CK
+     6  PM
+     6  DN
+     6  Màu sắc Đen Vàng
+     6  Đen Vàng
+     6  GH
+     6  CM
+     6  NP
+     6  NV
+     6  NM
+     6  PA
+     6  ĐM
+     6  1/9
+
+===== fptshop / printers  (2512 records, 147 keys) =====
+   156  Đánh giá sản phẩm
+   156  Gửi bình luận
+   156  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   156  Hệ thống FPT Shop trên toàn quốc
+   156  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   156  Xem danh sách cửa hàng
+   156  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   156  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   156  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   156  Chứng nhận
+   156  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   156  Cửa hàng uỷ quyền bởi Apple:
+   156  Trung tâm bảo hành uỷ quyền Apple:
+   141  Xem AR
+   141  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+   125  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    60  Màu sắc Trắng
+    60  Trắng
+    56  1/5
+    55  Màu sắc Đen
+    55  Đen
+    40  1/6
+    40  Cách tải game miễn phí trên laptop
+    40  Cách quay màn hình trên Windows
+    40  Cách tắt nguồn laptop siêu nhanh
+    40  RTX và GTX khác nhau như thế nào?
+    35  3.590.000đ 3.290.000đ Giảm 300.000đ Máy in laser đơn năng Pantum P3022D Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    32  3.990.000đ 3.690.000đ Giảm 300.000đ Máy in laser đơn năng Pantum P3010DW Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    31  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    31  3.690.000đ 3.190.000đ Giảm 500.000đ Máy in phun màu đa năng Brother DCP-T230 (In/Copy/Scan) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    31  3.690.000đ 3.290.000đ Giảm 400.000đ Máy in laser trắng đen đơn năng Brother HL-L2321D (in 2 mặt) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    30  TT
+    30  3.890.000đ 3.290.000đ Giảm 600.000đ Máy in HP LaserJet M211d (9YF82A) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    30  4.190.000đ 3.590.000đ Giảm 600.000đ Máy in phun màu đa năng Brother DCP-T430W (In/Copy/Scan/USB/WIFI) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    27  3.990.000đ 3.390.000đ Giảm 600.000đ Máy in laser đen trắng đơn năng Canon LBP6030B Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    25  4.590.000đ 4.450.000đ Giảm 140.000đ Máy in laser đơn năng Brother HL-L2361DN Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    24  3.290.000đ 2.890.000đ Giảm 400.000đ Máy in Canon laser LBP6030 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    23  NT
+    22  4.690.000đ 4.390.000đ Giảm 300.000đ Máy in trắng đen đơn năng Brother HL-B2180DW Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    20  3.490.000đ 2.890.000đ Giảm 600.000đ Máy in phun màu HP Smart Tank 210 Printer,1Y WTY_3D4L3A Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    16  3.590.000đ 3.290.000đ Giảm 300.000đ Máy in HP Laser 108W Printer (4ZB80A),Wifi, đơn năng, đen trắng Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    16  4.590.000đ 3.990.000đ Giảm 600.000đ Máy in đa năng HP Laser MFP 136w (wifi, in, scan, copy) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    16  VT
+    15  4.390.000đ 3.790.000đ Giảm 600.000đ Máy in Canon laser LBP6030w Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  Màu sắc Mixed
+    15  Mixed
+    15  1/3
+    15  ĐT
+    15  HT
+    15  4.890.000đ 3.690.000đ Giảm 1.200.000đ Máy in đa năng HP Laser MFP 136a (in, scan, copy) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  4.490.000đ 3.890.000đ Giảm 600.000đ Máy in Laser trắng đen HP LaserJet M211dw (9YF83A) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  LT
+    12  3.290.000đ 2.790.000đ Giảm 500.000đ Máy in HP Laser 108A Printer (4ZB79A), đơn năng, đen trắng Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  4.890.000đ Máy in phun màu HP Smart Tank 670 6UU48A (A4/ A5/ In đảo mặt/ Copy/ Scan/ USB/ WIFI) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    11  NV
+    10  1/4
+    10  3.090.000đ 2.890.000đ Giảm 200.000đ Máy in laser đơn năng Pantum P2505W Wifi Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  LH
+    10  TH
+    10  NK
+    10  NY
+    10  Màu sắc Đen Bạc
+    10  Đen Bạc
+    10  5.290.000đ 4.390.000đ Giảm 900.000đ Máy in laser đa năng Pantum M6702DW Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  1/2
+    10  1/1
+    10  Tư vấn ngay
+     9  ĐH
+     8  ML
+     7  NH
+     6  Màu sắc Xám
+     6  Xám
+     6  4.390.000đ 3.890.000đ Giảm 500.000đ Máy in Canon laser LBP6030w Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  3.890.000đ 3.390.000đ Giảm 500.000đ Máy in HP Laser 108W Printer (4ZB80A),Wifi, đơn năng, đen trắng Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  +32
+     5  NÝ
+     5  +4
+     5  CP
+     5  KT
+     5  LP
+
+===== fptshop / projectors  (2265 records, 156 keys) =====
+   148  Đánh giá sản phẩm
+   148  Gửi bình luận
+   148  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   148  Hệ thống FPT Shop trên toàn quốc
+   148  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   148  Xem danh sách cửa hàng
+   148  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   148  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   148  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   148  Chứng nhận
+   148  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   148  Cửa hàng uỷ quyền bởi Apple:
+   148  Trung tâm bảo hành uỷ quyền Apple:
+   148  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    83  Thông tin vận chuyển Sản phẩm chỉ giao tận nơi Nhập địa chỉ để xem thông tin giao hàng
+    73  Bao lâu rồi bạn chưa dành thời gian bên gia đình?
+    73  TOP NHỮNG LÝ DO NÊN MUA MÁY CHIẾU
+    65  Trắng
+    55  Màu sắc Trắng
+    40  Tư vấn ngay
+    35  Màu sắc Đen
+    35  Đen
+    35  NT
+    25  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+    20  TT
+    20  5.490.000đ 4.290.000đ Giảm 1.200.000đ Máy chiếu mini Yaber T1 Pro/FHD 1080p/600 ANSI/Android TV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    18  Xanh Đen
+    15  +1
+    15  1/6
+    15  Xem AR
+    15  LT
+    15  ĐT
+    15  Màu sắc Trắng Kem
+    15  Trắng Kem
+    15  TM
+    15  5.790.000đ 3.890.000đ Giảm 1.900.000đ Máy chiếu Eroc Max SE Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  5.990.000đ 4.290.000đ Giảm 1.700.000đ Máy chiếu Eroc Flip Plus C1/FHD 1080p/600 ANSI/Android TV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  4.990.000đ 3.890.000đ Giảm 1.100.000đ Máy chiếu Eroc Flip/FullHD (1920x1080)/500ANSI/Android Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    14  5.990.000đ 5.490.000đ Giảm 500.000đ Máy chiếu Wanbo Vali 1/FHD 1080p/900 ANSI/Android 11 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    13  Màu sắc Xanh Đen
+    10  Máy chiếu mini Yaber L1
+    10  MT
+    10  7.290.000đ Máy chiếu Wanbo Vali 1 Pro Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  NH
+    10  7.690.000đ 6.590.000đ Giảm 1.100.000đ Máy chiếu Beecube Xtreme II/FullHD1080p/850ANSI/Android TV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  8.990.000đ 7.090.000đ Giảm 1.900.000đ Máy chiếu Wanbo ToGo Pro Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  8.990.000đ 7.990.000đ Giảm 1.000.000đ Máy chiếu Wanbo Mozart 1/FHD 1080p/900 ANSI/Android 9.0 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  TH
+     8  VT
+     5  PV
+     5  ĐN
+     5  2.890.000đ 1.990.000đ Giảm 900.000đ Máy chiếu Eroc Magic X Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  3.490.000đ 2.390.000đ Giảm 1.100.000đ Máy chiếu Eroc Magic Ultra/HD 720p/450 ANSI/Android TV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  Màu sắc Trắng Xanh
+     5  Trắng Xanh
+     5  AV
+     5  LĐ
+     5  NU
+     5  KV
+     5  8.190.000đ 5.990.000đ Giảm 2.200.000đ Máy chiếu Yaber L2 Plus/FHD 1080p/700 ANSI/Android Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  Xem phim nơi công sở dùng máy chiếu gì?
+     5  Máy chiếu nơi công sở
+     5  Máy chiếu dùng để hát karaoke có được không?
+     5  Máy chiếu Wanbo Dali 1
+     5  TP
+     5  HA
+     5  Màu sắc Xám
+     5  Xám
+     5  Máy chiếu Beecube X1 Gen 3
+     5  Review máy chiếu Wanbo Mozart 1
+     5  MV
+     5  DV
+     5  Review Máy chiếu Wanbo Davinci 1 Pro
+     5  RP
+     5  RR
+     5  Màu sắc Cam Đất Trắng Xanh Da Trời Xanh lá đậm
+     5  Cam Đất
+     5  Xanh Da Trời
+     5  Xanh lá đậm
+     5  RẠP CHIẾU PHIM TẠI GIA CÙNG MÁY CHIẾU YABER L2 PLUS #fptshop
+
+===== fptshop / smart_home  (1518 records, 256 keys) =====
+   132  Đánh giá sản phẩm
+   132  Gửi bình luận
+   132  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   132  Hệ thống FPT Shop trên toàn quốc
+   132  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   132  Xem danh sách cửa hàng
+   132  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   132  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   132  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   132  Chứng nhận
+   132  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   132  Cửa hàng uỷ quyền bởi Apple:
+   132  Trung tâm bảo hành uỷ quyền Apple:
+   110  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   108  Xem AR
+    90  Tư vấn ngay
+    90  1/1
+    42  Thông tin vận chuyển Giao hàng tận nơi Nhận tại cửa hàng Nhập địa chỉ để xem thông tin giao hàng Xem tất cả cửa hàng có hàng
+    36  Màu sắc Trắng
+    36  Trắng
+    22  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    22  890.000đ 490.000đ Giảm 400.000đ Máy hút bụi cầm tay Kyvol SV1 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    18  1/5
+    18  PT
+    18  NT
+    18  Màu sắc Đen
+    18  Đen
+    18  890.000đ 490.000đ Giảm 400.000đ Máy hút bụi dạng hộp Samsung VC18M2120SB/SV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    17  619.000đ 469.000đ Giảm 150.000đ Hộp phụ kiện cho Robot hút bụi Ecovacs dòng T10 Series và X1 Omni D-KT01-0022 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    17  689.000đ 549.000đ Giảm 140.000đ Camera IP 360 độ 4MP IP Imou TA42P-L Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    16  879.000đ 649.000đ Giảm 230.000đ Camera IP 360 độ 5MP Imou Ranger 2 TA52P Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    16  849.000đ 739.000đ Giảm 110.000đ Camera IP 360 độ 5MP 365 Selection C2 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    16  890.000đ 490.000đ Giảm 400.000đ Máy hút bụi cầm tay không dây Lydsto H1 YM-SCXCH102 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  1.049.000đ 829.000đ Giảm 220.000đ Máy hút bụi đệm giường Deerma EX919 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    15  1.049.000đ 749.000đ Giảm 300.000đ Máy hút bụi đệm giường Deerma CM800 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    14  879.000đ 599.000đ Giảm 280.000đ Camera IP 360 độ 2K Ezviz CS-TY1 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    14  999.000đ 699.000đ Giảm 300.000đ Camera IP ngoài trời IP 3MP Xiaomi AW300 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    13  949.000đ 699.000đ Giảm 250.000đ Máy hút bụi cầm tay Xiaomi Vacuum Cleaner Mini Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    13  999.000đ 789.000đ Giảm 210.000đ Camera IP 360 độ 2MP Xiaomi Mi New (BHR4885GL) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    13  1.049.000đ 899.000đ Giảm 150.000đ Máy hút bụi cầm tay Deerma DX810 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  499.000đ 459.000đ Giảm 40.000đ Máy hút bụi cầm tay Gaabor CW-18M01A Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  479.000đ 370.000đ Giảm 109.000đ Camera IP 360 độ 2MP TP-Link Tapo TC70 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  ĐT
+    12  HT
+    12  699.000đ 479.000đ Giảm 220.000đ Máy hút thổi bụi không dây Kachi MK367 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  690.000đ 450.000đ Giảm 240.000đ Camera giám sát IP 4MP Tiandy TC-H342N Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    12  1.049.000đ 829.000đ Giảm 220.000đ Máy hút bụi cầm tay Deerma DX700 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    11  990.000đ 599.000đ Giảm 391.000đ Camera IP 360 độ 3MP FPT SE 3 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    11  929.000đ 749.000đ Giảm 180.000đ Camera IP ngoài trời 5MP Imou IPC-F52P Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    11  1.049.000đ 829.000đ Giảm 220.000đ Máy hút bụi cầm tay Deerma DX700S Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  890.000đ 590.000đ Giảm 300.000đ Máy hút bụi cầm tay Gaabor CW-18M02A Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  950.000đ 640.000đ Giảm 310.000đ Camera giám sát ngoài trời IP 3MP Tiandy TC-H333N Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+    10  899.000đ 699.000đ Giảm 200.000đ Máy hút bụi cầm tay Deerma DX900 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     9  839.000đ 669.000đ Giảm 170.000đ Camera IP 360 độ 3MP Xiaomi C300 (BHR6540GL) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     8  890.000đ 490.000đ Giảm 400.000đ Máy hút bụi cầm tay Kangaroo KGRB02 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     8  1.399.000đ 1.090.000đ Giảm 309.000đ Nồi lẩu điện Kangaroo 5 lít KG50EH1 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     8  1.490.000đ 1.090.000đ Giảm 400.000đ Quạt sưởi treo tường Lumias H08B 2000W Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     8  1.490.000đ 980.000đ Giảm 510.000đ Đèn pha năng lượng mặt trời Sunhouse Spec SHE-LSPPLSE01.100W Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     8  1.419.000đ 1.069.000đ Giảm 350.000đ Bình thủy điện Sharp 1.7 lít KP-20BTV Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     7  819.000đ 649.000đ Giảm 170.000đ Camera IP ngoài trời 3MP Imou IPC-F32P Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     7  999.000đ 669.000đ Giảm 330.000đ Camera IP 360 độ 5MP Ezviz H6C G1 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     7  990.000đ 499.000đ Giảm 491.000đ Camera IP 360 độ 3MP FPT Play 3 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     7  999.000đ 799.000đ Giảm 200.000đ Camera IP 360 độ 4MP Xiaomi C400 (BHR6619GL) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     7  990.000đ 499.000đ Giảm 491.000đ Camera IP 360 độ 3MP FPT SE 2 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  Ổ cắm thông minh Wifi Hunonic Smart Home- SK01
+     6  + 2
+     6  NV
+     6  TT
+     6  199.000đ 149.000đ Giảm 50.000đ Ổ cắm điện 4 lỗ 3m Comet CESG2403 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  189.000đ 139.000đ Giảm 50.000đ Vợt muỗi đa năng Điện Quang ĐQ EMR07L Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  199.000đ 189.000đ Giảm 10.000đ Đèn pin sạc đa năng cầm tay Sunhouse SHE-8100 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  199.000đ 159.000đ Giảm 40.000đ Đèn bàn Comet CT413 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  Bộ điều khiển hồng ngoại Hunonic Smart Home- IR Smart Pro
+     6  Ổ cắm thông minh Wifi Hunonic Smart Home- SK18
+     6  BV
+     6  ĐH
+     6  399.000đ 379.000đ Giảm 20.000đ Đèn bàn Điện Quang ĐQ DKL14 Đen Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     6  Bộ điều khiển hồng ngoại FPT Smart Home: Thiết kế nhỏ gọn, dễ dàng cầm nắm và điều khiển!!!
+     6  NH
+     6  BT
+
+===== fptshop / software  (4100 records, 133 keys) =====
+   200  Đánh giá sản phẩm
+   200  Gửi bình luận
+   200  Hệ thống FPT Shop trên toàn quốc Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store Xem danh sách cửa hàng
+   200  Hệ thống FPT Shop trên toàn quốc
+   200  Bao gồm Cửa hàng FPT Shop, Trung tâm Điện máy, F.Studio, Garmin Brand Store
+   200  Xem danh sách cửa hàng
+   200  TẢI ỨNG DỤNG FPT SHOP KẾT NỐI VỚI FPT SHOP TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   200  TỔNG ĐÀI MIỄN PHÍ Tư vấn mua hàng (Miễn phí) 1800.6601 ( Nhánh 1 ) Hỗ trợ kỹ thuật 1800.6601 ( Nhánh 2 ) Góp ý, khiếu nại và tiếp nhận cảnh báo vi phạm 1800.6616 ( 8h00 - 22h00 )
+   200  VỀ CHÚNG TÔI Giới thiệu về công ty Quy chế hoạt động Dự án Doanh nghiệp Tin tức khuyến mại Giới thiệu máy đổi trả Hướng dẫn mua hàng & thanh toán online Đại lý uỷ quyền và TTBH uỷ quyền của Apple Tra cứu hoá đơn điện tử Tra cứu bảo hành Tra cứu bảng giá sửa chữa Câu hỏi thường gặp Danh sách người có ảnh hưởng hợp tác với FPT Shop
+   200  Chứng nhận
+   200  WEBSITE CÙNG FPT RETAIL Cửa hàng uỷ quyền bởi Apple: Trung tâm bảo hành uỷ quyền Apple: Chuỗi nhà thuốc:
+   200  Cửa hàng uỷ quyền bởi Apple:
+   200  Trung tâm bảo hành uỷ quyền Apple:
+   195  Xem AR
+   160  12 tháng
+   160  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đặt trước điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+   140  Thời hạn bản quyền 12 tháng
+   118  1/1
+    85  Tư vấn ngay
+    50  1/2
+    41  Khuyến mãi thanh toán Xem tất cả Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank Xem chi tiết
+    40  Mua iPhone 18 Pro Max: https://fptshop.com.vn/dien-thoai/iphone-18-pro-max và Đăng ký điện thoại gập iPhone Duo : https://fptshop.com.vn/dien-thoai/iphone-duo © 2007 - 2026 Công Ty Cổ Phần Bán Lẻ Kỹ Thuật Số FPT • Địa chỉ: 261 - 263 Khánh Hội, P. Vĩnh Hội, TP. Hồ Chí Minh • GPĐKKD số 0311609355 do Sở KHĐT TP.HCM cấp ngày 08/03/2012. • GP số 47/GP-TTĐT do sở TTTT TP HCM cấp ngày 02/07/2018 Điện thoại: (028) 7302 3456 Email: fptshop@fpt.com Chịu trách nhiệm nội dung: Nguyễn Trịnh Nhật Linh Người đại diện theo pháp luật: Hoàng Trung Kiên.
+    35  Thời hạn bản quyền Vĩnh viễn
+    35  Vĩnh viễn
+    25  1 tháng
+    15  MT
+    15  PV
+    15  6 tháng
+    15  MV
+    15  VT
+    10  MD
+    10  VV
+    10  3 tháng
+    10  24 tháng
+    10  Thời hạn bản quyền 1 tháng
+    10  ND
+    10  PM
+    10  ĐM
+    10  PT
+    10  HV
+    10  ĐT
+    10  NV
+    10  NT
+     9  1/5
+     8  1/4
+     6  NN
+     5  1/6
+     5  TS
+     5  VQ
+     5  TM
+     5  PH
+     5  HH
+     5  79.000đ Gói giải trí VieON VIP 1 tháng 1 tháng 12 tháng 3 tháng 6 tháng Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  130.000đ Code giải trí FPT Play - Gói V.VIP1 Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  299.000đ Phần mềm bảo vệ Kaspersky Safe Kids 1 thiết bị/năm Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  410.000đ Phần mềm diệt virus Kaspersky Plus 1 thiết bị/năm Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  3.890.000đ Key-online Windows 11 Home 32bit/64bit FPP (Vĩnh viễn; 1PC/1Mac) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  4.190.000đ Key-online Microsoft 365 Business Standard (01 năm; 05 PC hoặc Mac + 5 MTB + 5 ĐT) Giảm ngay 1,000,000đ cho đơn hàng từ 10 triệu khi thanh toán bằng thẻ Nam A Bank JCB
+     5  NH
+     5  VA
+     5  TA
+     5  Thời hạn bản quyền 12 tháng 24 tháng
+     5  Phần mềm Vietmap Live Pro
+     5  Thời hạn bản quyền 1 tháng 6 tháng 12 tháng
+     5  PA
+     5  VĐ
+     5  HT
+     5  1/3
+     5  Thời hạn bản quyền 1 tháng 3 tháng 6 tháng 12 tháng
+     5  AĐ
+     5  EĐ
+     5  CC
+     5  CA
+     5  ĐH
+     5  LT
+     5  TN
+     5  AH
+     5  DV
+     5  TB
+     5  PN
+
+===== hoanghamobile / accessories  (10741 records, 78 keys) =====
+    23  Sản phẩm
+    12  Tên sản phẩm
+    12  Nhu cầu phù hợp
+    12  Phiên bản
+     9  Chuẩn Wi-Fi
+     9  Băng tần
+     6  Bao da Wiwu Classic cho iPad Air 6/7/8
+     6  Phiên bản iPhone
+     6  iPhone 13 mini
+     6  iPhone 13
+     6  iPhone 13 Pro
+     6  iPhone 13 Pro Max
+     6  Hoạt động
+     6  Xem video liên tục (offline)
+     6  Xem video trực tuyến (streaming)
+     6  Nghe nhạc
+     6  Kích thước
+     6  Trọng lượng
+     6  Tốc độ
+     6  RAM / ROM
+     6  Cổng kết nối
+     6  Nguồn điện
+     6  Bảo mật
+     6  Tính năng
+     6  Nhiệt độ hoạt động
+     6  Độ ẩm
+     6  Router Wifi 6 Huawei AX2
+     6  Hạng mục
+     6  Tên gọi khác
+     6  Loại sản phẩm
+     6  Kiểu thu
+     6  Chất lượng âm thanh
+     6  Dải tần đáp ứng
+     6  Chỉnh gain
+     6  Chống ồn
+     6  Kết nối
+     6  Tần số truyền
+     6  Phạm vi sử dụng tham khảo
+     6  Pin transmitter
+     6  Pin receiver
+     6  Micro thu âm không dây Boya Link 2
+     6  Bút cảm ứng ZAGG Oxford Stylus
+     6  Thương hiệu
+     6  Tương thích
+     6  Tính năng chính
+     6  Nút chức năng
+     6  Tẩy
+     6  Pin
+     6  Thiết kế
+     6  Bộ sạc Cuktech 6 Ultra 2C1A 100W AD653U
+     3  Phân hạng tốc độ
+     3  Tốc độ 5 GHz
+     3  Tốc độ 2.4 GHz
+     3  Tổng tốc độ lý thuyết
+     3  Wi-Fi 7
+     3  Số luồng
+     3  MU-MIMO
+     3  OFDMA
+     3  DFS
+     3  Airtime Fairness
+     3  Ăng-ten
+     3  Beamforming
+     3  WAN
+     3  LAN
+     3  EasyMesh
+     3  Chế độ
+     3  Bảo mật Wi-Fi
+     3  HomeShield
+     3  Guest Network
+     3  VPN Server
+     3  VPN Client
+     3  QoS
+     3  IPTV
+     3  IPv6
+     3  Quản lý
+     3  Nguồn bản EU
+     3  Router Wi-Fi 7 TP-Link Archer BE220
+     2  Bút cảm ứng Baseus Smooth Writing 2 Lite
+
+===== hoanghamobile / audio_devices  (409267 records, 570 keys) =====
+   351  Trọng lượng
+   315  Kích thước
+   265  Công nghệ âm thanh
+   222  Bluetooth
+   177  Công suất
+   156  Cổng sạc
+   139  Màu sắc
+   121  Thời gian sạc
+   108  Sản phẩm
+   102  Cổng kết nối
+   102  Điều khiển
+    98  Pin
+    96  Kết nối
+    93  Kết nối không dây
+    90  Thời lượng pin
+    85  Kết nối có dây
+    84  Hạng mục
+    78  Ứng dụng
+    78  Driver
+    72  Nguồn điện
+    72  Tần số đáp ứng
+    66  Sạc nhanh
+    60  Dung lượng pin
+    55  Tiện ích
+    54  Khối lượng
+    54  Kiểu tai nghe
+    54  Phạm vi kết nối
+    54  Chống nước
+    54  Chống ồn
+    54  Tên sản phẩm
+    54  Micro
+    54  Thời gian sử dụng
+    48  Dải tần đáp ứng
+    48  Thời gian sạc đầy
+    48  Loại tai nghe
+    48  Phụ kiện trong hộp
+    48  Danh mục
+    48  Phiên bản
+    48  Tính năng khác
+    48  Thao tác điều khiển
+    43  Hãng sản xuất
+    43  Loại loa
+    42  Loại sản phẩm
+    42  Trở kháng
+    37  Chất liệu
+    36  Codec
+    36  Kết nối đa điểm
+    36  Trọng lượng tai nghe
+    36  Công nghệ kết nối
+    36  Tính năng
+    36  Loại pin
+    31  Cấu tạo
+    30  Dải tần
+    30  Phụ kiện
+    30  Cấu trúc âm thanh
+    30  Hệ thống âm thanh
+    30  Độ nhạy
+    30  Phụ kiện đi kèm
+    30  Tương thích
+    30  Kích thước hộp sạc
+    30  Thời lượng sử dụng
+    30  Sạc
+    30  Cảm biến
+    30  Dải tần số
+    30  Hỗ trợ kết nối
+    30  Mục đích sử dụng
+    24  Kháng nước
+    24  Trọng lượng hộp sạc
+    24  Kích thước tai nghe
+    24  Chuẩn kháng nước/bụi
+    24  Cổng kết nối/sạc
+    24  Âm thanh không gian
+    24  Chip
+    24  Năm ra mắt
+    24  Kết nối & Điều khiển
+    20  Ứng dụng điều khiển
+    20  Thương hiệu
+    19  Âm thanh
+    18  Hệ thống loa
+    18  Ứng dụng tương thích
+
+===== hoanghamobile / computer_components  (105935 records, 219 keys) =====
+   120  Hệ điều hành
+   110  Kích thước
+    72  Chip
+    70  RAM
+    70  Trọng lượng
+    64  Màu sắc
+    60  Sản phẩm
+    54  Bluetooth
+    50  GPU
+    48  Wi-Fi
+    48  Media Engine
+    46  Kết nối không dây
+    46  CPU
+    42  Hạng mục
+    42  Bộ xử lý
+    42  Băng thông bộ nhớ
+    42  Bộ nhớ
+    36  Thunderbolt
+    36  Âm thanh
+    36  Neural Engine
+    36  Công suất liên tục tối đa
+    36  Dung lượng lưu trữ
+    34  Bảo hành
+    30  Tên sản phẩm
+    30  Lưu trữ
+    30  HDMI
+    30  Nguồn
+    30  Ethernet
+    30  Cổng giao tiếp
+    28  Bộ nhớ đệm
+    26  Đồ họa
+    24  Part Number
+    24  Bảo mật
+    24  Phiên bản
+    24  Cổng kết nối
+    24  Cấu trúc CPU
+    24  Thread
+    24  Màn hình ngoài
+    24  Ray tracing
+    24  Hỗ trợ màn hình
+    22  Khối lượng
+    22  Ổ cứng
+    18  NPU
+    18  VESA
+    18  AV1
+    18  Chip không dây
+    18  Neural Accelerators
+    18  Công nghệ âm thanh
+    18  Hệ thống kết nối
+    18  Hỗ trợ màn hình ngoài
+    16  Cổng trước
+    12  Bộ nhớ đệm CPU
+    12  LAN
+    12  Đầu đọc thẻ
+    12  Số nhân
+    12  Số luồng
+    12  Xung cơ bản theo MSI
+    12  Xung Turbo tối đa
+    12  NPU TOPS
+    12  Khe RAM
+    12  Khe lưu trữ
+    12  Nút Copilot
+    12  Mạng có dây
+    12  Xuất hình
+    12  Lắp đặt
+    12  Xung nhịp CPU
+    12  Độ phân giải
+    12  Neural Accelerator
+    12  Bộ nhớ trong
+    12  USB phía trước
+    12  Jack âm thanh
+    12  Cổng sau
+    12  USB-A
+    12  Loa
+    12  Danh mục
+    10  Công suất cơ bản CPU
+    10  Mã sản phẩm
+     8  TDP
+     8  Platform TOPS
+     8  Dung lượng RAM tối đa
+
+===== hoanghamobile / computer_monitors  (130416 records, 558 keys) =====
+   794  Độ phân giải
+   752  Tấm nền
+   752  Thời gian phản hồi
+   716  Tần số quét
+   692  Độ sáng
+   690  Cổng kết nối
+   648  Kích thước màn hình
+   434  Kích thước
+   416  Góc nhìn
+   396  Trọng lượng
+   360  Khả năng hiển thị màu sắc
+   324  Tỷ lệ tương phản
+   318  Tỷ lệ khung hình
+   312  Góc nhìn (H/V)
+   282  Tính năng đặc biệt
+   210  Thiết kế
+   168  Đế treo màn hình
+   162  Điều chỉnh
+   162  Tỉ lệ màn hình
+   140  Màu sắc
+   140  Tên sản phẩm
+   140  HDR
+   138  Tỉ lệ khung hình
+   126  Hạng mục
+   108  Âm thanh
+   102  Trọng lượng sản phẩm
+    98  Độ sâu màu
+    90  Độ tương phản
+    90  Độ phủ màu
+    84  Phụ kiện
+    84  Phiên bản
+    84  Kiểu màn hình
+    78  Nguồn cấp điện
+    78  Màu sắc hiển thị
+    74  Kích thước có chân đế
+    74  Loại màn hình
+    68  Cổng âm thanh
+    68  Độ tương phản tĩnh
+    68  Nguồn điện
+    66  Kích thước riêng sản phẩm
+    66  Dải màu
+    66  Treo tường
+    66  Kết nối
+    66  Bề mặt màn hình
+    62  Sản phẩm
+    62  Loa tích hợp
+    60  Kích thước không chân đế
+    60  Số màu hiển thị
+    60  Độ sáng tối đa
+    60  Điều chỉnh chân đế
+    60  Nguồn
+    56  Tỷ lệ màn hình
+    56  Bề mặt
+    54  Tốc độ phản hồi
+    54  Công suất tiêu thụ
+    54  Tính năng khác
+    54  Kích thước sản phẩm
+    54  Phụ kiện đi kèm
+    54  Đặc điểm
+    54  Nguồn cấp
+    48  Độ nghiêng
+    48  Loại tấm nền
+    48  Kích thước điểm ảnh
+    48  Tần số quét tối đa
+    48  Kích thước có chân
+    48  Công nghệ đồng bộ
+    48  Điều chỉnh góc nghiêng
+    48  Công nghệ bảo vệ mắt
+    48  Thiết kế viền màn hình
+    44  Khối lượng
+    42  Trọng lượng có chân đế
+    42  Dòng sản phẩm
+    42  Độ cong
+    42  Màu hiển thị
+    42  Màn hình
+    42  Tính năng bảo vệ mắt
+    42  Tính năng
+    42  Thời điểm ra mắt
+    38  Đồng bộ hình ảnh
+    38  Cổng HDMI
+
+===== hoanghamobile / laptop  (29041 records, 312 keys) =====
+   480  Màn hình
+   480  Hệ điều hành
+   456  Kích thước
+   420  Kết nối không dây
+   402  Camera
+   378  Trọng lượng
+   372  Màu sắc
+   354  Pin
+   312  Âm thanh
+   282  Cổng kết nối
+   270  Bàn phím
+   222  Ổ cứng
+   204  Dung lượng lưu trữ
+   204  RAM
+   198  CPU
+   198  Chip
+   168  Phiên bản
+   156  Bộ nhớ
+   120  Tần số quét
+   114  Cổng kết nối/sạc
+   114  Hỗ trợ màn hình ngoài
+   114  Bàn phím & Bàn di chuột
+   114  Thời gian sử dụng
+   114  Tiện ích
+   108  Card đồ họa
+   108  GPU
+   102  Hạng mục
+   102  Độ phân giải
+    96  Khối lượng
+    90  Công nghệ âm thanh
+    90  Bộ nhớ đệm
+    90  Độ sáng
+    90  Touchpad
+    84  Hỗ trợ màn hình
+    84  Công nghệ hình ảnh/video
+    84  Pin và nguồn điện
+    78  Bộ nhớ RAM
+    78  Tên sản phẩm
+    72  Bộ nguồn
+    72  Bảo mật
+    72  Tấm nền
+    66  Chất liệu
+    66  Độ phủ màu
+    66  Xung nhịp tối đa
+    60  NPU
+    60  Bluetooth
+    54  Sạc
+    54  Sản phẩm
+    54  Wi-Fi
+    54  M5 MaxHỗ trợ tối đa 4 màn hình ngoài qua bất kỳ tổ hợp nào của các cổng Thunderbolt và HDMI: 4 màn hình có độ phân giải gốc lên đến 6K@60Hz hoặc 4K@144Hz 2 màn hình có độ phân giải gốc lên đến 8K@60Hz hoặc 5K@120Hz hoặc 4K@240Hz
+    48  Khả năng nâng cấp RAM
+    48  Bộ nhớ thống nhất
+    48  MacBook Air M5 13 inch 10CPU 8GPU 16GB/512GB
+    48  MacBook Air M5 13 inch 10CPU 8GPU 16GB/512GB - Sạc 70W
+    48  MacBook Air M5 13 inch 10CPU 10GPU 16GB/512GB
+    48  MacBook Air M5 13 inch 10CPU 10GPU 16GB/1TB
+    48  MacBook Air M5 13 inch 10CPU 10GPU 24GB/1TB
+    48  MacBook Air M5 15 inch 10CPU 10GPU 16GB/512GB
+    48  MacBook Air M5 15 inch 10CPU 10GPU 16GB/1TB
+    48  MacBook Air M5 15 inch 10CPU 10GPU 24GB/1TB
+    48  Công nghệ màn hình
+    48  Xung nhịp
+    48  Số nhân / luồng
+    48  HDMI
+    48  Bộ xử lý
+    42  Webcam
+    42  Đồ họa
+    42  USB-A
+    36  Danh mục
+    36  Độ bền
+    36  USB-C
+    36  Mã sản phẩm
+    30  Khe SSD
+    30  Loa
+    30  Dòng máy
+    30  SSD
+    30  Cấu hình RAM
+    30  Bề mặt
+    30  Tiện ích khác
+    30  Apple M5 Pro CPU 15 lõi (5 lõi siêu xử lý và 10 lõi hiệu năng) / 18 lõi (6 lõi siêu xử lý và 12 lõi hiệu năng) GPU 16 lõi / 20 lõi Neural Accelerators Công nghệ dò tia tốc độ cao bằng phần cứng Neural Engine 16 lõi Băng thông bộ nhớ 307GB/s
+
+===== hoanghamobile / mobile_devices  (112531 records, 360 keys) =====
+   627  Camera trước
+   606  Kích thước
+   605  Hệ điều hành
+   576  Trọng lượng
+   576  Màn hình
+   571  Camera sau
+   509  RAM
+   503  Bộ nhớ trong
+   422  Màu sắc
+   347  Định vị
+   339  SIM
+   331  Phiên bản
+   326  Kết nối không dây
+   296  GPU
+   277  Pin
+   269  Chất liệu
+   261  Tần số quét
+   250  Độ phân giải
+   223  Cổng kết nối
+   221  Cổng kết nối/sạc
+   217  CPU
+   210  Kết nối
+   209  Pin & Sạc
+   204  Tiện ích khác
+   192  Chuẩn kháng nước/bụi
+   187  Âm thanh
+   186  Chip
+   181  Số khe SIM
+   180  Bảo mật
+   167  Vi xử lý
+   154  Chip xử lý
+   150  Hạng mục
+   134  Dung lượng pin
+   134  Quay video
+   132  Sạc
+   132  Bluetooth
+   116  Công nghệ sạc
+   107  Tốc độ CPU
+    98  Kháng nước, bụi
+    98  Độ sáng
+    98  Công nghệ màn hình
+    96  NFC
+    94  Sạc không dây
+    92  Kích thước màn hình
+    90  Thẻ nhớ ngoài
+    84  Dung lượng lưu trữ
+    84  Wi-Fi
+    77  Tính năng khác
+    70  Chuẩn kháng bụi/nước
+    69  Chipset
+    66  Thiết kế
+    64  Sạc có dây
+    63  Các tính năng khác
+    63  Độ sáng ngoài trời
+    63  Độ sáng tối đa
+    63  Mạng di động
+    61  Camera chính
+    60  Bộ xử lý
+    54  Màn hình ngoài
+    54  Sạc nhanh
+    53  Chip đồ hoạ
+    48  Dung lượng
+    48  Video
+    48  SIM tại Việt Nam
+    48  Cảm biến
+    47  Samsung Galaxy S26 - 12GB/256GB
+    47  Samsung Galaxy S26 - 12GB/512GB
+    47  Samsung Galaxy S26 Plus - 12GB/256GB
+    47  Samsung Galaxy S26 Plus - 12GB/512GB
+    47  Samsung Galaxy S26 Ultra - 12GB/256GB
+    47  Samsung Galaxy S26 Ultra - 12GB/512GB
+    47  Samsung Galaxy S26 Ultra - 16GB/1TB
+    44  Camera góc siêu rộng
+    42  Pin & sạc
+    42  GPS
+    41  Sản phẩm
+    39  Mặt trước
+    39  Mặt sau
+    39  Xử lý AI
+    39  Camera Main
+
+===== hoanghamobile / smart_home  (206724 records, 627 keys) =====
+   192  Trọng lượng
+   167  Kích thước
+   164  Tên sản phẩm
+   162  Sản phẩm
+   146  Hạng mục
+   136  Dung lượng pin
+   100  Lực hút tối đa
+    90  Phiên bản
+    89  Pin
+    85  Thương hiệu
+    84  Nhu cầu phù hợp
+    84  Màu sắc
+    84  Kích thước robot
+    77  Công suất
+    76  Loại sản phẩm
+    72  Kết nối
+    71  Thời gian sạc
+    71  Điều hướng
+    66  Độ phân giải
+    65  Tránh vật cản
+    64  Model
+    61  Lực hút
+    59  Cảm biến
+    54  Chống nước
+    54  Ống kính
+    54  Công nghệ lau
+    48  Kết nối không dây
+    42  Loại camera
+    42  Góc nhìn
+    42  Đàm thoại
+    42  Độ sáng
+    42  Tiện ích thông minh
+    42  Tính năng thông minh
+    41  Điện áp
+    40  Loại thiết bị
+    40  Động cơ
+    37  Chống rối
+    36  Hãng sản xuất
+    36  Âm thanh
+    36  Thời gian sử dụng
+    36  Công nghệ tích hợp
+    36  Pin & Sạc
+    36  Cổng sạc
+    36  Chức năng
+    35  Kích thước trạm
+    34  Màn hình
+    30  Cổng kết nối
+    30  Bluetooth
+    30  Tiếng ồn
+    30  Bộ nhớ
+    30  Chip hiển thị
+    30  Công nghệ trình chiếu
+    30  Tỷ lệ phóng
+    30  Loại máy
+    30  Quay ngang
+    30  Quay dọc
+    29  Thời gian sấy
+    28  Tốc độ con lăn
+    28  Bình nước sạch tại trạm
+    28  Hộp bụi trên robot
+    27  Lau sát cạnh
+    27  Bảo hành tại Hoàng Hà Mobile
+    25  Sấy con lăn
+    24  Chống rung
+    24  Chuẩn nén
+    24  Hồng ngoại
+    24  Phụ kiện đi kèm
+    24  Hệ điều hành
+    24  RAM
+    24  Màn hình phản chiếu
+    24  Loa
+    24  Camera
+    24  Tự động lấy nét
+    24  Căn chỉnh màn hình thông minh
+    24  Kích thước trạm sạc
+    24  Dung tích ngăn chứa bụi
+    24  Dung tích túi bụi
+    24  Tốc độ động cơ
+    24  Độ ồn
+    24  Tiện ích
+
+===== hoanghamobile / tablet  (26622 records, 215 keys) =====
+   408  Kích thước
+   396  Trọng lượng
+   390  Hệ điều hành
+   354  Màn hình
+   346  Camera sau
+   310  Camera trước
+   271  Kết nối không dây
+   224  Tiện ích
+   214  Bộ nhớ trong
+   180  Âm thanh
+   180  Định vị
+   178  RAM
+   178  Pin
+   176  Cổng kết nối
+   158  Phiên bản
+   155  Màu sắc
+   144  Dung lượng lưu trữ
+   144  Hỗ trợ màn hình
+   132  Pin & Sạc
+   127  GPU
+   120  Cổng kết nối/sạc
+   107  Chất liệu
+   102  Độ phân giải
+   102  Chip
+   102  Thời gian sử dụng
+    89  Kết nối
+    86  Dung lượng pin
+    84  Kích thước màn hình
+    79  Chip xử lý
+    78  iPad Air M4 11 inch 5G 128GB
+    78  iPad Air M4 11 inch 5G 256GB
+    78  iPad Air M4 11 inch 5G 512GB
+    78  iPad Air M4 11 inch 5G 1TB
+    71  Cổng giao tiếp
+    66  Công nghệ màn hình
+    66  Tần số quét
+    66  Vi xử lý
+    66  Bluetooth
+    60  Wi-Fi
+    56  Thẻ nhớ ngoài
+    56  Camera
+    56  CPU
+    54  iPad Air M4 13 inch 5G 128GB
+    54  iPad Air M4 13 inch 5G 256GB
+    54  iPad Air M4 13 inch 5G 512GB
+    54  iPad Air M4 13 inch 5G 1TB
+    48  Bộ vi xử lý
+    48  Độ sáng tối đa
+    48  Thời điểm ra mắt
+    48  Bộ nhớ
+    42  Tiện ích khác
+    42  Chipset
+    36  Tính năng camera
+    36  Hỗ trợ sạc
+    36  Thẻ nhớ
+    36  Thời lượng pin
+    35  Sạc
+    30  iPad Air M4 13 inch Wi-Fi 128GB
+    30  iPad Air M4 13 inch Wi-Fi 256GB
+    30  iPad Air M4 13 inch Wi-Fi 512GB
+    30  iPad Air M4 13 inch Wi-Fi 1TB
+    30  Công nghệ
+    30  Tính năng khác
+    24  Tính năng
+    24  Chuẩn kháng nước/bụi
+    24  Vi xử lý & Hệ điều hành
+    24  Bộ nhớ & Lưu trữ
+    24  Tính năng đặc biệt
+    24  GPS
+    24  Công nghệ âm thanh
+    24  Hỗ trợ sạc tối đa
+    24  Thiết kế & Chất liệu
+    24  Bảo mật
+    24  Samsung Galaxy Tab S12 Plus Wi-Fi 12GB/256GB
+    24  Samsung Galaxy Tab S12 Plus 5G 12GB/256GB
+    24  Samsung Galaxy Tab S12 Ultra 5G 12GB/256GB
+    23  Thiết kế
+    18  Sạc nhanh
+    18  Bộ xử lý
+    18  Chip đồ hoạ
+
+===== phongvu / accessories  (31386007 records, 1 keys) =====
+ 19404  parent_product_id
+
+===== phongvu / accessories_  (31386007 records, 1 keys) =====
+ 19404  parent_product_id
+
+===== phongvu / apple  (6134991 records, 1 keys) =====
+  8575  parent_product_id
+
+===== phongvu / clearance_items  (1332832 records, 1 keys) =====
+  3903  parent_product_id
+
+===== phongvu / components  (14401655 records, 1 keys) =====
+ 13143  parent_product_id
+
+===== phongvu / home_appliances  (26794626 records, 1 keys) =====
+ 17928  parent_product_id
+
+===== phongvu / laptop  (605051 records, 1 keys) =====
+  2905  parent_product_id
+
+===== phongvu / mobile_devices_and_tablets  (129801 records, 1 keys) =====
+  1245  parent_product_id
+
+===== phongvu / monitor  (1056139 records, 1 keys) =====
+  3557  parent_product_id
+
+===== phongvu / pc  (59242 records, 1 keys) =====
+   840  parent_product_id
+
+===== phongvu / pc_components  (6717072 records, 1 keys) =====
+  8975  parent_product_id
+
+===== phucanh / accessories  (1059023 records, 69 keys) =====
+   623  Mô tả khác
+   412  Thiết kế
+   388  Loại tai nghe
+   382  Jack cắm, Cổng sạc
+   375  Điều khiển
+   370  Tiện ích, tính năng
+   341  Kết nối cùng lúc
+   283  Kích thước
+   266  Tương thích
+   241  Màu sắc
+   215  Phím điều khiển
+   211  Loại loa
+   211  Đặc điểm khác
+   209  Tổng công suất loa
+   207  Điều khiển từ xa
+   207  Cổng tín hiệu vào
+   190  Trọng lượng
+   185  Thời lượng pin tai nghe, hộp sạc
+   179  Tần số đáp ứng
+   133  Công nghệ kết nối
+   120  Microphone
+    96  Độ phân giải
+    94  Cổng kết nối
+    91  Công suất loa siêu trầm
+    90  Chuẩn kết nối
+    90  Nhu cầu sử dụng
+    88  Kết nối
+    62  Chuẩn âm thanh
+    62  Công suất loa vệ tinh
+    52  Loại Pin
+    48  Độ phân giải tối đa
+    38  Đèn Led
+    25  Loại RAM
+    25  Dung lượng RAM
+    25  Bus ram
+    25  Bảo hành
+    21  Thời gian pin
+    20  Tần số
+    20  Chiều dài dây
+    18  Độ nhạy
+    17  Trở kháng
+    16  Chất liệu
+    14  Công nghệ âm thanh
+    12  Kiểu dáng
+    10  Phụ kiện
+    10  Phụ kiện kèm theo
+     8  Nhu cầu
+     8  Kích thước màn hình
+     8  Độ sáng
+     8  Tấm nền
+     8  Cổng giao tiếp
+     8  Tính năng khác
+     6  Tốc độ quạt
+     6  Tương thích laptop (inch)
+     4  Model
+     4  Nhà sản xuất
+     4  Xuất xứ
+     4  Đặc điểm nổi bật
+     4  Pin
+     4  Thời gian sạc đầy pin
+     4  Tính năng
+     2  Số phím
+     2  Tải trọng
+     2  Công suất
+     2  Độ sáng tối đa
+     2  Thông tin chi tiết
+     2  Cổng vào
+     2  Cổng ra
+     2  Dung lượng pin
+
+===== phucanh / apple  (115617 records, 108 keys) =====
+   797  Kích thước
+   797  Trọng lượng
+   777  Độ phân giải
+   777  Công nghệ màn hình
+   708  Màu sắc
+   696  Hệ điều hành
+   684  Kích thước màn hình
+   657  Tần số quét
+   610  Tính năng đặc biệt
+   552  Sim
+   489  Kết nối không dây
+   486  Bộ nhớ trong
+   480  Chipset/ CPU
+   480  Camera Trước
+   480  Camera Sau
+   480  Kết nối di động
+   480  Dung lượng pin
+   480  Hỗ trợ thẻ nhớ
+   480  Quay phim
+   480  Cổng sạc
+   462  RAM
+   443  Tốc độ CPU
+   423  Số lõi CPU
+   378  Mô tả khác
+   355  Chip đồ họa
+   314  Kết nối
+   286  Tính năng camera
+   247  Cổng tai nghe
+   247  Cảm biến
+   246  Phụ kiện trong hộp
+   244  Công nghệ sạc
+   242  Bộ VXL
+   242  Bộ nhớ RAM
+   242  Ổ cứng
+   242  Card màn hình
+   242  Dòng CPU
+   242  Dung lượng ổ cứng
+   242  Loại ổ cứng
+   242  Card đồ họa
+   242  Card tích hợp
+   233  Công nghệ bảo mật
+   233  Bluetooth
+   233  Tai nghe
+   225  Cổng giao tiếp
+   225  Hỗ trợ RAM tối đa
+   220  Tính năng màn hình
+   186  Webcam
+   180  Mã CPU
+   177  Khe cắm ổ cứng
+   177  Đèn bàn phím
+   177  Thông số pin
+   173  Phụ kiện kèm theo
+   159  Chất liệu
+   138  Thời gian ra mắt
+   135  Dung lượng RAM
+   126  Công nghệ âm thanh
+   120  Chuẩn giao tiếp ổ cứng
+    95  Chip đồ họa GPU
+    95  Đặc điểm nổi bật
+    87  Màn hình cảm ứng
+    72  Kích thước mặt
+    72  Chất liệu vỏ
+    72  Chất liệu dây
+    72  Pin
+    72  Hình dáng mặt
+    72  Màu sắc dây
+    72  Sạc không dây
+    66  Khe cắm RAM
+    65  Ổ quang
+    65  Phụ kiện
+    57  Camera
+    56  Thông số (Lan/Wireless)
+    54  Số luồng
+    48  Màn hình
+    48  Chuẩn ổ cứng mở rộng
+    45  Màu sắc vỏ
+    45  Dung lượng
+    45  Kích cỡ dây
+    24  Âm thanh
+    21  Bộ nhớ trong (ROM)
+
+===== phucanh / cameras  (207763 records, 79 keys) =====
+   656  Độ phân giải
+   592  Kích thước
+   580  Trọng lượng
+   550  Xuất xứ
+   542  Mô tả khác
+   424  Tiện ích, tính năng
+   389  Nguồn điện
+   388  Tính năng
+   364  Loại Tivi
+   364  Bluetooth
+   364  Kết nối mạng
+   364  Cổng giao tiếp
+   364  Hệ điều hành
+   364  Công nghệ hình ảnh
+   364  Công nghệ âm thanh
+   364  Tổng công suất loa
+   269  Ống kính
+   265  Vị trí
+   260  Đèn hồng  ngoại
+   252  Kiểu dáng
+   242  Góc nhìn Camera
+   230  Hỗ trợ thẻ nhớ tối đa
+   218  Kết nối
+   209  Tầm nhìn tối đa
+   194  Chuẩn nén
+   192  Màn hình tương thích
+   192  Độ cao điều chỉnh TV
+   192  Nâng hạ
+   192  Thành phần
+   192  Tải trọng
+   191  Băng tần Wifi
+   186  Phần mềm
+   180  Loại  camera
+   179  Cảm biến hình ảnh
+   168  Hỗ trợ thẻ nhớ
+   162  Độ ồn
+   153  Phụ kiện
+   102  Công suất
+    99  Công suất hút ẩm
+    99  Công suất tiêu thụ điện
+    99  Bảo hành
+    92  Đàm thoại 2 chiều
+    87  Loại sản phẩm
+    87  Bảo hành chi tiết
+    63  Công nghệ Inverter
+    63  Phạm vi sử dụng
+    63  Loại Gas
+    57  Tiện ích
+    42  Kích cỡ nguồn
+    29  Loại đầu ghi
+    29  Ghi hình
+    29  Hỗ trợ ổ cứng
+    29  Dung lượng ổ cứng tối đa
+    29  Tín hiệu ra
+    29  Chuẩn nén hình ảnh
+    29  Tính năng khác
+    24  Mã sản phẩm
+    24  Đường kính cánh quạt
+    18  Thông tin chi tiết
+    15  Loại đèn
+    15  Công nghệ
+    15  Dung lượng pin
+    15  Thời gian sạc - Sử dụng
+    15  Số bóng LED
+    15  Vùng chiếu sáng
+    15  Điều khiển
+    15  Chất liệu
+    15  Kích thước đèn
+    15  Kích thước tấm pin
+    15  Không gian
+    15  Âm thanh
+    15  Mức tiêu thụ điện
+    15  Màng lọc
+    15  Màu sắc
+     9  Tương thích
+     3  Tính năng đặc biệt
+     3  Phụ kiện trong hộp
+     2  Kích thước màn hình
+     2  Đèn hồng ngoại
+
+===== phucanh / computer_components  (970921 records, 121 keys) =====
+   616  Mô tả khác
+   592  Kích thước
+   527  Màu sắc
+   380  Phụ kiện kèm theo
+   359  Đèn Led
+   351  Socket
+   317  Loại RAM
+   278  Cổng giao tiếp
+   223  Khe cắm RAM
+   219  Chipset
+   219  Hỗ trợ CPU
+   219  Bus RAM hỗ trợ
+   219  Khe cắm trong
+   219  Khe cắm mở rộng
+   219  Cổng giao tiếp ngoài
+   219  Âm thanh
+   218  Kích thước Main
+   217  Kết nối mạng
+   212  Chuẩn giao tiếp
+   212  Chi tiết Vga
+   204  Tính năng khác
+   204  Thông số (Lan/Wireless)
+   197  Tốc độ quạt
+   196  Chất liệu
+   194  Độ ồn
+   193  Chip đồ họa
+   193  Bộ nhớ trong
+   193  Kiểu bộ nhớ
+   193  Giao diện bộ nhớ
+   193  Chuẩn khe cắm
+   192  Bộ nhớ Cache
+   191  Engine Clock
+   191  Loại case
+   191  Hỗ trợ Mainboard
+   190  Khay ổ cứng
+   190  Hệ thống làm mát
+   186  Công suất nguồn yêu cầu
+   185  DirectX
+   176  Độ phân giải
+   172  Hỗ trợ hiển thị tối đa
+   164  Tốc độ bộ nhớ
+   152  Dung lượng
+   152  Tốc độ đọc (SSD)
+   152  Tốc độ ghi (SSD)
+   147  CUDA Core
+   145  Hỗ trợ Socket
+   142  Hỗ trợ cổng cắm
+   139  Kích thước bộ tản nhiệt
+   136  Dòng CPU
+   132  Kích thước quạt
+   132  Thế hệ CPU
+   132  Model CPU
+   132  Tốc độ
+   132  Nhân CPU
+   132  Luồng CPU
+   132  Bộ nhớ hỗ trợ
+   132  VXL đồ họa
+   131  Chuẩn nguồn
+   131  Quạt làm mát
+   131  Kích cỡ nguồn
+   130  Kiểu đóng gói
+   130  Công suất tối đa
+   129  Tốc độ Turbo tối đa
+   129  Kiểu cáp nguồn
+   119  Đầu cấp điện cho main
+   110  Dây chuyền công nghệ
+   109  Điện áp vào
+    99  Dung lượng RAM
+    99  TDP
+    95  Bus ram
+    95  Tản nhiệt
+    95  Tự động sửa lỗi
+    95  Hiệu điện thế
+    93  Độ trễ
+    87  Số lượng quạt
+    64  Dung lượng ổ cứng
+    60  Tốc độ quay
+    60  Nhu cầu sử dụng
+    59  Đầu cấp điện cho hệ thống
+    58  Vật liệu
+
+===== phucanh / computer_monitors  (492797 records, 29 keys) =====
+  1613  Nhu cầu
+  1613  Kích thước màn hình
+  1613  Độ phân giải
+  1613  Độ sáng
+  1613  Tấm nền
+  1613  Cổng giao tiếp
+  1601  Thời gian đáp ứng
+  1601  Tần số quét
+  1601  Tỷ lệ tương phản
+  1601  Góc nhìn
+  1601  Xuất xứ
+  1599  Phụ kiện kèm theo
+  1598  Tính năng khác
+  1559  Loa tích hợp
+   121  Màu sắc
+   113  Loại màn hình
+   100  Số lượng lắp ghép
+   100  Tương thích màn hình
+   100  Chuẩn Vesa
+   100  Chất liệu khung viền
+   100  Xoay cơ động
+   100  Tải trọng hỗ trợ
+   100  Kiểu lắp đặt
+   100  Mô tả khác
+    30  Bảo hành
+    21  Chân đế
+     6  Kích thước
+     6  Trọng lượng
+     1  Camera
+
+===== phucanh / desktop_computers  (330050 records, 85 keys) =====
+  1094  Bộ VXL
+  1086  Dung lượng ổ cứng
+  1074  Kích thước
+  1058  Hệ điều hành
+  1056  Loại ổ cứng
+   965  Bộ nhớ RAM
+   950  Dòng CPU
+   942  Card đồ họa
+   920  Số lõi CPU
+   918  Số luồng
+   897  Hỗ trợ RAM tối đa
+   897  Khe cắm RAM
+   892  Tốc độ CPU
+   881  Ổ quang
+   875  Ổ cứng
+   871  Kết nối không dây
+   866  Bộ nhớ đệm
+   863  Trọng lượng
+   848  Chipset
+   846  Mã CPU
+   837  Thông số (Lan/Wireless)
+   808  Bộ nguồn
+   804  Tần số turbo tối đa
+   789  Dung lượng RAM
+   752  Bảo hành
+   747  Loại RAM
+   729  Tốc độ Bus RAM
+   702  Phím, chuột
+   695  Phụ kiện
+   689  Kiểu dáng
+   647  Cổng giao tiếp sau
+   643  Chuẩn ổ cứng
+   633  Cổng giao tiếp trước
+   573  Khe cắm mở rộng
+   499  Card tích hợp
+   432  Công nghệ CPU
+   346  Mô tả khác
+   220  Màu sắc
+   212  Cổng giao tiếp
+   212  Độ phân giải
+   212  Webcam
+   210  Màn hình
+   210  Màn hình cảm ứng
+   190  Chuẩn ổ cứng mở rộng
+   189  Chi tiết mainboard
+   189  Chi tiết Ram
+   189  Chi tiết ổ cứng/ SSD
+   189  Chi tiết Vga
+   189  Tản nhiệt CPU
+   189  Vỏ Case
+   161  Bộ nhớ
+   104  Bo mạch chủ
+    72  Phần mềm ứng dụng
+    50  Card màn hình
+    44  Cổng kết nối
+    42  Công nghệ màn hình
+    42  Số lượng bộ VXL tối đa
+    42  Số lượng khay/ Dung lượng tối đa
+    42  Hỗ trợ giao tiếp
+    42  RAID hỗ trợ
+    42  Cạc mạng
+    42  Công suất nguồn
+    42  Số lượng nguồn tối đa
+    42  Bàn phím/ Chuột
+    32  Dung lượng
+    32  Tốc độ quay
+    32  Chuẩn giao tiếp
+    32  Tốc độ truyền dữ liệu
+    32  Tính năng khác
+    32  Công nghệ âm thanh
+    24  Bộ nhớ Cache
+    20  Mã Path
+    14  Hãng HDD
+    12  Hãng Ram
+    10  Chất liệu
+     4  Mô tả dịch vụ
+     4  Hỗ trợ Raid
+     2  Kích thước màn hình
+     2  Chuẩn giao tiếp ổ cứng
+     2  Khe cắm ổ cứng
+
+===== phucanh / gaming_computers  (3080 records, 36 keys) =====
+   110  Bộ VXL
+   110  Chi tiết mainboard
+   110  Chi tiết Ram
+   110  Chi tiết ổ cứng/ SSD
+   110  Chi tiết Vga
+   110  Tản nhiệt CPU
+   110  Bộ nguồn
+   110  Vỏ Case
+   110  Dung lượng ổ cứng
+   110  Loại ổ cứng
+   110  Card đồ họa
+   110  Dòng CPU
+   110  Mã CPU
+   110  Tốc độ CPU
+   110  Tần số turbo tối đa
+   110  Số lõi CPU
+   110  Số luồng
+   110  Bộ nhớ đệm
+   110  Chipset
+   110  Phím, chuột
+   110  Hệ điều hành
+   108  Kích thước
+   107  Bảo hành
+   104  Bộ nhớ
+    24  Công nghệ CPU
+     9  Bộ nhớ RAM
+     3  Hỗ trợ RAM tối đa
+     3  Ổ cứng
+     3  Chuẩn ổ cứng
+     3  Kết nối không dây
+     3  Kiểu dáng
+     3  Khe cắm RAM
+     3  Card tích hợp
+     3  Thông số (Lan/Wireless)
+     3  Ổ quang
+     3  Trọng lượng
+
+===== phucanh / gaming_devices  (1504620 records, 50 keys) =====
+  2561  Màu sắc
+  2463  Mô tả khác
+  2354  Chuẩn kết nối
+  2351  Kết nối
+  1783  Đèn Led
+  1684  Kiểu dáng
+  1262  Loại Pin
+  1107  Switch
+  1077  Độ phân giải tối đa
+  1010  Chất liệu
+   939  Trọng lượng
+   494  KEYCAP
+   400  Thời gian pin
+   399  Phụ kiện
+   395  Layout
+   348  Thiết kế
+   309  Loại tai nghe
+   309  Jack cắm, Cổng sạc
+   309  Điều khiển
+   291  Tiện ích, tính năng
+   246  Kết nối cùng lúc
+   200  Phần mềm
+   174  Thời lượng pin tai nghe, hộp sạc
+   147  Kiểu ghế
+   144  Tải trọng
+   144  Loại chân
+   126  Tương thích
+   123  Chất liệu khung viền
+   111  Kích thước
+   111  Loại kê tay
+    90  Công nghệ kết nối
+    87  Độ bền chuột
+    63  Độ ngả lưng tối đa
+    54  Tính năng khác
+    45  Chiều cao
+    39  Phím điều khiển
+    39  Microphone
+    33  Tần số
+    33  Chiều dài dây
+    30  Độ nhạy
+    30  Phụ kiện kèm theo
+    27  Trở kháng
+    21  Độ dày
+    21  Độ phân giải
+    15  Mắt đọc
+     3  Số phím
+     3  Tích hợp pin
+     3  Công suất
+     3  Độ sáng tối đa
+     3  Tính năng đặc biệt
+
+===== phucanh / laptop  (644737 records, 54 keys) =====
+  1965  Màu sắc
+  1959  Bộ VXL
+  1959  Bộ nhớ RAM
+  1959  Ổ cứng
+  1959  Kích thước màn hình
+  1959  Cổng giao tiếp
+  1959  Hệ điều hành
+  1959  Dung lượng ổ cứng
+  1959  Loại ổ cứng
+  1959  Độ phân giải
+  1959  Công nghệ màn hình
+  1959  Thông số pin
+  1959  Trọng lượng
+  1956  Hỗ trợ RAM tối đa
+  1953  Card màn hình
+  1953  Kích thước
+  1953  Khe cắm ổ cứng
+  1953  Card tích hợp
+  1953  Tần số quét
+  1953  Kết nối không dây
+  1953  Đèn bàn phím
+  1934  Mã CPU
+  1923  Card đồ họa
+  1914  Số lõi CPU
+  1913  Tốc độ CPU
+  1911  Webcam
+  1905  Tính năng đặc biệt
+  1887  Chuẩn giao tiếp ổ cứng
+  1863  Dung lượng RAM
+  1827  Chất liệu
+  1818  Thông số (Lan/Wireless)
+  1804  Dòng CPU
+  1785  Khe cắm RAM
+  1767  Loại RAM
+  1748  Công nghệ CPU
+  1745  Tần số turbo tối đa
+  1745  Số luồng
+  1745  Bộ nhớ đệm
+  1469  Tốc độ Bus RAM
+   829  Bảo hành
+   353  Màn hình cảm ứng
+   334  Phụ kiện
+    72  Phụ kiện kèm theo
+    69  Phụ kiện trong hộp
+    66  Camera
+    66  Công nghệ âm thanh
+    24  Âm thanh
+    12  Mô tả khác
+     6  Kết nối
+     3  Chuẩn kết nối
+     3  Kiểu dáng
+     3  Loại Pin
+     3  Đèn Led
+     1  Part number
+
+===== phucanh / mobile_devices_and_tablets  (238206 records, 81 keys) =====
+   950  Kích thước
+   944  Trọng lượng
+   893  Công nghệ màn hình
+   893  Sim
+   890  Độ phân giải
+   873  Cổng sạc
+   864  Dung lượng pin
+   864  Màu sắc
+   848  Kích thước màn hình
+   824  Bộ nhớ trong
+   815  Chipset/ CPU
+   815  Camera Trước
+   815  Camera Sau
+   815  Kết nối di động
+   804  Hỗ trợ thẻ nhớ
+   797  RAM
+   788  Tần số quét
+   785  Hệ điều hành
+   774  Mô tả khác
+   766  Quay phim
+   671  Tính năng đặc biệt
+   532  Tốc độ CPU
+   472  Kết nối không dây
+   472  Cổng tai nghe
+   472  Phụ kiện trong hộp
+   427  Kết nối
+   421  Cảm biến
+   367  Chip đồ họa
+   343  Bluetooth
+   328  Tai nghe
+   307  Tính năng camera
+   277  Công nghệ bảo mật
+   252  Công nghệ sạc
+   231  Số lõi CPU
+   228  Phụ kiện kèm theo
+   228  Tính năng màn hình
+   220  Chip đồ họa GPU
+   150  Đặc điểm nổi bật
+   136  Thời gian ra mắt
+   118  Công suất sạc
+   110  Dụng lượng thẻ nhớ tối đa
+    97  Tính năng
+    82  Hỗ trợ thẻ nhớ tối đa
+    80  Cổng vào
+    78  Kích thước mặt
+    78  Chất liệu vỏ
+    78  Chất liệu dây
+    78  Pin
+    78  Hình dáng mặt
+    78  Màu sắc dây
+    78  Sạc không dây
+    65  Tương thích
+    51  Cổng ra
+    48  Dung lượng
+    45  Màu sắc vỏ
+    45  Kích cỡ dây
+    39  Phiên bản yêu cầu
+    36  Cổng kết nối
+    35  Tiện ích, tính năng
+    33  Loại cáp sạc
+    33  Độ dài dây
+    33  Bảo mật
+    30  Chất liệu khung viền
+    27  Thời gian sạc đầy pin
+    26  Loại tai nghe
+    26  Thiết kế
+    26  Jack cắm, Cổng sạc
+    26  Kết nối cùng lúc
+    26  Công nghệ kết nối
+    26  Thời lượng pin tai nghe, hộp sạc
+    24  Độ sáng tối đa
+    24  Chất liệu
+    21  Bộ nhớ trong (ROM)
+    21  Mã Path
+    15  Phím điều khiển
+    15  Điều khiển
+    15  Công nghệ âm thanh
+    15  Chất liệu mặt lưng
+    15  Loại điện thoại
+     6  Thông tin khác
+
+===== phucanh / networking_devices  (243438 records, 36 keys) =====
+   802  Mô tả khác
+   651  Tốc độ LAN
+   639  Cổng kết nối
+   445  Băng tần Wifi
+   439  Angten
+   409  Chuẩn kết nối
+   325  Nhu cầu sử dụng
+   310  Số thiết bị truy cập
+   307  Số cổng
+   307  Switch POE
+   292  Chất liệu vỏ
+   285  Switch cổng quang
+   285  Switch quản lý
+   285  Kiểu Switch
+   269  Công nghệ Mesh
+   232  Lắp đặt
+    97  Chuẩn cắm
+    75  Tính năng Bluetooth
+    66  Cổng giao tiếp
+    39  Hỗ trợ Sim
+    22  Kích thước
+    19  Rack
+    19  Vật liệu
+    19  Quạt thông gió
+    19  Ổ cắm điện
+    19  Cửa mở
+    19  Bánh xe
+    19  Màu sắc
+    12  Thương hiệu
+     8  Kiểm soát của phụ huynh
+     8  Tính năng đặc biệt
+     6  Tốc độ WIFI
+     3  Bluetooth
+     3  Hỗ trợ hệ điều hành
+     3  Phụ kiện trong hộp
+     3  Tương thích
+
+===== phucanh / office_equipment  (1369140 records, 77 keys) =====
+  1801  Mô tả khác
+  1410  Kích thước
+  1378  Xuất xứ
+  1306  Cổng giao tiếp
+  1302  Trọng lượng
+  1029  Khổ giấy
+   865  Độ phân giải
+   663  Khay nạp bản gốc tự động (ADF)
+   593  Dùng cho máy
+   590  Tốc độ in
+   559  Số lượng bản in tối đa
+   550  Bộ nhớ
+   549  Công nghệ
+   526  Dùng mực
+   520  Khổ giấy chi tiết
+   474  Chức năng
+   459  Bảo hành
+   445  Công suất
+   445  Thời gian lưu tối đa
+   445  Điện áp vào/ ra
+   445  Tần số nguồn vào
+   442  Loại máy in
+   432  In đảo mặt
+   233  Tốc độ
+   220  Độ ồn
+   206  Kiểu hủy
+   206  Công suất hủy
+   206  Khả năng hủy
+   206  Thùng chứa
+   206  Kích thước hủy
+   153  Scan hai mặt
+   118  Bảo hành chi tiết
+   110  Nguồn điện
+   106  Chiều rộng in tối đa
+   106  Chiều dài in tối đa
+    98  Phần mềm
+    96  Kiểm soát vào ra
+    96  Bộ nhớ lưu trữ
+    96  Khả năng quản lý
+    96  Pin lưu điện
+    94  Kiểu kết nối
+    80  Cấu hình chuẩn
+    80  Bộ nhớ (Ram)
+    80  Đảo mặt bản gốc
+    80  Đảo mặt bản sao
+    80  Thu phóng
+    80  Thông số (Lan/Wireless)
+    80  Ngôn ngữ in
+    80  Hỗ trợ hệ điều hành
+    80  Trọng lượng (Cân nặng)
+    74  Màu sắc
+    60  Phụ kiện kèm theo
+    59  Loại điện thoại
+    59  Màn hình hiển thị
+    59  Màn hình
+    59  Tổ hợp
+    59  Danh bạ
+    59  Thời gian thoại
+    59  Tính năng
+    38  Loại sản phẩm
+    38  Độ thu phóng
+    38  Độ tương phản
+    38  Độ sáng
+    38  Tuổi thọ đèn
+    24  Âm thanh
+    16  Kiểu dáng
+    14  Công nghệ in
+    14  Công suất hút ẩm
+    14  Công suất tiêu thụ điện
+     8  Đặc điểm khác
+     6  Khay giấy
+     6  Tính năng khác
+     4  Tốc độ fax
+     4  Chức năng Copy
+     2  Kiểu màn chiếu
+     2  Kích cỡ
+     2  ADF
+
+===== phucanh / projectors  (94556 records, 40 keys) =====
+   447  Kích thước
+   268  Độ phân giải
+   268  Trọng lượng
+   268  Xuất xứ
+   256  Công nghệ
+   248  Mô tả khác
+   208  Độ thu phóng
+   208  Độ tương phản
+   208  Độ sáng
+   208  Tuổi thọ đèn
+   208  Cổng giao tiếp
+   208  Bảo hành chi tiết
+   202  Loại sản phẩm
+   196  Âm thanh
+   179  Kiểu màn chiếu
+   179  Kích cỡ
+    86  Màu sắc
+    60  Kích thước màn hình
+    60  Nguồn sáng
+    60  Tấm nền
+    60  Tỷ lệ màn hình
+    60  Độ sáng tối đa
+    60  Tỷ lệ tương phản
+    60  Tổng công suất loa
+    60  Thông tin khác
+    60  Hệ điều hành
+    60  CPU
+    60  RAM
+    60  Bộ nhớ trong (ROM)
+    42  Thông tin chi tiết
+    29  Chuẩn kết nối
+    24  Bảo hành
+     8  Đặc điểm khác
+     4  Phiên bản
+     4  Tính năng khác
+     3  Chuẩn cắm
+     2  Băng tần Wifi
+     2  Angten
+     2  Tính năng Bluetooth
+     1  Tính năng
+
+===== phucanh / storage_devices  (420026 records, 57 keys) =====
+  1041  Mô tả khác
+   975  Dung lượng
+   798  Màu sắc
+   620  Kích thước
+   452  Chuẩn giao tiếp
+   411  Loại ổ
+   384  Chuẩn kết nối
+   242  Tốc độ đọc (SSD)
+   242  Tốc độ ghi (SSD)
+   179  Tốc độ đọc
+   174  Trọng lượng
+   140  Tốc độ ghi
+   135  Nhu cầu sử dụng
+   132  Loại thẻ nhớ
+   128  Tốc độ
+   118  Cổng giao tiếp
+   109  Bộ VXL
+   109  Bộ nhớ RAM
+   109  Ổ cứng
+   109  Chuẩn ổ cứng
+   109  Hỗ trợ Raid
+   109  Dòng CPU
+   109  Công nghệ CPU
+   109  Mã CPU
+   109  Tốc độ CPU
+   109  Số lõi CPU
+   109  Số khay đựng ổ cứng
+    94  Dung lượng tối đa
+    71  Màn hình
+    53  Loại tiền tệ
+    53  Nguồn điện
+    53  Tính năng
+    53  Xuất xứ
+    48  Tần số turbo tối đa
+    41  Dung lượng ổ cứng
+    41  Tốc độ quay
+    41  Tính năng khác
+    35  Bộ nhớ Cache
+    33  Phụ kiện kèm theo
+    27  Bảo hành
+    24  Loại Pin
+    24  Thời gian pin/ ghi âm tối đa
+    24  Định dạng ghi âm
+    24  Kích thước tối đa
+    17  Hỗ trợ RAM tối đa
+    12  Số lượng khay/ Dung lượng tối đa
+    12  Kết nối
+    12  Định dạng phát lại
+     9  Cảm biến hình ảnh
+     9  Điểm ảnh
+     9  Zoom quang
+     9  Ống kính
+     9  Thẻ nhớ
+     9  Trọng lượng thân máy
+     6  Tính năng đặc biệt
+     3  Kiểu đóng gói
+     3  Theo nhu cầu
+
+===== thuancomputer / computer_cases  (109999 records, 377 keys) =====
+   799  Kích thước
+   742  Cổng kết nối
+   730  Khe mở rộng
+   728  Hỗ trợ Mainboard
+   658  Hỗ trợ
+   629  Hỗ trợ VGA
+   578  Loại case
+   524  Hỗ trợ tản nhiệt khí
+   514  Hỗ trợ tản nhiệt nước
+   499  Hỗ trợ Fan Case
+   264  Màu sắc
+   226  Chất liệu
+   207  Vật liệu
+   198  Model
+   161  Thương hiệu
+   144  Hỗ trợ bo mạch chủ
+   134  Thiết bị kết nối ngoại vi I/O
+   133  Chiều cao tản nhiệt CPU tối đa
+   123  Mã sản phẩm
+   119  Kiểu dáng
+   119  Kích thước vỏ case
+   115  Khe cắm mở rộng
+   105  Chiều dài thẻ VGA tối đa
+    91  Khe cắm HDD & SSD
+    90  Bảo hành
+    87  Quạt tản nhiệt
+    83  Tên sản phẩm
+    82  Kích thước tiêu chuẩn Case để lắp PSU
+    81  Khoang ổ đĩa
+    75  Hỗ trợ mainboard
+    72  Hỗ trợ tản nhiệt CPU
+    64  Fan
+    63  Hãng sản xuất
+    58  Kích thước case
+    57  Loại sản phẩm
+    53  Cổng I/O
+    46  Khối lượng
+    44  Sau
+    44  Cổng Kết Nối
+    40  Trọng lượng sản phẩm/Trọng lượng sản phẩm + Bao bì
+    39  Hỗ trợ fan
+    38  Khe cắm HDD & SDD
+    35  Nóc
+    35  Mặt trước
+    35  Trọng lượng
+    35  Sản phẩm
+    34  Chiều cao tối đa CPU Cooler
+    34  Độ dài tối đa VGA
+    34  Màu
+    33  Ghi chú quạt kèm theo (nếu có)
+    33  Ghi chú mặt kính
+    31  Đáy
+    30  Hỗ Trợ Tản nhiệt nước
+    30  Mặt trên
+    30  Mặt sau
+    29  Kích thước sản phẩm
+    29  Kích thước đóng gói
+    29  Form Factor
+    29  Hỗ trợ bộ nguồn
+    29  Kính cường lực
+    29  Chất Liệu
+    28  Nguồn điện
+    27  Hỗ trợ quạt
+    25  Khe cắm HDD/SSD
+    24  Chiều cao tản nhiệt CPU
+    24  Khe cắm PCI mở rộng
+    24  Quạt tản nhiệt (tối đa)
+    24  Chiều dài VGA tối đa
+    24  PSU Foam Factor
+    23  Hỗ Trợ VGA
+    23  Hỗ trợ Fan LED
+    23  Kích thước Case
+    21  Thương Hiệu
+    21  Màu Sắc
+    20  Bộ lọc bụi
+    20  Hỗ trợ tản nhiệt AIO
+    20  Cooling/quạt tản nhiệt
+    19  Hỗ trợ số lượng ổ cứng
+    19  Cổng kết nối I/O mặt trước
+    19  Hỗ trợ quạt tản nhiệt
+
+===== thuancomputer / computer_monitors  (31996 records, 66 keys) =====
+   591  Thời gian đáp ứng
+   546  Kiểu dáng màn hình
+   546  Tần số quét màn
+   541  Tỉ lệ khung hình
+   540  Kích thước mặc định
+   540  Phân giải điểm ảnh
+   535  Cổng cắm kết nối
+   525  Công nghệ tấm nền
+   523  Chỉ số màu sắc
+   501  Độ sáng hiển thị
+   481  Hỗ trợ tiêu chuẩn
+   468  Kích thước
+   267  Khối lượng tịnh
+   144  Loa
+   110  Phụ kiện trong hộp
+    88  Tỷ lệ tương phản
+    86  VESA
+    75  Độ phân giải
+    75  Tấm nền
+    71  Tương phản
+    71  Trọng lượng
+    57  Cổng kết nối
+    49  Bộ lọc ánh sáng xanh
+    49  Khối lượng
+    45  Tốc độ làm mới
+    39  Loại màn hình
+    39  Tỉ lệ
+    39  Phụ kiện
+    35  Kích thước (mm)
+    35  Khối lượng tịnh (kg)
+    34  sRGB
+    24  Tần số quét
+    18  Thương hiệu
+    18  Độ sáng tối đa
+    16  Cổng khác
+    15  Chuẩn VESA treo tường
+    12  Độ tương phản
+    12  Thời gian phản hồi
+    11  Nổi bật
+     9  Bề mặt Hiển thị
+     9  Loại đèn nền
+     9  Tấm nề
+     9  Khử nhấp nháy
+     9  Kích thước hộp (W x H x D)
+     9  Khoá Kensington
+     6  Model
+     6  Tần số phản hồi
+     6  Độ cong
+     6  Độ sáng
+     6  Dải màu
+     6  Hỗ trợ xoay
+     6  Hỗ trợ Vesa Mount
+     6  Video Port
+     6  Thời giản phản hồi
+     6  Khối lượn tịnh
+     6  Giá bán
+     6  Màu sắc
+     6  Màu hiển thị
+     6  Trọng lượng tịnh
+     6  Vesa
+     6  Khóa Kensington
+     6  Hỗ trợ VESA
+     6  g nghệ tấm nền
+     5  Hỗ trợ
+     5  Trọng lượng tịnh với chân đế
+     4  Cổng USB
+
+===== thuancomputer / cpu_coolers  (71410 records, 131 keys) =====
+   620  Kích thước
+   574  Loại vòng bi
+   548  Độ ồn
+   538  TDP
+   513  Kích thước tản
+   506  Tốc độ bơm
+   501  Bộ tản nhiệt
+   500  Tốc độ định mức
+   476  Đầu nối ARGB
+   463  Intel
+   446  Lưu lượng không khí
+   440  Áp suất không khí
+   435  Cổng kết nối
+   401  Kích thước bơm
+   269  Kích thước LCD
+   137  Socket hỗ trợ
+   131  Thương hiệu
+   116  Hỗ trợ socket
+   107  Giá bán
+   104  Tốc độ quạt
+    94  Loại
+    92  Kích thước quạt
+    90  Tên sản phẩm
+    78  Kích thước sản phẩm
+    78  Kích thước Fan
+    78  Tốc độ Fan
+    77  Màu sắc
+    76  Số lượng quạt
+    72  Tương thích
+    71  Đồng bộ hiệu ứng
+    62  Sản phẩm
+    62  Chân cắm
+    62  Hiệu điện thế
+    60  Lighting effect
+    53  Ống đồng
+    48  Trọng lượng
+    47  Tháp tản nhiệt
+    47  AMD
+    42  Độ ồn bơm
+    41  Lưu lượng khí
+    36  Chất liệu
+    36  LGA
+    36  Kích thước máy bơm
+    36  Tốc độ định mức của máy bơm
+    36  Độ ồn của máy bơm
+    36  Điện áp định mức
+    36  Kích thước Radiator
+    35  Loại tản nhiệt
+    34  Model
+    30  Điện áp
+    29  Tốc độ
+    29  Tốc độ quay
+    29  Kích thước tản nhiệt nước
+    29  Thiết bị tương thích
+    24  Chất liệu tản nhiệt
+    24  Quạt
+    24  Công suất tiêu thụ của máy bơm
+    24  Có màn hình IPS 2 inch (320*240)
+    24  Kích thước fan
+    24  Màn hình
+    23  Hãng sản xuất
+    18  Tiêu thụ
+    18  Bảo hành
+    18  LED
+    18  Ampe
+    18  Đầu nối
+    18  Đầu nối bơm
+    18  Đầu nối quạt
+    18  Loại trục quay
+    18  Đồng bộ led ARGB với main board bằng phần mềm
+    18  Tốc độ fan
+    17  Loại sản phẩm
+    17  Đèn nền
+    12  Kết nối
+    12  Áp suất khí
+    12  Kích thước Raid
+    12  Mã sản phẩm
+    12  Tốc độ FAN
+    12  Đèn LED
+    12  Khối lượng
+
+===== thuancomputer / cpus  (22070 records, 86 keys) =====
+   363  Tần số turbo tối đa
+   349  Hỗ trợ socket
+   345  Số lõi
+   342  Bộ nhớ đệm
+   340  Tên mã
+   340  Công suất cơ bản của bộ xử lý
+   292  Bo mạch đề nghị
+   283  Dung lượng bộ nhớ tối đa
+   283  Các loại bộ nhớ (tùy vào bo mạch chủ)
+   273  Yêu cầu VGA
+   216  Số P-core
+   216  Tần số cơ sở của P-core
+   146  Socket
+   134  Tần số cơ sở
+    89  Số nhân (Cores)
+    89  Số luồng (Threads)
+    89  Tốc độ xử lý
+    89  Bộ nhớ đệm L2
+    89  Bộ nhớ đệm L3
+    89  Điện năng tiêu thụ mặc định
+    85  Phiên bản PCI Express
+    76  Thuật in thạch bản
+    61  Giải pháp tản nhiệt (PIB)
+    57  Các loại bộ nhớ
+    54  Bộ nhớ đệm
+    51  Dung lượng bộ nhớ tối đa (tùy vào loại bộ nhớ)
+    48  Kiến trúc
+    36  Bộ nhớ hỗ trợ
+    25  TDP
+    23  Loại RAM Hỗ Trợ
+    21  Giá bán
+    19  Hỗ trợ Chipsets
+    18  Tích hợp đồ họa
+    17  Số lõi/luồng
+    17  Bus ram hỗ trợ
+    17  Mức tiêu thụ điện
+    16  Xung nhịp
+    15  Công nghệ xử lý cho lõi CPU
+    12  Số Nhân
+    11  GPU tích hợp
+    11  Thế hệ
+    11  Số nhân/luồng
+    11  Tần số cơ bản/turbo
+    11  Model
+    10  Đồ họa tích hợp
+     6  Tần số cơ sở (P/E Core)
+     6  NPU
+     6  Công suất (Base/Turbo)
+     6  g suất cơ bản của bộ xử lý
+     6  Số nhân / Luồng
+     6  Xung nhịp tối đa
+     6  Điện năng tiêu thụ
+     6  Hãng
+     6  Nhân
+     6  Luồng
+     6  Tốc độ
+     6  Hỗ trợ bộ nhớ
+     6  Performance-core Max Turbo Frequency
+     6  Efficient-core Max Turbo Frequency
+     6  Performance-core Base Frequency
+     6  Efficient-core Base Frequency
+     5  đệm
+     5  Thương hiệu
+     5  Loại sản phẩm
+     5  Số nhân
+     5  Số luồng
+     5  Tần số cơ sở của bộ xử lý
+     5  ệm
+     4  Lõi và luồng
+     4  Tần số
+     4  Tốc độ truyền dữ liệu
+     4  Tiêu thụ điện năng
+     4  Kích thước bộ nhớ tối đa
+     4  Tên
+     4  Dung lượng bộ nhớ tối Đa
+     4  Loại bộ nhớ
+     4  Cấu hình CPU tối đa
+     4  Bộ nhớ đệm L1
+     4  Hãng sản xuất
+     4  Mã CPU
+
+===== thuancomputer / desktop_computers  (23634 records, 4 keys) =====
+     4  SSD Acer 500GB FA200 PCIe Gen 4 x4, NVMe 2.0 (R
+     3  Ổ cứng SSD Apacer M2 512G AS2280P4U NVME Gen3*4 ( R
+     3  Bàn Gaming Cao Chân K (Đen/Black, L
+     2  Ổ cứng SSD Apacer M2 512G AS2280P4U NVME Gen3*4 (R
+
+===== thuancomputer / gaming_computers  (30530 records, 12 keys) =====
+    10  SSD Acer 500GB FA200 PCIe Gen 4 x4, NVMe 2.0 (R
+     5  Bàn Gaming Cao Chân K (Đen/Black, L
+     4  Ổ cứng SSD Apacer M2 512G AS2280P4U NVME Gen3*4 ( R
+     4  Ổ cứng SSD Apacer M2 512G AS2280P4U NVME Gen3*4 (R
+     1  Mainboard
+     1  CPU
+     1  RAM
+     1  SSD
+     1  VGA
+     1  Case
+     1  Nguồn
+     1  Tản nhiệt
+
+===== thuancomputer / gaming_devices  (111831 records, 259 keys) =====
+   756  Kích thước
+   631  Kết nối
+   538  Model
+   486  Trọng lượng
+   458  Thương hiệu
+   304  DPI
+   286  Cảm biến
+   279  Màu sắc
+   275  Đèn LED
+   267  Loại
+   257  Loại chuột
+   251  Tốc độ phản hồi
+   238  Màu
+   200  Chất liệu
+   172  Switch
+   156  Giao diện
+   138  Tuổi thọ nút bấm
+   138  Khối lượng
+   132  Layout
+   126  Chất liệu phím
+   126  Chiều dài dây
+   126  Đèn nền RGB
+   120  Keycap
+   114  Số lượng nút bấm
+   114  Hỗ trợ phần mềm
+   114  Loại Switch
+    84  Hệ điều hành tương thích
+    70  Tên sản phẩm
+    69  Tải trọng
+    66  Hiệu ứng âm thanh khi gõ phím
+    66  Hot-Swap
+    66  Trọng tải theo góc đứng
+    61  Hãng sản xuất
+    54  Dung lượng Pin
+    48  Góc đứng
+    48  Độ cao của điểm tựa tay
+    47  Phương thức kết nối
+    46  Dung lượng pin
+    42  Trở kháng
+    42  Xoay
+    42  Quay
+    42  Sản phẩm
+    42  Khung chân
+    36  Kê tay
+    35  Tần số đáp ứng
+    34  LED
+    34  Mức chịu tải trọng
+    30  Thiết kế
+    30  Đóng gói
+    30  Chuẩn kết nối
+    30  Số lượng phím
+    30  Dung lượng PIN Lithium
+    29  Chuẩn VESA
+    29  Tương thích
+    27  Độ nhạy
+    27  Hỗ trợ màn hình
+    27  Chất liệu khung ghế
+    26  Hướng bắt âm micro
+    24  Độ phân giải
+    24  Công suất
+    24  Loại phím
+    24  Phím bấm
+    24  Tuổi thọ phím
+    24  Tính năng đặc biệt
+    24  Chuột Cảm biến
+    24  Số nút
+    24  Bệ đỡ
+    24  Chân nhựa
+    24  Góc nằm max
+    24  Góc quay điểm tựa tay
+    24  Đường kính chân
+    23  Dải tần số đáp ứng
+    22  Cân nặng
+    22  Sử dụng cho PC, Laptop
+    22  Hãng
+    22  Sử dụng
+    22  Mã sản phẩm
+    22  Độ dài dây
+    21  Kiểu kết nối
+    21  Chiều cao
+
+===== thuancomputer / graphics_cards  (76953 records, 210 keys) =====
+   486  Dung lượng bộ nhớ
+   366  Kích thước
+   336  Băng thông
+   291  Kết nối
+   264  Nguồn yêu cầu
+   255  Hãng sản xuất
+   234  Tốc độ bộ nhớ
+   225  Model
+   198  Tên sản phẩm
+   171  Cổng xuất hình
+   147  Xử lý đồ họa
+   141  Trọng lượng
+   138  Cổng kết nối
+   129  Đơn vị xử lý đồ họa (GPU)
+   120  Giao tiếp
+   117  Nhân CUDA
+   111  CUDA® CORES
+   111  Độ rộng bus bộ nhớ
+   108  Băng thông bộ nhớ
+   105  Core Clock
+   102  Loại bộ nhớ
+    96  Dòng Chip
+    96  Công suất nguồn đề xuất
+    93  Xung bộ nhớ
+    75  Bus bộ nhớ
+    66  Xung nhịp
+    63  Thương hiệu
+    54  Giao diện
+    51  Dòng sản phẩm
+    51  GPU
+    51  Hỗ trợ HDCP
+    51  Engine Clock
+    48  Số nhân CUDA
+    48  Độ phân giải tối đa
+    48  Xung nhịp nhân
+    45  Output
+    45  Mã sản phẩm
+    39  Xung nhịp Cơ bản
+    39  Khối lượng
+    39  Chuẩn giao tiếp
+    36  Dung lượng
+    33  Kết nối nguồn
+    33  Công suất tiêu thụ (TDP)
+    33  Loại quạt
+    33  Hỗ trợ DirectX/OpenGL
+    30  Công nghệ Auto Stop
+    30  OC mode
+    30  Bộ nhớ
+    27  Khe cắm
+    24  Marketing name
+    24  AI Performance
+    24  Default mode
+    24  Giao diện bộ nhớ
+    21  Công nghệ NV hỗ trợ
+    18  OpenGL
+    18  Lõi CUDA
+    18  Memory Speed
+    15  Giá bán
+    15  Graphic Engine
+    15  Extreme Performance
+    15  Nguồn đề xuất
+    15  Độ phân giải
+    15  Boost
+    12  Nhân STEAM
+    12  VRAM
+    12  Tên model
+    12  Xung nhân
+    12  Hiệu năng AI
+    12  Chuẩn Bus
+     9  Graphics Clock
+     9  Nhân xử lý
+     9  Clock
+     9  Đầu cấp nguồn
+     9  Boost Clock (MHz)
+     9  Base Clock (MHz)
+     9  Kiến trúc NVIDIA
+     9  Cân nặng
+     9  Nhân đồ họa
+     9  Boost Clock
+     9  CUDA Cores / Stream Processors
+
+===== thuancomputer / laptop  (2610 records, 10 keys) =====
+   174  Bộ xử lý
+   174  Card đồ họa
+   174  RAM
+   174  Ổ cứng
+   174  Màn hình
+   174  Pin
+   174  Trọng lượng
+   174  Màu sắc
+   138  WIFI
+     6  WiFi
+
+===== thuancomputer / motherboards  (26599 records, 51 keys) =====
+   516  Kích thước
+   489  Socket
+   480  Khe cắm RAM
+   475  Khe cắm ổ cứng
+   431  Khe cắm mở rộng
+   186  Chipset
+   145  Model
+   122  Cổng xuất hình
+    26  Hỗ trợ socket
+    26  USB
+    26  Hỗ trợ
+    22  Thương hiệu
+    21  Cổng kết nối
+    20  Hỗ trợ CPU
+    20  Số khe RAM
+    11  CPU hỗ trợ
+    11  Hỗ trợ RAM
+    11  Kết nối không dây & Bluetooth
+    11  Wifi & Bluetooth
+    11  Mainboard Form Factor
+    11  Socket CPU
+    11  CPU Hỗ trợ
+    11  RAM Hỗ trợ
+    11  Thời gian bảo hành
+    10  LAN
+     6  RAM hỗ trợ
+     6  Ổ cứng hỗ trợ
+     6  Cổng kết nối (Internal)
+     6  Cổng kết nối (Back Panel)
+     6  Kích cỡ
+     6  Dòng sản phẩm
+     6  Kết nối không dây
+     6  Supports
+     6  BIOS
+     6  Form
+     6  Loại sản phẩm
+     6  Mã sản phẩm
+     5  Khe cắm
+     5  Loại Ram
+     5  Dung lượng Ram hỗ trợ tối đa
+     5  WIRELESS LAN & BLUETOOTH
+     5  Kích thước Main
+     5  Loại RAM
+     5  Chuẩn mainboard
+     5  Lưu trữ
+     5  CPU
+     4  Cổng SATA
+     4  LAN không dây
+     4  Card âm thanh
+     4  Chiipset
+     4  Hỗ trợ Ram
+
+===== thuancomputer / power_supplies  (19713 records, 122 keys) =====
+   320  Công suất
+   311  Thương hiệu
+   292  Kích thước
+   267  Quạt làm mát
+   174  Tên sản phẩm
+   174  Chứng nhận hiệu suất
+   144  Loại dây
+    94  Màu sắc
+    87  Hiệu suất
+    70  Model
+    68  Hãng sản xuất
+    65  Hỗ trợ
+    44  Công suất tối đa
+    42  Điện áp đầu vào
+    37  Chuẩn nguồn
+    35  MTBF
+    34  Quạt
+    32  Công suất danh định
+    32  Đầu cấp điện cho main
+    32  Số cổng cắm
+    30  Công suất định mức
+    22  Tiêu chuẩn
+    18  Giá bán
+    18  Nhiệt độ hoạt động
+    18  Đặc điểm nổi bật
+    18  Mã công suất
+    18  Công suất đầu ra tối đa
+    17  Quạt tản nhiệt
+    16  Kết nối
+    12  Hỗ trợ điều khiển nhiệt độ
+    12  80 PLUS
+    12  Size quạt
+    12  Nguồn vào
+    12  Bảo hành
+    12  Hiệu suất chuyển đổi
+    12  Trọng lượng tịnh
+    12  Mã sản phẩm
+    12  Kích thước
+    12  Kích thước (CxRxD)
+    12  Chuẩn
+    12  MODEL
+    12  Công suất tối đa đầu ra
+    12  Kích thước (W/H/D)
+    12  Độ ẩm hoạt động
+    12  Hệ thống làm mát
+    11  PFC
+    11  Chuẩn hiệu suất
+    11  Công suất
+    10  Công suất nguồn
+     6  Hiệu chỉnh hệ số công suất (PFC)
+     6  Cổng D-type 4PIN
+     6  Cổng SATA
+     6  Cổng cấp nguồn cho bo mạch chủ
+     6  Cổng cấp nguồn cho CPU
+     6  Cổng PCI-E
+     6  Chứng nhận an toàn
+     6  P/N
+     6  Điện áp vào
+     6  Loại
+     6  Điện áp đầu vào AC
+     6  Tổng trọng lượng
+     6  Thông số kỹ thuật của Intel
+     6  Tiêu chuẩn nguồn
+     6  Trọng lượng
+     6  Hệ số công suất
+     6  Cổng giao tiếp
+     6  Mã sản phẩm (P/N)
+     6  PFC (Hiệu chỉnh hệ số công suất)
+     6  Tính năng đặc biệt
+     6  Các tính năng bảo vệ
+     6  Chuẩn nguồn
+     6  Công suất danh định
+     6  Đầu cấp điện cho main
+     6  Đầu cấp điện cho hệ thống
+     6  Quạt làm mát
+     6  Phụ kiện kèm theo
+     6  Màu sắc
+     6  Kích thước quạt
+     6  Cân nặng
+     6  Sự bảo vệ
+
+===== thuancomputer / ram  (27481 records, 78 keys) =====
+   430  Dung lượng
+   311  Bus
+   280  Thương hiệu
+   233  Tản nhiệt
+   204  Điện áp
+   136  LED
+   122  Loại RAM
+   118  Model
+   108  Độ trễ XMP
+   108  Điện áp XMP
+   108  Chuẩn RAM
+   107  Dung lượng cấu hình
+   107  Chuẩn kết nối
+   107  Tương thích
+   107  Bus XMP
+   102  Tự sửa lỗi ECC
+    91  Loại sản phẩm
+    86  Bus RAM
+    82  Độ trễ
+    74  Màu sắc
+    73  Bảo hành
+    65  Hãng sản xuất
+    62  Cas
+    47  Hỗ trợ
+    41  Series
+    32  Chuẩn
+    31  Loại Ram
+    27  Bộ nhớ
+    23  Tên sản phẩm
+    21  Hãng sản xuất
+    21  Chuẩn
+    21  Dung lượng
+    21  Điện áp
+    21  Độ trễ Cas
+    21  Pin
+    20  Kiểu
+    20  Đèn LED
+    20  Dạng RAM
+    18  Chuẩn Ram
+    15  Mã sản phẩm
+    15  Kích thước
+    15  Voltage
+    12  Nhà sản xuất
+    12  Điện thế
+    11  Công nghệ bộ nhớ
+    11  Bus Ram
+    11  Led
+    10  Dòng
+    10  Led RGB
+     6  Thế hệ
+     6  Bus hỗ trợ
+     6  Đèn led
+     6  Model Name
+     6  Tự Sửa lỗi
+     6  Đèn Led
+     6  Phân loại
+     6  Tốc độ Bus
+     6  Rated voltage
+     6  Loại
+     6  Màu
+     6  Hệ Số Hình Dạng
+     6  Độ trể CAS CL46
+     6  Điện áp hoạt động
+     6  Kích thước Box
+     6  Trọng lượng
+     5  ECC
+     5  Điện áp kiểm chứng
+     5  Độ trể kiểm chứng
+     5  Công nghệ
+     5  Tốc độ bộ nhớ
+     5  Tính năng đặc biệt
+     5  Cas Latency
+     5  Hãng
+     5  Tốc độ
+     4  CAS
+     4  Intel XMP 3.0
+     3  RAM series
+     3  Loại bộ nhớ
+
+===== thuancomputer / storage_devices  (15950 records, 100 keys) =====
+   249  Dung lượng
+   199  Hãng sản xuất
+   185  Kích thước
+   130  Tốc độ đọc tuần tự
+   130  Tốc độ ghi tuần tự
+   126  Chuẩn kết nối
+   121  Dung lượng ổ cứng
+   121  Form Factor
+   112  Thương hiệu
+   112  Tốc độ đọc
+   102  Tốc độ ghi
+    98  Độ bền (TBW)
+    96  Chuẩn giao tiếp
+    79  TBW
+    76  Thời gian bảo hành
+    71  Giao diện
+    55  Bảo hành
+    44  MTBF
+    43  Model
+    41  Tên sản phẩm
+    35  Kích cỡ
+    33  Trọng lượng
+    32  Nhiệt độ hoạt động
+    25  Giao tiếp
+    24  NAND Flash
+    23  Tốc độ ghi tối đa
+    20  Màu sắc
+    20  Mã hóa
+    20  Tốc độ
+    20  Tương thích
+    20  Khối lượng
+    15  NAND
+    15  Tốc độ đọc/ghi (tối đa)
+    15  Kết nối
+    13  Tốc độ truyền tải
+    13  Tốc độ đọc/ghi 4K (Tối đa)
+    13  Tốc đọc đọc tối đa
+    12  Nhiệt độ lưu trữ
+    12  Kích thước (D x R x C)
+    10  Chuẩn SSD
+    10  Tốc độ đọc tối đa
+    10  Dung lượng bộ nhớ
+    10  Giao Tiếp
+    10  Phân loại ổ cứng
+     9  Loại NAND
+     9  Hỗ trợ ECC
+     9  Tốc độ đọc ghi
+     9  Kiểu Flash
+     9  Đọc tuần tự lên đến
+     9  Ghi tuần tự
+     9  Giao thức
+     9  Tốc độ đọc/ghi
+     8  Cân nặng
+     5  Phân loại
+     5  Tốc độ tải
+     5  THƯƠNG HIỆU
+     5  BẢO HÀNH
+     5  DUNG LƯỢNG BỘ NHỚ
+     5  PHÂN LOẠI Ổ CỨNG
+     5  GIAO TIẾP
+     5  TỐC ĐỘ ĐỌC-GHI
+     5  ộ ghi
+     5  Tuổi thọ bộ nhớ (TBW)
+     5  Giá bán
+     5  Dung Lượng
+     5  Loại Flash Memory
+     5  Kích Thước SSD
+     5  Tương Thích
+     5  Tốc độ Đọc (MB/s)
+     5  Tốc độ Ghi (MB/s)
+     5  Read/Write
+     5  Hệ Số Hình Dạng
+     5  Đọc tuần tự (tối đa*)
+     5  Ghi tuần tự (tối đa*)
+     5  Khả năng chống sốc
+     5  Độ bền
+     5  Dung lượng lưu trữ
+     5  Tốc độ đọc / ghi (tối đa)
+     5  Chống sốc
+     5  Đọc/Ghi Tuần tự
