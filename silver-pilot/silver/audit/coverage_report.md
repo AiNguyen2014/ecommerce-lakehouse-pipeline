@@ -34,12 +34,12 @@ Key properties held on real data:
 
 | Source / Category | Records | With ≥1 attr | Coverage | Pass | Warning | Unresolved | Rejected | Conflicts | Duplicates |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| hoanghamobile / computer_monitors | 208 | 139 | 66.8% | 63 | 0 | 145 | 0 | 0 | 0 |
+| hoanghamobile / computer_monitors | 208 | 142 | 68.3% | 63 | 0 | 145 | 0 | 0 | 0 |
 | thuancomputer / motherboards | 105 | 95 | 90.5% | 2 | 5 | 98 | 0 | 5 | 0 |
-| phucanh / networking_devices | 401 | 107 | 26.7% | 105 | 0 | 296 | 0 | 0 | 0 |
-| cellphones / desktop_computers | 117 | 81 | 69.2% | 0 | 80 | 37 | 0 | 139 | 0 |
+| phucanh / networking_devices | 401 | 232 | 57.9% | 105 | 0 | 296 | 0 | 0 | 0 |
+| cellphones / desktop_computers | 117 | 117 | 100.0% | 0 | 80 | 37 | 0 | 139 | 0 |
 | phongvu / pc_components | 1,503 | 1,503 | 100.0% | 1,054 | 0 | 449 | 0 | 0 | 0 |
-| fptshop / gaming_devices | 7 | 0 | 0.0% (by design) | 0 | 0 | 7 | 0 | 0 | 0 |
+| fptshop / gaming_devices | 7 | 7 | 100.0% (brand only; gaming specs deferred) | 0 | 0 | 7 | 0 | 0 | 0 |
 
 **Totals:** 2,341 records, 0 rejected, 144 conflicts, 0 duplicates, 0 crashes.
 
@@ -47,13 +47,15 @@ Key properties held on real data:
 
 The "with ≥1 attribute" column is a **floor**, not a KPI: it only counts
 records where at least one *canonical* attribute fired. For
-`phucanh/networking_devices`, 26.7% looks low but is explained by two
-deliberate decisions: 131 records have a `null` specification map, and 163
-were gated out because their subtype resolved to `cables` (63) or stayed
-unresolved (100 adapters / 4G modems). The four `network.*` attributes do
+`phucanh/networking_devices`, 57.9% is driven by universal connectivity and
+brand claims that are now retained for adapters and cables. The remaining
+network-specific coverage is still intentionally gated: 131 records have a
+`null` specification map, and 163 were gated out because their subtype
+resolved to `cables` (63) or stayed unresolved (100 adapters / 4G modems).
+The four `network.*` attributes do
 not apply to adapters and cables, so gating them is correct. Every record
-that had specs *and* a network subtype produced attributes — 107 of 107
-switches, plus the 2 routers and 1 access point.
+that had specs *and* a network subtype produced network attributes — 107 of
+107 switches, plus the 2 routers and 1 access point.
 
 `phongvu/pc_components` shows 100.0%, but that number is driven by
 `manufacturer.brand`, which is a universal attribute (43 of 43 subcategories)
@@ -68,12 +70,14 @@ weight 29. Read the attribute table, not the headline.
 - `networking_devices` (phucanh): 107 switches + 2 routers + 1 access point;
   the remaining 228 split between `cables` (63, gated), unresolved (165,
   adapters/4G modems have no P1 attribute set — left raw, correct).
-- `desktop_computers` (cellphones): 81 of 117 at TIER_1/TIER_2; 36 records
-  whose name is a bare "PC CPS" variant without enough corroboration stayed
-  TIER_3 and were left raw.
+- `desktop_computers` (cellphones): 81 of 117 at TIER_1/TIER_2; the remaining
+  records retain universal brand identity but their computer-specific claims
+  stay gated when subtype evidence is insufficient.
 - `pc_components` (phongvu): 798 mice resolved; the other 705 (keyboards,
   chairs, hubs, ...) have no P1 mapping in the MVP set and correctly stay raw.
-- `gaming_devices` (fptshop): 7 of 7 resolved, all deferred by design.
+- `gaming_devices` (fptshop): 7 of 7 resolved; validated brand is emitted,
+  while gaming-specific attributes remain deferred because the current source
+  extract contains navigation/metadata rather than a verified product section.
 
 ## 3. Unresolved values (retained, with stated reasons)
 

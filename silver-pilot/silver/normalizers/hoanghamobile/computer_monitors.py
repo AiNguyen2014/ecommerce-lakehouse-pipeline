@@ -15,6 +15,7 @@ Phase 2 survey), so each rule lists the confirmed alias set.
 """
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 
 from ..common import provenance
@@ -27,6 +28,12 @@ SIZE_KEYS = ('Kích thước màn hình', 'Kích thước')
 RESOLUTION_KEYS = ('Độ phân giải', 'Độ phân giải màn hình')
 REFRESH_KEYS = ('Tần số quét', 'Tần số quét màn hình')
 PANEL_KEYS = ('Tấm nền', 'Công nghệ tấm nền')
+BRIGHTNESS_KEYS = ('Độ sáng',)
+RESPONSE_KEYS = ('Thời gian phản hồi',)
+ASPECT_KEYS = ('Tỷ lệ khung hình', 'Tỉ lệ khung hình', 'Tỉ lệ màn hình')
+COLOR_KEYS = ('Khả năng hiển thị màu sắc', 'Độ phủ màu')
+CONNECTIVITY_KEYS = ('Cổng kết nối',)
+WEIGHT_KEYS = ('Trọng lượng', 'Trọng lượng sản phẩm')
 BRAND_KEYS = ('Thương hiệu', 'Hãng sản xuất')
 MODEL_KEYS = ('Tên sản phẩm', 'Model', 'Mã sản phẩm')
 
@@ -160,6 +167,103 @@ def _emit_panel(result, dictionary, specifications, subcategory):
                           reason='value:unknown_panel_technology')
 
 
+def _emit_measurement(result, dictionary, specifications, subcategory, keys,
+                      *, attribute_id, unit_pattern, canonical_unit,
+                      mapping_id, reason):
+    key, raw = _first_value(specifications, keys)
+    if key is None:
+        return
+    raw_path = '/specifications/%s' % key
+    parsed = measurement(raw, unit_pattern)
+    if parsed is None:
+        result.add_unresolved(raw_path=raw_path, raw_value=raw, reason=reason)
+        return
+    normalized = unit_normalizer.normalize(
+        parsed.number, parsed.unit, canonical_unit)
+    if normalized is None:
+        result.add_unresolved(raw_path=raw_path, raw_value=raw,
+                              reason='unit:unknown')
+        return
+    value, unit, original_unit = normalized
+    emit(result, dictionary, attribute_id=attribute_id, value=value,
+         unit=unit, raw_value=raw, raw_path=raw_path, mapping_id=mapping_id,
+         subcategory=subcategory, method=provenance.METHOD_ALIAS,
+         basis=provenance.BASIS_DECLARED_UNIT,
+         qualifier=parsed.qualifier, original_unit=original_unit)
+
+
+def _emit_text_alias(result, dictionary, specifications, subcategory, keys,
+                     *, attribute_id, mapping_id, max_length=200):
+    key, raw = _first_value(specifications, keys)
+    if key is None:
+        return
+    emit_text(result, dictionary, attribute_id=attribute_id, raw_value=raw,
+              raw_path='/specifications/%s' % key, mapping_id=mapping_id,
+              subcategory=subcategory, method=provenance.METHOD_ALIAS,
+              basis=provenance.BASIS_EXPLICIT_FIELD, max_length=max_length)
+
+
+def _emit_color_gamut(result, dictionary, specifications, subcategory):
+    key, raw = _first_value(specifications, COLOR_KEYS)
+    if key is None or not isinstance(raw, str):
+        return
+    raw_path = '/specifications/%s' % key
+    match = re.fullmatch(
+        r'\s*(?P<standard>sRGB|DCI-P3|Adobe RGB|NTSC)\s*'
+        r'(?P<coverage>\d+(?:[.,]\d+)?)\s*%\s*'
+        r'|\s*(?P<coverage2>\d+(?:[.,]\d+)?)\s*%\s*'
+        r'(?P<standard2>sRGB|DCI-P3|Adobe RGB|NTSC)\s*',
+        raw, re.I)
+    if match is None:
+        result.add_unresolved(raw_path=raw_path, raw_value=raw,
+                              reason='value:not_a_color_gamut_claim')
+        return
+    standard = match.group('standard') or match.group('standard2')
+    coverage = match.group('coverage') or match.group('coverage2')
+    coverage_value = Decimal(coverage.replace(',', '.'))
+    if coverage_value > 100:
+        result.add_unresolved(raw_path=raw_path, raw_value=raw,
+                              reason='value:color_gamut_out_of_range')
+        return
+    emit(result, dictionary, attribute_id='display.color_gamut_standard',
+         value=standard, unit=None, raw_value=raw, raw_path=raw_path,
+         mapping_id='hh_monitors_color_gamut', subcategory=subcategory,
+         method=provenance.METHOD_REGEX,
+         basis=provenance.BASIS_DECLARED_UNIT)
+    emit(result, dictionary, attribute_id='display.color_gamut_coverage_percent',
+         value=coverage_value, unit='percent', raw_value=raw,
+         raw_path=raw_path, mapping_id='hh_monitors_color_gamut',
+         subcategory=subcategory, method=provenance.METHOD_REGEX,
+         basis=provenance.BASIS_DECLARED_UNIT, original_unit='percent')
+
+
+def _emit_extended_monitor_attributes(result, dictionary, specifications,
+                                      subcategory):
+    _emit_measurement(
+        result, dictionary, specifications, subcategory, BRIGHTNESS_KEYS,
+        attribute_id='display.brightness', unit_pattern=r'Nits|cd/m(?:²|2)',
+        canonical_unit='cd/m2', mapping_id='hh_monitors_brightness',
+        reason='value:not_a_brightness')
+    _emit_measurement(
+        result, dictionary, specifications, subcategory, RESPONSE_KEYS,
+        attribute_id='display.response_time', unit_pattern=r'ms',
+        canonical_unit='ms', mapping_id='hh_monitors_response_time',
+        reason='value:not_a_response_time')
+    _emit_text_alias(
+        result, dictionary, specifications, subcategory, ASPECT_KEYS,
+        attribute_id='display.aspect_ratio', mapping_id='hh_monitors_aspect_ratio')
+    _emit_text_alias(
+        result, dictionary, specifications, subcategory, CONNECTIVITY_KEYS,
+        attribute_id='connectivity.interfaces',
+        mapping_id='hh_monitors_connectivity', max_length=300)
+    _emit_measurement(
+        result, dictionary, specifications, subcategory, WEIGHT_KEYS,
+        attribute_id='physical.weight', unit_pattern=r'kg|g|gram|gam',
+        canonical_unit='kg', mapping_id='hh_monitors_weight',
+        reason='value:not_a_weight')
+    _emit_color_gamut(result, dictionary, specifications, subcategory)
+
+
 def _emit_brand_and_model(result, dictionary, specifications, subcategory,
                            record):
     key, raw = _first_value(specifications, BRAND_KEYS)
@@ -207,4 +311,6 @@ def normalize_computer_monitors(record, result, dictionary):
     _emit_resolution(result, dictionary, specifications, subcategory)
     _emit_refresh(result, dictionary, specifications, subcategory)
     _emit_panel(result, dictionary, specifications, subcategory)
+    _emit_extended_monitor_attributes(result, dictionary, specifications,
+                                      subcategory)
     _emit_brand_and_model(result, dictionary, specifications, subcategory, record)

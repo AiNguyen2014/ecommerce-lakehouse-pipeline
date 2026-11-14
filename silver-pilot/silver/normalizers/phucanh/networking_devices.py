@@ -185,6 +185,12 @@ def normalize_networking_devices(record, result, dictionary):
                             reason='specifications:invalid_type')
         return
 
+    # Connectivity and brand are safe universal claims, including for
+    # adapters and cables whose subtype-specific network attributes are not
+    # applicable.
+    _emit_connectivity(result, dictionary, specifications, subcategory)
+    _emit_brand(result, dictionary, specifications, subcategory)
+
     if subcategory not in NETWORK_SUBCATEGORIES:
         # The category mixes routers, switches, adapters and cables. Only the
         # four network subcategories may carry the network.* attributes.
@@ -196,5 +202,3 @@ def normalize_networking_devices(record, result, dictionary):
     _emit_port_count(result, dictionary, specifications, subcategory)
     _emit_poe(result, dictionary, specifications, subcategory)
     _emit_wifi_bands(result, dictionary, specifications, subcategory)
-    _emit_connectivity(result, dictionary, specifications, subcategory)
-    _emit_brand(result, dictionary, specifications, subcategory)

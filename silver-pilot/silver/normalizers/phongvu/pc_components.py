@@ -12,12 +12,14 @@ Attributes handled
 - ``Trọng lượng`` -> ``physical.weight``
 - ``Kích thước`` -> ``physical.dimensions``
 - ``Kết nối`` / ``Kết nối chuột`` / ``Kiểu kết nối`` -> ``connectivity.wireless``
+- ``Số nút bấm`` -> ``mouse.button_count`` when the record is a mouse
 
-Deferred (no canonical attribute in the dictionary)
----------------------------------------------------
-- ``Số nút bấm``, ``Pin`` / ``Dung lượng pin``, ``Cảm biến``, ``Phím
-  chức năng``, ``Màu sắc``: the dictionary has no button-count, battery or
-  sensor-model attribute. These stay raw.
+Deferred
+--------
+- ``Pin`` / ``Dung lượng pin`` stays raw because the source reports mAh
+  without a verified voltage and the canonical battery field is Wh.
+- ``Cảm biến``, ``Phím chức năng``, ``Màu sắc`` remain raw because there is
+  no approved canonical attribute for them.
 
 Subtype gating
 --------------
@@ -80,6 +82,26 @@ def _emit_dpi(result, dictionary, lines, subcategory):
          mapping_id='pv_mouse_dpi', subcategory=subcategory,
          method=provenance.METHOD_REGEX,
          basis=provenance.BASIS_KEY_ROLE, original_unit='dpi')
+
+
+def _emit_button_count(result, dictionary, lines, subcategory):
+    if subcategory != 'mice':
+        return
+    label, value, raw_line = _find_label(
+        lines, ('Số nút bấm', 'Số nút', 'Số nút nhấn'))
+    if label is None:
+        return
+    raw_path = '/description/%s' % label
+    parsed = number(value)
+    if parsed is None or parsed != parsed.to_integral_value():
+        result.add_unresolved(raw_path=raw_path, raw_value=raw_line,
+                              reason='value:not_an_integer_button_count')
+        return
+    emit(result, dictionary, attribute_id='mouse.button_count',
+         value=int(parsed), unit='count', raw_value=value, raw_path=raw_path,
+         mapping_id='pv_mouse_button_count', subcategory=subcategory,
+         method=provenance.METHOD_REGEX,
+         basis=provenance.BASIS_KEY_ROLE, original_unit='count')
 
 
 def _emit_weight(result, dictionary, lines, subcategory):
@@ -167,6 +189,7 @@ def normalize_pc_components(record, result, dictionary):
         return
 
     _emit_dpi(result, dictionary, lines, subcategory)
+    _emit_button_count(result, dictionary, lines, subcategory)
     _emit_weight(result, dictionary, lines, subcategory)
     _emit_dimensions(result, dictionary, lines, subcategory)
     _emit_connectivity(result, dictionary, lines, subcategory)

@@ -159,6 +159,15 @@ def test_number_and_qualifier():
     eq('number.thousands', vp.number('25.600'), Decimal('25600'))
 
 
+def test_description_cleaning():
+    raw = '<p>CPU: Intel Core i5</p><p>RAM: 16GB<br/>DDR5</p>&nbsp;'
+    eq('description.clean_html', vp.clean_description(raw),
+       'CPU: Intel Core i5\nRAM: 16GB\nDDR5')
+    eq('description.null', vp.clean_description(None), None)
+    eq('description.plain_text', vp.clean_description('  Plain   text  '),
+       'Plain text')
+
+
 # --------------------------------------------------------------------------
 # unit_normalizer
 # --------------------------------------------------------------------------
@@ -313,12 +322,43 @@ def test_engine_end_to_end():
                   '/specifications' in
                   payload['product']['specifications']['unmapped'])
 
-    # FPT Shop must abstain: no canonical attribute may be produced.
+    # FPT Shop must abstain on gaming-specific attributes, while preserving
+    # the validated universal brand claim.
     records = _records(_latest('fptshop', 'gaming_devices'), limit=20)
     for record in records:
         result = normalize_record(record)
-        eq('fptshop.abstains', result.attributes, {})
+        check('fptshop.no_gaming_attributes',
+              set(result.attributes) <= {'manufacturer.brand'})
         check('fptshop.reports_unresolved', bool(result.unresolved))
+
+
+def test_extended_monitor_mapping():
+    from normalizers.hoanghamobile import mapping as hh
+    register('hoanghamobile', hh.register_source())
+    record = {
+        'source': 'hoanghamobile',
+        'marketplace': 'VN',
+        'category': 'computer_monitors',
+        'item_id': 'synthetic-monitor',
+        'brand': 'Dell',
+        'product_name': 'M\u00e0n h\u00ecnh Dell 24 inch',
+        'specifications': {
+            '\u0110\u1ed9 s\u00e1ng': '250 Nits',
+            'Th\u1eddi gian ph\u1ea3n h\u1ed3i': '1ms',
+            'T\u1ef7 l\u1ec7 khung h\u00ecnh': '16:9',
+            'C\u1ed5ng k\u1ebft n\u1ed1i': 'HDMI, DisplayPort',
+            'Kh\u1ea3 n\u0103ng hi\u1ec3n th\u1ecb m\u00e0u s\u1eafc': '100% sRGB',
+        },
+        'description': None,
+    }
+    result = normalize_record(record)
+    for attribute_id in (
+        'display.brightness', 'display.response_time',
+        'display.aspect_ratio', 'connectivity.interfaces',
+        'display.color_gamut_standard',
+    ):
+        check('hoanghamobile.extended.%s' % attribute_id,
+              attribute_id in result.attributes)
 
 
 def test_subtype_gating():

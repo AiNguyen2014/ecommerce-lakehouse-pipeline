@@ -39,6 +39,7 @@ from ..common.value_parser import (cpu_vendor, gpu_vendor, installed_kit,
 
 CPU_MODEL_KEYS = ('pc_lap_rap_cpu', 'cpu', 'laptop_cpu')
 GPU_MODEL_KEYS = ('pc_lap_rap_vga', 'vga')
+CHIPSET_KEYS = ('pc_lap_rap_chip_set',)
 RAM_CAPACITY_KEYS = ('laptop_ram', 'pc_lap_rap_ram')
 RAM_TECH_KEYS = ('laptop_loai_ram',)
 RAM_SLOT_KEYS = ('laptop_so_khe_ram',)
@@ -123,6 +124,17 @@ def _emit_gpu(result, dictionary, specifications, subcategory):
                  raw_path=raw_path, mapping_id='cp_gpu_manufacturer',
                  subcategory=subcategory, method=provenance.METHOD_RULE,
                  basis=provenance.BASIS_KEY_ROLE)
+
+
+def _emit_chipset(result, dictionary, specifications, subcategory):
+    key, raw = _first_value(specifications, CHIPSET_KEYS)
+    if key is None:
+        return
+    emit_text(result, dictionary, attribute_id='motherboard.chipset',
+                   raw_value=raw, raw_path='/specifications/%s' % key,
+                   mapping_id='cp_motherboard_chipset', subcategory=subcategory,
+                   method=provenance.METHOD_ALIAS,
+                   basis=provenance.BASIS_EXPLICIT_FIELD)
 
 
 def _emit_ram(result, dictionary, specifications, subcategory):
@@ -325,6 +337,9 @@ def normalize_desktop_computers(record, result, dictionary):
                             reason='specifications:invalid_type')
         return
 
+    # Brand is a universal identity claim and does not require a computer
+    # subtype. Computer-specific attributes remain gated below.
+    _emit_brand_and_model(result, dictionary, specifications, subcategory)
     if subcategory not in ('desktop_pcs', 'all_in_one_pcs', 'mini_pcs'):
         result.add_unresolved(raw_path='/specifications', raw_value=specifications,
                               reason='subtype:not_a_computer')
@@ -332,8 +347,8 @@ def normalize_desktop_computers(record, result, dictionary):
 
     _emit_cpu(result, dictionary, specifications, subcategory)
     _emit_gpu(result, dictionary, specifications, subcategory)
+    _emit_chipset(result, dictionary, specifications, subcategory)
     _emit_ram(result, dictionary, specifications, subcategory)
     _emit_storage(result, dictionary, specifications, subcategory)
     _emit_psu(result, dictionary, specifications, subcategory)
-    _emit_brand_and_model(result, dictionary, specifications, subcategory)
     _emit_display(result, dictionary, specifications, subcategory)

@@ -1,16 +1,13 @@
 """Thuận Computer - motherboards (MVP).
 
-P1 attributes in scope for this category: chipset, the motherboard RAM
-claims, the model and the brand, plus the rear I/O connectivity string.
+P1 attributes in scope for this category: chipset, socket, form factor, the
+motherboard RAM claims, the model and the brand, plus the rear I/O
+connectivity string.
 
-Deliberately deferred
----------------------
-- ``Socket`` / ``Hỗ trợ socket``: the current dictionary has no
-  ``motherboard.socket`` attribute, and ``cpu.socket`` is scoped to CPUs and
-  whole machines, not to motherboards. The value therefore stays raw.
-- ``Kích thước`` (form factor): no canonical attribute exists.
-- ``Khe cắm ổ cứng`` (M.2 / SATA counts): no canonical attribute exists.
-- ``Khe cắm mở rộng`` (PCIe slots): no canonical attribute exists.
+Still deferred
+--------------
+- ``Khe cắm ổ cứng`` (M.2 / SATA counts) and ``Khe cắm mở rộng`` (PCIe
+  slots): no canonical attribute exists.
 
 Only compound values whose parts are unambiguous are split. When a RAM claim
 cannot be separated reliably the raw value is kept and recorded as
@@ -55,6 +52,23 @@ def _emit_chipset(result, dictionary, specifications, subcategory):
          mapping_id='tc_motherboard_chipset', subcategory=subcategory,
          method=provenance.METHOD_ALIAS,
          basis=provenance.BASIS_EXPLICIT_FIELD)
+
+
+def _emit_socket_and_form_factor(result, dictionary, specifications,
+                                 subcategory):
+    for keys, attribute_id, mapping_id in (
+        (SOCKET_KEYS, 'motherboard.socket', 'tc_motherboard_socket'),
+        (FORM_FACTOR_KEYS, 'motherboard.form_factor',
+         'tc_motherboard_form_factor'),
+    ):
+        key, raw = _first_value(specifications, keys)
+        if key is None:
+            continue
+        emit_text(result, dictionary, attribute_id=attribute_id,
+                  raw_value=raw, raw_path='/specifications/%s' % key,
+                  mapping_id=mapping_id, subcategory=subcategory,
+                  method=provenance.METHOD_ALIAS,
+                  basis=provenance.BASIS_EXPLICIT_FIELD)
 
 
 def _emit_ram(result, dictionary, specifications, subcategory):
@@ -151,16 +165,6 @@ def _emit_connectivity(result, dictionary, specifications, subcategory):
                   basis=provenance.BASIS_EXPLICIT_FIELD, max_length=300)
 
 
-def _record_deferred(result, specifications):
-    """Record the claims that have no canonical attribute in the dictionary."""
-    for keys, reason in ((SOCKET_KEYS, 'attribute:not_in_dictionary'),
-                          (FORM_FACTOR_KEYS, 'attribute:not_in_dictionary')):
-        key, raw = _first_value(specifications, keys)
-        if key is not None:
-            result.add_unresolved(raw_path='/specifications/%s' % key,
-                                  raw_value=raw, reason=reason)
-
-
 def normalize_motherboards(record, result, dictionary):
     """Normalize one Thuận Computer motherboard record."""
     specifications = record.get('specifications')
@@ -181,7 +185,8 @@ def normalize_motherboards(record, result, dictionary):
         return
 
     _emit_chipset(result, dictionary, specifications, subcategory)
+    _emit_socket_and_form_factor(result, dictionary, specifications,
+                                 subcategory)
     _emit_ram(result, dictionary, specifications, subcategory)
     _emit_model_and_brand(result, dictionary, specifications, subcategory)
     _emit_connectivity(result, dictionary, specifications, subcategory)
-    _record_deferred(result, specifications)

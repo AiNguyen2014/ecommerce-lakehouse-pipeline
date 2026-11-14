@@ -28,7 +28,8 @@ __all__ = [
     'PsuClaim', 'SocketToken', 'FormFactor', 'CpuVendor', 'GpuVendor',
     'LabelValue', 'measurement', 'number', 'range_value', 'resolution',
     'module_bundle', 'storage_claim', 'psu_rating', 'socket_token',
-    'form_factor', 'cpu_vendor', 'gpu_vendor', 'description_labels',
+    'form_factor', 'cpu_vendor', 'gpu_vendor', 'clean_description',
+    'description_labels',
     'qualifier_of', 'verbatim_text',
 ]
 
@@ -366,6 +367,170 @@ def psu_rating(raw) -> Optional[PsuClaim]:
 
 
 @dataclass(frozen=True)
+class PsuWattClaim:
+    rated_watts: Optional[Decimal]
+    qualifier: Optional[str]   # bracketed tail, e.g. 'Max 350W'
+    raw: str
+
+    def as_json(self) -> dict:
+        return {'kind': 'psu_watt_claim',
+                'rated_watts': None if self.rated_watts is None else str(self.rated_watts),
+                'qualifier': self.qualifier, 'raw': self.raw}
+
+
+def psu_watt_claim(raw) -> Optional[PsuWattClaim]:
+    """'650W' -> 650; '250W (Max 350W)' -> 250 with qualifier 'Max 350W'.
+
+    The first watt figure is the rated value; a bracketed tail is a
+    qualifier, never the value. Anything else (marketing strings, multi
+    rail lists) is not separable.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    s = _clean(raw)
+    m = re.fullmatch(r'(?P<w>\d{2,5})\s*W\s*(?:\(\s*(?P<q>[^()]{1,30})\))?\s*$', s, re.I)
+    if m is None:
+        return None
+    qualifier = m.group('q').strip() if m.group('q') else None
+    return PsuWattClaim(Decimal(m.group('w')), qualifier, s)
+
+
+@dataclass(frozen=True)
+class CacheClaim:
+    megabytes: Decimal
+    level: Optional[str]       # 'L2', 'L3', 'L2+L3', or None for total
+    raw: str
+
+    def as_json(self) -> dict:
+        return {'kind': 'cache_claim', 'megabytes': str(self.megabytes),
+                'level': self.level, 'raw': self.raw}
+
+
+def cache_claim(raw) -> Optional[CacheClaim]:
+    """'55 MB' -> total; 'L2 8MB' -> level L2; 'L2 + L3 Cache 100MB' -> total of both.
+
+    Cache levels are never summed: a per-level claim keeps its level as the
+    value's qualifier. A shape that cannot be read unambiguously returns None.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    s = _clean(raw)
+    m = re.fullmatch(
+        r'(?P<level>L2\s*\+\s*L3|L[1-4])?\s*(?P<num>\d+(?:\.\d+)?)\s*MB\b'
+        r'\s*(?:cache)?\s*$', s, re.I)
+    if m is None:
+        return None
+    level = m.group('level')
+    level = re.sub(r'\s+', '', level) if level else None
+    return CacheClaim(Decimal(m.group('num')), level, s)
+
+
+@dataclass(frozen=True)
+class CoresThreadsClaim:
+    cores: Optional[Decimal]
+    threads: Optional[Decimal]
+    raw: str
+
+    def as_json(self) -> dict:
+        return {'kind': 'cores_threads_claim',
+                'cores': None if self.cores is None else str(self.cores),
+                'threads': None if self.threads is None else str(self.threads),
+                'raw': self.raw}
+
+
+def cores_threads_claim(raw) -> Optional[CoresThreadsClaim]:
+    """'18' -> cores only; '12 / Số luồng: 24' -> both, from one source key."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    s = _clean(raw)
+    m = re.fullmatch(
+        r'(?P<cores>\d+)\s*/\s*(?:Số luồng|Luồng|Threads?)\s*:\s*(?P<threads>\d+)',
+        s, re.I)
+    if m:
+        return CoresThreadsClaim(Decimal(m.group('cores')),
+                                 Decimal(m.group('threads')), s)
+    bare = number(s)
+    if bare is None:
+        return None
+    return CoresThreadsClaim(bare, None, s)
+
+
+@dataclass(frozen=True)
+class ClockPair:
+    base_ghz: Optional[Decimal]
+    max_ghz: Optional[Decimal]
+    raw: str
+
+    def as_json(self) -> dict:
+        return {'kind': 'clock_pair',
+                'base_ghz': None if self.base_ghz is None else str(self.base_ghz),
+                'max_ghz': None if self.max_ghz is None else str(self.max_ghz),
+                'raw': self.raw}
+
+
+def clock_pair(raw) -> Optional[ClockPair]:
+    """'Base 3.0GHz Boost 4.1GHz' / '2.20 GHz – 3.60 GHz' -> (base, max).
+
+    A single '3.5 GHz' is ambiguous (base? max?), so it returns None: the
+    caller keeps the value raw instead of guessing.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    s = _clean(raw)
+    patterns = (
+        r'base\s*(?P<b>\d+(?:\.\d+)?)\s*GHz\s*boost\s*(?P<x>\d+(?:\.\d+)?)\s*GHz',
+        r'(?P<b>\d+(?:\.\d+)?)\s*GHz\s*(?:[–—-]|đến)\s*(?P<x>\d+(?:\.\d+)?)\s*GHz',
+    )
+    for pattern in patterns:
+        m = re.fullmatch(pattern, s, re.I)
+        if m:
+            base, max_ = Decimal(m.group('b')), Decimal(m.group('x'))
+            if base > max_:
+                return None
+            return ClockPair(base, max_, s)
+    return None
+
+
+@dataclass(frozen=True)
+class VramClaim:
+    capacity_gb: Optional[Decimal]
+    technology: Optional[str]   # GDDR5/6/7, HBM..., or None
+    raw: str
+
+    def as_json(self) -> dict:
+        return {'kind': 'vram_claim',
+                'capacity_gb': None if self.capacity_gb is None else str(self.capacity_gb),
+                'technology': self.technology, 'raw': self.raw}
+
+
+_VRAM_TECH = r'GDDR\d|HBM\d?|LPDDR\dX?'
+
+
+def vram_claim(raw) -> Optional[VramClaim]:
+    """'12GB GDDR7' -> (12, GDDR7); '8GB' -> (8, None); 'GDDR6' -> (None, GDDR6).
+
+    The whole string must be accounted for: capacity, technology and an
+    optional bus width. Anything more (marketing copy, mixed lists) is not
+    separable.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    s = _clean(raw)
+    m = re.fullmatch(
+        r'(?:(?P<cap>\d+(?:\.\d+)?)\s*GB\b)?\s*(?P<tech>' + _VRAM_TECH + r')?'
+        r'(?:\s*\d{2,3}\s*-bit)?\s*$', s, re.I)
+    if m is None:
+        return None
+    capacity = Decimal(m.group('cap')) if m.group('cap') else None
+    tech = m.group('tech')
+    if capacity is None and tech is None:
+        return None
+    if tech:
+        tech = tech.upper()
+    return VramClaim(capacity, tech, s)
+
+
+@dataclass(frozen=True)
 class SocketToken:
     token: str
     raw: str
@@ -476,6 +641,27 @@ class LabelValue:
 
     def as_json(self) -> dict:
         return {'label': self.label, 'value': self.value, 'raw_line': self.raw_line}
+
+
+def clean_description(description) -> Optional[str]:
+    """Return readable text while leaving the source value available to callers.
+
+    The Silver contract stores the cleaned value in ``description`` and keeps
+    the original source text in the unmapped evidence section. Block-like
+    HTML elements become line breaks; remaining tags are removed and entities
+    are decoded. Plain text input follows the same whitespace policy.
+    """
+    if not isinstance(description, str) or not description.strip():
+        return None
+    text = html.unescape(description)
+    text = re.sub(r'<(?:br|hr)\s*/?>', '\n', text, flags=re.I)
+    text = re.sub(r'</?(?:p|div|li|ul|ol|section|article)[^>]*>', '\n',
+                  text, flags=re.I)
+    text = re.sub(r'<[^>]+>', '', text)
+    lines = [re.sub(r'[ \t\f\v]+', ' ', line).strip()
+             for line in text.splitlines()]
+    cleaned = '\n'.join(line for line in lines if line)
+    return cleaned or None
 
 
 def description_labels(description) -> list:

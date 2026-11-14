@@ -1,0 +1,221 @@
+{
+  "title": "Silver MVP coverage and quality audit",
+  "cases": [
+    {
+      "source": "hoanghamobile",
+      "category": "computer_monitors",
+      "input_file": "D:\\lakehouse-pipelines\\data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+      "records": 208,
+      "records_with_attributes": 142,
+      "attribute_values": {
+        "display.panel": 118,
+        "display.refresh_rate_hz": 116,
+        "connectivity.interfaces": 115,
+        "display.size_inches": 106,
+        "display.aspect_ratio": 103,
+        "display.brightness": 85,
+        "display.response_time": 81,
+        "display.resolution_height_px": 67,
+        "display.resolution_width_px": 67,
+        "display.resolution_label": 58,
+        "physical.weight": 45,
+        "product.model": 28,
+        "display.color_gamut_coverage_percent": 8,
+        "display.color_gamut_standard": 8,
+        "manufacturer.brand": 5
+      },
+      "unresolved_reasons": {
+        "value:not_a_resolution_pair": 69,
+        "value:not_a_color_gamut_claim": 66,
+        "specifications:null": 58,
+        "value:not_a_response_time": 45,
+        "value:not_a_weight": 37,
+        "value:not_a_brightness": 31,
+        "value:not_a_bare_screen_size": 28,
+        "value:unknown_panel_technology": 9,
+        "value:not_a_refresh_rate": 3,
+        "subtype:not_monitors": 1,
+        "value:color_gamut_out_of_range": 1,
+        "value:range_not_representable_in_dictionary": 1
+      },
+      "rejected_reasons": {},
+      "conflicts": 0,
+      "duplicates": 0,
+      "subtype_outcomes": {
+        "monitors": 206,
+        "None": 2
+      },
+      "quality_statuses": {
+        "UNRESOLVED": 193,
+        "PASS": 15
+      }
+    },
+    {
+      "source": "thuancomputer",
+      "category": "motherboards",
+      "input_file": "D:\\lakehouse-pipelines\\data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_motherboards.json",
+      "records": 105,
+      "records_with_attributes": 102,
+      "attribute_values": {
+        "motherboard.socket": 97,
+        "motherboard.form_factor": 93,
+        "memory.slot_count": 78,
+        "memory.supported_maximum": 78,
+        "motherboard.chipset": 35,
+        "connectivity.interfaces": 32,
+        "product.model": 28,
+        "memory.technology": 27,
+        "manufacturer.brand": 4
+      },
+      "unresolved_reasons": {
+        "value:ram_claim_not_separable": 17,
+        "specifications:null": 3
+      },
+      "rejected_reasons": {},
+      "conflicts": 5,
+      "duplicates": 0,
+      "subtype_outcomes": {
+        "motherboards": 105
+      },
+      "quality_statuses": {
+        "PASS": 80,
+        "UNRESOLVED": 20,
+        "WARNING": 5
+      }
+    },
+    {
+      "source": "phucanh",
+      "category": "networking_devices",
+      "input_file": "D:\\lakehouse-pipelines\\data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_networking_devices.json",
+      "records": 401,
+      "records_with_attributes": 232,
+      "attribute_values": {
+        "connectivity.interfaces": 229,
+        "network.lan_speed": 104,
+        "network.poe_capabilities": 101,
+        "network.port_count": 101,
+        "manufacturer.brand": 4,
+        "network.wifi_bands": 1
+      },
+      "unresolved_reasons": {
+        "subtype:not_a_network_device": 163,
+        "specifications:null": 131,
+        "value:not_verbatim_text": 3
+      },
+      "rejected_reasons": {},
+      "conflicts": 0,
+      "duplicates": 0,
+      "subtype_outcomes": {
+        "None": 228,
+        "network_switches": 107,
+        "cables": 63,
+        "routers": 2,
+        "access_points": 1
+      },
+      "quality_statuses": {
+        "UNRESOLVED": 296,
+        "PASS": 105
+      }
+    },
+    {
+      "source": "cellphones",
+      "category": "desktop_computers",
+      "input_file": "D:\\lakehouse-pipelines\\data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_desktop_computers.json",
+      "records": 117,
+      "records_with_attributes": 117,
+      "attribute_values": {
+        "cpu.model": 194,
+        "cpu.manufacturer": 190,
+        "storage.capacity_gb": 176,
+        "memory.installed_capacity_gb": 142,
+        "manufacturer.brand": 117,
+        "storage.device_type": 104,
+        "memory.technology": 99,
+        "gpu.model": 86,
+        "power.psu_rating": 73,
+        "storage.protocol": 71,
+        "gpu.manufacturer": 69,
+        "motherboard.chipset": 68,
+        "display.size_inches": 5
+      },
+      "unresolved_reasons": {
+        "attribute:subtype_scope_excluded": 46,
+        "value:ram_slot_claim_not_separable": 38,
+        "subtype:not_a_computer": 36,
+        "value:onboard_is_not_a_gpu_model": 20,
+        "value:ram_claim_not_separable": 10,
+        "value:not_a_resolution_pair": 5,
+        "value:ram_type_not_recognized": 4
+      },
+      "rejected_reasons": {},
+      "conflicts": 139,
+      "duplicates": 0,
+      "subtype_outcomes": {
+        "desktop_pcs": 75,
+        "None": 36,
+        "all_in_one_pcs": 5,
+        "mini_pcs": 1
+      },
+      "quality_statuses": {
+        "WARNING": 80,
+        "UNRESOLVED": 37
+      }
+    },
+    {
+      "source": "phongvu",
+      "category": "pc_components",
+      "input_file": "D:\\lakehouse-pipelines\\data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_pc_components.json",
+      "records": 1503,
+      "records_with_attributes": 1503,
+      "attribute_values": {
+        "manufacturer.brand": 1503,
+        "connectivity.wireless": 724,
+        "mouse.sensor_dpi": 215,
+        "mouse.button_count": 123,
+        "physical.dimensions": 80,
+        "physical.weight": 29
+      },
+      "unresolved_reasons": {
+        "description:no_label_value_lines": 426,
+        "value:not_a_dimension_triple": 13,
+        "value:not_an_integer_button_count": 10,
+        "value:not_a_bare_weight": 9,
+        "value:not_verbatim_text": 1
+      },
+      "rejected_reasons": {},
+      "conflicts": 0,
+      "duplicates": 0,
+      "subtype_outcomes": {
+        "mice": 798,
+        "None": 705
+      },
+      "quality_statuses": {
+        "PASS": 1044,
+        "UNRESOLVED": 459
+      }
+    },
+    {
+      "source": "fptshop",
+      "category": "gaming_devices",
+      "input_file": "D:\\lakehouse-pipelines\\data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_gaming_devices.json",
+      "records": 7,
+      "records_with_attributes": 7,
+      "attribute_values": {
+        "manufacturer.brand": 7
+      },
+      "unresolved_reasons": {
+        "source_mapping_deferred:insufficient_validated_evidence": 7
+      },
+      "rejected_reasons": {},
+      "conflicts": 0,
+      "duplicates": 0,
+      "subtype_outcomes": {
+        "gaming_devices": 7
+      },
+      "quality_statuses": {
+        "UNRESOLVED": 7
+      }
+    }
+  ],
+  "note": "Read-only audit over data/processed Bronze files; it does not write to Iceberg or published Silver."
+}

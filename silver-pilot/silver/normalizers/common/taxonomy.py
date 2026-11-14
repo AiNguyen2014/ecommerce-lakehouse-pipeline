@@ -163,6 +163,25 @@ def _key_corroboration(specifications, wanted: list) -> list:
     return hits
 
 
+def _direct_subcategory(dictionary, category) -> Optional[str]:
+    """Return the record's own category when it IS a canonical subtype.
+
+    A single-vertical retailer files one product type per category, so
+    ``category == 'cpus'`` or ``category == 'power_supplies'`` is a direct
+    statement of the product role from the source's own taxonomy. A general
+    marketplace files broad groups (``networking_devices``,
+    ``desktop_computers``) that are NOT canonical subtype ids; those return
+    None and fall through to evidence-based resolution.
+    """
+    if not category or dictionary is None:
+        return None
+    try:
+        valid = set(dictionary.subcategory_ids())
+    except AttributeError:
+        return None
+    return category if category in valid else None
+
+
 def resolve(record: dict, dictionary, config=None) -> dict:
     """Resolve the canonical subcategory of one record.
 
@@ -189,6 +208,21 @@ def resolve(record: dict, dictionary, config=None) -> dict:
     name = _norm(record.get('product_name'))
     specifications = record.get('specifications')
     spec_keys = _spec_keys(specifications)
+
+    # A single-vertical retailer sells one product type per category, so the
+    # record's own category IS the canonical subtype. It is a direct signal
+    # from the source's taxonomy, not an inference about the product name.
+    # This is only applied when the category maps to a known subcategory and
+    # the source is not a general marketplace.
+    direct = _direct_subcategory(dictionary, record.get('category'))
+    if direct is not None:
+        return {
+            'subcategory': direct,
+            'tier': TIER_EXPLICIT,
+            'method': _METHOD_EVIDENCE,
+            'evidence': ['source_category:%s' % record.get('category')],
+            'reason': 'SOURCE_CATEGORY_IS_SUBCATEGORY',
+        }
 
     candidates = []
     for subtype, (name_terms, key_terms) in vocabulary.items():

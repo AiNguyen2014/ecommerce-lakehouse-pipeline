@@ -10,9 +10,20 @@ raw evidence intact and a stated reason.
 """
 from __future__ import annotations
 
+from ..common import provenance
+from ..common.mapping_support import emit
+
 
 def normalize_gaming_devices(record, result, dictionary):
-    """Abstain without guessing a subtype-specific attribute."""
+    """Keep the validated identity claim while abstaining on gaming specs."""
+    brand = record.get('brand')
+    if isinstance(brand, str) and brand.strip():
+        emit(result, dictionary, attribute_id='manufacturer.brand',
+             value=brand.strip(), unit=None, raw_value=brand,
+             raw_path='/brand', mapping_id='fs_brand',
+             subcategory=result.subtype.get('subcategory'),
+             method=provenance.METHOD_DIRECT,
+             basis=provenance.BASIS_EXPLICIT_FIELD)
     result.add_unresolved(
         raw_path='/specifications',
         raw_value=record.get('specifications'),

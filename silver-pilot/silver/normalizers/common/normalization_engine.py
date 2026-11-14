@@ -95,6 +95,11 @@ class NormalizationResult:
                 raw_specs, ensure_ascii=False, separators=(',', ':'),
                 default=str)},
         }
+        raw_description = self.product.get('_raw_description')
+        if raw_description is not None:
+            product['specifications']['unmapped']['/description'] = json.dumps(
+                raw_description, ensure_ascii=False, separators=(',', ':'),
+                default=str)
         return {
             'product': product,
             'observation_id': self.observation_id,
@@ -154,6 +159,7 @@ def normalize_record(record: dict, *, config: dict | None = None,
     subtype = resolve(record, dictionary, config)
     product = dict(record)
     product['_raw_specifications'] = record.get('specifications')
+    product['_raw_description'] = record.get('description')
     result = NormalizationResult(source, category, observation_id, subtype,
                                  product=product)
 
