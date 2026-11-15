@@ -32,6 +32,12 @@ def package(root,output,code_only=False):
     worker=io.BytesIO()
     with zipfile.ZipFile(worker,'w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted((root/'silver-pilot/silver/v2').glob('*.py')): z.write(p,'v2/'+p.name)
+        # Executors need the normalizer framework that core.py imports.
+        silver=root/'silver-pilot/silver'
+        for p in (silver/'normalizers/__init__.py',
+                  silver/'normalizers/common/__init__.py',
+                  silver/'normalizers/common/value_parser.py'):
+            if p.exists(): z.write(p,p.relative_to(silver).as_posix())
     worker_path='silver-pilot/silver/v2/v2_worker.zip'; worker_bytes=worker.getvalue()
     manifest={'version':core.VERSION,'eligible_files':len(selected),'verified_observations':93404,
               'sources':sorted({d['source'] for d in selected}),'bundle_kind':'CODE_ONLY_PATCH' if code_only else 'VERIFIED_SNAPSHOT',

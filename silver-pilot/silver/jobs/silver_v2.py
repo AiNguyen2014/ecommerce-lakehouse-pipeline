@@ -1,5 +1,6 @@
 """Atomic Silver v2 local CLI. Default: verified read-only host validation."""
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -15,6 +16,9 @@ def parser():
     p.add_argument('--representative',action='store_true')
     p.add_argument('--export-preview',action='store_true')
     p.add_argument('--spark',action='store_true')
+    p.add_argument('--ozone',action='store_true',help='Read Bronze from the committed Ozone S3 transfer prefixes')
+    p.add_argument('--ozone-endpoint',default=None,help='Default: OZONE_S3_ENDPOINT env (http://ozone-s3g:9878)')
+    p.add_argument('--ozone-bucket',default=None,help='Default: OZONE_S3_BUCKET env (lakehouse-bronze)')
     p.add_argument('--spark-master',help='Default: inherit the existing spark-submit master and resource settings')
     p.add_argument('--write-iceberg',action='store_true')
     p.add_argument('--warehouse',default='file:///output/warehouse')
@@ -25,6 +29,8 @@ def parser():
 
 if __name__=='__main__':
     args=parser().parse_args()
+    if args.ozone and not args.spark: raise SystemExit('--ozone requires --spark (the Ozone reader stages into the Spark input)')
+    if args.ozone: args.ozone_bucket=args.ozone_bucket or os.environ.get('OZONE_S3_BUCKET','lakehouse-bronze')
     if args.write_iceberg and not args.spark: raise SystemExit('--write-iceberg requires --spark and successful local preflight')
     config=core.load_config(args.config)
     if args.spark:

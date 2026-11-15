@@ -442,8 +442,11 @@ def normalize(raw,descriptor,config,observation_id):
         product['crawler_at']=parsed.astimezone(timezone.utc).replace(tzinfo=None)
     except (ValueError,OverflowError): issues.append('crawler_at:invalid_or_naive')
     classification=classify(raw,config)
-    product['category']=classification['subcategory']
-    if product['category'] is None: issues.append('taxonomy:UNKNOWN')
+    # Preserve the crawler's source category in the canonical product. Taxonomy
+    # classification is separate evidence and may abstain when the product name
+    # and specifications do not prove a canonical subcategory.
+    product['category']=raw['category']
+    if classification['subcategory'] is None: issues.append('taxonomy:UNKNOWN')
     product['specifications'],spec_issues,mapped,total=normalize_specs(raw,descriptor,classification,config,observation_id)
     raw_description = raw.get('description')
     product['description'] = clean_description(raw_description)

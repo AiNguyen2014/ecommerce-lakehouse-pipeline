@@ -3,15 +3,17 @@ import json
 import os
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pyspark import StorageLevel
 from pyspark.sql import SparkSession,functions as F
-from . import audit,core,history,inputs,publication
+from . import audit,core,history,inputs,ozone_inputs,publication
 from .spark_schema import OBSERVATION,STORE
 
 
-def process_partition(descriptors,root,config):
-    for descriptor in descriptors: yield from inputs.file_observations(descriptor,root,config)
+def process_partition(descriptors,root,config,ozone_staged_root=None):
+    reader=ozone_inputs.file_observations if ozone_staged_root is not None else inputs.file_observations
+    for descriptor in descriptors: yield from reader(descriptor,root,config)
 
 
 def verify_partition(rows):
@@ -53,9 +55,25 @@ def collect_counts(frame,columns):
 def run(config,args):
     output=Path(args.output).resolve()
     if output.exists() or output.is_relative_to((args.repo_root/'data').resolve()): raise ValueError('output:existing_or_bronze_path')
-    selected,coverage=inputs.select_inputs(config,args.representative)
-    custody=[inputs.validate_descriptor(d,args.repo_root) for d in selected]
-    output.mkdir(parents=True)
+    if getattr(args,'ozone',False):
+        store=ozone_inputs.OzoneStore(ozone_inputs.env_client(endpoint=args.ozone_endpoint),args.ozone_bucket)
+        discovered,skipped=ozone_inputs.discover_units(config,store)
+        selected,coverage=ozone_inputs.select_units(config,discovered,args.representative)
+        if not selected: raise ValueError('ozone:no_committed_units_selected')
+        ozone_staged_root=output/'staged_ozone'
+        output.mkdir(parents=True)
+        custody=ozone_inputs.stage_files(selected,store,ozone_staged_root,config)
+        for d in selected: d['ingest_date']=str(d['ingest_date'])
+        coverage['selected_expected_observations']=sum(d['statistics']['product_records'] for d in selected)
+        coverage['ozone_units_skipped']=skipped
+        root=str(ozone_staged_root)
+        precommit=lambda: ozone_inputs.commit_guard(store,selected)
+    else:
+        selected,coverage=inputs.select_inputs(config,args.representative)
+        custody=[inputs.validate_descriptor(d,args.repo_root) for d in selected]
+        ozone_staged_root=None; root=str(args.repo_root)
+        precommit=lambda: [inputs.validate_descriptor(d,args.repo_root) for d in selected]
+    output.mkdir(parents=True,exist_ok=True)
     table=publication.table_name(args.catalog,args.namespace)
     policy_hash=publication.fingerprint(config)
     master=args.spark_master
@@ -82,8 +100,11 @@ def run(config,args):
             raise RuntimeError('preflight:unsupported_actual_master')
         if master and actual_master!=master: raise RuntimeError('preflight:master_does_not_match_request')
         if spark.version!='3.5.7': raise RuntimeError('preflight:unsupported_Spark_version')
-        if int(spark.sparkContext.getConf().get('spark.cores.max','2'))>2:
-            raise RuntimeError('preflight:existing_two_executor_core_limit_exceeded')
+        # Default keeps the two-executor-core local contract; a Docker cluster
+        # may raise it only by an explicit environment decision.
+        max_cores=int(os.environ.get('SILVER_V2_MAX_EXECUTOR_CORES','2'))
+        if int(spark.sparkContext.getConf().get('spark.cores.max','2'))>max_cores:
+            raise RuntimeError('preflight:executor_core_limit_exceeded')
         if not spark._jvm.java.lang.Class.forName('org.apache.iceberg.Table'): raise RuntimeError('preflight:Iceberg_missing')
         previous=None; base_snapshot=None; ledgers={}
         if spark.catalog.tableExists(table):
@@ -104,8 +125,7 @@ def run(config,args):
             plan=previous
             incremental_status='IDEMPOTENT_RECONCILED_NO_WRITE'
         else:
-            root=str(args.repo_root)
-            rdd=spark.sparkContext.parallelize(pending,min(2,max(1,len(pending)))).mapPartitions(lambda ds:process_partition(ds,root,config))
+            rdd=spark.sparkContext.parallelize(pending,min(2,max(1,len(pending)))).mapPartitions(lambda ds:process_partition(ds,root,config,ozone_staged_root))
             incoming=spark.createDataFrame(rdd,OBSERVATION)
             observations=incoming if previous is None else publication.hydrate(previous).unionByName(incoming)
             observations=observations.persist(StorageLevel.DISK_ONLY)
@@ -158,9 +178,15 @@ def run(config,args):
                       'attributes_preview':frames['normalized_product_attributes']}
             for name,df in previews.items(): df.write.mode('errorifexists').option('ignoreNullFields','false').json(str(output/name))
         if args.write_iceberg:
+            # An Ozone S3 warehouse serializes publishers with a conditional
+            # lock object instead of a local lock file.
+            s3_client=None; s3_lock_key=None
+            if urlsplit(args.warehouse).scheme in ('s3','s3a','s3v'):
+                s3_client=ozone_inputs.env_client(endpoint=args.ozone_endpoint,bucket=None)
+                s3_lock_key='silver-v2/%s.%s.publication.lock' % (args.catalog,args.namespace)
             # Retest file hashes/eligibility immediately before the commit boundary.
-            incremental_status=publication.publish(spark,table,args.warehouse,policy_hash,plan,
-                lambda:[inputs.validate_descriptor(d,args.repo_root) for d in selected],base_snapshot)
+            incremental_status=publication.publish(spark,table,args.warehouse,policy_hash,plan,precommit,base_snapshot,
+                s3_client=s3_client,s3_lock_key=s3_lock_key)
             published,snapshot=publication.pinned_store(spark,table)
             frames=publication.dataset_frames(published)
             # Round-trip typed Spark/Iceberg values and raw specifications.

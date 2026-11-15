@@ -52,9 +52,12 @@ class AtomicContracts(unittest.TestCase):
         }
         descriptor = {'source': 's', 'category': 'x', 'schema_version': '1',
                       'file_id': 'f', 'sha256': 'h'}
-        product, _, _, _, _ = core.normalize(raw, descriptor, config, 'obs')
+        product, classification, issues, _, _ = core.normalize(raw, descriptor, config, 'obs')
         self.assertEqual(product['description'], 'CPU: i5\nRAM: 16GB')
         self.assertIn('/description', product['specifications']['unmapped'])
+        self.assertEqual(product['category'], 'x')
+        self.assertIsNone(classification['subcategory'])
+        self.assertIn('taxonomy:UNKNOWN', issues)
 
     def test_decimal_null_and_duplicate_keys(self):
         self.assertEqual(core.json_text(core.strict_json('{"x":0.000001,"y":null}')), '{"x":0.000001,"y":null}')

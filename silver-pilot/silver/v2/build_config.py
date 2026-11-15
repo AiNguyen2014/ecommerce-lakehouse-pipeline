@@ -25,6 +25,11 @@ def build():
     descriptors = [{k: r[k] for k in ('file_id','source','category','ingest_date','batch_id','path','sha256',
                                      'bytes','schema_version','eligibility','manifest_path','control_checks','statistics')}
                    for r in inventory]
+    # Crawler-accepted categories: Ozone units that are NOT in the profiled
+    # units allowlist are accepted as "stranger-known" only when their
+    # source/category appears here (carrying crawler_controls, file_id None).
+    # Empty by default => identical behavior to the frozen allowlist.
+    crawler_categories = {}
     attrs = []
     numeric = {'cpu.base_power':'W','cpu.cores':'count','cpu.threads':'count','display.brightness':'cd/m2',
                'display.refresh':'Hz','display.response_time':'ms','display.size':'inch','memory.module_capacity':'GB',
@@ -77,6 +82,7 @@ def build():
     config = {'version':'2.0.0','taxonomy':taxonomy,'dictionary':{'version':'2.0.0',
               'legacy_attribute_ids':[a['id'] for a in dictionary['attributes']], 'attributes':attrs},
               'units':units,'snapshot':descriptors,'mappings':mappings,'identity_policies':[],
+              'crawler_categories':crawler_categories,
               'limits':{'files':304,'total_bytes':512*1024*1024,'line_bytes':4*1024*1024,'observations':150000},
               'policy':{'unknown_category':None,'current_requires_verified_identity':True,
                         'current_requires_classification':True,'source_schema_versions':[1,2],
