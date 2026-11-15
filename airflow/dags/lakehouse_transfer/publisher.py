@@ -340,6 +340,12 @@ def publish_category(
                     }
                 )
 
+                # Additive crawl controls. Emitted only when the source unit
+                # carried them; older committed units keep their provenance
+                # shape, and manifest_matches ignores this sibling block.
+                if 'crawler_controls' in unit:
+                    manifest['crawler_controls'] = unit['crawler_controls']
+
                 payload = json.dumps(
                     manifest,
                     sort_keys=True,

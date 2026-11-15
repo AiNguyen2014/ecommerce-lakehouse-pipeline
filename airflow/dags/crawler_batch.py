@@ -71,6 +71,27 @@ def _checksum(path):
     return result.hexdigest()
 
 
+def _crawler_block(job):
+    """Frozen crawl control metadata, recorded on the unit manifest.
+
+    Derived only from the frozen plan job so the transfer side (and Silver)
+    know exactly how the batch was produced. It is additive: strict consumers
+    read specific keys, never the full set, and it never gates ingestion.
+    """
+    mode = job.get('mode', 'full')
+    block = {'mode': mode, 'crawl_scope': job.get('crawl_scope', 'bounded'),
+             'max_pages': job['max_pages'], 'max_products': job['max_products'],
+             'min_records': job['min_records'], 'delisting_enabled': False}
+    if mode == 'incremental':
+        block.update(state_profile=job.get('state_profile'),
+                     detail_refresh_hours=job.get('detail_refresh_hours'),
+                     state_path=job.get('state_path'),
+                     listing_url=job.get('listing_url'))
+    if job.get('listing_transport'):
+        block['listing_transport'] = job['listing_transport']
+    return block
+
+
 def _entry(settings, job):
     fields = _schema(settings)
     validated = validate_output(job, fields, crawler_root=settings.crawler_root)
@@ -86,6 +107,10 @@ def _entry(settings, job):
                        'product_cap_semantics': 'detail_count' if job['source'] == 'cellphones' else
                        'full_listing_page' if job['source'] == 'phongvu' else 'selected_items' if
                        job.get('mode') == 'incremental' else 'output_records'},
+             # Crawler control metadata, frozen from the plan job so the transfer
+             # side (and Silver) know exactly how this batch was produced. It is
+             # additive: strict consumers read specific keys, never the full set.
+             'crawler': _crawler_block(job),
              'marker': (directory / f'_SUCCESS_{job["category"]}').relative_to(root).as_posix()}
     if validated.get('coverage_complete'):
         proof = Path(validated['catalog_proof'])

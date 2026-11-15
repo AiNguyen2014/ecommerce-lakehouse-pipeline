@@ -135,6 +135,12 @@ def load_batch(config, context: dict, *, selected: list | None = None, skip_ids=
                     crawler_manifest=str(path), crawler_run_id=payload['run_id'],
                     crawler_completed_at_utc=payload.get('completed_at_utc') or
                     datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat())
+        # Additive control metadata: present only on manifests produced after
+        # the crawler block was introduced. Absent on older units, which is the
+        # expected "no crawl controls recorded" case - never a validation error.
+        controls = entry.get('crawler')
+        if controls is not None:
+            unit['crawler_controls'] = controls
         check_local(unit, config)
         if datetime.fromisoformat(unit['crawler_completed_at_utc']).tzinfo is None:
             raise ValueError('Crawler completion time must include a timezone')
