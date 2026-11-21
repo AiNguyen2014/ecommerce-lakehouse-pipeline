@@ -1,7 +1,7 @@
 ﻿# Lakehouse Pipelines
 
 Monorepo của pipeline lakehouse **đầu-cuối** cho dữ liệu sản phẩm công nghệ
-(7 marketplace: 6 Việt Nam + eBay):
+(6 marketplace: 6 Việt Nam):
 
 ```
 Crawlers → Bronze (local JSONL) → Ozone S3G → Silver v2 (Spark + Iceberg)
@@ -17,7 +17,7 @@ repo này; chạy **on-demand** bằng Docker Compose riêng cho từng tầng.
 flowchart TD
     subgraph CRAWL["1. CRAWL — crawlers/ + data/"]
         A1["Airflow: crawler_batch / crawler_orchestration"]
-        C1["crawlers/{cellphones,fptshop,phongvu,<br/>hoanghamobile,phucanh,thuancomputer,ebay}<br/>+ common/ (runtime, queue, writer, guard)"]
+        C1["crawlers/{cellphones,fptshop,phongvu,<br/>hoanghamobile,phucanh,thuancomputer}<br/>(+ common/; ebay ngừng crawl)<br/>runtime, queue, writer, guard"]
         C1 --> B1["data/processed: JSONL 22-trường<br/>+ manifest v2 + SHA256 + _SUCCESS"]
     end
     subgraph OZONE["2. OBJECT STORE — ozone-lakehouse/"]
@@ -46,7 +46,7 @@ idempotent khi chạy lại). Chi tiết: [docs/architecture_overview.md](docs/a
 
 | Thư mục | Tầng | Vai trò |
 |---|---|---|
-| [crawlers/](crawlers/) | 1 | Crawler 7 nguồn + `common/` dùng chung (runtime, host lock, RAM/disk guard, SQLite queue, streaming JSONL writer, manifest) |
+| [crawlers/](crawlers/) | 1 | Crawler 6 nguồn Việt Nam + `common/` dùng chung (runtime, host lock, RAM/disk guard, SQLite queue, streaming JSONL writer, manifest); `crawlers/ebay/` vẫn trong repo nhưng **ngừng crawl** |
 | [data/](data/README.md) | 1 | Storage runtime crawler: `raw/`, `processed/` (JSONL + manifest + `_SUCCESS`), `state/`, `logs/` — **gitignore**, chỉ giữ README |
 | [ozone-lakehouse/](ozone-lakehouse/README.md) | 2 | Compose Ozone 2.2.1 (scm·om·datanode·s3g) + `.env.example`; bucket `lakehouse-bronze/silver/gold` |
 | [spark-o3fs/](spark-o3fs/README.md) | 4 | Compose Spark 3.5.7 + Iceberg 1.10 + **O3FS overlay** (Hadoop 3.4.3 + client Ozone, jars qua Git LFS) |
@@ -120,8 +120,7 @@ python -m playwright install chromium                          # chỉ nguồn d
 ```
 
 Mỗi crawler có `README.md` + `requirements.txt` riêng; chạy module từ thư
-mục nguồn (`cd crawlers/<nguồn>`). eBay cần `EBAY_ACCESS_TOKEN` (hoặc
-client id/secret) qua `.env` của crawler.
+mục nguồn (`cd crawlers/<nguồn>`).
 
 ## Kiểm thử (host-side, không cần Docker)
 
@@ -178,13 +177,13 @@ data/processed/<source>/ingest_date=YYYY-MM-DD/batch=<batch-id>/
 data/processed/_manifests/ingest_date=<date>/batch=<id>/manifest.json
 ```
 
-7 nguồn: [CellphoneS](crawlers/cellphones/README.md) ·
+6 nguồn Việt Nam (eBay trong `crawlers/ebay/` đã ngừng crawl, chỉ giữ mã nguồn):
+[CellphoneS](crawlers/cellphones/README.md) ·
 [FPT Shop](crawlers/fptshop/README.md) ·
 [Phong Vũ](crawlers/phongvu/README.md) ·
 [Hoàng Hà Mobile](crawlers/hoanghamobile/README.md) ·
 [Phúc Anh](crawlers/phucanh/README.md) ·
-[Thuận Computer](crawlers/thuancomputer/README.md) ·
-[eBay](crawlers/ebay/README.md).
+[Thuận Computer](crawlers/thuancomputer/README.md).
 
 ## Trạng thái (2026-11)
 

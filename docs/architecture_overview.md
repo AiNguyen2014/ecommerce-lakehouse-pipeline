@@ -1,7 +1,8 @@
 # Tổng quan kiến trúc — Lakehouse Pipeline (đồ án)
 
-Hệ thống thu thập dữ liệu sản phẩm công nghệ từ 7 marketplace (6 Việt Nam +
-eBay), chuyển sang Ozone, chuẩn hóa 2 lớp (Silver → Gold) bằng
+Hệ thống thu thập dữ liệu sản phẩm công nghệ từ 6 marketplace Việt Nam
+(eBay crawler vẫn có mã trong repo nhưng đã ngừng crawl), chuyển sang
+Ozone, chuẩn hóa 2 lớp (Silver → Gold) bằng
 Spark + Iceberg, và xuất sang cơ sở dữ liệu phục vụ WebUI + AI
 recommendation.
 
@@ -15,7 +16,7 @@ recommendation.
 flowchart TD
     subgraph CRAWL["Tầng 1 — Thu thập (Bronze)"]
         DAG1["Airflow: crawler_batch / crawler_orchestration"]
-        CRAWLERS["crawlers/ — 7 nguồn<br/>phucanh, phongvu, fptshop,<br/>hoanghamobile, thuancomputer,<br/>cellphones, ebay"]
+        CRAWLERS["crawlers/ — 6 nguồn Việt Nam<br/>phucanh, phongvu, fptshop,<br/>hoanghamobile, thuancomputer, cellphones<br/>(ebay: ngừng crawl, giữ mã)"]
         LOCAL["data/ (raw, processed, state)<br/>JSONL + manifest + SHA256<br/>(gitignored — storage runtime)"]
     end
 
@@ -69,7 +70,7 @@ Nguyên tắc xuyên suốt:
 
 | Thư mục | Tầng | Chức năng chính |
 |---|---|---|
-| [`crawlers/`](../crawlers/) | 1 — Bronze | Crawler 7 marketplace: `common/` (runtime, host lock, guard, SQLite queue, streaming JSONL writer, dedup), mỗi nguồn một thư mục (`main.py`, `config/`, `src/` + README riêng). |
+| [`crawlers/`](../crawlers/) | 1 — Bronze | Crawler 6 marketplace Việt Nam (+ `crawlers/ebay/` — ngừng crawl, giữ mã): `common/` (runtime, host lock, guard, SQLite queue, streaming JSONL writer, dedup), mỗi nguồn một thư mục (`main.py`, `config/`, `src/` + README riêng). |
 | [`data/`](../data/) | 1 — Bronze | Storage runtime crawler: `raw/` (HTML/JSON gốc), `processed/` (JSONL + manifest + `_SUCCESS`), `state/` (SQLite queue), `logs/`. **Gitignore** — chỉ giữ `README.md` mô tả layout. |
 | [`airflow/`](../airflow/) | Orchestration | `compose.yaml` (Airflow + Postgres Docker), `dags/`, `tests/`, `secrets/` (SSH key cho remote_spark), `docs/`. |
 | `airflow/dags/lakehouse_transfer/` | 1 → Ozone | Library chuyển Bronze → Ozone S3G: `planner` (chọn unit), `publisher` (ghi + manifest schema v2 + `_SUCCESS`), `manifest_reader`, `reconciliation`, `retention`, `prefix_lock`, `dispatch_store`, readiness gate (cửa sổ giờ). |
