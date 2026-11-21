@@ -48,3 +48,9 @@ dbt/gold_prod/logs/
 
 # Local virtualenv
 .venv/
+
+# Generated data above GitHub's 100MB hard limit — kept on disk only
+# (backup: D:\lakehouse-bigfiles-backup), never commit.
+_analysis/*/products_preview.jsonl
+TLCN/outputs/silver_v2_full/products_preview.jsonl
+TLCN/outputs/supabase_frames_v1/
