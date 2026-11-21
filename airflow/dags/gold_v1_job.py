@@ -14,17 +14,35 @@ class GoldNotReady(RuntimeError):
     """The Gold hand-off precondition failed."""
 
 
+def ozone_credentials(config):
+    """Ozone S3 endpoint + key pair for the Gold run, from the Airflow connection."""
+    from airflow.sdk import Connection
+    conn = Connection.get(config.connection_id)
+    extra = conn.extra_dejson
+    endpoint = extra.get('endpoint_url') or conn.host
+    return {'endpoint': endpoint, 'access_key_id': conn.login, 'secret_access_key': conn.password}
+
+
 def build_spark_submit_command(*, master_container=DEFAULT_CONTAINER,
                                repo_path=DEFAULT_REPO, output_root,
                                silver_catalog='silver_v2_local',
                                silver_namespace, silver_table='publication_v2',
-                               silver_warehouse, gold_catalog='gold_v1_local',
-                               gold_namespace, warehouse='file:///lakehouse/warehouse',
+                               silver_warehouse='s3a://lakehouse-silver',
+                               gold_catalog='gold_v1_local',
+                               gold_namespace, warehouse='s3a://lakehouse-gold',
                                silver_config='/lakehouse/silver-pilot/silver/v2/config/silver_v2.json',
                                gold_config='/lakehouse/gold-pilot/config/gold_v1.json',
+                               ozone_endpoint=None, access_key_id=None,
+                               secret_access_key=None,
                                snapshot_id=None, write_iceberg=True,
                                extra_env=None):
     env = {'PYTHONDONTWRITEBYTECODE': '1', 'GOLD_EXPECTED_MASTER': GOLD_MASTER}
+    if ozone_endpoint:
+        env['OZONE_S3_ENDPOINT'] = ozone_endpoint
+    if access_key_id:
+        env['AWS_ACCESS_KEY_ID'] = access_key_id
+    if secret_access_key:
+        env['AWS_SECRET_ACCESS_KEY'] = secret_access_key
     if extra_env:
         env.update(extra_env)
     argv = ['docker', 'exec']

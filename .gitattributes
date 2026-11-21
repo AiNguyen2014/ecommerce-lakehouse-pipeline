@@ -1,0 +1,6 @@
+# O3FS client overlay jars (Ozone 2.2.1 full client bundle, ~367MB; needed
+# to build the asus-spark-iceberg-o3fs image). Stored in Git LFS.
+spark-o3fs/ozone_full/*.jar filter=lfs diff=lfs merge=lfs
+
+# Generated Supabase dumps / large reports: never commit as raw text.
+*.dump filter=lfs diff=lfs merge=lfs

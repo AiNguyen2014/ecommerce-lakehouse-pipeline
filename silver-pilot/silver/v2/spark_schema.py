@@ -22,3 +22,8 @@ META=struct([(k,S) for k in ('observation_id','file_key','source','source_catego
 OBSERVATION=T.StructType(META.fields+[T.StructField('product',PRODUCT)])
 STORE=struct([(k,S) for k in ('record_type','record_key','policy_hash','payload_hash','payload_json','identity_status','event_type',
                             'observation_id','listing_id')]+[('valid',B),('is_current',B),('product',PRODUCT)])
+STAGING=T.StructType(
+    OBSERVATION.fields
+    + [T.StructField('staging_run_id', S, False),
+       T.StructField('staging_batch_id', S, False)]
+)

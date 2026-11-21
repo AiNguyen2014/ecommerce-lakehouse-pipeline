@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: gold
+    description: Published Gold Iceberg publication (atomic single-table boundary).
+    database: gold_v1_local
+    schema: gold_v1_prod
+    tables:
+      - name: publication_v1
+        identifier: publication_v1
+
+models:
+  - name: mart_product_catalog_current
+    columns:
+      - name: product_key
+        data_type: string
+        description: Deterministic Gold surrogate key (SHA-256), not a DB identity.
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        tests:
+          - not_null
+      - name: is_current
+        tests:
+          - accepted_values:
+              values: ['true', 'false']
+      - name: source_snapshot_id
+        tests:
+          - not_null

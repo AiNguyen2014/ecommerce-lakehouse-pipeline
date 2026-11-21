@@ -79,9 +79,15 @@ def build():
             'many; one value per explicitly scoped object/variant',
             'Only evidence-bound mappings may emit; dictionary inclusion never authorizes aliases',
             'exact_fullmatch_no_guessed_values','APPROVED_ATOMIC_DESIGN_NOT_ALIAS_APPROVAL','2.0.0'])))
+    identity_evidence=('stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on '
+                       '>1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver '
+                       'history checks, not auto-merged')
+    identity_policies=[{'source':s,'marketplace':'VN','status':'VERIFIED','methods':['item_id'],
+                       'evidence':identity_evidence}
+                      for s in ('cellphones','fptshop','hoanghamobile','phongvu','phucanh','thuancomputer')]
     config = {'version':'2.0.0','taxonomy':taxonomy,'dictionary':{'version':'2.0.0',
               'legacy_attribute_ids':[a['id'] for a in dictionary['attributes']], 'attributes':attrs},
-              'units':units,'snapshot':descriptors,'mappings':mappings,'identity_policies':[],
+              'units':units,'snapshot':descriptors,'mappings':mappings,'identity_policies':identity_policies,
               'crawler_categories':crawler_categories,
               'limits':{'files':304,'total_bytes':512*1024*1024,'line_bytes':4*1024*1024,'observations':150000},
               'policy':{'unknown_category':None,'current_requires_verified_identity':True,

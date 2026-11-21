@@ -1,0 +1,199 @@
+# Spark + Iceberg cluster for the lakehouse pipeline (imported from
+# D:\silver_test\silver_test_config, made repo-relative / portable).
+#
+# Two Spark topologies:
+#   spark-master / spark-worker  — 3.5.7 + Iceberg 1.10.0 (S3/S3A route)
+#   spark-master-o3fs            — O3FS overlay (Hadoop 3.4.3 + Ozone client)
+#
+# Prereqs (run once, from the repo root):
+#   docker network create lakehouse-network
+#   # build the base image (Iceberg runtime + S3/AWS bundles + spark-defaults):
+#   (cd spark-o3fs && docker build -t asus-spark-iceberg:3.5.7-1.10.0 .)
+#   # build the O3FS overlay (Hadoop 3.4.3 + Ozone O3FS client classpath):
+#   (cd spark-o3fs && docker build -t asus-spark-iceberg-o3fs:3.4.3 -f o3fs.Dockerfile .)
+#   cp ../ozone-lakehouse/.env.example ../ozone-lakehouse/.env   # set credentials
+#
+# All jobs are submitted in client mode from a master; executors run on the
+# worker. The O3FS master additionally carries the Ozone O3FS client overlay
+# (see o3fs.Dockerfile) so it can read/write o3fs://<bucket>.s3v warehouses
+# without the AWS SDK v2 S3 route.
+#
+# Note: Ozone S3G (ozone-lakehouse/) is reachable across the shared
+# `lakehouse-network`; this cluster reaches it by hostname (om/s3g). If the
+# Ozone stack runs on another host, point the S3 endpoint / om address in the
+# .env accordingly.
+
+name: asus-spark-iceberg
+
+x-spark: &spark
+  image: asus-spark-iceberg:3.5.7-1.10.0
+  build:
+    context: .
+  platform: linux/amd64
+  user: "185:185"
+  init: true
+  restart: unless-stopped
+
+  env_file:
+    - ../ozone-lakehouse/.env
+  # Identity-history publication needs room for Python workers, JVM overhead,
+  # and shuffle spill. Docker Desktop must have at least 12 GiB available.
+  mem_limit: 5g
+  memswap_limit: 5g
+
+  environment:
+    SPARK_DAEMON_MEMORY: 512m
+    SPARK_LOCAL_DIRS: /tmp/spark-local
+    PYSPARK_PYTHON: /usr/bin/python3
+    SPARK_PUBLIC_DNS: localhost
+
+  volumes:
+    - lakehouse:/lakehouse
+    # Mount Silver / Gold source into the Spark containers (read-only).
+    - type: bind
+      source: ../silver-pilot/silver
+      target: /lakehouse/silver-pilot/silver
+      read_only: true
+    - type: bind
+      source: ../gold-pilot
+      target: /lakehouse/gold-pilot
+      read_only: true
+
+    - ./pilot_input:/data/bronze:ro
+
+  networks:
+    - lakehouse-network
+
+  cap_drop:
+    - ALL
+
+  security_opt:
+    - "no-new-privileges:true"
+
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    cpus: 1
+
+    entrypoint:
+      - /opt/spark/bin/spark-class
+
+    command:
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+
+    ports:
+      - "8080:8080"
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8080/json/', timeout=5).read()"
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 20s
+
+  spark-worker:
+    <<: *spark
+    hostname: spark-worker
+    cpus: 2
+
+    mem_limit: 10g
+    memswap_limit: 10g
+
+    depends_on:
+      spark-master:
+        condition: service_healthy
+
+    entrypoint:
+      - /opt/spark/bin/spark-class
+
+    command:
+      - org.apache.spark.deploy.worker.Worker
+      - --host
+      - spark-worker
+      - --cores
+      - "2"
+      - --memory
+      - 8g
+      - --webui-port
+      - "8081"
+      - --work-dir
+      - /tmp/spark-work
+      - spark://spark-master:7077
+
+    ports:
+      - "8081:8081"
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import json, urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8081/json/', timeout=5)); assert d['masterurl']=='spark://spark-master:7077'"
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 20s
+
+  # O3FS master: same 3.5.7 base plus the Ozone O3FS client overlay image
+  # (asus-spark-iceberg-o3fs:3.4.3, built from o3fs.Dockerfile). It carries the
+  # O3FS extraClassPath and Ozone env so Iceberg HadoopCatalog can address
+  # o3fs://<bucket>.s3v warehouses directly. Gold O3FS publication (data +
+  # writer lock) lives in its own bucket (lakehouse-gold), separate from
+  # Silver (lakehouse-silver).
+  spark-master-o3fs:
+    <<: *spark
+    image: asus-spark-iceberg-o3fs:3.4.3
+    hostname: spark-master-o3fs
+    cpus: 1
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+      PYSPARK_PYTHON: /usr/bin/python3
+      PYTHONPATH: /lakehouse/gold-pilot:/lakehouse/silver-pilot/silver
+      OZONE_OM_ADDRESS: om
+      OZONE_REPLICATION: "1"
+      GOLD_O3FS_LOCK_BUCKET: lakehouse-gold
+    ports:
+      - "18080:8080"   # separate host port to avoid clashing with spark-master
+    entrypoint: [ /opt/spark/bin/spark-class ]
+    command:
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master-o3fs
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    healthcheck:
+      test: [ "CMD", "python3", "-c",
+              "import urllib.request; urllib.request.urlopen('http://localhost:8080/json/', timeout=5).read()" ]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  lakehouse:
+
+networks:
+  lakehouse-network:
+    external: true
+    name: lakehouse-network

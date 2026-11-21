@@ -15,14 +15,14 @@ from . import core
 
 try:
     from pyspark.sql import functions as F
-    from .spark_schema import STORE,META
+    from .spark_schema import STORE,META,STAGING
 except ImportError:  # Host-side tests only need the pure lock/namespace code.
     class F:
         @staticmethod
         def _missing(*a, **k):
             raise RuntimeError('pyspark is required for DataFrame operations')
         col = from_json = _missing
-    STORE = META = None
+    STORE = META = STAGING = None
 
 
 class OzoneLockConflict(RuntimeError):
@@ -45,6 +45,12 @@ def table_name(catalog,namespace):
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',catalog) or not re.fullmatch(r'silver_v2_(?:test|prod)(?:_[A-Za-z0-9_]+)?',namespace):
         raise ValueError('publication:isolated_silver_v2_test_or_prod_namespace_required')
     return f'{catalog}.{namespace}.publication_v2'
+
+
+def staging_table_name(catalog,namespace):
+    """Return the durable per-run raw-observation staging table."""
+    table_name(catalog,namespace)  # reuse the namespace isolation gate
+    return f'{catalog}.{namespace}.staging_v2'
 
 
 def base_record(kind,key,metadata,policy_hash,product=None,**flags):
@@ -100,14 +106,21 @@ def validate_owned_table(spark,table,policy_hash):
 
 
 @contextmanager
-def writer_lock(warehouse,s3_client=None,lock_key=None):
+def writer_lock(warehouse,s3_client=None,lock_key=None,lock_bucket=None):
     """Serialize publishers to one owned table.
 
-    A local ``file://`` warehouse uses an O_EXCL lock file. An Ozone/S3
-    warehouse serializes with a conditionally-created lock object, because the
-    Iceberg HadoopCatalog commit on S3 object storage is not itself atomic:
-    only one publisher may be mid-commit at a time. An uncertain commit keeps
-    the lock for inspection in both cases - it is never auto-released.
+    A local ``file://`` warehouse uses an O_EXCL lock file. An Ozone/S3 or
+    Ozone-O3FS warehouse serializes with a conditionally-created lock object,
+    because the Iceberg HadoopCatalog commit on Ozone object storage is not
+    itself atomic: only one publisher may be mid-commit at a time. An
+    uncertain commit keeps the lock for inspection in both cases - it is
+    never auto-released.
+
+    ``lock_bucket`` names the S3 object-store bucket that holds the lock
+    object. For an ``o3fs://`` warehouse the Ozone volume is addressed
+    through its S3G gateway for the lock, so the bucket is passed
+    explicitly (the O3FS URI netloc is the O3FS bucket.volume name, not the
+    S3G bucket name).
     """
     uri=urlsplit(warehouse)
     if uri.scheme=='file':
@@ -124,13 +137,19 @@ def writer_lock(warehouse,s3_client=None,lock_key=None):
             raise
         else: lock.unlink()
         return
-    if uri.scheme in ('s3','s3a','s3v'):
+    if uri.scheme in ('s3','s3a','s3v','o3fs'):
+        bucket = lock_bucket or uri.netloc
+        if uri.scheme == 'o3fs' and not lock_bucket:
+            # O3FS URI netloc is the bucket.volume form (e.g. lakehouse-silver.s3v),
+            # not the S3G bucket name; the lock object must live on the S3G
+            # bucket passed explicitly.
+            raise ValueError('publication:o3fs_warehouse_requires_lock_bucket')
         if s3_client is None: raise ValueError('publication:s3_warehouse_requires_s3_client')
         if not lock_key: raise ValueError('publication:s3_lock_key_required')
         deadline=time.time()+int(os.environ.get('SILVER_V2_LOCK_WAIT_SECONDS','30'))
         while True:
             try:
-                s3_client.put_object(Bucket=uri.netloc,Key=lock_key,
+                s3_client.put_object(Bucket=bucket,Key=lock_key,
                     Body=json.dumps({'owner':core.VERSION}).encode(),
                     Metadata={'owner':core.VERSION},IfNoneMatch='*')
                 break
@@ -143,7 +162,7 @@ def writer_lock(warehouse,s3_client=None,lock_key=None):
         except BaseException:
             # Same invariant as the local lock: keep the object for reconciliation.
             raise
-        else: s3_client.delete_object(Bucket=uri.netloc,Key=lock_key)
+        else: s3_client.delete_object(Bucket=bucket,Key=lock_key)
         return
     raise ValueError('publication:unsupported_warehouse_scheme:%s'%uri.scheme)
 
@@ -158,7 +177,7 @@ def reconcile(spark,table,plan):
 
 
 def publish(spark,table,warehouse,policy_hash,plan,precommit_check,expected_snapshot=None,
-            s3_client=None,s3_lock_key=None):
+            s3_client=None,s3_lock_key=None,s3_lock_bucket=None):
     # Called only AFTER complete read-only materialization and acceptance gates.
     if plan.where(F.col('record_key').isNull() | F.col('payload_hash').isNull() |
                   ~F.col('record_type').isin('OBSERVATION','LEDGER','QUALITY') |
@@ -166,7 +185,7 @@ def publish(spark,table,warehouse,policy_hash,plan,precommit_check,expected_snap
         raise ValueError('publication:invalid_plan_contract')
     if plan.groupBy('record_type','record_key').count().where('count <> 1').limit(1).count():
         raise ValueError('publication:duplicate_plan_key_before_commit')
-    with writer_lock(warehouse,s3_client=s3_client,lock_key=s3_lock_key):
+    with writer_lock(warehouse,s3_client=s3_client,lock_key=s3_lock_key,lock_bucket=s3_lock_bucket):
         exists=spark.catalog.tableExists(table)
         if exists:
             validate_owned_table(spark,table,policy_hash)

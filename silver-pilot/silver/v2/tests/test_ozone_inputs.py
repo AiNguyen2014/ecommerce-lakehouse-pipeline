@@ -70,6 +70,19 @@ def unit(source='asus', category='laptop', date='2026-11-01', batch='b1',
 
 
 class OzoneReaderContracts(unittest.TestCase):
+    def test_batch_controller_is_deterministic_and_metadata_only(self):
+        units = [{'path': 'a', 'bytes': 3}, {'path': 'b', 'bytes': 5},
+                 {'path': 'c', 'bytes': 7}]
+        batches = list(ozone_inputs.iter_batches(units, 2))
+        self.assertEqual([b['batch_id'] for b in batches],
+                         ['silver-00001', 'silver-00002'])
+        self.assertEqual([b['unit_count'] for b in batches], [2, 1])
+        self.assertEqual([b['expected_bytes'] for b in batches], [8, 7])
+        self.assertEqual([u['path'] for b in batches for u in b['units']],
+                         ['a', 'b', 'c'])
+        with self.assertRaises(ValueError):
+            list(ozone_inputs.iter_batches(units, 0))
+
     def test_discovery_and_snapshot_match(self):
         content = b'{"product_url":"u"}\n'
         digest = hashlib.sha256(content).hexdigest()

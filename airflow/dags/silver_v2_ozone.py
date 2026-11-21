@@ -24,7 +24,7 @@ from airflow.sdk import DAG, Param, get_current_context, task
 from lakehouse_transfer.config import TransferConfig
 from silver_v2_ozone_job import (
     SilverOzoneNotReady, build_spark_submit_command, command_string,
-    ozone_unit_committed, run_spark_submit,
+    ozone_unit_committed,
 )
 
 LOGGER = logging.getLogger(__name__)
@@ -33,7 +33,7 @@ CONFIG = TransferConfig.from_env()
 SPARK_MASTER_CONTAINER = 'asus-spark-iceberg-spark-master-1'
 SPARK_REPO_PATH = '/lakehouse'  # the repo path mounted into the Spark container
 SPARK_OUTPUT_ROOT = '/lakehouse/silver_v2_ozone_output'
-ICEBERG_WAREHOUSE = 'file:///lakehouse/warehouse'
+ICEBERG_WAREHOUSE = 's3a://lakehouse-silver'
 
 
 def ozone_credentials_for(config):
@@ -59,12 +59,16 @@ with DAG(
                        description='Ozone category prefixes to verify and process; empty = all units of the batch',
                        items={'type': 'object', 'required': ['source', 'category'], 'additionalProperties': False,
                               'properties': {'source': {'type': 'string'}, 'category': {'type': 'string'}}}),
-        'namespace': Param('silver_v2_test', type='string', pattern='^silver_v2_(test|prod)_[A-Za-z0-9_]+$'),
+        'namespace': Param('silver_v2_prod_main', type='string',
+                           pattern='^silver_v2_(test|prod)_[A-Za-z0-9_]+$',
+                           description='Silver publication namespace; use silver_v2_prod_<run> in production'),
         'catalog': Param('silver_v2_local', type='string'),
         'warehouse': Param(ICEBERG_WAREHOUSE, type='string'),
-        'write_iceberg': Param(False, type='boolean',
-                                description='Publish the Iceberg table; test namespace only until rollout approval'),
+        'write_iceberg': Param(True, type='boolean',
+                                description='Publish the Iceberg table to the Ozone S3 warehouse'),
         'representative': Param(False, type='boolean'),
+        'batch_size': Param(4, type='integer', minimum=1, maximum=32,
+                            description='Sequential Ozone input units per Silver batch'),
         'spark_container': Param(SPARK_MASTER_CONTAINER, type='string'),
     },
     tags=['lakehouse', 'silver', 'ozone', 'iceberg', 'v2'],
@@ -113,8 +117,8 @@ with DAG(
     @task(task_id='run_silver_ozone_spark',
           execution_timeout=timedelta(hours=CONFIG.task_timeout_hours))
     def run_silver_ozone_spark(units):
-        """Launch the Silver v2 Ozone branch via spark-submit in the Spark container."""
-        import subprocess
+        """Trigger the Silver v2 Ozone branch on the remote Spark host over SSH."""
+        from remote_spark import remote_ssh_from_connection, run_remote_spark
         params = get_current_context()['params']
         config = TransferConfig.from_env()
         credentials = ozone_credentials_for(config)
@@ -132,9 +136,11 @@ with DAG(
             bucket=credentials['bucket'],
             write_iceberg=params['write_iceberg'],
             representative=params['representative'],
+            batch_size=params['batch_size'],
         )
-        LOGGER.info('SILVER_V2_OZONE spark-submit: %s', command_string(argv))
-        exit_code, stdout, stderr = run_spark_submit(argv)
+        LOGGER.info('SILVER_V2_OZONE spark-submit (remote): %s', command_string(argv))
+        ssh = remote_ssh_from_connection()
+        exit_code, stdout, stderr = run_remote_spark(argv, ssh)
         if exit_code != 0:
             LOGGER.error('SILVER_V2_OZONE spark-submit failed rc=%s stderr=%s',
                          exit_code, stderr[-4000:])

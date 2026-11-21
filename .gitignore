@@ -24,3 +24,24 @@ silver_dev/*
 explore_data/*
 ./worktrees/silver-semantic-vnext/reports/*
 TLCN/.env
+# Agent worktrees: keep existing gitlinks (silver-rc, silver-test-p3),
+# ignore any new worktree checkouts (full repo copies, ~hundreds of MB).
+.worktrees/*
+!.worktrees/silver-rc
+!.worktrees/silver-test-p3
+
+# Ozone S3G credentials (copied from .env.example; never commit real keys)
+ozone-lakehouse/.env
+spark-o3fs/.env
+
+# Bronze pilot input (local data; compose mounts it read-only)
+spark-o3fs/pilot_input/*
+!spark-o3fs/pilot_input/.gitkeep
+
+# Generated Gold/Silver run artifacts (large; regenerate via pipeline)
+gold-pilot/reports/*
+!gold-pilot/reports/.gitkeep
+gold-pilot/exports/
+TLCN/outputs/gold_source_supabase_frames_v1/
+gold_itemid_r3.log
+dbt/gold_prod/logs/

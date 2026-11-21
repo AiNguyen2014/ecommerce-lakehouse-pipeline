@@ -79,6 +79,20 @@ Crawler unit finalization now adds `jsonl.mtime_ns`, optional historical `csv.mt
 `completed_at_utc`, preserving old schema versions and old consumer fields.
 Existing finalizer validation still accepts manifests without these extensions.
 
+The crawler block is **additive** metadata, not an ingestion gate. Each unit
+entry carries a `crawler` object (how the batch was crawled: `mode`,
+`crawl_scope`, `max_pages`, `max_products`, `min_records`, `delisting_enabled`,
+plus incremental/catalog fields when present), frozen from the plan job so the
+transfer and Silver sides know exactly how the data was produced. The transfer
+reader copies it onto the unit as `crawler_controls` only when it is present;
+older committed units keep their shape and never fail because it is absent.
+It is emitted into the remote manifest as the `crawler_controls` sibling of the
+`crawler` provenance block (which stays unchanged so old commits still
+reconcile), and read back by Silver to classify a unit as *familiar* (matches a
+profiled snapshot, keeps its `file_id`) or *stranger-known* (accepted only when
+the category appears in the optional `crawler_categories` config, processed
+with `file_id=None`).
+
 Transfer unit metadata persisted in the ledger looks like:
 
 ```text
@@ -168,6 +182,24 @@ republish a **verified matching** category: revoke marker, verify absence, repla
 data/manifest, then republish. Pause downstream readers first; consumers that
 cached an old marker are outside this commit protocol. Force does not permit
 changing the immutable crawler identity or repairing a corrupt committed prefix.
+
+## Crawler transfer and prefix lock
+
+`lakehouse_transfer_crawler` is the thin DAG that moves finalized crawler batches
+to Ozone with a per-category prefix lock. It reuses the shared
+`lakehouse_transfer` planning/ledger/publication modules and adds two guards:
+
+- **Crawler-batch validation** — the batch's `report.json` must exist and be
+  finalized (`status` success/partial, matching `batch_id`) with at least one
+  successful unit before any category is transferred.
+- **Per-category Ozone prefix lock** — each mapped transfer runs under a
+  conditional-put lock object at `<remote_prefix>_transfer.lock` (a sibling of
+  the committed prefix, so the canonical `products.jsonl` + `transfer_manifest.json`
+  + `_SUCCESS` layout is untouched and invisible to the Silver committed-prefix
+  walk). A category whose lock is held by a concurrent run returns
+  `deferred / PREFIX_LOCKED` instead of racing on the committed prefix. The lock
+  is released only on a clean success; an uncertain commit keeps it so a human
+  reconciles from remote truth before the next run.
 
 ## Connection and secrets
 

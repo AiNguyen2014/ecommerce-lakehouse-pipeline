@@ -227,6 +227,23 @@ def select_units(config, discovered, representative=False):
     return selected, coverage
 
 
+def iter_batches(units, batch_size):
+    """Yield deterministic input-unit batches without reading Bronze content."""
+    if type(batch_size) is not int or batch_size < 1:
+        raise ValueError('ozone:batch_size_must_be_positive_integer')
+    for start in range(0, len(units), batch_size):
+        batch = list(units[start:start + batch_size])
+        yield {
+            'batch_id': 'silver-%05d' % (start // batch_size + 1),
+            'units': batch,
+            'unit_count': len(batch),
+            'expected_bytes': sum(d['bytes'] for d in batch),
+            'expected_observations': sum(
+                d.get('statistics', {}).get('product_records', 0) for d in batch
+            ),
+        }
+
+
 def _physical_line_count(blob):
     """Physical-line count using the reader's exact semantics: a break on ``\\n``
     only (bytes readline). ``stage_files`` stores this as the descriptor pin and
@@ -256,25 +273,51 @@ def stage_files(selected, store, staged_root, config):
             raise OzoneInputError('ozone:unsafe_key')
         target = staged_root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        blob = store.get_bytes(relative)
-        if len(blob) != d['bytes']:
+        tmp = target.with_suffix(target.suffix + '.part')
+        digest = hashlib.sha256()
+        size = 0
+        physical = 0
+        last_byte = None
+        try:
+            response = store.client.get_object(Bucket=store.bucket, Key=relative)
+            body = response['Body']
+            with tmp.open('wb') as output:
+                while True:
+                    chunk = body.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    output.write(chunk)
+                    digest.update(chunk)
+                    size += len(chunk)
+                    physical += chunk.count(b'\n')
+                    last_byte = chunk[-1]
+            close = getattr(body, 'close', None)
+            if close:
+                close()
+        except Exception:
+            if tmp.exists():
+                tmp.unlink()
+            raise
+        if size != d['bytes']:
+            tmp.unlink(missing_ok=True)
             raise OzoneInputError('ozone:staged_size_mismatch:%s' % relative)
-        digest = hashlib.sha256(blob).hexdigest()
-        if digest != d['sha256']:
+        digest_hex = digest.hexdigest()
+        if digest_hex != d['sha256']:
+            tmp.unlink(missing_ok=True)
             raise OzoneInputError('ozone:staged_hash_mismatch:%s' % relative)
-        physical = _physical_line_count(blob)
+        if size and last_byte != ord('\n'):
+            physical += 1
         # The pipeline's reconciliation gate equates the reader's total
         # observation count with the sum of product_records, so on the Ozone
         # branch product_records is the reader's \\n-delimited line count, not
         # the semantic non-empty/valid row count the local manifest carries.
         records = physical
         if physical > config['limits']['observations']:
+            tmp.unlink(missing_ok=True)
             raise OzoneInputError('ozone:line_cap:%s' % relative)
         d['statistics'] = {'physical_lines': physical, 'product_records': records}
-        tmp = target.with_suffix(target.suffix + '.part')
-        tmp.write_bytes(blob)
         tmp.replace(target)
-        custody.append({'file_id': d['file_id'], 'path': relative, 'sha256': digest,
+        custody.append({'file_id': d['file_id'], 'path': relative, 'sha256': digest_hex,
                         'bytes': d['bytes'], 'ozone_verified_local_match':
                           d['ozone_verified_local_match']})
     return custody

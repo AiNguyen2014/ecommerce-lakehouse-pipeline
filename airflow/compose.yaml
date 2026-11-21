@@ -35,6 +35,9 @@ x-airflow-common: &airflow-common
   volumes:
     - ./dags:/opt/airflow/dags
     - ./logs:/opt/airflow/logs
+    # Remote spark trigger (remote_spark DAGs): the private key is mounted
+    # read-only; its path is stored in the remote_spark connection extra.
+    - ./secrets/ssh:/opt/airflow/secrets/ssh:ro
 
   restart: unless-stopped
 
@@ -68,7 +71,7 @@ services:
     container_name: airflow-api-server
     command: api-server
     ports:
-      - "8080:8080"
+      - "8090:8080"
     depends_on:
       postgres:
         condition: service_healthy

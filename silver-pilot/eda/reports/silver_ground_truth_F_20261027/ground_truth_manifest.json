@@ -1,0 +1,180 @@
+{
+  "ground_truth_version": "v1",
+  "schema_version": 1,
+  "status": "PARTIALLY_ADJUDICATED_NOT_READY_FOR_SILVER_INTEGRATION",
+  "generated_at_utc": "2026-10-27T15:36:41.110486+00:00",
+  "client_processing_date": "2026-10-27",
+  "review_timestamp_not_inferred": true,
+  "inputs_sha256": {
+    "eda\\reports\\silver_semantic_validation_E_20261027\\fixture_review_queue.csv": "8c705ede836fefc91c89456c0f93eae8250a84fedd20bbd4ee34df0a9a1225ce",
+    "eda\\reports\\silver_semantic_validation_E_20261027\\fixture_review_queue(1).csv": "2666674356bdb64c211efea6dfcd0b98dad7adfb548005746bff7c21662de5e2",
+    "eda\\reports\\silver_semantic_validation_E_20261027\\labelled_fixtures.jsonl": "55258a74561bc482c023aa67a6a4f00847fd5e4f492c217b5d4ba5aee6c16b2f",
+    "eda\\reports\\silver_semantic_validation_E_20261027\\taxonomy_validation.csv": "cbf841d41817223776a46331b597a059853ab3f79cf802abeef6224a9b2e8d83",
+    "eda\\reports\\silver_semantic_validation_E_20261027\\attribute_validation.csv": "cf5c3e32101935fa87bb8b34c61f231cd88fd61e0379a8647e549a1096e6827d",
+    "eda\\reports\\silver_semantic_validation_E_20261027\\preservation_validation.csv": "61c8c9ba968c87b1de24f62e32d20231aa16f98f44788922abbe61b2d9268dc9",
+    "eda\\reports\\silver_semantic_validation_E_20261027\\validation_summary.md": "53a36650244ca6e5d223886c3116c8fbb0eb743af98256cced91ff75510e1165",
+    "eda\\reports\\silver_mapping_v1_20261027\\attribute_dictionary_v1.yaml": "77245405fe24458e36b29888a5badbeda2e8d53cc973f344f34e88aa9dc925b4",
+    "eda\\reports\\silver_mapping_v1_20261027\\mapping_review_queue.csv": "d79507eb76b4dc22ee6969d906f239dd120d830deb666a6369bc5a06c43cebbe",
+    "eda\\reports\\silver_mapping_v1_20261027\\MAPPING_REVIEW_SUMMARY.md": "9fbc7730cca8dfe87d0cd9d07c7d71b09e730380cf2d0c7fec64c994509d6e0b",
+    "eda\\reports\\silver_mapping_v1_20261027\\source_attribute_mapping_v1.csv": "50e1e84dae1d583a086db022e5cddd68369206b8f8c00c372ee4a9f11dab43a9",
+    "eda\\reports\\silver_mapping_v1_20261027\\taxonomy_mapping_v1.csv": "60804aca1768d417a580d317e1218b51c98c8e0648202c23504ce3e3f5b14e36",
+    "eda\\reports\\silver_mapping_v1_20261027\\taxonomy_v1.yaml": "a1ab1614ce5bc29a9827ea894df6a7c7ac27f392f117047eb7cbb67452782e06",
+    "silver-pilot\\silver\\jobs\\silver_pilot.py": "07e91853ddf2431ea4667487dc5857ab6cde6eb746d5be4d9897521c8cf9ba7d"
+  },
+  "original_queue": {
+    "path": "eda\\reports\\silver_semantic_validation_E_20261027\\fixture_review_queue.csv",
+    "encoding": "UTF-8 with BOM, strict decode",
+    "rows": 755,
+    "columns": 30,
+    "cross_checked_against_labelled_fixtures": true
+  },
+  "reviewed_queue": {
+    "path": "eda\\reports\\silver_semantic_validation_E_20261027\\fixture_review_queue(1).csv",
+    "raw_bytes": 1897435,
+    "utf8_valid": false,
+    "actual_legacy_encoding": "UNDETERMINED_NOT_GUESSED",
+    "tokenization": "LATIN1_BYTE_BIJECTION_ASCII_STRUCTURAL_RECOVERY_ONLY",
+    "rows": 755,
+    "columns": 164,
+    "extra_columns": 134,
+    "byte_preserving_transport_not_used_to_interpret_source_text": true
+  },
+  "reconciliation_policy": {
+    "key": "fixture_id",
+    "decision_source": "Only exact APPROVE in reviewer_decision at its verified column, with unchanged proposed-label IDs and mandatory row anchors",
+    "blank_label_never_approved": true,
+    "broad_user_statement_never_substitutes_for_missing_row_decision": true,
+    "allowed_choices_array_not_counted_as_review_decisions": true,
+    "shifted_rows_or_conflicting_anchors": "PENDING_AND_EXCEPTION; no field-shifting guesses",
+    "damaged_display_cells": "Never used; immutable metadata reconstructed from original UTF8 fixture after ID/hash/label/tail-anchor verification",
+    "excel_false_case_change": "Explicit false/FALSE representation equivalence only",
+    "reviewer_identity": "USER_ATTESTED_MANUAL_REVIEWER; name not supplied, no personal identity fabricated",
+    "expected_values_and_units": "Not inferred from raw values, guards or dictionary units"
+  },
+  "counts": {
+    "fixtures_total": 755,
+    "reviewed_rows": 755,
+    "approve_decisions_confirmed": 327,
+    "confirmed_taxonomy_labels": 327,
+    "confirmed_attribute_labels": 0,
+    "pending_fixtures": 428,
+    "structurally_unrecoverable_review_rows": 11,
+    "unique_rows_with_data_integrity_issues": 694,
+    "approvals_recovered_with_original_display_metadata": 287,
+    "review_exception_entries": 1113,
+    "verified_labels_eligible_when_actual_prediction_exists": 327,
+    "diagnostic_labels_in_accuracy_denominator": 0,
+    "taxonomy_prediction_pairs_available": 0,
+    "attribute_prediction_pairs_available": 0
+  },
+  "exception_code_counts": {
+    "REVIEW_FILE_NOT_VALID_UTF8": 1,
+    "EXCEL_EXTRA_HEADER_COLUMNS": 1,
+    "NO_RECORDED_REVIEW_DECISION": 417,
+    "UNTRUSTED_DISPLAY_COLUMNS_RESTORED": 683,
+    "ROW_SHIFT_OR_IMMUTABLE_ANCHOR_FAILURE": 11
+  },
+  "ground_truth_by_source": {
+    "cellphones": {
+      "product_fixtures": 86,
+      "verified_product_fixtures": 78,
+      "confirmed_verified_taxonomy_labels": 58,
+      "pending_verified_product_labels": 20,
+      "diagnostic_product_fixtures": 8
+    },
+    "fptshop": {
+      "product_fixtures": 45,
+      "verified_product_fixtures": 24,
+      "confirmed_verified_taxonomy_labels": 17,
+      "pending_verified_product_labels": 7,
+      "diagnostic_product_fixtures": 21
+    },
+    "hoanghamobile": {
+      "product_fixtures": 80,
+      "verified_product_fixtures": 78,
+      "confirmed_verified_taxonomy_labels": 55,
+      "pending_verified_product_labels": 23,
+      "diagnostic_product_fixtures": 2
+    },
+    "phongvu": {
+      "product_fixtures": 80,
+      "verified_product_fixtures": 79,
+      "confirmed_verified_taxonomy_labels": 58,
+      "pending_verified_product_labels": 21,
+      "diagnostic_product_fixtures": 1
+    },
+    "phucanh": {
+      "product_fixtures": 80,
+      "verified_product_fixtures": 66,
+      "confirmed_verified_taxonomy_labels": 51,
+      "pending_verified_product_labels": 15,
+      "diagnostic_product_fixtures": 14
+    },
+    "thuancomputer": {
+      "product_fixtures": 112,
+      "verified_product_fixtures": 107,
+      "confirmed_verified_taxonomy_labels": 88,
+      "pending_verified_product_labels": 19,
+      "diagnostic_product_fixtures": 5
+    }
+  },
+  "metrics": {
+    "classification_accuracy": {
+      "status": "NOT_MEASURABLE",
+      "reason": "327 confirmed verified taxonomy labels but no executable v1 classifier or actual prediction artifact",
+      "confirmed_verified_ground_truth_count": 327,
+      "actual_prediction_count": 0,
+      "paired_evaluation_denominator": 0,
+      "correct": null,
+      "incorrect": null,
+      "abstention": null,
+      "value": null
+    },
+    "guard_match_rate": {
+      "status": "OBSERVED_FROM_CHECKPOINT_E_VERIFIED_FULL_SCAN",
+      "matches": 6771,
+      "nonnull_path_occurrence_denominator": 9946,
+      "value": 0.6807761914337422,
+      "not_semantic_accuracy": true
+    },
+    "mapping_precision": {
+      "status": "NOT_MEASURABLE",
+      "confirmed_attribute_labels": 0,
+      "actual_mapping_prediction_count": 0,
+      "paired_evaluation_denominator": 0,
+      "value": null
+    },
+    "attribute_coverage": {
+      "status": "NOT_MEASURABLE",
+      "reason": "No actual emitted attributes or independently reviewed expected attribute sets"
+    },
+    "semantic_accuracy": {
+      "status": "NOT_MEASURABLE",
+      "reason": "No confirmed expected attribute values/units and no parser output"
+    },
+    "parser_success_rate": {
+      "status": "NOT_MEASURABLE",
+      "reason": "No executable parser run or output records"
+    },
+    "unit_correctness": {
+      "status": "NOT_MEASURABLE",
+      "reviewed_expected_unit_count": 0
+    },
+    "actual_mapping_raw_value_preservation": {
+      "status": "NOT_MEASURABLE",
+      "reason": "No transformation output; source/fixture custody is a separate Checkpoint E metric"
+    }
+  },
+  "all_proposed_labels_and_input_files_unchanged": true,
+  "automatic_mapping_approval_or_revocation": false,
+  "outputs_sha256": {
+    "attribute_evaluation.csv": "2818b01490038843c103456197dd296975c5442531d6d81d45b82e039f29bd39",
+    "CHECKPOINT_F_REPORT.md": "a724d627e84242f76070cf9383afc949b9e9db473abc1255883cf7908190a110",
+    "ground_truth_v1.jsonl": "8eaefb2730eafb8f3989459a6bf9133e52b4ef22a770b1e84af4c7cbe1258eb9",
+    "review_exceptions.csv": "9bccc7db5b37e6a7ffa7dea29d0edadf34e4d47afb5101b86153418a4a530b8b",
+    "review_reconciliation.csv": "7d3e5c7df15bc98192c0421f8e4f955afcd2f90a18b45d82d958cfd95aaffa3d",
+    "taxonomy_evaluation.csv": "a41d793eb4d6f39f013304ac18af8f2bf36dd017d91499d6c413df200d3e50bf"
+  },
+  "reconciliation_algorithm_version": "checkpoint-f-exact-ascii-anchors-v1",
+  "display_integrity_count_interpretation": "Rows requiring trusted-original restoration under unknown legacy encoding, not a claim of independently established semantic edits"
+}

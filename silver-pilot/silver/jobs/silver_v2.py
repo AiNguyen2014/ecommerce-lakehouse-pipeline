@@ -24,6 +24,9 @@ def parser():
     p.add_argument('--warehouse',default='file:///output/warehouse')
     p.add_argument('--catalog',default='silver_v2_local')
     p.add_argument('--namespace',default='silver_v2_test')
+    p.add_argument('--batch-size',type=int,
+                   default=int(os.environ.get('SILVER_V2_BATCH_SIZE','4')),
+                   help='Maximum Bronze input units processed per batch')
     return p
 
 

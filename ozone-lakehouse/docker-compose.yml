@@ -1,0 +1,129 @@
+# Ozone 2.2.1 — S3-compatible object store for the lakehouse pipeline.
+#
+# Import into the repo (source: D:\ozone-lakehouse). Four containers on a
+# shared user-defined bridge network `lakehouse-network`, single datanode,
+# replication factor 1 (dev layout — do not use as-is for multi-node prod).
+#
+# One-time prerequisites on a fresh machine:
+#   docker network create lakehouse-network
+#   docker volume create ozone_scm_metadata
+#   docker volume create ozone_om_metadata
+#   docker volume create ozone_dn_metadata
+#   docker volume create ozone_dn_hdds
+#   cp .env.example .env   # then edit credentials
+#
+# Start / stop (on-demand — this stack stays up while Ozone is the source
+# of truth for Bronze/Silver/Gold):
+#   docker compose up -d
+#
+# Endpoints (host):
+#   S3G gateway  http://localhost:9878   (S3-compatible; buckets under volume s3v)
+#   Ozone OM     http://localhost:9874
+#   Ozone SCM    http://localhost:9876
+#
+# Provisioned buckets (volume `s3v`, single-datanode, replication 1):
+#   lakehouse-bronze  — crawler/transfer landing (products.jsonl + manifests + _SUCCESS)
+#   lakehouse-silver  — Silver v2 Iceberg warehouse (o3fs://lakehouse-silver.s3v/...)
+#   lakehouse-gold    — Gold v1 Iceberg warehouse (o3fs://lakehouse-gold.s3v/...)
+
+name: ozone-lakehouse
+
+x-image: &ozone-image
+  image: apache/ozone:2.2.1
+  restart: unless-stopped
+
+x-common-config: &common-config
+  OZONE-SITE.XML_hdds.datanode.dir: "/data/hdds"
+  OZONE-SITE.XML_ozone.metadata.dirs: "/data/metadata"
+  OZONE-SITE.XML_ozone.om.address: "om"
+  OZONE-SITE.XML_ozone.om.http-address: "om:9874"
+  OZONE-SITE.XML_ozone.replication: "1"
+  OZONE-SITE.XML_ozone.scm.block.client.address: "scm"
+  OZONE-SITE.XML_ozone.scm.client.address: "scm"
+  OZONE-SITE.XML_ozone.scm.datanode.id.dir: "/data/metadata"
+  OZONE-SITE.XML_ozone.scm.names: "scm"
+  no_proxy: "om,scm,s3g,localhost,127.0.0.1"
+
+services:
+  scm:
+    <<: *ozone-image
+    container_name: ozone-scm
+    command: ["ozone", "scm"]
+    ports:
+      - "9876:9876"
+    environment:
+      <<: *common-config
+      ENSURE_SCM_INITIALIZED: "/data/metadata/scm/current/VERSION"
+      OZONE-SITE.XML_hdds.scm.safemode.min.datanode: "1"
+    volumes:
+      - ozone_scm_metadata:/data/metadata
+    networks:
+      lakehouse-network:
+        ipv4_address: 172.23.0.4
+
+  om:
+    <<: *ozone-image
+    container_name: ozone-om
+    command: ["ozone", "om"]
+    ports:
+      - "9874:9874"
+    environment:
+      <<: *common-config
+      CORE-SITE.XML_hadoop.proxyuser.hadoop.hosts: "*"
+      CORE-SITE.XML_hadoop.proxyuser.hadoop.groups: "*"
+      ENSURE_OM_INITIALIZED: "/data/metadata/om/current/VERSION"
+      WAITFOR: "scm:9876"
+    volumes:
+      - ozone_om_metadata:/data/metadata
+    depends_on:
+      - scm
+    networks:
+      lakehouse-network:
+        ipv4_address: 172.23.0.6
+
+  datanode:
+    <<: *ozone-image
+    container_name: ozone-datanode
+    command: ["ozone", "datanode"]
+    environment:
+      <<: *common-config
+    volumes:
+      - ozone_dn_hdds:/data/hdds
+      - ozone_dn_metadata:/data/metadata
+    depends_on:
+      - scm
+      - om
+    networks:
+      lakehouse-network:
+        ipv4_address: 172.23.0.5
+
+  s3g:
+    <<: *ozone-image
+    container_name: ozone-s3g
+    command: ["ozone", "s3g"]
+    ports:
+      - "9878:9878"
+    environment:
+      <<: *common-config
+    depends_on:
+      - om
+      - scm
+      - datanode
+    networks:
+      lakehouse-network:
+        ipv4_address: 172.23.0.8
+
+networks:
+  lakehouse-network:
+    name: lakehouse-network
+    driver: bridge
+
+volumes:
+  ozone_scm_metadata:
+    external: true
+  ozone_om_metadata:
+    external: true
+  ozone_dn_metadata:
+    external: true
+  ozone_dn_hdds:
+    external: true

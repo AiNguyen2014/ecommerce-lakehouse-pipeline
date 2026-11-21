@@ -63,7 +63,7 @@ def ozone_credentials(config):
 def build_spark_submit_command(*, master_container, repo_path, output_root, warehouse,
                                catalog, namespace, ozone_endpoint, access_key_id,
                                secret_access_key, bucket, write_iceberg=False,
-                               representative=False, extra_env=None):
+                               representative=False, batch_size=4, extra_env=None):
     """Return (docker_argv, env_dict) for running the Silver Ozone job in-place.
 
     The DAG passes no Ozone data paths or Spark logic here - only the
@@ -101,6 +101,7 @@ def build_spark_submit_command(*, master_container, repo_path, output_root, ware
              '--warehouse', warehouse,
              '--catalog', catalog,
              '--namespace', namespace]
+    argv += ['--batch-size', str(batch_size)]
     if representative:
         argv.append('--representative')
     if write_iceberg:
@@ -128,11 +129,3 @@ def command_string(argv):
         else:
             parts.append(shlex.quote(part))
     return ' '.join(parts)
-
-
-def run_spark_submit(argv, *, timeout_seconds=9000):
-    """Run the spark-submit docker command; env travels inside the command's
-    ``-e`` flags, so no separate host env is passed. Returns (exit_code, stdout, stderr)."""
-    import subprocess
-    process = subprocess.run(list(argv), capture_output=True, text=True, timeout=timeout_seconds)
-    return process.returncode, process.stdout, process.stderr

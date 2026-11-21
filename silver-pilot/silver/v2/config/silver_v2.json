@@ -18072,7 +18072,62 @@
       "profiled_input_descriptor_set_sha256": "145451a7f1efca6f911d72e97e4c397a09fd91f4d910ae1c0632c9ae813bb4cd"
     }
   ],
-  "identity_policies": [],
+  "identity_policies": [
+    {
+      "source": "cellphones",
+      "marketplace": "VN",
+      "status": "VERIFIED",
+      "methods": [
+        "item_id"
+      ],
+      "evidence": "stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on >1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver history checks, not auto-merged"
+    },
+    {
+      "source": "fptshop",
+      "marketplace": "VN",
+      "status": "VERIFIED",
+      "methods": [
+        "item_id"
+      ],
+      "evidence": "stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on >1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver history checks, not auto-merged"
+    },
+    {
+      "source": "hoanghamobile",
+      "marketplace": "VN",
+      "status": "VERIFIED",
+      "methods": [
+        "item_id"
+      ],
+      "evidence": "stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on >1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver history checks, not auto-merged"
+    },
+    {
+      "source": "phongvu",
+      "marketplace": "VN",
+      "status": "VERIFIED",
+      "methods": [
+        "item_id"
+      ],
+      "evidence": "stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on >1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver history checks, not auto-merged"
+    },
+    {
+      "source": "phucanh",
+      "marketplace": "VN",
+      "status": "VERIFIED",
+      "methods": [
+        "item_id"
+      ],
+      "evidence": "stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on >1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver history checks, not auto-merged"
+    },
+    {
+      "source": "thuancomputer",
+      "marketplace": "VN",
+      "status": "VERIFIED",
+      "methods": [
+        "item_id"
+      ],
+      "evidence": "stable_source_item_id: 29/93334 (0.03%) missing; 16714/30825 distinct ids observed on >1 crawl day; 23 ids (0.07%) have >1 product_url - those are quarantined by Silver history checks, not auto-merged"
+    }
+  ],
   "crawler_categories": {},
   "limits": {
     "files": 304,
