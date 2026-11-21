@@ -1,321 +1,197 @@
 ﻿# Lakehouse Pipelines
 
-Monorepo Python thu thập dữ liệu sản phẩm công nghệ từ **sáu nhà bán lẻ Việt Nam và eBay**, chuẩn hóa về schema 22 trường và xuất JSON Lines theo batch. Kiến trúc đang triển khai tập trung vào crawler, runtime dùng chung, lưu dữ liệu cục bộ và kiểm thử; repository có thêm DAG Airflow và notebook khám phá dữ liệu.
+Monorepo của pipeline lakehouse **đầu-cuối** cho dữ liệu sản phẩm công nghệ
+(7 marketplace: 6 Việt Nam + eBay):
 
-## Kiến trúc project hiện tại
+```
+Crawlers → Bronze (local JSONL) → Ozone S3G → Silver v2 (Spark + Iceberg)
+        → Gold v1 (Iceberg, 9 datasets) → Postgres/Supabase (WebUI + AI)
+```
+
+Toàn bộ stack (crawler, Ozone, Spark/Iceberg, Airflow, dbt, loader) nằm trong
+repo này; chạy **on-demand** bằng Docker Compose riêng cho từng tầng.
+
+## Kiến trúc tổng thể
 
 ```mermaid
 flowchart TD
-    Airflow["Daily DAG: 72 category enabled / 6 nguồn Việt Nam"] --> CLI
-    CLI["src.main: chọn một source/category"] --> Config["config/categories.py: cấu hình và kiểm tra CLI"]
-    Config --> Discovery["list-categories / dry-run: in cấu hình, không crawl"]
-    Config --> Runtime["common.runtime: host lock, RSS/disk guard, logging"]
-    Runtime --> Pipeline["src.pipeline: điều phối riêng từng nguồn"]
-    Pipeline --> Fetch["HTTP / Playwright / eBay Browse API"]
-    Fetch --> Raw["data/raw: HTML hoặc JSON gốc"]
-    Raw --> Parse["Parser riêng của nguồn"]
-    Parse --> Mapper["Mapper: schema chuẩn 22 trường"]
-    Pipeline <--> Queue["common.queue: SQLite queue, dedup, checkpoint"]
-    Mapper --> Writer["common.writer: ghi streaming JSONL"]
-    Writer --> Processed["data/processed: products_category + success marker"]
-    Processed --> Manifest["daily_crawl: manifest schema/count/paths/SHA256"]
-    Manifest -. "bước ingest tiếp theo" .-> Spark["Spark Bronze / lakehouse"]
+    subgraph CRAWL["1. CRAWL — crawlers/ + data/"]
+        A1["Airflow: crawler_batch / crawler_orchestration"]
+        C1["crawlers/{cellphones,fptshop,phongvu,<br/>hoanghamobile,phucanh,thuancomputer,ebay}<br/>+ common/ (runtime, queue, writer, guard)"]
+        C1 --> B1["data/processed: JSONL 22-trường<br/>+ manifest v2 + SHA256 + _SUCCESS"]
+    end
+    subgraph OZONE["2. OBJECT STORE — ozone-lakehouse/"]
+        O1["Apache Ozone 2.2.1 (S3G :9878)<br/>bucket s3v: bronze · silver · gold"]
+    end
+    subgraph TRANSFER["3. TRANSFER — airflow/dags/lakehouse_transfer/"]
+        T1["DAG lakehouse_transfer*: planner → publisher<br/>(committed units, manifest v2, _SUCCESS)"]
+    end
+    subgraph SPARK["4. SILVER & GOLD — spark-o3fs/ + pipelines"]
+        S1["silver-pilot/silver/v2: normalize<br/>22-trường, identity history,<br/>quarantine → 1 bảng Iceberg atomic"]
+        G1["gold-pilot/gold/v2: pin Silver snapshot<br/>→ 1 bảng Iceberg, 9 datasets<br/>(5 fact + 4 dim)"]
+    end
+    subgraph SERVE["5. SERVING — Postgres/Supabase + dbt/"]
+        P1["WebUI catalog (9 bảng) · AI:<br/>embeddings (pgvector), recommendations"]
+    end
+    A1 --> C1
+    B1 --> T1 --> O1
+    O1 --> S1 --> G1 --> P1
 ```
 
-Một invocation xử lý **một category của một nguồn**. Snapshot dùng runtime chung;
-Phúc Anh/laptop có executor incremental riêng, tái dùng lock/guard/queue/writer chung.
-Host lock trong thư mục temp chỉ cho phép một job chạy tại một thời điểm trong cùng
-môi trường host/user. Khi deploy crawler, giữ `crawlers/common/` cạnh thư mục nguồn.
+Nguyên tắc: mỗi lớp **public đúng 1 bảng Iceberg** kèm writer lock; người đọc
+lấy toàn bộ logical datasets từ **1 snapshot pin** (atomic, deterministic,
+idempotent khi chạy lại). Chi tiết: [docs/architecture_overview.md](docs/architecture_overview.md).
 
-### Các lớp và trách nhiệm
+## Map thư mục
 
-| Thành phần | Trách nhiệm hiện tại |
-| --- | --- |
-| `config/categories.py` | Inventory category: tên, trạng thái enabled, schedule tier, priority, max pages và URL/API params. Tier là metadata để lựa chọn category; CLI không tự lập lịch. |
-| `src/main.py` | Entrypoint, tùy chọn riêng của nguồn, gọi CLI validation và runtime chung. eBay có thêm `main.py` tương thích. |
-| `common/cli.py`, `common/config.py` | Chọn đúng một category, kiểm tra range/batch ID, discovery và dry-run trước khi import runtime crawl. |
-| `common/runtime.py` | Tạo run context, quản lý lock, guard, queue, writer, log; flush/checkpoint sau trang và in JSON summary cuối lần chạy. |
-| `common/resources.py` | OS lock, kiểm tra RAM của Python cùng child processes và dung lượng đĩa tại raw/output. |
-| `common/browser.py`, `common/http.py` | Helper tải trang bằng browser/HTTP, tái sử dụng raw cache và xử lý listing/detail cho pipeline. |
-| `common/queue.py` | SQLite theo attempt: hàng đợi công việc, dedup và checkpoint; tránh giữ toàn bộ danh sách detail trong RAM. |
-| `src/pipeline.py` | Điều phối fetch → raw → parse → map → emit theo trang, sử dụng helper phù hợp từng website. |
-| Parser/mapper riêng | Giữ logic trích xuất đặc thù của nguồn và chuyển dữ liệu sang contract thống nhất. |
-| `common/writer.py` | Ghi JSONL streaming, flush/fsync, đổi tên file tạm và tạo marker hoàn tất theo category. |
+| Thư mục | Tầng | Vai trò |
+|---|---|---|
+| [crawlers/](crawlers/) | 1 | Crawler 7 nguồn + `common/` dùng chung (runtime, host lock, RAM/disk guard, SQLite queue, streaming JSONL writer, manifest) |
+| [data/](data/README.md) | 1 | Storage runtime crawler: `raw/`, `processed/` (JSONL + manifest + `_SUCCESS`), `state/`, `logs/` — **gitignore**, chỉ giữ README |
+| [ozone-lakehouse/](ozone-lakehouse/README.md) | 2 | Compose Ozone 2.2.1 (scm·om·datanode·s3g) + `.env.example`; bucket `lakehouse-bronze/silver/gold` |
+| [spark-o3fs/](spark-o3fs/README.md) | 4 | Compose Spark 3.5.7 + Iceberg 1.10 + **O3FS overlay** (Hadoop 3.4.3 + client Ozone, jars qua Git LFS) |
+| [airflow/](airflow/README.md) | Orchestration | Airflow 3.3.1 + Postgres (Docker): DAG crawler, transfer → Ozone, Silver/Gold trigger, remote_spark (SSH) |
+| `airflow/dags/lakehouse_transfer/` | 3 | Library transfer Bronze → Ozone: planner, publisher, manifest, reconciliation, retention, prefix lock |
+| [silver-pilot/silver/v2/](silver-pilot/README.md) | 4 — Silver | Silver v2 pipeline (normalize, identity history, atomic Iceberg publication, audit/tests) |
+| [gold-pilot/gold/](gold-pilot/README.md) | 4 — Gold | Gold v1 pipeline (pin Silver snapshot, 9 datasets, 1 bảng Iceberg) + tests |
+| [TLCN/](TLCN/README.md) | 5 | Loader WebUI + Gold → Supabase/Postgres (allowlist an toàn, bảo vệ bảng AI) |
+| [dbt/](dbt/README.md) | 5 | dbt: `gold_prod` (Spark/Iceberg qua Thrift) + `demo_docs` (DuckDB demo) |
+| [docs/](docs/architecture_overview.md) | — | Runbooks theo tầng, schema SQL, deployment checklist, design review |
+| `eda/`, `explore_data/`, `_analysis/`, `tasks/` | Phụ trợ | EDA/ground-truth, notebook khám phá, phân tích E2E, kế hoạch (EDA gitignore) |
 
-Các `src/writer.py`, helper crawler cũ và module eBay trong `crawler/` vẫn tồn tại cho logic riêng, tương thích và kiểm thử. Output của CLI hiện hành được ghi qua `common.writer.StreamingWriter`.
+## Chạy pipeline (PowerShell, on-demand)
 
-### Các nguồn dữ liệu
+```powershell
+# 0.Bootstrap (máy mới): mạng + volumes Ozone; build image Spark (git clone tự pull LFS jars)
+docker network create lakehouse-network
+cd spark-o3fs
+docker build -t asus-spark-iceberg:3.5.7-1.10.0 .
+docker build -t asus-spark-iceberg-o3fs:3.4.3 -f o3fs.Dockerfile .
+Copy-Item ..\ozone-lakehouse\.env.example ..\ozone-lakehouse\.env   # sửa credentials
 
-| Nguồn | Cơ chế pipeline hiện tại | Thành phần riêng |
-| --- | --- | --- |
-| [CellphoneS](crawlers/cellphones/README.md) | Catalog lấy rich metadata từ GraphQL qua HTTP; bounded giữ Playwright/HTTP SSR | `src/catalog.py`, `http_pipeline.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
-| [FPT Shop](crawlers/fptshop/README.md) | Catalog dùng skipCount API qua HTTP và parser detail hiện có | `src/crawler.py`, `parser.py`, `mapper.py` |
-| [Phong Vũ](crawlers/phongvu/README.md) | Catalog dùng discovery API theo trang và giữ từng SKU; bounded giữ trang đầu | `src/crawler.py`, `parser.py`, `mapper.py` |
-| [Hoàng Hà Mobile](crawlers/hoanghamobile/README.md) | HTTP listing/detail, theo next link | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
-| [Phúc Anh](crawlers/phucanh/README.md) | HTTP HTML và API cho grouped category, có detail | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
-| [Thuận Computer](crawlers/thuancomputer/README.md) | HTTP listing/detail, theo next link | `src/crawler.py`, `parser.py`, `product_detail_crawler.py`, `mapper.py` |
-| [eBay](crawlers/ebay/README.md) | Browse API, OAuth; mỗi category là một marketplace × keyword | `crawler/auth.py`, `ebay_client.py`, `search.py`, `item_detail.py`, `rate_limiter.py`, `state_store.py`, `mapper.py` |
+# 1. Ozone (kho) — giữ chạy khi làm việc với pipeline
+cd ..\ozone-lakehouse; docker compose up -d
 
-Với eBay, cấu hình chạy hiện tại nằm ở `config/categories.py`. `keywords.yaml`, `marketplaces.yaml` và `keywords.py` còn trong repository để tham chiếu cấu hình cũ. Quota dùng SQLite `state/ebay.sqlite3`; revision cache cũ được đọc khi phù hợp, chưa cập nhật item state theo giao thức commit mới.
+# 2. Crawler (Bronze) — CLI trực tiếp hoặc Airflow
+cd ..\crawlers\phucanh
+python -m src.main --category laptop --max-pages 1        # xem README từng nguồn
+# Airflow (crawler + transfer): cd ..\airflow; docker compose up -d
 
-## Cấu trúc thư mục và file
+# 3. Transfer Bronze → Ozone (DAG lakehouse_transfer_batch / _reconcile trong Airflow)
 
-Cây dưới đây thể hiện các thành phần chính hiện có. `data/`, `logs/`, `state/` có thể được tạo thêm khi chạy; không liệt kê toàn bộ batch, cache hay file môi trường cục bộ.
+# 4. Silver v2 (Spark → Iceberg trên O3FS) — manual:
+docker exec asus-spark-iceberg-spark-master-o3fs-1 /opt/spark/bin/spark-submit `
+    --master local[1] --conf spark.ui.enabled=false `
+    --conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions `
+    /lakehouse/silver-pilot/silver/jobs/silver_v2.py `
+    --spark --ozone --ozone-bucket lakehouse-bronze `
+    --warehouse o3fs://lakehouse-silver.s3v/silver_v2_prod/warehouse `
+    --catalog silver_v2_local --namespace silver_v2_prod_<run> `
+    --repo-root /lakehouse --output /run-reports/silver_<run> --write-iceberg
+# (hoặc DAG silver_v2_ozone trong Airflow; chi tiết: docs/silver_v2_ozone_runbook.md)
 
-```text
-lakehouse-pipelines/
-├── README.md
-├── requirements.txt                  # Dependency chung, chưa đủ mọi dependency của CLI mới
-├── .gitignore
-├── .github/
-│   └── copilot-instructions.md
-├── airflow/
-│   ├── Dockerfile                    # FAB và scheduler crawler build targets
-│   ├── compose.yaml                  # PostgreSQL + ba service Airflow
-│   ├── requirements-crawlers.txt
-│   ├── requirements-crawlers.lock.txt
-│   ├── README.md
-│   ├── tests/                       # Contract, incremental, timetable và UI harness
-│   └── dags/
-│       ├── lakehouse_crawlers_batch.py # Preflight + mapped category task
-│       ├── crawler_orchestration.py  # CLI, ownership/retry, output validation
-│       ├── daily_crawl.py            # Enabled scope, per-unit và batch ingest manifests
-│       └── phucanh_observation_pilot.py # Ba mẫu +24/+48/+72h, lịch hữu hạn
-├── data/                            # Runtime tập trung, xem data/README.md
-│   ├── raw/<source>/
-│   ├── processed/<source>/
-│   ├── processed/_manifests/
-│   ├── state/
-│   ├── logs/crawlers/
-│   └── research/
-├── crawlers/
-│   ├── common/
-│   │   ├── __init__.py
-│   │   ├── cli.py                    # Parse/validate CLI, discovery, dry-run
-│   │   ├── config.py                 # Validate inventory category
-│   │   ├── runtime.py                # RunContext và execute
-│   │   ├── resources.py              # HostLock, MemoryGuard, disk guard
-│   │   ├── browser.py                # Playwright session và listing/detail helpers
-│   │   ├── http.py                   # HTTP listing/detail helpers
-│   │   ├── catalog.py                # Public API pagination + terminal evidence
-│   │   ├── paths.py                  # Raw/processed/state/log root tập trung
-│   │   ├── queue.py                  # SQLite queue, dedup, checkpoint
-│   │   ├── writer.py                 # Schema và streaming output
-│   │   └── tests/                    # Unit tests, probes, benchmark, inventory
-│   ├── cellphones/
-│   ├── fptshop/
-│   ├── phongvu/
-│   ├── hoanghamobile/
-│   ├── phucanh/
-│   ├── thuancomputer/
-│   └── ebay/
-│       ├── README.md
-│       ├── requirements.txt
-│       ├── main.py                   # Entrypoint tương thích
-│       ├── config/
-│       │   ├── __init__.py
-│       │   ├── categories.py         # Inventory marketplace × keyword hiện tại
-│       │   ├── keywords.py
-│       │   ├── keywords.yaml
-│       │   └── marketplaces.yaml
-│       ├── src/{__init__,main,pipeline}.py
-│       ├── crawler/
-│       │   ├── __init__.py
-│       │   ├── auth.py
-│       │   ├── ebay_client.py
-│       │   ├── search.py
-│       │   ├── item_detail.py
-│       │   ├── rate_limiter.py
-│       │   ├── state_store.py
-│       │   ├── mapper.py
-│       │   ├── parser.py
-│       │   ├── writer.py
-│       │   └── utils.py
-│       ├── tests/                    # Mapper/writer tests và fixtures JSON
-│       └── failed_items.jsonl
-├── docs/
-│   ├── data_description/
-│   │   ├── 00_overview.md
-│   │   ├── 01_vietnam_sources.md
-│   │   └── 02_ebay.md
-│   ├── crawler_cli_phase1.md
-│   ├── crawler_cli_phase2.md
-│   ├── crawler_phase1_results.md
-│   ├── crawler_phase2_results.md
-│   ├── crawler_resource_audit.md
-│   └── data_crawl_flow.png
-├── explore_data/
-│   └── explored_data.ipynb
-├── tasks/{plan,todo}.md
-├── agent_rules/                       # Tài liệu quy tắc cục bộ, gitignored
-└── graphify-out/                      # Cache phân tích cục bộ, gitignored
+# 5. Gold v1 (Iceberg, bucket riêng) — chi tiết: docs/gold_v1_runbook.md
+docker exec -e GOLD_O3FS_LOCK_BUCKET=lakehouse-gold asus-spark-iceberg-spark-master-o3fs-1 `
+    /opt/spark/bin/spark-submit --master local[1] --conf spark.ui.enabled=false `
+    /lakehouse/gold-pilot/gold/jobs/gold_v1.py `
+    --spark --write-iceberg `
+    --silver-warehouse o3fs://lakehouse-silver.s3v/silver_v2_prod/warehouse `
+    --silver-namespace silver_v2_prod `
+    --warehouse o3fs://lakehouse-gold.s3v/gold_v1_prod_<run>/warehouse `
+    --gold-namespace gold_v1_prod_<run> --config /tmp/gold_v1.json `
+    --silver-config /lakehouse/silver-pilot/silver/v2/config/silver_v2.json `
+    --output /run-reports/gold_v1_prod_<run>
+
+# 6. Serving: load Gold → Supabase (WebUI) hoặc Postgres local (AI)
+python TLCN\load_gold_to_supabase.py --url "postgresql://..." --truncate-webui
 ```
 
-Sáu crawler Việt Nam có cấu trúc chung:
+Query ad-hoc production (Silver/Gold, read-only):
+[docs/silver_v2_ozone_runbook.md → "Ad-hoc queries"](docs/silver_v2_ozone_runbook.md)
+(REPL `silver-pilot/silver/query_prod_sql.py`).
 
-```text
-crawlers/<source>/
-├── README.md
-├── requirements.txt
-├── config/categories.py
-├── src/
-│   ├── __init__.py
-│   ├── main.py
-│   ├── pipeline.py
-│   ├── crawler.py
-│   ├── parser.py
-│   ├── mapper.py
-│   ├── writer.py
-│   ├── data_description.txt
-│   └── product_detail_crawler.py      # CellphoneS, Hoàng Hà, Phúc Anh, Thuận Computer
-└── tests/                            # Mapper/parser/catalog tests và fixtures
+## Cài đặt crawler (Python)
 
-# Runtime data/log/state nằm ở project/data, không nằm cạnh source.
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r crawlers/phucanh/requirements.txt   # từng nguồn
+python -m playwright install chromium                          # chỉ nguồn dùng browser
 ```
 
-## Contract dữ liệu và batch output
+Mỗi crawler có `README.md` + `requirements.txt` riêng; chạy module từ thư
+mục nguồn (`cd crawlers/<nguồn>`). eBay cần `EBAY_ACCESS_TOKEN` (hoặc
+client id/secret) qua `.env` của crawler.
 
-Schema 22 trường được định nghĩa trong `crawlers/common/writer.py`:
+## Kiểm thử (host-side, không cần Docker)
 
-```text
+```powershell
+python -m unittest discover -s silver-pilot/silver/v2/tests   # Silver v2 (core, inputs, ozone_inputs)
+python -m unittest discover -s gold-pilot/tests               # Gold v1 (keys, transform, spark contract, loader)
+python -m unittest discover -s crawlers/common/tests -v       # crawler runtime
+python -m unittest discover -s airflow/tests -v               # DAG/transfer contracts
+```
+
+## Runbooks theo tầng
+
+| Tầng | Tài liệu |
+|---|---|
+| Kiến trúc tổng | [docs/architecture_overview.md](docs/architecture_overview.md) |
+| Crawler (CLI, bounded/full, incremental) | [docs/full_catalog_runbook.md](docs/full_catalog_runbook.md) + README từng nguồn |
+| Transfer → Ozone | [docs/lakehouse_transfer_runbook.md](docs/lakehouse_transfer_runbook.md) · [ozone_deferred_transfer_runbook.md](docs/ozone_deferred_transfer_runbook.md) |
+| Ozone + Spark O3FS | [ozone-lakehouse/README.md](ozone-lakehouse/README.md) · [spark-o3fs/README.md](spark-o3fs/README.md) |
+| Silver v2 | [docs/silver_v2_ozone_runbook.md](docs/silver_v2_ozone_runbook.md) |
+| Gold v1 | [docs/gold_v1_runbook.md](docs/gold_v1_runbook.md) |
+| Deploy production (checklist) | [docs/production_deployment_commands.md](docs/production_deployment_commands.md) |
+| Serving (Supabase) | [docs/supabase_gold_v1_migration.sql](docs/supabase_gold_v1_migration.sql) · [docs/supabase_webui_schema.sql](docs/supabase_webui_schema.sql) |
+
+## Crawler — chi tiết kỹ thuật (tầng 1)
+
+Một invocation xử lý **một category của một nguồn**. Snapshot dùng runtime
+chung; Phúc Anh/laptop có executor incremental riêng (SQLite commit/recovery).
+Host lock chỉ cho phép 1 job cùng host/user.
+
+| Component | Trách nhiệm |
+|---|---|
+| `crawlers/<src>/config/categories.py` | Inventory category: enabled, tier, priority, URL/API params |
+| `common/runtime.py`, `common/resources.py` | RunContext, host lock, RAM/disk guard, logging |
+| `common/queue.py` | SQLite per-attempt: dedup, checkpoint |
+| `common/writer.py` | Streaming JSONL (flush/fsync 200 records), `_SUCCESS` marker, manifest |
+| `src/pipeline.py` + parser/mapper riêng | Fetch (HTTP/Playwright/API) → 22-trường chuẩn → emit JSONL |
+
+Schema chuẩn 22 trường (contract, định nghĩa trong `crawlers/common/writer.py`):
+
+```
 source, marketplace, category, item_id, brand, sku, product_name,
 original_price, discount_percent, price, currency, condition,
 stock_quantity, specifications, description, rating, review_count,
 is_pre_order, buying_options, image_url, product_url, crawler_at
 ```
 
-- JSONL giữ `null` cho dữ liệu không có; batch mới không sinh CSV.
-- `specifications` và `buying_options` giữ kiểu object/array trong JSON.
-- Các nguồn Việt Nam dùng `marketplace="VN"`, `currency="VND"`, `condition="New"`.
-- `item_id` ưu tiên ID của nguồn, fallback theo mapper; eBay luôn để `rating` và `review_count` là `null`.
+Output batch:
 
-Output CLI dùng root `data/` tại project (hoặc `--data-root`):
-
-```text
-data/
-├── raw/<source>/batch_date=YYYY-MM-DD/run_id=<batch-id>/...
-├── processed/<source>/ingest_date=YYYY-MM-DD/batch=<batch-id>/
-│   ├── products_<category>.json       # JSON Lines, một record mỗi dòng
-│   ├── _CATALOG_<category>.json       # Catalog scope
-│   ├── _SUCCESS_<category>
-│   └── _work_<category>_<attempt>.sqlite3
-├── state/orchestration/<source>/...
-├── state/incremental/...
-└── logs/crawlers/<source>/crawler_<batch-id>.log
+```
+data/processed/<source>/ingest_date=YYYY-MM-DD/batch=<batch-id>/
+├── products_<category>.json      # JSONL
+├── _CATALOG_<category>.json      # catalog scope (manifest v2)
+└── _SUCCESS_<category>
+data/processed/_manifests/ingest_date=<date>/batch=<id>/manifest.json
 ```
 
-Khi chưa hoàn tất, writer giữ file `_inprogress_products_<category>.json`. Writer flush/fsync mỗi 200 record và sau trang, đổi tên file JSONL rồi tạo `_SUCCESS_<category>`. Consumer chỉ đọc output có marker tương ứng; batch đã hoàn tất bị từ chối ghi lại. Category khác có thể dùng cùng batch ID nhưng vẫn phải chạy tuần tự. Batch JSON+CSV cũ vẫn được validate/reuse; không xóa CSV lịch sử. Các hàm export CSV legacy dành cho thao tác thủ công không nằm trong luồng CLI crawl hiện hành.
+7 nguồn: [CellphoneS](crawlers/cellphones/README.md) ·
+[FPT Shop](crawlers/fptshop/README.md) ·
+[Phong Vũ](crawlers/phongvu/README.md) ·
+[Hoàng Hà Mobile](crawlers/hoanghamobile/README.md) ·
+[Phúc Anh](crawlers/phucanh/README.md) ·
+[Thuận Computer](crawlers/thuancomputer/README.md) ·
+[eBay](crawlers/ebay/README.md).
 
-Retry batch thất bại tạo attempt/queue mới, tái sử dụng raw cache và dựng lại output. Checkpoint phục vụ chẩn đoán, **chưa hỗ trợ resume từ trang cuối**. Các batch legacy `products.json`, `products.csv`, `_SUCCESS` vẫn được giữ; đó không phải tên output của CLI mới.
+## Trạng thái (2026-11)
 
-`--batch-id` dùng timestamp UTC `YYYYMMDDTHHMMSS[Z]`; `--run-id` và `--batch-date` là alias tương thích. `--data-root` hoặc `LAKEHOUSE_DATA_ROOT` đổi root raw/processed/log/state; `--output-root` chỉ đổi processed. Quota SQLite eBay vẫn được giữ riêng.
-
-## Cài đặt và chạy
-
-Chạy các lệnh cài đặt từ root repository. Dùng requirements của từng nguồn để có dependency runtime mới như `psutil`; file requirements ở root hiện chưa chứa `psutil` và `PyYAML`.
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-foreach ($source in @("cellphones", "fptshop", "phongvu", "hoanghamobile", "phucanh", "thuancomputer", "ebay")) {
-    python -m pip install -r "crawlers/$source/requirements.txt"
-}
-python -m playwright install chromium
-```
-
-Sau khi kích hoạt venv, chạy module từ thư mục crawler để resolve đúng `config`, `src` và module riêng của nguồn:
-
-```powershell
-Push-Location crawlers\cellphones
-python -m src.main --list-categories --tier daily --json
-python -m src.main --category laptop --start-page 1 --end-page 2 --dry-run
-python -m src.main --category laptop --start-page 1 --end-page 2 --max-memory-mb 1500
-Pop-Location
-
-Push-Location crawlers\fptshop
-python -m src.main --category laptops --max-pages 1 --max-products 5
-Pop-Location
-
-Push-Location crawlers\ebay
-python -m src.main --category ebay_us__computer__laptop --max-pages 1 --max-items-per-keyword 50
-Pop-Location
-```
-
-eBay cần `EBAY_ACCESS_TOKEN` hoặc `EBAY_CLIENT_ID`/`EBAY_CLIENT_SECRET`, qua environment hoặc `.env` của crawler. `python main.py` và `python -m src.main` gọi cùng runtime.
-
-- Tất cả nguồn bắt buộc chọn một category; không truyền category hoặc dùng `all` sẽ báo lỗi. Dùng `--list-categories` để lấy key đúng của từng nguồn.
-- Discovery/dry-run không mở browser, gọi HTTP, tạo SQLite hay log.
-- `--end-page` tính cả trang cuối; `--max-pages` giới hạn số trang từ `--start-page`. Bounded Phong Vũ chỉ chấp nhận page 1; `--until-end` chạy catalog có phân trang.
-- `--until-end` lấy toàn bộ trang/sản phẩm cho sáu nguồn Việt Nam, yêu cầu terminal evidence và không dùng chung page cap.
-- `--mode auto/full` chạy snapshot trong phạm vi chọn. `incremental` đã có pilot opt-in riêng cho Phúc Anh/laptop với SQLite commit/recovery; nguồn/category khác vẫn từ chối. Xem [kết quả và CLI pilot](docs/phucanh_incremental_pilot_results.md).
-- `--parse-only` dùng raw/detail cache đã lưu với cùng category/batch/range; chọn output root khác nếu batch gốc đã hoàn tất.
-- RAM guard mặc định 1500 MB cho process tree, chỉnh bằng `--max-memory-mb` hoặc `MAX_MEMORY_MB`; disk guard mặc định tối thiểu 2 GB.
-- JSON summary cuối stdout gồm source/category, counts, pages, peak RSS, duration và status. Exit code hiện tại là 0 khi thành công, 1 khi lỗi.
-
-Chi tiết vận hành, phân trang và giới hạn từng nguồn: [Crawler CLI giai đoạn 2](docs/crawler_docs/crawler_cli_phase2.md). Một số README nguồn vẫn chứa ví dụ legacy; dùng contract hiện tại ở tài liệu này và hướng dẫn giai đoạn 2.
-
-## Airflow và hướng mở rộng lakehouse
-
-DAG [lakehouse_crawlers_batch.py](airflow/dags/lakehouse_crawlers_batch.py), ID
-`lakehouse_crawlers_daily_batch`, giữ cron `0 2 * * *` UTC (**09:00 UTC+7**),
-`catchup=False`, một crawler tại một thời điểm. `units=[]` chọn toàn bộ **72 category
-của sáu nguồn Việt Nam**, eBay ngoài scope.
-
-Default mới `crawl_scope=catalog`, `mode=full`: lấy từng trang đến terminal evidence,
-không giới hạn bằng `max_pages`/`max_products`. CellphoneS/FPT/Phong Vũ dùng public API
-qua HTTP; Hoàng Hà/Thuận theo next link, Phúc Anh dùng category API đã quan sát. Trang lỗi/lặp hoặc count
-thiếu không được công bố hoàn tất. Phong Vũ giữ SKU chung canonical URL.
-Deadline mặc định 180 phút/category, RAM guard 512 MiB, disk floor 2 GiB.
-
-`preflight → crawl_unit[72] → publish_batch → validate_ingest` đóng băng plan và
-kiểm tra ownership, schema, paired output. Dữ liệu trên host ở **project/data**,
-mount `/opt/airflow/data`; log service ở `airflow/logs`. Manifest nằm dưới
-`data/processed/_manifests/ingest_date=<date>/batch=<id>/`.
-Catalog dùng manifest version 2 và `_CATALOG_<category>.json`; bounded/incremental
-giữ version 1. Consumer kiểm tra marker, schema và SHA256, chỉ đọc JSONL paths trong
-manifest thành công. Chưa có upload Ozone/Ubuntu hoặc Spark ingest.
-
-DAG được pause lại sau smoke tests để người vận hành Trigger run mới từ UI.
-Không Clear batch test cũ đã xóa. Observation pilot Phúc Anh giữ Paused;
-các mẫu đến muộn được giữ trong `data/research/observations-20261016`.
-Crawl ngày 16/10 không khôi phục được giá/tồn kho lịch sử ngày 14–15/10.
-
-[Hướng dẫn UI, JSON full catalog, nơi lưu và retry](docs/full_catalog_runbook.md).
-[Build/runtime Airflow và ingest contract](airflow/README.md).
-
-Luồng downstream dự kiến:
-
-```text
-Batch có _SUCCESS_<category>
-    → upload Ozone/S3 landing
-    → Spark Bronze
-    → dbt Silver/Gold + Iceberg
-    → Trino
-    → recommendation/chatbot
-```
-
-Repository hiện chưa có implementation upload Ozone/S3, Spark jobs, dbt project, cấu hình Iceberg/Trino hoặc ứng dụng recommendation/chatbot. DAG hiện chạy crawler và xác minh marker/output local, chưa có bước upload. Khi tích hợp downstream, giữ partition `ingest_date=<date>/batch=<batch-id>` và kiểm tra marker theo category.
-
-## Kiểm thử và tài liệu
-
-Chạy từ root với venv đã kích hoạt; tách từng crawler để tránh trùng tên module `config`/`src`:
-
-```powershell
-python -m unittest discover -s crawlers/common/tests -v
-foreach ($source in @("cellphones", "fptshop", "phongvu", "hoanghamobile", "phucanh", "thuancomputer", "ebay")) {
-    Push-Location "crawlers/$source"
-    python -m unittest discover -s tests -v
-    Pop-Location
-}
-```
-
-Tests hiện bao phủ CLI/config, browser/page/runtime/resource helpers, streaming writer, mapper và parser tùy nguồn. `common/tests/` còn có probe/benchmark riêng; chúng không đồng nghĩa với việc mọi website đã được xác nhận bằng unit tests.
-
-- [Tổng quan dữ liệu](docs/data_description/00_overview.md), [nguồn Việt Nam](docs/data_description/01_vietnam_sources.md), [eBay](docs/data_description/02_ebay.md).
-- [CLI giai đoạn 1](docs/crawler_docs/crawler_cli_phase1.md), [CLI giai đoạn 2](docs/crawler_docs/crawler_cli_phase2.md).
-- [Kết quả giai đoạn 1](docs/crawler_docs/crawler_phase1_results.md), [kết quả giai đoạn 2](docs/crawler_docs/crawler_phase2_results.md), [audit tài nguyên](docs/crawler_docs/crawler_resource_audit.md).
-- [Khảo sát cập nhật sản phẩm của 7 nguồn và chiến lược incremental](docs/product_update_research/README.md) — mẫu live 13/10/2026, báo cáo từng nguồn và bằng chứng A/B; eBay hiện mới xác minh Sandbox.
-- [Pilot incremental Phúc Anh/laptop](docs/phucanh_incremental_pilot_results.md) — delta, SQLite commit/recovery, đo live và giới hạn trước rollout; eBay tạm ngoài scope.
-- [Airflow UI incremental và mẫu +24/+48/+72h](docs/airflow_docs/airflow_incremental_pilot_results.md) — Trigger, zero delta, replay và DAG quan sát hữu hạn.
-- [Notebook khám phá dữ liệu](explore_data/explored_data.ipynb), [sơ đồ crawl](docs/data_crawl_flow.png).
+- **Production dev (1 máy, on-demand)**: Ozone + Spark O3FS + Airflow trên Lenovo;
+  Silver `silver_v2_prod` (174.573 rows) và Gold `gold_v1_prod_20261118_r2`
+  (580.925 rows, 9 datasets) đã publish trên O3FS.
+- **Serving WebUI**: Supabase free tier (đang 103% quota — cần right-size;
+  phân tích trong [docs/supabase_webui_schema.sql](docs/supabase_webui_schema.sql)).
+- **Serving AI**: kế hoạch Postgres + pgvector local, sync incremental theo
+  Gold snapshot (thiết kế đã chốt, chờ triển khai code).

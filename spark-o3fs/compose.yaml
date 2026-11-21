@@ -59,8 +59,6 @@ x-spark: &spark
       target: /lakehouse/gold-pilot
       read_only: true
 
-    - ./pilot_input:/data/bronze:ro
-
   networks:
     - lakehouse-network
 
@@ -171,6 +169,21 @@ services:
       OZONE_OM_ADDRESS: om
       OZONE_REPLICATION: "1"
       GOLD_O3FS_LOCK_BUCKET: lakehouse-gold
+    volumes:
+      - lakehouse:/lakehouse
+      - type: bind
+        source: ../silver-pilot/silver
+        target: /lakehouse/silver-pilot/silver
+        read_only: true
+      - type: bind
+        source: ../gold-pilot
+        target: /lakehouse/gold-pilot
+        read_only: true
+      # Gold job writes run reports here (--output /run-reports/...),
+      # visible on the host at gold-pilot/reports/.
+      - type: bind
+        source: ../gold-pilot/reports
+        target: /run-reports
     ports:
       - "18080:8080"   # separate host port to avoid clashing with spark-master
     entrypoint: [ /opt/spark/bin/spark-class ]

@@ -52,7 +52,6 @@ own bucket.
 
 - `lakehouse-network` bridge exists (shared with `ozone-lakehouse/`).
 - `../ozone-lakehouse/.env` is present (Ozone S3G credentials + endpoint).
-- Bronze input mount `pilot_input/` (empty by default; bind your Bronze here).
 
 ```bash
 docker network create lakehouse-network   # once

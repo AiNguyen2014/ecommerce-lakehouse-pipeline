@@ -1,8 +1,24 @@
-# Airflow crawler orchestration
+# Airflow orchestration
 
 Airflow 3.3.1, FAB, PostgreSQL 16 và LocalExecutor trong Docker Desktop.
 Scheduler chạy CLI crawler qua Linux venv; API server/DAG processor giữ image FAB.
-Crawler xuất output local đã xác minh marker; DAG transfer V2 đưa JSONL vào Ozone Landing theo event/manifest. Chưa triển khai Spark.
+Crawler xuất output local đã xác minh marker; DAG transfer V2 đưa JSONL vào Ozone
+Landing theo event/manifest; DAG `silver_v2_ozone` / `gold_v1` trigger Spark
+(Spark/O3FS chạy trong stack `spark-o3fs/`, kết nối qua SSH `remote_spark`).
+
+## DAG inventory
+
+| DAG (`airflow/dags/`) | Tầng | Vai trò |
+| --- | --- | --- |
+| `lakehouse_crawlers_batch.py` / `crawler_orchestration.py` | 1 — Crawl | Batch crawler 72 category + orchestration CLI/ownership |
+| `phucanh_observation_pilot.py` | 1 — Crawl | Pilot +24/+48/+72h (paused) |
+| `lakehouse_transfer_crawler.py` (id `lakehouse_transfer_batch`) | 3 — Transfer | Nhận event batch → upload JSONL vào Ozone (cửa sổ 19–23) |
+| `lakehouse_transfer_reconcile.py` | 3 — Transfer | Đối soát manifest + ledger pending |
+| `lakehouse_local_retention.py` | 3 — Transfer | Retention bản địa (default dry-run) |
+| `lakehouse_transfer_legacy.py` | 3 — Transfer | DAG legacy (deprecated, không upload/lịch) |
+| `silver_v2_ozone.py` (+`_job`) | 4 — Silver | Trigger Spark Silver v2 trên Ozone/O3FS (SSH `remote_spark`) |
+| `gold_v1.py` (+`_job`) | 4 — Gold | Trigger Spark Gold v1, pin Silver snapshot (SSH `remote_spark`) |
+| `remote_spark.py` | Orchestration | Helper SSH trigger Spark trên host khác |
 
 ## Build và kiểm tra
 
@@ -120,7 +136,7 @@ Batch mới chỉ tạo JSONL; manifest không có descriptor CSV. Consumer gọ
 marker, identity, counts, SHA256. Chỉ đọc `jsonl.path` được manifest liệt kê;
 không glob raw/state/metadata/in-progress. Spark JSON Lines dùng `multiLine=false`;
 ingest cần ledger theo run/source/category/file hash. V2 transfer Ozone dùng unit manifests riêng;
-Spark/Bronze chưa được triển khai.
+Silver/Gold Spark jobs chạy qua DAG `silver_v2_ozone` / `gold_v1` (stack `spark-o3fs/`).
 
 ## Kiểm thử offline
 

@@ -50,7 +50,11 @@ class Transform(unittest.TestCase):
                                      source_snapshot_id=1, source_policy_hash='s' * 64)
 
     def test_same_listing_multiple_days_has_one_snapshot_per_day(self):
-        first = row('O1', day='2026-11-10')
+        # Multi-day history: the older day's observation is superseded
+        # (is_current=False at the observation level); only the latest day is
+        # current. The global fail-closed guard rejects >1 *current*
+        # observation, so a valid history carries a single current row.
+        first = {**row('O1', day='2026-11-10'), 'is_current': False}
         second = row('O2', day='2026-11-11', price=80)
         frames = gold_transform.transform([first, second], CONFIG, source_snapshot_id=1,
                                           source_policy_hash='s' * 64)

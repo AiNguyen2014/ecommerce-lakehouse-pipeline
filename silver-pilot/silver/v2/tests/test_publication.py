@@ -103,13 +103,16 @@ class S3WriterLock(unittest.TestCase):
     def test_file_warehouse_lock_file_contract(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
-            warehouse = 'file:///' + Path(tmp).as_uri()
+            warehouse = Path(tmp).as_uri()   # file:///C:/... (Win) or file:///tmp/... (linux)
             with publication.writer_lock(warehouse):
                 lock = Path(tmp) / '.atomic-silver-v2-publisher.lock'
                 self.assertTrue(lock.exists())
             self.assertFalse(lock.exists())  # released after a clean commit
+            # A remote-host file warehouse (non-empty netloc) must be rejected
+            # by the local-file guard. Two-slash form parses netloc=<host>;
+            # (three-slash file:///x has empty netloc and is a local path).
             with self.assertRaises(ValueError):
-                with publication.writer_lock('file:///otherhost/x'):
+                with publication.writer_lock('file://otherhost/x'):
                     pass
 
     def test_lock_object_metadata_records_owner(self):

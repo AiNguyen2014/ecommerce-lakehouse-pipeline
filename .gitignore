@@ -45,3 +45,6 @@ gold-pilot/exports/
 TLCN/outputs/gold_source_supabase_frames_v1/
 gold_itemid_r3.log
 dbt/gold_prod/logs/
+
+# Local virtualenv
+.venv/
