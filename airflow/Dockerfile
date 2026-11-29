@@ -33,3 +33,8 @@ RUN /opt/crawler-venv/bin/python -m playwright install-deps chromium \
 USER airflow
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
 RUN /opt/crawler-venv/bin/python -m playwright install chromium
+# Gold -> Neon sync step (gold_v1 DAG task sync_gold_to_neon) runs the
+# self-contained gold_sync 5-file job under the main Airflow Python
+# (dags/gold_sync/). psycopg 3 is the only dependency; the DSN rides in the
+# Airflow Variable gold_sync_neon_dsn, never in the image.
+RUN pip install --no-cache-dir "psycopg[binary]>=3.1,<4"

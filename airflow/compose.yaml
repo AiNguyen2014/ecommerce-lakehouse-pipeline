@@ -100,7 +100,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    mem_limit: 1200m
+    # 3GB: the Gold -> Neon sync task (sync_gold_to_neon) loads the full export
+    # (~370MB JSON -> 26k products / 31k attributes in memory) under the Local
+    # Executor on this image; 1.2GB OOM-killed the subprocess (rc=-9).
+    mem_limit: 3g
     networks:
       - default
       - lakehouse-network
