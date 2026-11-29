@@ -1,0 +1,65 @@
+{
+  "www.phucanh.vn": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (phucanh.vn). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "thuancomputer.com": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE FULL RUN: retailer product page (thuancomputer.com). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "www.thuancomputer.com": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (thuancomputer.com). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "cellphones.com.vn": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (cellphones.com.vn). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "www.cellphones.com.vn": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (cellphones.com.vn). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "www.fptshop.com.vn": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (fptshop.com.vn). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "www.phongvu.com.vn": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (phongvu.com.vn). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "hoanghamobile.com": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE FULL RUN: retailer product page (hoanghamobile.com). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  },
+  "www.hoanghamobile.vn": {
+    "allow_fetch": true,
+    "allow_retrieval": false,
+    "document_types": ["spec_sheet", "warranty"],
+    "license_note": "PROTOTYPE: retailer product page (hoanghamobile.vn). DE source approval pending - held for review, not active retrieval.",
+    "max_response_bytes": 2500000
+  }
+}
