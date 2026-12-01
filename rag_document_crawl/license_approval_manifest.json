@@ -1,0 +1,22 @@
+{
+  "license_status": "approved",
+  "approval_reference": "user-confirmed-in-session-2026-11-29",
+  "approved_at": "2026-11-29T00:00:00Z",
+  "approval_scope": "retailer evidence pages in curated-v1; permitted for RAG deployment",
+  "approved_domains": [
+    "www.phucanh.vn",
+    "thuancomputer.com",
+    "cellphones.com.vn",
+    "hoanghamobile.com"
+  ],
+  "permitted_operations": {
+    "store_text": true,
+    "clean_text": true,
+    "chunk": true,
+    "embed": true,
+    "store_vector": true,
+    "cite_source": true,
+    "display_excerpt": true
+  },
+  "activation_status": "not_activated"
+}

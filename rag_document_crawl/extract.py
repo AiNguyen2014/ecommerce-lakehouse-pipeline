@@ -47,6 +47,8 @@ class PageDocument:
     title: str
     text: str
     sections: list[str] = field(default_factory=list)
+    evidence_segments: list[str] = field(default_factory=list)
+    segment_source: str = ''
 
 
 def _clean_text(node: Tag | None) -> str:
@@ -171,29 +173,39 @@ def _spec_section_text(soup: BeautifulSoup) -> list[str]:
     return _section_under_heading(soup, _SPEC_HEADER_RE, max_siblings=4)
 
 
-def _warranty_section_text(soup: BeautifulSoup) -> list[str]:
-    # Try dedicated "bảo hành" heading, then any labeled warranty row.
+def _warranty_section_text(soup: BeautifulSoup) -> tuple[list[str], list[str], str]:
+    """Return normalized warranty lines plus exact source-row evidence.
+
+    Table/dl rows are captured as label/value text before canonical joining so
+    downstream claim checks can distinguish exact evidence from regex guesses.
+    """
     found = _section_under_heading(soup, _WARRANTY_HEADER_RE, max_siblings=2)
-    if found:
-        return found
-    # Spec rows whose label matches warranty markers.
+    evidence = list(found)
+    source = 'heading'
     for table in soup.find_all('table'):
         for row in table.find_all('tr'):
             cells = [c for c in row.find_all(['td', 'th'])]
             if not cells:
                 continue
+            raw_label = cells[0].get_text(' ', strip=True)
             label = _clean_text(cells[0]).rstrip(':：').strip()
             if _WARRANTY_HEADER_RE.search(label):
                 value = _clean_text(cells[1]) if len(cells) > 1 else ''
                 if value:
+                    exact = f'{raw_label}: {value}'
                     found.append(f'{label}: {value}')
+                    evidence.append(exact)
+                    source = 'table'
     for dl in soup.find_all('dl'):
         for dt, dd in zip(dl.find_all('dt'), dl.find_all('dd')):
-            if _WARRANTY_HEADER_RE.search(_clean_text(dt)):
-                value = _clean_text(dd)
-                if value:
-                    found.append(f'{_clean_text(dt)}: {value}')
-    return found
+            label = _clean_text(dt)
+            value = _clean_text(dd)
+            if _WARRANTY_HEADER_RE.search(label) and value:
+                exact = f'{dt.get_text(" ", strip=True)}: {dd.get_text(" ", strip=True)}'
+                found.append(f'{label}: {value}')
+                evidence.append(exact)
+                source = 'dl'
+    return found, list(dict.fromkeys(evidence)), source
 
 
 def _join_lines(lines: list[str]) -> str:
@@ -247,7 +259,7 @@ def extract_page(page_html: str, *, product_name: str = '') -> list[PageDocument
             sections=['spec'],
         ))
 
-    warranty_lines = _warranty_section_text(root)
+    warranty_lines, warranty_evidence, warranty_source = _warranty_section_text(root)
     if warranty_lines:
         wtitle = f'{title} - bảo hành' if title else 'warranty'
         documents.append(PageDocument(
@@ -255,6 +267,8 @@ def extract_page(page_html: str, *, product_name: str = '') -> list[PageDocument
             title=wtitle,
             text=_join_lines(warranty_lines),
             sections=['warranty'],
+            evidence_segments=warranty_evidence,
+            segment_source=warranty_source,
         ))
 
     return documents
