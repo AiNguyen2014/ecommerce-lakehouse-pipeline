@@ -251,3 +251,14 @@ The following are the actual generated files. They should be sent to Team AI rat
 > DE has completed a licensed, quarantine-only RAG pilot. The pipeline includes deterministic extraction, Revision 2 quality review, curated candidate selection, licensed promotion, deterministic chunking, a BM25 lexical sanity benchmark, and a 200-record local TF-IDF vectorization pilot. The actual outputs are attached at the paths listed in Section 6.
 >
 > Please review the output manifests, reconciliation files, lexical benchmark, vector benchmark, and the original Revision 2 review artifacts. Please confirm the independent query benchmark, target quality thresholds, next embedding model/pilot scope, cross-product error tolerance, and activation criteria. Current outputs remain `retrieval_status=quarantined` and `activation_status=not_activated`; no production vector store or active retrieval endpoint has been created.
+
+## 11. Implemented follow-up controls
+
+The follow-up implementation keeps the Team AI decision unchanged: pilot/integration is allowed, production activation is not.
+
+- `rag-license/v1` is now the canonical license manifest schema. It records approval reference/time, four approved domains, permitted operations, and explicit `activation_status=not_activated`, `approved_for_embedding=0`, and `approved_for_active_retrieval=0`.
+- `artifact_contracts.py` validates chunk provenance, parent offsets, content hashes, vector dimensions/model consistency, license state, quarantine state, and product-corpus exclusions for warranty/shared/uncertain records.
+- `independent_benchmark.py` requires externally supplied labels and supports multiple acceptable document IDs; title-derived self-retrieval labels are rejected. Evaluation reports Hit@1/3/5, MRR, cross-product errors, quarantine leakage, and provenance errors.
+- `hybrid_retrieval.py` provides an offline deterministic lexical + TF-IDF baseline. Hard product/category/scope/license filters are applied before ranking. The default index accepts quarantined pilot rows only; `active_only=True` returns no rows until a separate activation decision.
+
+These controls are contract/test infrastructure only. They do not create a production vector store, change retrieval status to active, or approve warranty evidence.

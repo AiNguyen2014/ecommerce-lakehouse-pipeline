@@ -3,13 +3,15 @@ import argparse,json
 from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
+from .artifact_contracts import validate_license_manifest
 
 def read(p): return [json.loads(x) for x in Path(p).read_text(encoding='utf-8').splitlines() if x.strip()]
 def write(rows,p): Path(p).parent.mkdir(parents=True,exist_ok=True); Path(p).write_text(''.join(json.dumps(x,ensure_ascii=False,sort_keys=True)+'\n' for x in rows),encoding='utf-8')
 def build(source,approval,out,batch_id):
  docs=read(Path(source)/'documents.jsonl'); a=json.loads(Path(approval).read_text(encoding='utf-8')); domains=set(a.get('approved_domains',[])); ops=a.get('permitted_operations',{})
+ errors=validate_license_manifest(a)
  missing=sorted({d.get('source_name') for d in docs}-domains)
- if a.get('license_status')!='approved' or missing or not all(ops.get(k) is True for k in ('store_text','clean_text','chunk','embed','store_vector','cite_source','display_excerpt')): raise SystemExit(f'license promotion blocked: missing_domains={missing}')
+ if errors or missing: raise SystemExit(f'license promotion blocked: manifest_errors={errors}, missing_domains={missing}')
  rows=[]
  for d in docs:
   if d.get('document_type')!='spec_sheet' or d.get('document_scope')!='product' or d.get('review_decision')!='curated_candidate': raise SystemExit('promotion blocked by record scope/review')

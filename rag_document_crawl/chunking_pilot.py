@@ -263,7 +263,7 @@ def build(source: str, out: str, batch_id: str, max_chars: int = 1200,
         f'(overlap 0, max_chars={max_chars}). Lexical BM25 benchmark: '
         f"{bench['hit_at_k']} over {bench['queries']} queries.\n\n"
         'All chunks are quarantine-only. No embedding, vector index, or active '
-        'retrieval was produced; license remains pending.\n',
+        'retrieval was produced; license approval is recorded; retrieval remains quarantined.\n',
         encoding='utf-8')
     (out / '_SUCCESS').write_text(json.dumps(
         {'batch_id': batch_id, 'completed_at': datetime.now(timezone.utc).isoformat()}) + '\n',

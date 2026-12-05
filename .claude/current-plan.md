@@ -1,30 +1,32 @@
 # Context
+Team AI approved the RAG artifacts for pilot/integration only, but identified gaps before activation review: license metadata must be canonical and consistent; benchmark queries must be independent of title-derived self-retrieval; provenance/quarantine/vector invariants need executable validation; and retrieval needs a deterministic hybrid baseline with hard product/scope filters. Production activation remains disabled.
 
-The user authorized the data for RAG deployment. A licensed batch of 4,552 product spec documents and a licensed chunk batch already exist, but no embeddings have been created. The repository has no embedding dependency or existing embedding implementation. The next step is a small, reproducible embedding pilot using a local deterministic TF-IDF vectorizer implemented with the Python standard library, not a remote model or external service. This validates vectorization/storage/provenance without committing to a model or creating a production index.
+# Recommended implementation
 
-# Recommended approach
+1. **Canonical license contract**
+   - Extend `rag_document_crawl/license_gate.py` with a manifest validator requiring a canonical schema/version, approval reference/timestamp, approved domains, permitted operations, and explicit `activation_status=not_activated` / `approved_for_* = 0` safety fields.
+   - Update `rag_document_crawl/license_approval_manifest.json` and generated reports/README wording so license approval and retrieval activation are distinct and never contradictory.
+   - Make promotion and pilot builders call the validator and propagate canonical approval fields.
 
-## 1. Implement a local embedding pilot
+2. **Independent benchmark package**
+   - Add `rag_document_crawl/independent_benchmark.py` with a versioned query schema, externally supplied labels, acceptable document IDs, hard negatives, relevance scope, validation, and evaluation for Hit@1/3/5, MRR, cross-product/wrong-variant errors, quarantine leakage, provenance ownership errors, and duplicate/template attribution.
+   - Support multiple acceptable documents and report breakdowns by query type/category/domain. Never synthesize expected labels from indexed titles.
+   - Add fixtures and unit tests for hard negatives, multi-document relevance, and safety failures.
 
-- Add `rag_document_crawl/embedding_pilot.py` with a standard-library TF-IDF vectorizer over a small deterministic subset: first 200 documents/chunks sorted by `chunk_id`, preserving all four source domains proportionally where possible.
-- Build vocabulary deterministically from the subset, cap it to a documented maximum (for example 8,192 terms), use L2-normalized sparse vectors, and serialize vectors as compact `{term_id: weight}` JSON objects. Do not add numpy/scikit-learn or call a remote embedding API.
-- Use the existing license gate for `embed` and `store_vector`; require `license_status=approved`, explicit domain allowlist, and `permitted_operations.embed/store_vector=true` for every selected record.
-- Preserve `chunk_id`, `parent_document_id`, `document_id`, `product_key`, `content_hash`, source URL/name, batch IDs, license fields, vector dimension, nonzero count, and `embedding_model=tfidf_local_v1`.
+3. **Executable artifact contracts**
+   - Add `rag_document_crawl/artifact_contracts.py` to validate chunk/vector uniqueness, parent/product/scope/source preservation, offsets/hash reconstruction, finite and consistent vector dimensions, model consistency, license approval, and quarantined status.
+   - Add batch validation that excludes warranty/policy/shared/uncertain records from product-evidence corpus without mutating source batches; invoke from handoff/pilot builders.
 
-## 2. Add vector similarity smoke benchmark
+4. **Deterministic hybrid retrieval baseline**
+   - Add `rag_document_crawl/hybrid_retrieval.py`, reusing BM25/tokenization and TF-IDF/cosine helpers.
+   - Apply product/category/document-scope/retrieval-status/license filters before ranking; combine normalized lexical/vector scores deterministically; preserve source URL, parent/chunk IDs, and provenance; keep it offline pilot-only.
+   - Add tests for exact model/SKU terms, natural-language matching, cross-product/warranty filtering, and stable ties.
 
-- Use deterministic title-derived queries for the same selected subset and compute cosine similarity against the sparse vectors.
-- Report hit@1/hit@3/hit@5, top candidates, query provenance, vector dimension, vocabulary size, and cross-product boundary violations.
-- Label results as an embedding/vectorization pilot only; do not call it production relevance validation.
+5. **Failure analysis and documentation**
+   - Add reusable deterministic failure analysis for the known TF-IDF mismatch (`spec_sheet-860dc...` vs `spec_sheet-773...`) when pilot output is supplied.
+   - Update RAG progress and Batch B handoff documentation with canonical license status, independent benchmark requirements, hybrid baseline status, and explicit non-activation gates.
 
-## 3. Write a separate immutable pilot batch
-
-- Output to `data/rag_document_crawl/batch=rag-retailer-evidence-embedding-pilot-20261129`.
-- Write `vectors.jsonl`, `vectors.json`, `manifest.json`, `reconciliation.json`, `vector_benchmark.json`, `README.md`, and `_SUCCESS`.
-- Keep `activation_status=not_activated`, `retrieval_status=quarantined`, and explicitly record `pilot_only=true`; do not write an active vector database or alter licensed chunks.
-
-## 4. Tests and verification
-
-- Add tests for deterministic vocabulary/vector output, L2 normalization, cosine ranking, license denial, missing provenance, and subset size/domain coverage.
-- Run all existing tests and py_compile.
-- Verify exactly 200 vectors, no external dependencies, no active/vector database files, all license approvals preserved, and prior batches unchanged.
+# Verification
+- Run `python -m unittest discover -s rag_document_crawl/tests -v`.
+- Exercise new modules/CLIs with fixtures.
+- Run `git diff --check` and inspect manifests/reports for consistent license metadata and disabled activation.

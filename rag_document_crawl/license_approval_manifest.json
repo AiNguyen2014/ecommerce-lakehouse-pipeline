@@ -1,4 +1,5 @@
 {
+  "schema_version": "rag-license/v1",
   "license_status": "approved",
   "approval_reference": "user-confirmed-in-session-2026-11-29",
   "approved_at": "2026-11-29T00:00:00Z",
@@ -18,5 +19,7 @@
     "cite_source": true,
     "display_excerpt": true
   },
-  "activation_status": "not_activated"
+  "activation_status": "not_activated",
+  "approved_for_embedding": 0,
+  "approved_for_active_retrieval": 0
 }
