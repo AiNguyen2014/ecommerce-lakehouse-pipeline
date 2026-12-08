@@ -59,7 +59,7 @@ services:
       - ozone_scm_metadata:/data/metadata
     networks:
       lakehouse-network:
-        ipv4_address: 172.23.0.4
+        ipv4_address: 172.23.0.10
 
   om:
     <<: *ozone-image
@@ -79,7 +79,7 @@ services:
       - scm
     networks:
       lakehouse-network:
-        ipv4_address: 172.23.0.6
+        ipv4_address: 172.23.0.11
 
   datanode:
     <<: *ozone-image
@@ -95,7 +95,7 @@ services:
       - om
     networks:
       lakehouse-network:
-        ipv4_address: 172.23.0.5
+        ipv4_address: 172.23.0.12
 
   s3g:
     <<: *ozone-image
@@ -111,7 +111,7 @@ services:
       - datanode
     networks:
       lakehouse-network:
-        ipv4_address: 172.23.0.8
+        ipv4_address: 172.23.0.13
 
 networks:
   lakehouse-network:

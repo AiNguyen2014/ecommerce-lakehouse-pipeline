@@ -169,6 +169,10 @@ services:
       OZONE_OM_ADDRESS: om
       OZONE_REPLICATION: "1"
       GOLD_O3FS_LOCK_BUCKET: lakehouse-gold
+      AWS_ACCESS_KEY_ID: ${ACCEPTANCE_AWS_ACCESS_KEY_ID:?Acceptance access key required}
+      AWS_SECRET_ACCESS_KEY: ${ACCEPTANCE_AWS_SECRET_ACCESS_KEY:?Acceptance secret key required}
+      ACCEPTANCE_OZONE_S3_BUCKET: lakehouse-bronze-acceptance-20261208
+      ACCEPTANCE_OZONE_S3_ENDPOINT: http://ozone-s3g:9878
     volumes:
       - lakehouse:/lakehouse
       - type: bind
@@ -198,6 +202,67 @@ services:
     healthcheck:
       test: [ "CMD", "python3", "-c",
               "import urllib.request; urllib.request.urlopen('http://localhost:8080/json/', timeout=5).read()" ]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 20s
+
+  # O3FS worker must join the O3FS master, not the regular S3A cluster.
+  # It uses the same overlay image so executor JVMs can read/write o3fs://.
+  spark-worker-o3fs:
+    <<: *spark
+    image: asus-spark-iceberg-o3fs:3.4.3
+    hostname: spark-worker-o3fs
+    cpus: 2
+    mem_limit: 10g
+    memswap_limit: 10g
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+      PYSPARK_PYTHON: /usr/bin/python3
+      PYTHONPATH: /lakehouse/gold-pilot:/lakehouse/silver-pilot/silver
+      OZONE_OM_ADDRESS: om
+      OZONE_REPLICATION: "1"
+      GOLD_O3FS_LOCK_BUCKET: lakehouse-gold
+      AWS_ACCESS_KEY_ID: ${ACCEPTANCE_AWS_ACCESS_KEY_ID:?Acceptance access key required}
+      AWS_SECRET_ACCESS_KEY: ${ACCEPTANCE_AWS_SECRET_ACCESS_KEY:?Acceptance secret key required}
+      ACCEPTANCE_OZONE_S3_BUCKET: lakehouse-bronze-acceptance-20261208
+      ACCEPTANCE_OZONE_S3_ENDPOINT: http://ozone-s3g:9878
+    volumes:
+      - lakehouse:/lakehouse
+      - type: bind
+        source: ../silver-pilot/silver
+        target: /lakehouse/silver-pilot/silver
+        read_only: true
+      - type: bind
+        source: ../gold-pilot
+        target: /lakehouse/gold-pilot
+        read_only: true
+      - type: bind
+        source: ../gold-pilot/reports
+        target: /run-reports
+    depends_on:
+      spark-master-o3fs:
+        condition: service_healthy
+    entrypoint: [ /opt/spark/bin/spark-class ]
+    command:
+      - org.apache.spark.deploy.worker.Worker
+      - --host
+      - spark-worker-o3fs
+      - --cores
+      - "2"
+      - --memory
+      - 8g
+      - --webui-port
+      - "8081"
+      - --work-dir
+      - /tmp/spark-work
+      - spark://spark-master-o3fs:7077
+    ports:
+      - "18081:8081"
+    healthcheck:
+      test: [ "CMD", "python3", "-c",
+              "import json,urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8081/json/', timeout=5)); assert d['masterurl']=='spark://spark-master-o3fs:7077' and d['cores'] > 0 and d['memory'] > 0" ]
       interval: 10s
       timeout: 6s
       retries: 12

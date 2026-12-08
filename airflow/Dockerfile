@@ -9,7 +9,8 @@ RUN apt-get update \
 USER airflow
 
 RUN pip install --no-cache-dir \
-    "apache-airflow[fab]==${AIRFLOW_VERSION}"
+    "apache-airflow[fab]==${AIRFLOW_VERSION}" \
+    "pendulum==3.1.0"
 
 # Extend the deployed FAB image; preserve auth/metadata dependencies.
 FROM lakehouse-airflow:3.3.1-fab AS crawler-runtime

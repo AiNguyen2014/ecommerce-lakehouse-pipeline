@@ -2,12 +2,20 @@
 
 This DAG deliberately contains no transformation logic. It verifies the exact
 Silver namespace/table hand-off, invokes the Gold Spark job in the existing
-Spark master container, and leaves dbt/Supabase as explicit downstream steps
-until their production prerequisites are available.
+Spark master container, and leaves dbt as an explicit downstream step until
+its production prerequisites are available; Neon sync is wired below.
+
+Downstream of publish: an optional ``sync_gold_to_neon`` step runs the 5-file
+``gold_sync`` job (verbatim copy of the AI repo's read-model sync, see
+dags/gold_sync/ + docs/NEON_SYNC_JOB_DE_SPEC.md section 3b.1) so each Gold
+publish pushes the data-driven categories into the 4 Neon catalog tables.
+The Neon DSN (role ``gold_sync``) comes from the Airflow Variable
+``gold_sync_neon_dsn`` (or env ``GOLD_SYNC_NEON_DSN``) -- never hardcoded.
 """
 from datetime import timedelta
 import json
 import logging
+from pathlib import Path
 
 import pendulum
 from airflow.sdk import DAG, Param, get_current_context, task
@@ -42,6 +50,9 @@ with DAG(
         'snapshot_id': Param(None, type=['null', 'integer']),
         'spark_container': Param('asus-spark-iceberg-spark-master-1', type='string'),
         'write_iceberg': Param(False, type='boolean'),
+        'sync_neon': Param(True, type='boolean'),
+        'export_json_path': Param('/opt/airflow/data/exports/ai_recommendation_v2.json',
+                                   type='string'),
     },
     tags=['lakehouse', 'gold', 'iceberg', 'spark'],
 ) as dag:
@@ -87,4 +98,45 @@ with DAG(
                 summary = json.loads(line); break
         return {'exit_code': code, 'gold_summary': summary}
 
-    run_gold(verify_parameters())
+    @task(task_id='sync_gold_to_neon', retries=0)
+    def sync_gold_to_neon(gold_result):
+        """Last step: push this publish's export JSON into the 4 Neon catalog
+        tables via the 5-file gold_sync job (full rebuild, 1 transaction).
+
+        Event-triggered by the Gold publish above (``gold_result``), not cron
+        (Gold has no cadence yet). DSN comes from the Airflow Variable
+        ``gold_sync_neon_dsn`` (or env ``GOLD_SYNC_NEON_DSN``); the task
+        prints the job's JSON report (run_id / row_counts / parse_report) --
+        that is what DE reports back to the AI team.
+        """
+        params = get_current_context()['params']
+        if not params.get('sync_neon', True):
+            LOGGER.info('sync_gold_to_neon skipped (sync_neon=false)')
+            return {'skipped': True}
+        if not Path(params['export_json_path']).is_file():
+            raise FileNotFoundError(
+                f"export JSON {params['export_json_path']} not found: the sync "
+                'step expects a full Gold export (5 datasets + meta, incl. '
+                'gold_snapshot_id) produced by this publish; see '
+                'docs/NEON_SYNC_JOB_DE_SPEC.md section 2')
+        from gold_sync_job import read_dsn, run_sync
+        dsn = read_dsn()
+        report = run_sync(params['export_json_path'], dsn,
+                          dags_dir=str(Path(__file__).parent))
+        LOGGER.info('Neon sync report: %s', json.dumps(report, ensure_ascii=False))
+        # Monitoring hook (spec section 2): unusual row-count drops or rising
+        # fail/ambiguous ratios are registry-review signals, not silent no-ops.
+        counts = report.get('row_counts', {})
+        pr = report.get('parse_report', {})
+        parsed = pr.get('attributes_parsed') or 0
+        bad = (pr.get('unparseable') or 0) + (pr.get('ambiguous') or 0)
+        ratio = (bad / parsed) if parsed else 0.0
+        if not counts.get('catalog_product') or ratio > 0.05:
+            LOGGER.warning('sync report anomaly: row_counts=%s fail_ratio=%.3f '
+                           '-- review registry (A2/A6), do not silently proceed',
+                           counts, ratio)
+        return {'gold_summary': (gold_result or {}).get('gold_summary'),
+                **report}
+
+    gold_run = run_gold(verify_parameters())
+    sync_gold_to_neon(gold_run)

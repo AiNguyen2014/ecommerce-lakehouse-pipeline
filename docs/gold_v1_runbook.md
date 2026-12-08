@@ -1,4 +1,4 @@
-# Gold v1 runbook: Silver v2 Iceberg -> Gold -> dbt -> Supabase
+# Gold v1 runbook: Silver v2 Iceberg -> Gold -> dbt -> NeonDB
 
 ## Scope and readiness
 
@@ -131,19 +131,24 @@ docker compose --profile prod run --rm dbt-gold test --target spark_iceberg
 If Thrift is unavailable, dbt production is **BLOCKED**; do not claim that a
 local DuckDB build or port 7077 is a Spark/Iceberg production run.
 
-## 4. Supabase migration and Gold load
+## 4. NeonDB sync and Gold read-model load
 
-The migration is destructive for the nine catalog tables, as agreed. Back up
-first, then run `docs/supabase_gold_v1_migration.sql` in Supabase SQL Editor.
-It converts catalog PK/FK columns to TEXT SHA-256 keys and leaves the three AI
- tables untouched.
+The serving database is NeonDB/PostgreSQL. The active path is the
+transactional `sync_gold_to_neon` Airflow task, which reads the full Gold export
+and writes the four Neon catalog tables in one transaction. The DSN is supplied
+through the Fernet-protected Airflow Variable `gold_sync_neon_dsn` or the
+`GOLD_SYNC_NEON_DSN` environment variable; it is never placed in argv or logs.
 
-```powershell
-$env:SUPABASE_DB_URL = 'postgresql://<user>:<password>@<pooler-host>:6543/postgres'
-python TLCN\load_gold_to_supabase.py `
-  --out TLCN\outputs\gold_frames_v1\<gold-snapshot> `
-  --truncate-webui
+```text
+Gold publication
+  -> export_json_path
+  -> sync_gold_to_neon
+  -> gold_sync.sync --no-schema
+  -> Neon catalog read model
 ```
+
+The legacy `TLCN/load_gold_to_supabase.py` and `docs/supabase_*.sql` files are
+historical artifacts and are not part of the active production path.
 
 The loader allowlist is hard-coded to nine WebUI tables and uses `RESTRICT`,
 never `CASCADE`. Verify after load:
@@ -160,8 +165,8 @@ SELECT COUNT(*) FROM public.product_catalog_current;
 
 `airflow/dags/gold_v1.py` is paused by default. It requires explicit
 `silver_v2_prod*` and `gold_v1_prod*` namespaces and `write_iceberg=true`.
-Enable it only after the manual Spark, Thrift, Gold test, dbt, and Supabase
-gates pass. Trigger it with an explicit approved namespace/snapshot; never infer
+Enable it only after the manual Spark, Thrift, Gold test, dbt, and NeonDB
+sync gates pass. Trigger it with an explicit approved namespace/snapshot; never infer
 latest from timestamps.
 
 The DAG triggers the ASUS Spark host over **SSH** (`remote_spark` Airflow

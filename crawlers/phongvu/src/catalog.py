@@ -4,6 +4,7 @@ from urllib.parse import urlparse
 import requests
 
 from common.catalog import api_pages
+from common.category_aliases import canonical_category
 from config.categories import CATEGORIES
 from .mapper import map_product
 
@@ -19,7 +20,8 @@ def parse_item(item, category):
     canonical = item['canonical']
     if not canonical or any(c in canonical for c in '/?#:'):
         raise ValueError('Unexpected Phong Vu canonical product path')
-    return dict(category=category, product_id=item['sku'], sku=item['sku'], name=item['name'],
+    return dict(category=canonical_category(category),
+                product_id=item['sku'], sku=item['sku'], name=item['name'],
                 specifications={'parent_product_id':item.get('productId')},
                 brand=item.get('brandName'), product_url='https://phongvu.vn/' + canonical,
                 price=int(item['latestPrice']) if item.get('latestPrice') is not None else None,

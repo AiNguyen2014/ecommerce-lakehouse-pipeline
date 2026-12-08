@@ -12,6 +12,7 @@ import shlex
 
 # The Ozone S3G endpoint as reachable from inside the Spark container.
 DEFAULT_OZONE_ENDPOINT = 'http://ozone-s3g:9878'
+DEFAULT_O3FS_SPARK_MASTER = 'spark://spark-master-o3fs:7077'
 
 
 class SilverOzoneNotReady(RuntimeError):
@@ -60,22 +61,36 @@ def ozone_credentials(config):
             'secret_access_key': conn.password, 'bucket': config.bucket}
 
 
+def _validate_o3fs_warehouse(warehouse, namespace):
+    """Require the native O3FS route and matching Silver namespace."""
+    expected_prefix = 'o3fs://lakehouse-silver.s3v/'
+    if not isinstance(warehouse, str) or not warehouse.startswith(expected_prefix):
+        raise ValueError('Silver Ozone requires native O3FS warehouse; S3A/S3FileIO is unsupported')
+    if not isinstance(namespace, str) or not namespace.startswith('silver_v2_'):
+        raise ValueError('Silver Ozone namespace must start with silver_v2_')
+    if namespace.startswith('silver_v2_prod_') and '/silver_v2_prod/' not in warehouse:
+        raise ValueError('Production Silver namespace requires the production O3FS warehouse')
+
+
 def build_spark_submit_command(*, master_container, repo_path, output_root, warehouse,
                                catalog, namespace, ozone_endpoint, access_key_id,
                                secret_access_key, bucket, write_iceberg=False,
                                representative=False, batch_size=4, extra_env=None):
+    _validate_o3fs_warehouse(warehouse, namespace)
     """Return (docker_argv, env_dict) for running the Silver Ozone job in-place.
 
     The DAG passes no Ozone data paths or Spark logic here - only the
     spark-submit invocation and the Ozone credential/endpoint environment.
     """
+    if warehouse.startswith('o3fs://') and master_container != 'asus-spark-iceberg-spark-master-o3fs-1':
+        raise ValueError('O3FS warehouse requires the O3FS Spark master container')
     env = {
         'AWS_ACCESS_KEY_ID': access_key_id,
         'AWS_SECRET_ACCESS_KEY': secret_access_key,
         'OZONE_S3_ENDPOINT': ozone_endpoint,
         'OZONE_S3_BUCKET': bucket,
         'PYTHONDONTWRITEBYTECODE': '1',
-        'SILVER_V2_EXPECTED_MASTER': 'spark://spark-master:7077',
+        'SILVER_V2_EXPECTED_MASTER': DEFAULT_O3FS_SPARK_MASTER,
     }
     if extra_env:
         env.update(extra_env)
@@ -84,7 +99,8 @@ def build_spark_submit_command(*, master_container, repo_path, output_root, ware
     for name, value in env.items():
         argv += ['-e', '%s=%s' % (name, value)]
     argv += [master_container, '/opt/spark/bin/spark-submit']
-    argv += ['--master', 'spark://spark-master:7077', '--deploy-mode', 'client',
+    spark_master = DEFAULT_O3FS_SPARK_MASTER if warehouse.startswith('o3fs://') else 'spark://spark-master:7077'
+    argv += ['--master', spark_master, '--deploy-mode', 'client',
              '--driver-memory', '1g', '--executor-memory', '1536m',
              '--executor-cores', '2', '--total-executor-cores', '2',
              '--conf', 'spark.ui.enabled=false',
@@ -95,7 +111,7 @@ def build_spark_submit_command(*, master_container, repo_path, output_root, ware
              '--spark', '--ozone',
              '--ozone-endpoint', ozone_endpoint,
              '--ozone-bucket', bucket,
-             '--spark-master', 'spark://spark-master:7077',
+             '--spark-master', spark_master,
              '--repo-root', str(repo_path),
              '--output', str(output_root),
              '--warehouse', warehouse,

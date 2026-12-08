@@ -59,14 +59,14 @@ danh sách serialized versions.
 | --- | --- | --- |
 | `airflow/dags` | `/opt/airflow/dags` | DAG và orchestration |
 | `airflow/logs` | `/opt/airflow/logs` | Log service Airflow |
-| `crawlers` | `/opt/lakehouse/crawlers` | Source/common và quota eBay |
+| `crawlers` | `/opt/lakehouse/crawlers` | Sáu nguồn Việt Nam và common |
 | **`data` ở root project** | `/opt/airflow/data` | **Raw, processed, state, log crawler và evidence** |
 | `airflow/tests` | `/opt/airflow/orchestration-tests` (RO) | Tests |
 
 Scheduler dùng `LAKEHOUSE_DATA_ROOT=/opt/airflow/data`,
 `LAKEHOUSE_OUTPUT_ROOT=/opt/airflow/data/processed` và venv `/opt/crawler-venv/bin/python`.
 CLI nhận `--data-root` tường minh; daily không ghi data/log/state vào source.
-Source mount RW để tương thích eBay. Không mount Windows venv.
+Source mount RW cho runtime crawler. Không mount Windows venv.
 Execution API dùng `http://airflow-api-server:8080/execution/`.
 
 Pool `crawler_serial` một slot, `max_active_tasks=1`, `max_active_runs=1`.
@@ -78,7 +78,7 @@ preflight kiểm tra headroom và disk floor 2 GiB. Catalog không mở Chromium
 
 DAG `lakehouse_crawlers_daily_batch`: cron `0 2 * * *` UTC, **09:00 UTC+7**,
 `catchup=False`, `enable_scheduled=True`. `units=[]` chọn tất cả **72 category enabled**
-của sáu nguồn Việt Nam, không lọc tier; eBay ngoài scope.
+của sáu nguồn Việt Nam, không lọc tier.
 
 Default `crawl_scope=catalog`, `mode=full` lấy đến cuối category, bỏ page/product cap.
 Deadline `unit_timeout_minutes=180` cho từng category (10–720 phút); task timeout
@@ -143,7 +143,7 @@ Silver/Gold Spark jobs chạy qua DAG `silver_v2_ozone` / `gold_v1` (stack `spar
 ```powershell
 docker compose exec -T airflow-scheduler python -B -m unittest discover -s /opt/airflow/orchestration-tests -v
 docker compose exec -T -w /opt/lakehouse/crawlers airflow-scheduler /opt/crawler-venv/bin/python -B -m unittest discover -s common/tests -v
-foreach ($source in @("cellphones", "fptshop", "phongvu", "hoanghamobile", "phucanh", "thuancomputer", "ebay")) {
+foreach ($source in @("cellphones", "fptshop", "phongvu", "hoanghamobile", "phucanh", "thuancomputer")) {
     docker compose exec -T -w "/opt/lakehouse/crawlers/$source" airflow-scheduler /opt/crawler-venv/bin/python -B -m unittest discover -s tests -v
 }
 ```

@@ -9,6 +9,7 @@ from typing import Any
 
 from bs4 import BeautifulSoup
 
+from common.category_aliases import canonical_category
 from .mapper import map_product
 from .writer import write_batch
 
@@ -26,6 +27,17 @@ SPEC_KEY_BLOCKLIST = {
     "thêm vào giỏ hàng",
     "menu",
     "search",
+    "địa chỉ cửa hàng",
+    "hệ thống cửa hàng",
+    "tìm cửa hàng",
+    "đánh giá",
+    "bình luận",
+    "thông tin liên hệ",
+    "đăng nhập",
+    "đăng ký",
+    "footer",
+    "header",
+    "copyright",
 }
 
 
@@ -174,20 +186,40 @@ def _is_likely_spec_key(key: str | None) -> bool:
     if not key:
         return False
     normalized = key.lower().strip()
-    if not normalized:
+    if not normalized or len(normalized) > 100:
         return False
     if normalized in SPEC_KEY_BLOCKLIST:
         return False
-    if any(token in normalized for token in ["giỏ hàng", "danh mục", "nổi bật", "trả góp", "bán chậm", "mua ngay"]):
+    if any(token in normalized for token in [
+        "giỏ hàng", "danh mục", "nổi bật", "trả góp", "bán chậm", "mua ngay",
+        "cửa hàng", "địa chỉ", "đánh giá", "bình luận", "liên hệ", "đăng nhập",
+        "đăng ký", "copyright", "footer", "header", "hotline",
+    ]):
         return False
     if len(normalized) < 2:
         return False
     return True
 
 
+def _is_likely_spec_value(value: str | None) -> bool:
+    if not value:
+        return False
+    normalized = re.sub(r"\s+", " ", value).strip().lower()
+    if len(normalized) > 240:
+        return False
+    blocked = ("thiết lập lại", "áp dụng", "hệ thống fpt shop", "tải ứng dụng",
+               "về chúng tôi", "chính sách", "tổng đài miễn phí", "thêm vào so sánh",
+               "còn 00 ngày", "giảm ngay")
+    return not any(token in normalized for token in blocked)
+
+
 def _extract_html_specifications(soup: BeautifulSoup, category: str = "") -> dict[str, Any]:
     specs: dict[str, Any] = {}
     selectors = [
+        ".product-specifications table tr",
+        ".product-specs table tr",
+        ".technical-specifications table tr",
+        ".specification-list li",
         "table tr",
         ".spec-table tr",
         ".parameter tr",
@@ -209,7 +241,7 @@ def _extract_html_specifications(soup: BeautifulSoup, category: str = "") -> dic
                 for dt, dd in zip(dts, dds):
                     key = _clean_text(dt.get_text(" ", strip=True))
                     value = _clean_text(dd.get_text(" ", strip=True))
-                    if key and value and _is_likely_spec_key(key):
+                    if key and value and _is_likely_spec_key(key) and _is_likely_spec_value(value):
                         specs[key] = value
                 continue
 
@@ -217,13 +249,13 @@ def _extract_html_specifications(soup: BeautifulSoup, category: str = "") -> dic
             if len(cells) >= 2:
                 key = _clean_text(cells[0].get_text(" ", strip=True))
                 value = _clean_text(cells[-1].get_text(" ", strip=True))
-                if key and value and _is_likely_spec_key(key):
+                if key and value and _is_likely_spec_key(key) and _is_likely_spec_value(value):
                     specs[key] = value
                 continue
 
             key = row.get("data-name") or row.get("data-key") or row.get("data-label")
             value = row.get("data-value") or row.get("data-content")
-            if key and value and _is_likely_spec_key(str(key)):
+            if key and value and _is_likely_spec_key(str(key)) and _is_likely_spec_value(str(value)):
                 specs[str(key)] = str(value)
 
     for label in soup.find_all(attrs={"class": re.compile(r"spec|parameter|tech|detail|attr|info", re.I)}):
@@ -234,7 +266,7 @@ def _extract_html_specifications(soup: BeautifulSoup, category: str = "") -> dic
         if parent is None:
             continue
         value = _clean_text(parent.get_text(" ", strip=True))
-        if key and value and key not in specs:
+        if key and value and key not in specs and _is_likely_spec_value(value):
             specs[key] = value
 
     for key, value in list(specs.items()):
@@ -258,7 +290,7 @@ def _extract_html_specifications(soup: BeautifulSoup, category: str = "") -> dic
             if len(parts) == 2:
                 key = _clean_text(parts[0])
                 value = _clean_text(parts[1])
-                if key and value and _is_likely_spec_key(key):
+                if key and value and _is_likely_spec_key(key) and _is_likely_spec_value(value):
                     specs[key] = value
 
     return specs
@@ -378,8 +410,8 @@ def parse_product_detail_page(html: str, product_url: str, category: str) -> dic
     product_data: dict[str, Any] = {
         "product_name": None,
         "product_url": product_url,
-        "category": category,
-        "categories": [category],
+        "category": canonical_category(category),
+        "categories": [canonical_category(category)],
         "brand": None,
         "sku": None,
         "price": None,

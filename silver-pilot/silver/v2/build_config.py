@@ -72,6 +72,10 @@ def build():
         'display.refresh_rate_hz': ('Explicit active-panel refresh rate','decimal','Hz',['monitors','laptops','all_in_one_pcs','tablets','smartphones','televisions']),
         'display.color_gamut_standard': ('Explicit named gamut with paired coverage relationship','string',None,['monitors','laptops','all_in_one_pcs']),
         'display.color_gamut_coverage_percent': ('Explicit gamut coverage percent, paired with named standard','decimal','percent',['monitors','laptops','all_in_one_pcs']),
+        'camera.megapixels': ('Explicit camera image resolution in megapixels','decimal','MP',['cameras']),
+        'camera.resolution_width_px': ('Horizontal pixels of an explicit camera resolution','integer','pixel',['cameras']),
+        'camera.resolution_height_px': ('Vertical pixels of an explicit camera resolution','integer','pixel',['cameras']),
+        'camera.frame_rate_fps': ('Explicit camera video frame rate','integer','fps',['cameras']),
     }
     for aid, (definition, dtype, unit, subtypes) in definitions.items():
         attrs.append(dict(zip(required, [aid,definition,dtype,unit,subtypes,'one typed value with relationship_id',

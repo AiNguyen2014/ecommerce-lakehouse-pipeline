@@ -9,6 +9,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+from common.category_aliases import canonical_category
 from .mapper import map_product
 from .writer import write_batch
 
@@ -28,7 +29,7 @@ def _number(value: str) -> int | None:
 
 def _product_template(category: str) -> dict:
     return {
-        "category": category,
+        "category": canonical_category(category),
         "sku": None,
         "name": "",
         "brand": None,
@@ -40,7 +41,7 @@ def _product_template(category: str) -> dict:
         "image_url": None,
         "product_url": "",
         "is_pre_order": False,
-        "category_names": [category],
+        "category_names": [canonical_category(category)],
         "specifications": {},
     }
 
@@ -129,6 +130,7 @@ def parse_product_detail(html: str, product: dict) -> dict:
     breadcrumbs = [_text(node) for node in soup.select(".breadcrumb a, .breadcrumbs a")]
     if breadcrumbs:
         product["category_names"] = breadcrumbs[:-1] or breadcrumbs
+    product["category"] = canonical_category(product.get("category") or "")
 
     for table in soup.find_all("table"):
         for row in table.find_all("tr"):

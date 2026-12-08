@@ -1,4 +1,0 @@
-requests>=2.32.0
-python-dotenv>=1.0.1
-PyYAML>=6.0.2
-psutil>=7.0,<8
