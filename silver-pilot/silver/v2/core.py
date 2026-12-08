@@ -210,6 +210,15 @@ def parse_atomic(kind,raw,context):
     elif kind=='resolution':
         m=match(r'(?P<width>[1-9][0-9]{2,4})\s*[x×]\s*(?P<height>[1-9][0-9]{2,4})(?:\s*(?:pixels?|px))?')
         result={'display.resolution_width_px':(int(m['width']),'pixel'),'display.resolution_height_px':(int(m['height']),'pixel')}
+    elif kind=='camera_resolution':
+        m=match(r'(?P<width>[1-9][0-9]{2,5})\s*[x×]\s*(?P<height>[1-9][0-9]{2,5})(?:\s*(?:pixels?|px))?')
+        result={'camera.resolution_width_px':(int(m['width']),'pixel'),'camera.resolution_height_px':(int(m['height']),'pixel')}
+    elif kind=='camera_megapixels':
+        m=match(r'(?P<mp>[0-9]+(?:\.[0-9]+)?)\s*(?:MP|megapixels?)')
+        result={'camera.megapixels':(Decimal(m['mp']),'MP')}
+    elif kind=='camera_frame_rate':
+        m=match(r'(?P<fps>[1-9][0-9]{0,2})\s*(?:FPS|khung hình/giây)')
+        result={'camera.frame_rate_fps':(int(m['fps']),'fps')}
     elif kind=='memory_rate':
         m=match(r'(?P<rate>[1-9][0-9]*(?:\.[0-9]+)?)\s*(?P<unit>MHz|MT/s)')
         unit='MHz' if m['unit'].lower()=='mhz' else 'MT/s'
@@ -448,9 +457,12 @@ def normalize(raw,descriptor,config,observation_id):
     product['category']=raw['category']
     if classification['subcategory'] is None: issues.append('taxonomy:UNKNOWN')
     product['specifications'],spec_issues,mapped,total=normalize_specs(raw,descriptor,classification,config,observation_id)
+    # A null specifications payload is valid source evidence. Keep it NULL for
+    # the canonical product; only attach raw description evidence when the
+    # normalizer produced a specifications envelope.
     raw_description = raw.get('description')
     product['description'] = clean_description(raw_description)
-    if raw_description is not None:
+    if raw_description is not None and product['specifications'] is not None:
         product['specifications']['unmapped']['/description'] = json_text(raw_description)
     issues.extend(spec_issues)
     if raw['source']=='fptshop': issues.append('specifications:insufficient_product_section_extraction')

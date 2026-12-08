@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 from .parser import GoldSpecParser
+from .incremental import diff_rows, incremental_plan
 
 _SCHEMA = None
 
@@ -246,54 +247,60 @@ def _can_copy(cur) -> bool:
     return hasattr(cur, 'copy') and callable(getattr(cur, 'copy'))
 
 
-def write_to_pg(conn, load: dict, apply_schema: bool = True) -> dict:
-    """Full rebuild into the provided connection (one txn).
+def write_to_pg(conn, load: dict, apply_schema: bool = True, allow_deletes: bool = False) -> dict:
+    """Incrementally upsert the AI catalog in one transaction.
 
-    Uses ``COPY`` (psycopg fast path, ~450k rows) when the connection
-    supports it, otherwise falls back to row-by-row INSERT (keeps the
-    offline fake-cursor tests). ``sync_run`` is a single INSERT with
-    ``RETURNING run_id`` in both paths; the caller's connection stays open.
+    Existing rows are preserved; only Gold keys in the current export are
+    inserted or updated. Deletions are disabled by default and require an
+    explicit reconciliation policy.
     """
     cur = conn.cursor()
     with conn.transaction():
         if apply_schema:
             cur.execute(_schema_sql())
-        for table in ('catalog_attribute', 'catalog_offer', 'catalog_product'):
-            cur.execute(f'DELETE FROM {table}')
-        if _can_copy(cur):
-            for table, rows in (('catalog_product', load['products']),
-                                 ('catalog_offer', load['offers']),
-                                 ('catalog_attribute', load['attributes'])):
-                if not rows:
-                    continue
-                stmt = f"COPY {table} ({','.join(_COPY_COLUMNS[table])}) FROM STDIN WITH (FORMAT csv)"
-                with cur.copy(stmt) as cp:
-                    cp.write(_rows_for_copy(rows, table).encode('utf-8'))
-        else:
-            for p in load['products']:
-                cur.execute(
-                    """INSERT INTO catalog_product (product_key, listing_key, source, category_code,
-                         brand, name, description, image_url, product_url, is_active,
-                         gold_snapshot_id, source_snapshot_id, observed_at, registry_version)
-                       VALUES (%(product_key)s,%(listing_key)s,%(source)s,%(category_code)s,
-                         %(brand)s,%(name)s,%(description)s,%(image_url)s,%(product_url)s,
-                         %(is_active)s,%(gold_snapshot_id)s,%(source_snapshot_id)s,
-                         %(observed_at)s::timestamptz,%(registry_version)s)""", p)
-            for o in load['offers']:
-                cur.execute(
-                    """INSERT INTO catalog_offer (offer_id, product_key, listing_key, retailer,
-                         currency, price_vnd, price_status, stock_quantity, stock_status,
-                         condition, availability_status, eligible, observed_at)
-                       VALUES (%(offer_id)s,%(product_key)s,%(listing_key)s,%(retailer)s,
-                         %(currency)s,%(price_vnd)s,%(price_status)s,%(stock_quantity)s,
-                         %(stock_status)s,%(condition)s,%(availability_status)s,%(eligible)s,%(observed_at)s::timestamptz)""", o)
-            for a in load['attributes']:
-                cur.execute(
-                    """INSERT INTO catalog_attribute (product_key, source, attribute, value_num,
-                         value_str, value_status, raw_value, spec_names, registry_version)
-                       VALUES (%(product_key)s,%(source)s,%(attribute)s,%(value_num)s,
-                         %(value_str)s,%(value_status)s,%(raw_value)s,%(spec_names)s,
-                         %(registry_version)s)""", a)
+        for p in load['products']:
+            cur.execute(
+                """INSERT INTO catalog_product (product_key, listing_key, source, category_code,
+                     brand, name, description, image_url, product_url, is_active,
+                     gold_snapshot_id, source_snapshot_id, observed_at, registry_version)
+                   VALUES (%(product_key)s,%(listing_key)s,%(source)s,%(category_code)s,
+                     %(brand)s,%(name)s,%(description)s,%(image_url)s,%(product_url)s,
+                     %(is_active)s,%(gold_snapshot_id)s,%(source_snapshot_id)s,
+                     %(observed_at)s::timestamptz,%(registry_version)s)
+                   ON CONFLICT (product_key) DO UPDATE SET
+                     listing_key=EXCLUDED.listing_key, source=EXCLUDED.source,
+                     category_code=EXCLUDED.category_code, brand=EXCLUDED.brand,
+                     name=EXCLUDED.name, description=EXCLUDED.description,
+                     image_url=EXCLUDED.image_url, product_url=EXCLUDED.product_url,
+                     is_active=EXCLUDED.is_active, gold_snapshot_id=EXCLUDED.gold_snapshot_id,
+                     source_snapshot_id=EXCLUDED.source_snapshot_id,
+                     observed_at=EXCLUDED.observed_at, registry_version=EXCLUDED.registry_version""", p)
+        for o in load['offers']:
+            cur.execute(
+                """INSERT INTO catalog_offer (offer_id, product_key, listing_key, retailer,
+                     currency, price_vnd, price_status, stock_quantity, stock_status,
+                     condition, availability_status, eligible, observed_at)
+                   VALUES (%(offer_id)s,%(product_key)s,%(listing_key)s,%(retailer)s,
+                     %(currency)s,%(price_vnd)s,%(price_status)s,%(stock_quantity)s,
+                     %(stock_status)s,%(condition)s,%(availability_status)s,%(eligible)s,%(observed_at)s::timestamptz)
+                   ON CONFLICT (offer_id) DO UPDATE SET
+                     product_key=EXCLUDED.product_key, listing_key=EXCLUDED.listing_key,
+                     retailer=EXCLUDED.retailer, currency=EXCLUDED.currency,
+                     price_vnd=EXCLUDED.price_vnd, price_status=EXCLUDED.price_status,
+                     stock_quantity=EXCLUDED.stock_quantity, stock_status=EXCLUDED.stock_status,
+                     condition=EXCLUDED.condition, availability_status=EXCLUDED.availability_status,
+                     eligible=EXCLUDED.eligible, observed_at=EXCLUDED.observed_at""", o)
+        for a in load['attributes']:
+            cur.execute(
+                """INSERT INTO catalog_attribute (product_key, source, attribute, value_num,
+                     value_str, value_status, raw_value, spec_names, registry_version)
+                   VALUES (%(product_key)s,%(source)s,%(attribute)s,%(value_num)s,
+                     %(value_str)s,%(value_status)s,%(raw_value)s,%(spec_names)s,
+                     %(registry_version)s)
+                   ON CONFLICT (product_key, source, attribute) DO UPDATE SET
+                     value_num=EXCLUDED.value_num, value_str=EXCLUDED.value_str,
+                     value_status=EXCLUDED.value_status, raw_value=EXCLUDED.raw_value,
+                     spec_names=EXCLUDED.spec_names, registry_version=EXCLUDED.registry_version""", a)
         cur.execute(
             """INSERT INTO sync_run (source_path, gold_snapshot_id, source_snapshot_id,
                  registry_version, row_counts, parse_report, finished_at)

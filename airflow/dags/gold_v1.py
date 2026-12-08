@@ -2,8 +2,8 @@
 
 This DAG deliberately contains no transformation logic. It verifies the exact
 Silver namespace/table hand-off, invokes the Gold Spark job in the existing
-Spark master container, and leaves dbt/Supabase as explicit downstream steps
-until their production prerequisites are available.
+Spark master container, and leaves dbt as an explicit downstream step until
+its production prerequisites are available; Neon sync is wired below.
 
 Downstream of publish: an optional ``sync_gold_to_neon`` step runs the 5-file
 ``gold_sync`` job (verbatim copy of the AI repo's read-model sync, see

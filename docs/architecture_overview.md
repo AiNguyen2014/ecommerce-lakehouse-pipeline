@@ -39,7 +39,7 @@ flowchart TD
     end
 
     subgraph SERVING["Tầng 4 — Phục vụ (Serving DB)"]
-        PG["Postgres/Supabase<br/>catalog WebUI (9 bảng) + AI<br/>(embeddings vector(1536),<br/>recommendations, webui_events)"]
+        PG["NeonDB/PostgreSQL<br/>catalog read-model + AI<br/>(sync_gold_to_neon)"]
         DBT["dbt/gold_prod — profile Spark/Iceberg<br/>qua Thrift (HiveServer2)"]
     end
 
@@ -79,7 +79,7 @@ Nguyên tắc xuyên suốt:
 | [`spark-o3fs/`](../spark-o3fs/) | Ozone + 3 | Compose Spark 3.5.7/Iceberg 1.10 (master + worker) + **O3FS overlay** (`o3fs.Dockerfile`, `ozone_full/` = client Ozone 2.2.1, Git LFS): master thứ 3 (`spark-master-o3fs`) có O3FS classpath để đọc/ghi `o3fs://<bucket>.s3v`. |
 | [`silver-pilot/silver/v2/`](../silver-pilot/silver/v2/) | 3 — Silver | Pipeline Silver v2: `core` (strict JSON, 22-trường, hash), `inputs`/`ozone_inputs` (discover committed units, staging), `spark_pipeline` (Spark: normalize + verify + atomic store), `history` (identity event), `publication` (Iceberg + S3/O3FS writer lock), `audit`, `spark_schema`, `config/` (taxonomy + dictionary v2), `tests/`. CLI: `jobs/silver_v2.py`. |
 | [`gold-pilot/gold/`](../gold-pilot/gold/) | 3 — Gold | Pipeline Gold v1: `v2/gold_spark` (pin Silver `refs/main`, transform per-listing trên executor, publish 1 bảng + lock), `gold_transform` (9 datasets), `gold_keys` (SHA-256 natural keys), `jobs/gold_v1.py` (CLI + preflight). Tests: `gold-pilot/tests/`. |
-| [`gold-pilot/gold_supabase/`](../gold-pilot/gold_supabase/), [`TLCN/`](../TLCN/) | 4 — Serving | Loader catalog WebUI → Postgres/Supabase: `load_gold_to_supabase.py` (allowlist 9 bảng, TRUNCATE RESTRICT child→parent, **bảo vệ 3 bảng AI**), `gold_supabase/load_gold_stage.py`, `silver_to_supabase.py`. |
+| [`airflow/dags/gold_sync/`](../airflow/dags/gold_sync/), [`airflow/dags/gold_sync_job.py`](../airflow/dags/gold_sync_job.py) | 4 — Serving | Gold → NeonDB read-model sync: transactional five-file sync, Neon DSN from Airflow Variable/environment, no credentials in argv. |
 | [`dbt/`](../dbt/) | 4 — Serving | `gold_prod` (dbt profile Spark/Iceberg qua Thrift: `stg_gold_publication` → `mart_product_catalog_current`), `demo_docs` (DuckDB demo), `docker-compose.yml` (dbt container). |
 | [`docs/`](../docs/) | Tài liệu | Runbooks + design review + schema SQL (bảng dưới). |
 | [`eda/`](../eda/), [`_analysis/`](../_analysis/), [`explore_data/`](../explore_data/), [`tasks/`](../tasks/) | Phụ trợ | EDA (ground truth, semantic validation fixtures — `eda/*` gitignore), phân tích E2E, notebook khám phá, kế hoạch đồ án. |
@@ -93,10 +93,10 @@ Nguyên tắc xuyên suốt:
 | [docs/lakehouse_transfer_runbook.md](lakehouse_transfer_runbook.md) | Transfer Bronze → Ozone: unit, manifest v2, readiness window, reconciliation, retention |
 | [docs/ozone_deferred_transfer_runbook.md](ozone_deferred_transfer_runbook.md) | Chạy transfer chậm/hoãn theo cửa sổ |
 | [docs/silver_v2_ozone_runbook.md](silver_v2_ozone_runbook.md) | Silver trên Ozone: DAG trigger, spark-submit tay, preflight, namespace rules, **query ad-hoc O3FS** (REPL `query_prod_sql.py`) |
-| [docs/gold_v1_runbook.md](gold_v1_runbook.md) | Gold: pin snapshot, publish, Thrift/dbt, Supabase load |
+| [docs/gold_v1_runbook.md](gold_v1_runbook.md) | Gold: pin snapshot, publish, Thrift/dbt, NeonDB sync |
 | [docs/production_deployment_commands.md](production_deployment_commands.md) | Checklist triển khai 2 máy (Ozone + Spark + Airflow + dbt) |
-| [docs/supabase_webui_schema.sql](supabase_webui_schema.sql) | Schema DB phục vụ WebUI + AI (9 catalog + embeddings/recommendations/webui_events) |
-| [docs/supabase_gold_v1_migration.sql](supabase_gold_v1_migration.sql) | Migration chuyển DB WebUI sang SHA-256 keys |
+| [../airflow/dags/gold_sync/](../airflow/dags/gold_sync/) | NeonDB serving sync: 4 catalog read-model tables + reconciliation |
+| `supabase_webui_schema.sql`, `supabase_gold_v1_migration.sql` | Legacy Supabase artifacts, không dùng trong active production path |
 | [docs/full_catalog_runbook.md](full_catalog_runbook.md) | Chạy full catalog end-to-end |
 
 ## 4. Chạy hệ thống (tóm tắt lệnh)
@@ -118,7 +118,7 @@ docker exec asus-spark-iceberg-spark-master-o3fs-1 /opt/spark/bin/spark-submit .
 
 # 5. Silver / Gold publish: DAG silver_v2_ozone, gold_v1 (xem runbook tương ứng)
 
-# 6. Serving: load Gold → Postgres/Supabase (TLCN/load_gold_to_supabase.py)
+# 6. Serving: sync Gold → NeonDB (`sync_gold_to_neon`)
 ```
 
 Chi tiết từng bước: các runbook mục 3.
@@ -131,7 +131,7 @@ Chi tiết từng bước: các runbook mục 3.
 - **Gold v1**: publication `gold_v1_prod_20261118_r2` trên O3FS
   (`lakehouse-gold.s3v` — đã tách khỏi bucket silver ngày 2026-11-21),
   580.925 rows, 9 datasets.
-- **Serving WebUI**: Supabase (free tier) đang 103% quota — cần right-size.
-- **Serving AI**: kế hoạch Postgres + pgvector local (bảng `product_embeddings`
-  1536-dim), chưa triển khai (sync job incremental theo Gold snapshot — thiết kế
-  đã có, chờ code).
+- **Serving WebUI/read model**: NeonDB/PostgreSQL, đồng bộ bằng task
+  `sync_gold_to_neon` sau Gold publication.
+- **Serving AI/RAG**: active retrieval/vector production vẫn là hạng mục riêng;
+  không suy diễn đã hoàn tất chỉ từ việc Gold đã publish.

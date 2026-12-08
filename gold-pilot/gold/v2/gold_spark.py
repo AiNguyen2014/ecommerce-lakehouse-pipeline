@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import traceback
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -191,6 +192,28 @@ def _merge_executor_results(outcomes, config, source_snapshot, source_policy):
         source_policy_hash=source_policy)
 
 
+def _serialize_rows_distributed(outcomes, config, source_snapshot_id, source_policy_hash, gold_policy_hash, spark):
+    """Build publication rows without collecting all listing outcomes."""
+    from pyspark.sql import types as T
+    rows = outcomes.mapPartitions(lambda it: _serialize_outcome_partition(
+        it, config, source_snapshot_id, source_policy_hash, gold_policy_hash))
+    schema = T.StructType([T.StructField('dataset_name', T.StringType(), False),
+                           T.StructField('row_key', T.StringType(), False),
+                           T.StructField('policy_hash', T.StringType(), False),
+                           T.StructField('source_snapshot_id', T.LongType(), False),
+                           T.StructField('payload_hash', T.StringType(), False),
+                           T.StructField('payload_json', T.StringType(), False)])
+    return spark.createDataFrame(rows, schema=schema)
+
+
+def _serialize_outcome_partition(outcomes, config, source_snapshot_id, source_policy_hash, gold_policy_hash):
+    for outcome in outcomes:
+        frames = gold_transform.merge_listing_results([outcome], config,
+            source_snapshot_id=source_snapshot_id, source_policy_hash=source_policy_hash)
+        for row in _serialize_rows(frames, source_snapshot_id, source_policy_hash, gold_policy_hash):
+            yield row
+
+
 def _serialize_rows(frames, source_snapshot_id, source_policy_hash, gold_policy_hash):
     rows = []
     key_fields = {
@@ -328,16 +351,7 @@ def publish(spark, table, warehouse, rows, gold_policy, source_snapshot_id,
             source_policy_hash, expected_snapshot=None, s3_client=None, s3_lock_key=None,
             s3_lock_bucket=None):
     """Publish/reconcile one atomic Gold publication table."""
-    from pyspark.sql import types as T
-    schema = T.StructType([
-        T.StructField('dataset_name', T.StringType(), False),
-        T.StructField('row_key', T.StringType(), False),
-        T.StructField('policy_hash', T.StringType(), False),
-        T.StructField('source_snapshot_id', T.LongType(), False),
-        T.StructField('payload_hash', T.StringType(), False),
-        T.StructField('payload_json', T.StringType(), False),
-    ])
-    plan = spark.createDataFrame(rows, schema=schema)
+    plan = rows if hasattr(rows, 'groupBy') else spark.createDataFrame(rows)
     duplicate_keys = (plan.groupBy('dataset_name', 'row_key').count()
                       .where('count <> 1').limit(10).collect())
     if duplicate_keys:
@@ -365,8 +379,10 @@ def publish(spark, table, warehouse, rows, gold_policy, source_snapshot_id,
             if expected_snapshot is not None and actual_snapshot != expected_snapshot:
                 raise RuntimeError('gold:base_snapshot_changed_replan')
             previous = spark.table(table)
-            changes = plan.select('dataset_name', 'row_key', 'payload_hash').exceptAll(
-                previous.select('dataset_name', 'row_key', 'payload_hash'))
+            plan_keys = plan.select('dataset_name', 'row_key', 'payload_hash').dropDuplicates()
+            previous_keys = previous.select('dataset_name', 'row_key', 'payload_hash').dropDuplicates()
+            changes = plan_keys.join(previous_keys,
+                ['dataset_name', 'row_key', 'payload_hash'], 'left_anti')
             if not changes.limit(1).count():
                 _reconcile(spark, table, plan)
                 return 'IDEMPOTENT_RECONCILED_NO_WRITE', _snapshot_id(spark, table)
@@ -388,10 +404,13 @@ def publish(spark, table, warehouse, rows, gold_policy, source_snapshot_id,
 
 
 def _reconcile(spark, table, expected):
-    actual = spark.table(table).select('dataset_name', 'row_key', 'payload_hash')
-    if (actual.exceptAll(expected.select('dataset_name', 'row_key', 'payload_hash')).limit(1).count() or
-            expected.select('dataset_name', 'row_key', 'payload_hash')
-            .exceptAll(actual).limit(1).count()):
+    """Reconcile with anti-joins; avoid exceptAll optimizer issues on O3FS."""
+    from pyspark.sql import functions as F
+    expected_keys = expected.select('dataset_name', 'row_key', 'payload_hash').dropDuplicates()
+    actual_keys = spark.table(table).select('dataset_name', 'row_key', 'payload_hash').dropDuplicates()
+    missing = expected_keys.join(actual_keys, ['dataset_name', 'row_key', 'payload_hash'], 'left_anti').limit(1).count()
+    unexpected = actual_keys.join(expected_keys, ['dataset_name', 'row_key', 'payload_hash'], 'left_anti').limit(1).count()
+    if missing or unexpected:
         raise RuntimeError('gold:post_commit_payload_reconciliation_failed_keep_lock')
 
 
@@ -400,8 +419,10 @@ def run(args):
     target = validate_namespace(args.gold_catalog, args.gold_namespace)
     spark = _spark_session(args)
     spark.sparkContext.setLogLevel('WARN')
+    print(json.dumps({'phase': 'SPARK_SESSION_READY', 'source': source, 'target': target}, ensure_ascii=False), flush=True)
     observations = None
     try:
+        print(json.dumps({'phase': 'READ_SILVER_SNAPSHOT'}, ensure_ascii=False), flush=True)
         actual_source_snapshot = _snapshot_id(spark, source)
         if args.snapshot_id is not None and actual_source_snapshot != args.snapshot_id:
             raise RuntimeError('gold:requested_snapshot_is_not_current_main')
@@ -419,6 +440,7 @@ def run(args):
         all_observations = source_frame.where("record_type = 'OBSERVATION'")
         valid = F.col('valid') == F.lit(True)
         verified = F.col('identity_status') == F.lit('VERIFIED')
+        print(json.dumps({'phase': 'COUNT_SILVER_OBSERVATIONS'}, ensure_ascii=False), flush=True)
         stats = all_observations.agg(
             F.count(F.lit(1)).alias('total'),
             F.sum(F.when(F.col('valid').isNull() | (F.col('valid') == F.lit(False)), 1).otherwise(0)).alias('invalid'),
@@ -450,15 +472,25 @@ def run(args):
         # so 100k+ full observation rows never collect into the driver. Only the
         # compact per-listing results cross the wire; frames are merged locally.
         config_obj = json.loads(Path(args.silver_config).read_text())
+        print(json.dumps({'phase': 'TRANSFORM_LISTINGS', 'eligible': total_observations}, ensure_ascii=False), flush=True)
         listing_outcomes = _executor_listing_results(
-            observations, source_snapshot, source_policy, config_obj).collect()
-        frames = _merge_executor_results(
-            listing_outcomes, config_obj, source_snapshot, source_policy)
-        gold_current_products = sum(bool(row.get('is_current')) for row in frames['dim_product'])
+            observations, source_snapshot, source_policy, config_obj)
+        gold_current_products = listing_outcomes.map(
+            lambda result: 1 if result['product'].get('is_current') else 0).sum()
         if gold_current_products != expected_current_products:
             raise RuntimeError('gold:current_product_count_reconciliation_failed:%d!=%d' %
                                (gold_current_products, expected_current_products))
-        publication_rows = _serialize_rows(frames, source_snapshot, source_policy, gold_policy)
+        publication_rows = _serialize_rows_distributed(
+            listing_outcomes, config_obj, source_snapshot, source_policy, gold_policy, spark)
+        # Dimension rows are repeated by design across listing outcomes; facts
+        # and product rows must remain unique and are checked strictly in publish.
+        dimension_datasets = ['dim_date', 'dim_category', 'dim_retailer', 'dim_product_group']
+        dimensions = publication_rows.where(F.col('dataset_name').isin(dimension_datasets))
+        other_rows = publication_rows.where(~F.col('dataset_name').isin(dimension_datasets))
+        dimensions = dimensions.dropDuplicates(['dataset_name', 'row_key'])
+        publication_rows = dimensions.unionByName(other_rows)
+        publication_row_count = publication_rows.count()
+        print(json.dumps({'phase': 'PUBLISH_GOLD', 'rows': publication_row_count}, ensure_ascii=False), flush=True)
         status, snapshot = publish(spark, target, args.warehouse, publication_rows,
                                    gold_policy, source_snapshot, source_policy,
                                    s3_client=_s3_lock_client(args.warehouse),
@@ -473,7 +505,7 @@ def run(args):
                   'gold_current_products': gold_current_products,
                   'excluded_invalid_observations': excluded_invalid_observations,
                   'excluded_unverified_identity_observations': excluded_unverified_identity_observations,
-                  'datasets': {name: len(value) for name, value in frames.items()},
+                  'datasets': {r['dataset_name']: r['count'] for r in publication_rows.groupBy('dataset_name').count().collect()},
                   'product_group_identity_status': 'PROVISIONAL',
                   'scope': 'Silver snapshot as-of; verified identities only; product groups are provisional; '
                            'not live inventory; recommendation, embedding and webui outputs intentionally absent'}
@@ -481,15 +513,18 @@ def run(args):
         (args.output / 'gold_execution_report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
         # Deterministic frame dump for the host-side Supabase exporter.
         frame_dump = {'gold_snapshot_id': int(snapshot),
+                       'publication_row_count': publication_row_count,
+                       'dataset_counts': report['datasets'],
                        'source_snapshot_id': int(source_snapshot),
                        'observed_at_timezone': 'UTC',
                        'source_policy_hash': source_policy, 'gold_policy_hash': gold_policy,
-                       **frames}
+                       'dataset_counts': report['datasets'],
+                       'publication_row_count': publication_row_count}
         with (args.output / 'gold_frames.json').open('w', encoding='utf-8') as handle:
             json.dump(frame_dump, handle, default=str, ensure_ascii=False, sort_keys=True)
         ai_export = {
             'export_type': 'gold_ai_recommendation_export',
-            'sample_size': len(frames['dim_product']),
+            'sample_size': report['datasets'].get('dim_product', 0),
             'source_gold_table': target,
             'gold_snapshot_id': int(snapshot),
             'source_snapshot_id': int(source_snapshot),
@@ -506,11 +541,11 @@ def run(args):
                 'registry_version': 'Not applied by the Gold export; the AI sync job should set the approved registry version when parsing attributes.'
             },
             'note': 'Gold production snapshot export for AI adapter and sync; not live inventory. Ratings may be UNVERIFIED and product groups may be PROVISIONAL.',
-            'datasets': frames,
+            'datasets': report['datasets'],
         }
         with (args.output / 'ai_recommendation_export.json').open('w', encoding='utf-8') as handle:
             json.dump(ai_export, handle, default=str, ensure_ascii=False, sort_keys=True)
-        print(json.dumps(report, ensure_ascii=False))
+        print(json.dumps(report, ensure_ascii=False), flush=True)
         return report
     finally:
         if observations is not None:

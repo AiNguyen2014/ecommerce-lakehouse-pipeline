@@ -30,10 +30,13 @@ from silver_v2_ozone_job import (
 LOGGER = logging.getLogger(__name__)
 CONFIG = TransferConfig.from_env()
 
-SPARK_MASTER_CONTAINER = 'asus-spark-iceberg-spark-master-1'
+# The O3FS overlay is installed only on the dedicated Spark master used by
+# the proven Bronze -> Silver route. S3A is intentionally not the default:
+# Iceberg HadoopCatalog metadata renames are not reliable through Ozone S3G.
+SPARK_MASTER_CONTAINER = 'asus-spark-iceberg-spark-master-o3fs-1'
 SPARK_REPO_PATH = '/lakehouse'  # the repo path mounted into the Spark container
 SPARK_OUTPUT_ROOT = '/lakehouse/silver_v2_ozone_output'
-ICEBERG_WAREHOUSE = 's3a://lakehouse-silver'
+ICEBERG_WAREHOUSE = 'o3fs://lakehouse-silver.s3v/silver_v2_prod/warehouse'
 
 
 def ozone_credentials_for(config):

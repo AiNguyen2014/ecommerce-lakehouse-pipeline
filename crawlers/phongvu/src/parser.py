@@ -64,6 +64,21 @@ def _product_url(product: dict[str, Any]) -> str:
 	return f"https://phongvu.vn{path}" if path else ""
 
 
+def _discount_percent(value: Any, price: dict[str, Any]) -> float | None:
+	"""Convert Phong Vu's signed display discount to a canonical magnitude."""
+	if value not in (None, ""):
+		try:
+			numeric = float(str(value).strip().rstrip("%").replace(",", "."))
+			if numeric == numeric and numeric not in (float("inf"), float("-inf")):
+				return abs(numeric)
+		except (TypeError, ValueError):
+			pass
+	latest, retail = price.get("latestPrice"), price.get("supplierRetailPrice")
+	if isinstance(latest, (int, float)) and isinstance(retail, (int, float)) and retail > 0 and latest <= retail:
+		return round((retail - latest) / retail * 100, 1)
+	return None
+
+
 def normalize_product(product: dict[str, Any], category: str) -> dict[str, Any]:
 	"""Convert the website product object into a stable output schema."""
 	price = product.get("price") or {}
@@ -77,7 +92,7 @@ def normalize_product(product: dict[str, Any], category: str) -> dict[str, Any]:
 		"brand": brand.get("name", ""),
 		"price": price.get("latestPrice"),
 		"original_price": price.get("supplierRetailPrice"),
-		"discount_percent": price.get("discountPercent", ""),
+		"discount_percent": _discount_percent(price.get("discountPercent"), price),
 		"stock_quantity": product.get("stockQuantity"),
 		"rating": product.get("averageRating"),
 		"image_url": product.get("imageUrl", ""),

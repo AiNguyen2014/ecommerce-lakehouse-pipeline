@@ -5,7 +5,7 @@ Monorepo của pipeline lakehouse **đầu-cuối** cho dữ liệu sản phẩm
 
 ```
 Crawlers → Bronze (local JSONL) → Ozone S3G → Silver v2 (Spark + Iceberg)
-        → Gold v1 (Iceberg, 9 datasets) → Postgres/Supabase (WebUI + AI)
+        → Gold v1 (Iceberg, 9 datasets) → NeonDB/PostgreSQL (WebUI + AI)
 ```
 
 Toàn bộ stack (crawler, Ozone, Spark/Iceberg, Airflow, dbt, loader) nằm trong
@@ -17,7 +17,7 @@ repo này; chạy **on-demand** bằng Docker Compose riêng cho từng tầng.
 flowchart TD
     subgraph CRAWL["1. CRAWL — crawlers/ + data/"]
         A1["Airflow: crawler_batch / crawler_orchestration"]
-        C1["crawlers/{cellphones,fptshop,phongvu,<br/>hoanghamobile,phucanh,thuancomputer}<br/>(+ common/; ebay ngừng crawl)<br/>runtime, queue, writer, guard"]
+        C1["crawlers/{cellphones,fptshop,phongvu,<br/>hoanghamobile,phucanh,thuancomputer}<br/>(+ common/)<br/>runtime, queue, writer, guard"]
         C1 --> B1["data/processed: JSONL 22-trường<br/>+ manifest v2 + SHA256 + _SUCCESS"]
     end
     subgraph OZONE["2. OBJECT STORE — ozone-lakehouse/"]
@@ -30,7 +30,7 @@ flowchart TD
         S1["silver-pilot/silver/v2: normalize<br/>22-trường, identity history,<br/>quarantine → 1 bảng Iceberg atomic"]
         G1["gold-pilot/gold/v2: pin Silver snapshot<br/>→ 1 bảng Iceberg, 9 datasets<br/>(5 fact + 4 dim)"]
     end
-    subgraph SERVE["5. SERVING — Postgres/Supabase + dbt/"]
+    subgraph SERVE["5. SERVING — NeonDB/PostgreSQL + dbt/"]
         P1["WebUI catalog (9 bảng) · AI:<br/>embeddings (pgvector), recommendations"]
     end
     A1 --> C1
@@ -46,7 +46,7 @@ idempotent khi chạy lại). Chi tiết: [docs/architecture_overview.md](docs/a
 
 | Thư mục | Tầng | Vai trò |
 |---|---|---|
-| [crawlers/](crawlers/) | 1 | Crawler 6 nguồn Việt Nam + `common/` dùng chung (runtime, host lock, RAM/disk guard, SQLite queue, streaming JSONL writer, manifest); `crawlers/ebay/` vẫn trong repo nhưng **ngừng crawl** |
+| [crawlers/](crawlers/) | 1 | Crawler 6 nguồn Việt Nam + `common/` dùng chung (runtime, host lock, RAM/disk guard, SQLite queue, streaming JSONL writer, manifest) |
 | [data/](data/README.md) | 1 | Storage runtime crawler: `raw/`, `processed/` (JSONL + manifest + `_SUCCESS`), `state/`, `logs/` — **gitignore**, chỉ giữ README |
 | [ozone-lakehouse/](ozone-lakehouse/README.md) | 2 | Compose Ozone 2.2.1 (scm·om·datanode·s3g) + `.env.example`; bucket `lakehouse-bronze/silver/gold` |
 | [spark-o3fs/](spark-o3fs/README.md) | 4 | Compose Spark 3.5.7 + Iceberg 1.10 + **O3FS overlay** (Hadoop 3.4.3 + client Ozone, jars qua Git LFS) |
@@ -54,7 +54,7 @@ idempotent khi chạy lại). Chi tiết: [docs/architecture_overview.md](docs/a
 | `airflow/dags/lakehouse_transfer/` | 3 | Library transfer Bronze → Ozone: planner, publisher, manifest, reconciliation, retention, prefix lock |
 | [silver-pilot/silver/v2/](silver-pilot/README.md) | 4 — Silver | Silver v2 pipeline (normalize, identity history, atomic Iceberg publication, audit/tests) |
 | [gold-pilot/gold/](gold-pilot/README.md) | 4 — Gold | Gold v1 pipeline (pin Silver snapshot, 9 datasets, 1 bảng Iceberg) + tests |
-| [TLCN/](TLCN/README.md) | 5 | Loader WebUI + Gold → Supabase/Postgres (allowlist an toàn, bảo vệ bảng AI) |
+| [TLCN/](TLCN/README.md) | 5 | Loader WebUI + Gold → NeonDB/PostgreSQL (Gold sync transactional, bảo vệ bảng AI) |
 | [dbt/](dbt/README.md) | 5 | dbt: `gold_prod` (Spark/Iceberg qua Thrift) + `demo_docs` (DuckDB demo) |
 | [docs/](docs/architecture_overview.md) | — | Runbooks theo tầng, schema SQL, deployment checklist, design review |
 | `eda/`, `explore_data/`, `_analysis/`, `tasks/` | Phụ trợ | EDA/ground-truth, notebook khám phá, phân tích E2E, kế hoạch (EDA gitignore) |
@@ -102,8 +102,9 @@ docker exec -e GOLD_O3FS_LOCK_BUCKET=lakehouse-gold asus-spark-iceberg-spark-mas
     --silver-config /lakehouse/silver-pilot/silver/v2/config/silver_v2.json `
     --output /run-reports/gold_v1_prod_<run>
 
-# 6. Serving: load Gold → Supabase (WebUI) hoặc Postgres local (AI)
-python TLCN\load_gold_to_supabase.py --url "postgresql://..." --truncate-webui
+# 6. Serving: sync Gold → NeonDB (WebUI/read model + AI)
+# Airflow task: sync_gold_to_neon; DSN is read from gold_sync_neon_dsn
+# or GOLD_SYNC_NEON_DSN (never put credentials on the command line).
 ```
 
 Query ad-hoc production (Silver/Gold, read-only):
@@ -142,7 +143,7 @@ python -m unittest discover -s airflow/tests -v               # DAG/transfer con
 | Silver v2 | [docs/silver_v2_ozone_runbook.md](docs/silver_v2_ozone_runbook.md) |
 | Gold v1 | [docs/gold_v1_runbook.md](docs/gold_v1_runbook.md) |
 | Deploy production (checklist) | [docs/production_deployment_commands.md](docs/production_deployment_commands.md) |
-| Serving (Supabase) | [docs/supabase_gold_v1_migration.sql](docs/supabase_gold_v1_migration.sql) · [docs/supabase_webui_schema.sql](docs/supabase_webui_schema.sql) |
+| Serving (NeonDB) | [airflow/dags/gold_sync/](airflow/dags/gold_sync/) · [docs/NEON_SYNC_JOB_DE_SPEC.md](docs/NEON_SYNC_JOB_DE_SPEC.md) |
 
 ## Crawler — chi tiết kỹ thuật (tầng 1)
 
@@ -177,7 +178,7 @@ data/processed/<source>/ingest_date=YYYY-MM-DD/batch=<batch-id>/
 data/processed/_manifests/ingest_date=<date>/batch=<id>/manifest.json
 ```
 
-6 nguồn Việt Nam (eBay trong `crawlers/ebay/` đã ngừng crawl, chỉ giữ mã nguồn):
+6 nguồn Việt Nam:
 [CellphoneS](crawlers/cellphones/README.md) ·
 [FPT Shop](crawlers/fptshop/README.md) ·
 [Phong Vũ](crawlers/phongvu/README.md) ·
@@ -187,10 +188,19 @@ data/processed/_manifests/ingest_date=<date>/batch=<id>/manifest.json
 
 ## Trạng thái (2026-11)
 
+### Quy tắc chọn dữ liệu đã hoàn tất
+
+Trong một batch crawl, downstream chỉ sử dụng unit có manifest trạng thái
+`success`, JSONL canonical và marker `_SUCCESS_<category>` hợp lệ. Các file
+`_inprogress_*`/`_work_*` chỉ là artifact trạng thái hoặc workspace của crawler;
+chúng không được xem là input hoàn tất và không cần xóa.
+
+### Trạng thái triển khai
+
 - **Production dev (1 máy, on-demand)**: Ozone + Spark O3FS + Airflow trên Lenovo;
   Silver `silver_v2_prod` (174.573 rows) và Gold `gold_v1_prod_20261118_r2`
   (580.925 rows, 9 datasets) đã publish trên O3FS.
-- **Serving WebUI**: Supabase free tier (đang 103% quota — cần right-size;
-  phân tích trong [docs/supabase_webui_schema.sql](docs/supabase_webui_schema.sql)).
-- **Serving AI**: kế hoạch Postgres + pgvector local, sync incremental theo
-  Gold snapshot (thiết kế đã chốt, chờ triển khai code).
+- **Serving WebUI/read model**: NeonDB/PostgreSQL; Gold publication có task
+  `sync_gold_to_neon` để đồng bộ transactional theo export của snapshot.
+- **Serving AI**: các bảng/vector workflows vẫn là phạm vi riêng; không được
+  coi Gold publication là bằng chứng rằng active retrieval đã bật.

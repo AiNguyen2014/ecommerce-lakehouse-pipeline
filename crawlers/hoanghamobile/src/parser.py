@@ -13,9 +13,12 @@ from .mapper import map_product
 from .writer import write_batch
 
 LISTING_SELECTOR = ".pj16-item"
+CURRENT_LISTING_SELECTOR = "article[data-category-product]"
 NAME_SELECTOR = "h3 a"
 PRICE_SELECTOR = ".price-tags .price strong"
 OLD_PRICE_SELECTOR = ".price-last strike"
+CURRENT_PRICE_SELECTOR = "[data-product-price]"
+CURRENT_OLD_PRICE_SELECTOR = "[data-product-last-price]"
 NEXT_SELECTOR = "#page-pager a, .nextPage"
 SPEC_SELECTOR = "table.table-content-border tr"
 
@@ -71,33 +74,52 @@ def visible_node(soup, selector):
 def parse_listing(html, category, page_url=BASE_URL):
     soup = BeautifulSoup(html, "html.parser")
     products = {}
-    for card in soup.select(LISTING_SELECTOR):
-        name_node = card.select_one(NAME_SELECTOR)
-        if not name_node:
-            continue
-        anchor = name_node if name_node.name == "a" else name_node.find_parent("a")
+    cards = soup.select(LISTING_SELECTOR)
+    if not cards:
+        cards = soup.select(CURRENT_LISTING_SELECTOR)
+        current = True
+    else:
+        current = False
+    for card in cards:
+        if current:
+            name_node = card.select_one("a[data-product-detail-link]")
+            anchor = name_node
+            name = text(name_node) or (anchor.get("aria-label", "") if anchor else "")
+            price_node = card.select_one(CURRENT_PRICE_SELECTOR)
+            old_price_node = card.select_one(CURRENT_OLD_PRICE_SELECTOR)
+            image = card.select_one("img[data-product-image]")
+        else:
+            name_node = card.select_one(NAME_SELECTOR)
+            anchor = name_node if name_node and name_node.name == "a" else (name_node.find_parent("a") if name_node else None)
+            if not anchor:
+                anchor = card.select_one("a[href]")
+            name = text(name_node)
+            price_node = visible_node(card, PRICE_SELECTOR)
+            old_price_node = visible_node(card, OLD_PRICE_SELECTOR)
+            image = card.select_one("img")
         if not anchor:
-            anchor = card.select_one("a[href]")
+            anchor = card.select_one("a[data-product-detail-link], a[href]")
         url = normalize_url(anchor.get("href") if anchor else None, page_url)
-        name = text(name_node)
         if not url or not name:
             continue
-        image = card.select_one("img")
-        image_src = (image.get("data-src") or image.get("src")) if image else None
+        image_src = None
+        if image:
+            image_src = image.get("data-src") or image.get("src")
+            if not image_src and image.get("srcset"):
+                image_src = image.get("srcset").split(",")[-1].strip().split(" ")[0]
         sku_node = card.select_one("[data-sku]")
         id_node = card.select_one("[data-product_id], .js-p-compare[data-id]")
-        product_id = id_node.get("data-product_id") or id_node.get("data-id") if id_node else None
+        product_id = (id_node.get("data-product_id") or id_node.get("data-id")) if id_node else None
+        product_id = product_id or card.get("data-product-id")
         if not product_id:
             for cls in card.get("class", []):
                 if re.fullmatch(r"post-\d+", cls):
                     product_id = cls[5:]
         products[url] = {
             "category": category, "name": name, "product_url": url,
-            "price": money(text(visible_node(card, PRICE_SELECTOR))),
-            "original_price": money(text(visible_node(card, OLD_PRICE_SELECTOR))),
+            "price": money(text(price_node)), "original_price": money(text(old_price_node)),
             "sku": sku_node.get("data-sku") if sku_node else None,
-            "product_id": product_id,
-            "image_url": urljoin(page_url, image_src) if image_src else None,
+            "product_id": product_id, "image_url": urljoin(page_url, image_src) if image_src else None,
         }
     return list(products.values())
 

@@ -21,7 +21,7 @@ import tempfile
 import threading
 import time
 
-SOURCES = ('cellphones', 'fptshop', 'phongvu', 'hoanghamobile', 'phucanh', 'thuancomputer', 'ebay')
+SOURCES = ('cellphones', 'fptshop', 'phongvu', 'hoanghamobile', 'phucanh', 'thuancomputer')
 HTTP_SOURCES = ('hoanghamobile', 'phucanh', 'thuancomputer')
 LOGGER = logging.getLogger(__name__)
 
@@ -129,8 +129,6 @@ def build_plan(settings, inventory, params, run_id, run_timestamp):
         entry = inventory.get(source, {}).get(category)
         if not entry or entry.get('enabled') is not True or (source, category) in selected:
             raise ValueError(f'{source}/{category}: unknown, disabled or duplicate unit')
-        if catalog and source == 'ebay':
-            raise ValueError('eBay is excluded from full catalog')
         if source == 'phongvu' and not catalog and controls['max_pages'] != 1:
             raise ValueError('Phong Vu only supports page 1')
         if mode == 'incremental' and (source, category) != ('phucanh', 'laptop'):
@@ -173,8 +171,6 @@ def command_for(settings, job):
         command += ['--max-products', str(job['max_products'])]
     elif not catalog and source == 'cellphones':
         command += ['--max-details', str(job['max_products'])]
-    elif source == 'ebay':
-        command += ['--max-items-per-keyword', str(job['max_products'])]
     if source in HTTP_SOURCES or (source == 'phongvu' and catalog):
         command += ['--timeout', str(job['request_timeout']), '--max-retries', str(job['request_retries'])]
     if 'listing_transport' in job:
@@ -239,14 +235,6 @@ def preflight(settings, jobs):
             browser_root = Path(os.getenv('PLAYWRIGHT_BROWSERS_PATH', '/opt/playwright'))
             if not any(browser_root.glob('chromium*/*/chrome*')):
                 raise ValueError('Chromium missing; build scheduler target crawler-browser-runtime')
-        if job['source'] == 'ebay':
-            result = subprocess.run([settings.python_executable, '-B', '-c',
-                                     'import os; from dotenv import load_dotenv; load_dotenv(); '
-                                     'raise SystemExit(0 if os.getenv("EBAY_ACCESS_TOKEN") or '
-                                     '(os.getenv("EBAY_CLIENT_ID") and os.getenv("EBAY_CLIENT_SECRET")) else 1)'],
-                                    cwd=cwd, env=child_environment(), capture_output=True, timeout=15)
-            if result.returncode:
-                raise ValueError('eBay credentials missing; inject into the scheduler runtime')
         result = subprocess.run(command_for(settings, job) + ['--dry-run'], cwd=cwd,
                                 env=child_environment(), capture_output=True, text=True, timeout=30)
         if result.returncode:

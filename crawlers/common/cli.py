@@ -126,7 +126,7 @@ def parse_command(parser, categories, source, *, default_max_pages=None, argv=No
     if getattr(args, 'max_clicks', None) is not None:
         args.end_page = min(args.end_page, args.start_page + args.max_clicks)
     if args.until_end:
-        if source == 'ebay' or args.mode == 'incremental' or args.start_page != 1:
+        if args.mode == 'incremental' or args.start_page != 1:
             parser.error('--until-end supports full Vietnam categories starting at page 1')
         if any(option.split('=',1)[0] in ('--max-pages','--end-page','--max-clicks')
                for option in (argv if argv is not None else sys.argv[1:])):

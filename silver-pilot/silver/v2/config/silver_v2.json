@@ -5337,6 +5337,134 @@
         "normalization_rule": "exact_fullmatch_no_guessed_values",
         "approval_status": "APPROVED_ATOMIC_DESIGN_NOT_ALIAS_APPROVAL",
         "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.sensor",
+        "semantic_definition": "Explicit camera image sensor format/model; no inferred sensor size",
+        "data_type": "string",
+        "canonical_unit": null,
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.megapixels",
+        "semantic_definition": "Explicit camera image resolution in megapixels",
+        "data_type": "decimal",
+        "canonical_unit": "MP",
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.resolution_width_px",
+        "semantic_definition": "Horizontal pixels of an explicit camera resolution",
+        "data_type": "integer",
+        "canonical_unit": "pixel",
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.resolution_height_px",
+        "semantic_definition": "Vertical pixels of an explicit camera resolution",
+        "data_type": "integer",
+        "canonical_unit": "pixel",
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.video_resolution",
+        "semantic_definition": "Explicit camera video resolution label",
+        "data_type": "string",
+        "canonical_unit": null,
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.frame_rate_fps",
+        "semantic_definition": "Explicit camera video frame rate",
+        "data_type": "integer",
+        "canonical_unit": "fps",
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.lens",
+        "semantic_definition": "Explicit camera lens or focal-length claim",
+        "data_type": "string",
+        "canonical_unit": null,
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
+      },
+      {
+        "attribute_id": "camera.zoom",
+        "semantic_definition": "Explicit camera optical/digital zoom claim",
+        "data_type": "string",
+        "canonical_unit": null,
+        "applicable_subcategories": [
+          "cameras"
+        ],
+        "value_shape": "one typed value with explicit camera relationship",
+        "qualifier_policy": "Preserve sensor/lens/optical role and qualifiers; reject composite or inferred claims",
+        "cardinality": "many; one value per explicitly scoped camera component",
+        "source_mapping_policy": "EXACT_SOURCE_SCHEMA_CATEGORY_SUBTYPE_PATH_AND_VALUE_GUARD_REQUIRED",
+        "normalization_rule": "guarded_parser_or_preserve_unmapped",
+        "approval_status": "APPROVED_DESIGN_ID_NOT_ALIAS_APPROVAL",
+        "version": "2.0.0"
       }
     ]
   },
@@ -18152,5 +18280,29 @@
     "eda/reports/silver_mapping_v1_20261027/source_attribute_mapping_v1.csv": "50e1e84dae1d583a086db022e5cddd68369206b8f8c00c372ee4a9f11dab43a9",
     "eda/reports/bronze_full_72_20261026/unit_inventory_72.csv": "7295e4faf330acc0b33f25bf81044fc1e91ce5954b545b8601d3e0cae40e5d49",
     "eda/reports/bronze_full_72_20261026/inventory_details.json": "fd20a036c3b204c6e19ec1f90f5d7e2ebc4cf1ee926e1a479f3c26c3ae251fc7"
-  }
+  },
+  "atomic_bindings_v2": [
+    {
+      "binding_id": "camera-resolution-cellphones-v2",
+      "source": "cellphones",
+      "schema_version": "2",
+      "source_category": "camera",
+      "file_ids": [
+        32,
+        43,
+        54
+      ],
+      "product_subtypes": [
+        "cameras"
+      ],
+      "raw_path": "/specifications/Độ phân giải",
+      "parser": "camera_resolution",
+      "context": {},
+      "status": "APPROVED",
+      "enabled": true,
+      "reviewer": "data-engineering",
+      "review_evidence": "Finalized schema-2 CellPhoneS camera snapshots; FULLMATCH pixel-pair parser only. Composite MP/multi-mode claims remain unmapped.",
+      "product_section_provenance_verified": true
+    }
+  ]
 }

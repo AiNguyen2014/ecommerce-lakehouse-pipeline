@@ -5,8 +5,8 @@ import shlex
 import subprocess
 
 
-GOLD_MASTER = 'spark://spark-master:7077'
-DEFAULT_CONTAINER = 'asus-spark-iceberg-spark-master-1'
+GOLD_MASTER = 'spark://spark-master-o3fs:7077'
+DEFAULT_CONTAINER = 'asus-spark-iceberg-spark-master-o3fs-1'
 DEFAULT_REPO = '/lakehouse'
 
 
@@ -31,11 +31,17 @@ def build_spark_submit_command(*, master_container=DEFAULT_CONTAINER,
                                gold_catalog='gold_v1_local',
                                gold_namespace, warehouse='s3a://lakehouse-gold',
                                silver_config='/lakehouse/silver-pilot/silver/v2/config/silver_v2.json',
-                               gold_config='/lakehouse/gold-pilot/config/gold_v1.json',
+                               gold_config='/run-reports/gold_v1_policy.json',
                                ozone_endpoint=None, access_key_id=None,
                                secret_access_key=None,
                                snapshot_id=None, write_iceberg=True,
                                extra_env=None):
+    if not silver_warehouse.startswith('o3fs://lakehouse-silver.s3v/'):
+        raise ValueError('Gold requires the native Silver O3FS warehouse')
+    if not warehouse.startswith('o3fs://lakehouse-gold.s3v/'):
+        raise ValueError('Gold requires the native Gold O3FS warehouse')
+    if master_container != DEFAULT_CONTAINER:
+        raise ValueError('Gold O3FS requires the O3FS Spark master container')
     env = {'PYTHONDONTWRITEBYTECODE': '1', 'GOLD_EXPECTED_MASTER': GOLD_MASTER}
     if ozone_endpoint:
         env['OZONE_S3_ENDPOINT'] = ozone_endpoint

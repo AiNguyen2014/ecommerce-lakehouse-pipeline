@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import sys
+import traceback
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -42,7 +43,7 @@ def preflight(args):
         raise SystemExit('gold_v1 requires --spark')
     if not args.write_iceberg:
         raise SystemExit('gold_v1 requires --write-iceberg (Gold is the publish boundary)')
-    master = args.spark_master or 'spark://spark-master:7077'
+    master = args.spark_master or os.environ.get('GOLD_EXPECTED_MASTER', 'spark://spark-master-o3fs:7077')
     if master not in ('local[1]', 'local[2]') and not master.startswith('spark://'):
         raise SystemExit('gold_v1: unsupported Spark master')
     source = gold_spark.silver_table(args.silver_catalog, args.silver_namespace,
@@ -63,7 +64,9 @@ def preflight(args):
 
 if __name__ == '__main__':
     args = parser().parse_args()
-    args.config = args.config or str(Path(REPO / 'gold-pilot/config/gold_v1.json'))
+    # The source tree is mounted read-only in Spark containers. Keep the
+    # generated/default policy under the writable shared report mount instead.
+    args.config = args.config or '/run-reports/gold_v1_policy.json'
     Path(args.config).parent.mkdir(parents=True, exist_ok=True)
     if not Path(args.config).exists():
         Path(args.config).write_text(json.dumps(
@@ -73,4 +76,17 @@ if __name__ == '__main__':
             indent=2), encoding='utf-8')
     summary = preflight(args)
     print(json.dumps({'status': 'PREFLIGHT_OK', **summary}, ensure_ascii=True))
-    gold_spark.run(args)
+    try:
+        result = gold_spark.run(args)
+    except BaseException:
+        traceback.print_exc()
+        raise
+    report_path = args.output / 'gold_execution_report.json'
+    if not report_path.is_file():
+        raise SystemExit('gold_v1: publication completed without execution report')
+    report = json.loads(report_path.read_text(encoding='utf-8'))
+    if report.get('status') not in ('COMMITTED_AND_RECONCILED_SINGLE_TABLE',
+                                    'IDEMPOTENT_RECONCILED_NO_WRITE'):
+        raise SystemExit('gold_v1: invalid publication status in execution report')
+    if not isinstance(result, dict) or result.get('status') != report.get('status'):
+        raise SystemExit('gold_v1: run result/report status mismatch')
