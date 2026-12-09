@@ -105,6 +105,15 @@ services:
       - default
       - lakehouse-network
 
+  airflow-triggerer:
+    <<: *airflow-common
+    container_name: airflow-triggerer
+    command: triggerer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 768m
+
   airflow-dag-processor:
     <<: *airflow-common
     container_name: airflow-dag-processor
