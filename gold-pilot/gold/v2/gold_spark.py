@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import re
 import traceback
 from contextlib import contextmanager
@@ -247,6 +248,73 @@ def _serialize_rows(frames, source_snapshot_id, source_policy_hash, gold_policy_
                          'payload_hash': hashlib.sha256(payload_json.encode()).hexdigest(),
                          'payload_json': payload_json})
     return rows
+
+
+def _write_full_export(publication_rows, output_path, source_gold_table,
+                       gold_snapshot_id, source_snapshot_id, source_policy_hash,
+                       gold_policy_hash):
+    """Stream the published payloads into the canonical AI/Neon export.
+
+    ``publication_rows`` contains one canonical JSON payload per Gold row.
+    Iterating one dataset at a time avoids collecting the full publication in
+    the Spark driver while producing the row-oriented export expected by the
+    Neon sync job.
+    """
+    datasets = ['dim_product', 'product_listing', 'fact_product_listing',
+                'fact_product_specification', 'fact_product_rating',
+                'dim_product_group', 'dim_category', 'dim_retailer', 'dim_date']
+    output_path = Path(output_path)
+    temporary_path = output_path.with_suffix(output_path.suffix + '.tmp')
+    export_meta = {
+        'export_type': 'gold_ai_recommendation_full',
+        'source_gold_table': source_gold_table,
+        'gold_snapshot_id': int(gold_snapshot_id),
+        'source_snapshot_id': int(source_snapshot_id),
+        'source_policy_hash': source_policy_hash,
+        'gold_policy_hash': gold_policy_hash,
+        'generated_from': 'Gold Spark publication job',
+        'observed_at_timezone': 'UTC',
+        'registry_version': None,
+        'registry_status': 'PENDING_DE_APPROVAL',
+        'metadata_semantics': {
+            'gold_snapshot_id': 'Iceberg snapshot ID of the Gold publication table.',
+            'source_snapshot_id': 'Iceberg snapshot ID of the Silver source publication.',
+        },
+    }
+    parts_root = output_path.parent / ('.' + output_path.stem + '_parts')
+    if parts_root.exists():
+        shutil.rmtree(parts_root)
+    with temporary_path.open('w', encoding='utf-8') as handle:
+        handle.write('{')
+        first = True
+        for key, value in export_meta.items():
+            if not first:
+                handle.write(',')
+            json.dump(key, handle, ensure_ascii=False)
+            handle.write(':')
+            json.dump(value, handle, ensure_ascii=False, separators=(',', ':'))
+            first = False
+        handle.write(',"datasets":{')
+        for dataset_index, dataset in enumerate(datasets):
+            if dataset_index:
+                handle.write(',')
+            json.dump(dataset, handle, ensure_ascii=False)
+            handle.write(':[')
+            row_first = True
+            rows = publication_rows.where(publication_rows.dataset_name == dataset)
+            dataset_parts = parts_root / dataset
+            rows.select('payload_json').write.mode('overwrite').text(str(dataset_parts))
+            for part_path in sorted(dataset_parts.glob('part-*')):
+                with part_path.open('r', encoding='utf-8') as part:
+                    for payload_json in part:
+                        if not row_first:
+                            handle.write(',')
+                        handle.write(payload_json.rstrip('\n'))
+                        row_first = False
+            handle.write(']')
+        handle.write('}}\n')
+    shutil.rmtree(parts_root)
+    temporary_path.replace(output_path)
 
 
 def _s3_lock_key(table):
@@ -522,29 +590,9 @@ def run(args):
                        'publication_row_count': publication_row_count}
         with (args.output / 'gold_frames.json').open('w', encoding='utf-8') as handle:
             json.dump(frame_dump, handle, default=str, ensure_ascii=False, sort_keys=True)
-        ai_export = {
-            'export_type': 'gold_ai_recommendation_export',
-            'sample_size': report['datasets'].get('dim_product', 0),
-            'source_gold_table': target,
-            'gold_snapshot_id': int(snapshot),
-            'source_snapshot_id': int(source_snapshot),
-            'observed_at_timezone': 'UTC',
-            'source_policy_hash': source_policy,
-            'gold_policy_hash': gold_policy,
-            'generated_from': 'Gold Spark publication job',
-            'registry_version': None,
-            'registry_status': 'PENDING_DE_APPROVAL',
-            'metadata_semantics': {
-                'gold_snapshot_id': 'Iceberg snapshot ID of the Gold publication table.',
-                'source_snapshot_id': 'Iceberg snapshot ID of the Silver source publication.',
-                'observed_at_timezone': 'Timezone used for fact_product_listing.observed_at; timestamps are normalized to UTC and serialized without an offset.',
-                'registry_version': 'Not applied by the Gold export; the AI sync job should set the approved registry version when parsing attributes.'
-            },
-            'note': 'Gold production snapshot export for AI adapter and sync; not live inventory. Ratings may be UNVERIFIED and product groups may be PROVISIONAL.',
-            'datasets': report['datasets'],
-        }
-        with (args.output / 'ai_recommendation_export.json').open('w', encoding='utf-8') as handle:
-            json.dump(ai_export, handle, default=str, ensure_ascii=False, sort_keys=True)
+        _write_full_export(
+            publication_rows, args.output / 'ai_recommendation_export.json',
+            target, snapshot, source_snapshot, source_policy, gold_policy)
         print(json.dumps(report, ensure_ascii=False), flush=True)
         return report
     finally:

@@ -27,6 +27,9 @@ def parser():
     p.add_argument('--batch-size',type=int,
                    default=int(os.environ.get('SILVER_V2_BATCH_SIZE','4')),
                    help='Maximum Bronze input units processed per batch')
+    p.add_argument('--ingest-date',default=None,help='Filter: only process this ingest_date')
+    p.add_argument('--batch-id',default=None,help='Filter: only process this batch_id')
+    p.add_argument('--allowed-units',default=None,help='JSON list of units to process (source,category)')
     return p
 
 

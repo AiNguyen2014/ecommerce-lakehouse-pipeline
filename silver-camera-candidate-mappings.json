@@ -1,0 +1,532 @@
+[
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Cảm biến",
+    "raw_key": "Cảm biến",
+    "canonical_attribute_id": "camera.sensor",
+    "observed_nonempty": 3,
+    "distinct_values": 3,
+    "observed_shapes": {
+      "string": 3
+    },
+    "top_values": [
+      [
+        "1/3\" Progressive CMOS",
+        1
+      ],
+      [
+        "CMOS 1 inch stacked thế hệ mới",
+        1
+      ],
+      [
+        "CMOS 1/1.7 inch",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 7,
+        "value": "1/3\" Progressive CMOS",
+        "shape": "string",
+        "product": "Camera IP ngoài trời 360 độ 5MP IMOU S51FEP Full Color"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 15,
+        "value": "CMOS 1 inch stacked thế hệ mới",
+        "shape": "string",
+        "product": "DJI Pocket 4 Standard Combo"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 19,
+        "value": "CMOS 1/1.7 inch",
+        "shape": "string",
+        "product": "DJI Pocket 3 Standard Combo"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Tốc độ khung hình",
+    "raw_key": "Tốc độ khung hình",
+    "canonical_attribute_id": "camera.frame_rate",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "20fps@5MP",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 7,
+        "value": "20fps@5MP",
+        "shape": "string",
+        "product": "Camera IP ngoài trời 360 độ 5MP IMOU S51FEP Full Color"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "camera.resolution",
+    "observed_nonempty": 26,
+    "distinct_values": 19,
+    "observed_shapes": {
+      "string": 26
+    },
+    "top_values": [
+      [
+        "3MP",
+        3
+      ],
+      [
+        "7680×4320 (16:9) 6144×6144 (1:1)",
+        3
+      ],
+      [
+        "Chụp đơn: Khoảng 37 MP",
+        2
+      ],
+      [
+        "3648×2736",
+        2
+      ],
+      [
+        "Ảnh (Ultra Photo): 37MP (7040×5288, 6144×6144) 33MP (7680×4320) Photo (Standard): 9MP (3520×2644, 3072×3072) 8MP (3840×2160) Scenic Panorama: 200MP (20224×10112)",
+        2
+      ],
+      [
+        "3MP (2304×1296)",
+        1
+      ],
+      [
+        "5MP (2688 x 1664 px)",
+        1
+      ],
+      [
+        "50MP (8192x6144) 37MP (8192x4608) 12.5MP (4096x3072) 9MP (4096x2304)",
+        1
+      ],
+      [
+        "50MP: 8192×6144 (4:3) 37MP: 8192×4608 (16:9) 12MP: 4096×3072 (4:3) 9MP: 4096×2304 (16:9)",
+        1
+      ],
+      [
+        "3MP (2560 × 1440 px)",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 1,
+        "value": "3MP (2304×1296)",
+        "shape": "string",
+        "product": "Camera IP 360 độ 3MP Imou IPC-A32EP"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 2,
+        "value": "5MP (2688 x 1664 px)",
+        "shape": "string",
+        "product": "Camera IP 360 độ 5MP IMOU IPC-A52P"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 3,
+        "value": "50MP (8192x6144) 37MP (8192x4608) 12.5MP (4096x3072) 9MP (4096x2304)",
+        "shape": "string",
+        "product": "Camera hành trình Insta 360 Ace Pro 2 (Dual Battery) chính hãng"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 4,
+        "value": "50MP: 8192×6144 (4:3) 37MP: 8192×4608 (16:9) 12MP: 4096×3072 (4:3) 9MP: 4096×2304 (16:9)",
+        "shape": "string",
+        "product": "Camera hành trình Insta360 Go Ultra Hello Kitty Bundle"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 5,
+        "value": "3MP (2560 × 1440 px)",
+        "shape": "string",
+        "product": "Camera IP EZVIZ H6C Pro 2K 3MP 360 độ"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Độ phân giải video",
+    "raw_key": "Độ phân giải video",
+    "canonical_attribute_id": "camera.video_resolution",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "Tối đa 8K",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 13,
+        "value": "Tối đa 8K",
+        "shape": "string",
+        "product": "Camera hành trình Insta 360 X6 Standard chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Ống kính",
+    "raw_key": "Ống kính",
+    "canonical_attribute_id": "camera.lens",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "3.6mm cố định",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 7,
+        "value": "3.6mm cố định",
+        "shape": "string",
+        "product": "Camera IP ngoài trời 360 độ 5MP IMOU S51FEP Full Color"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "fptshop",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Cảm biến",
+    "raw_key": "Cảm biến",
+    "canonical_attribute_id": "camera.sensor",
+    "observed_nonempty": 6,
+    "distinct_values": 2,
+    "observed_shapes": {
+      "string": 6
+    },
+    "top_values": [
+      [
+        "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        3
+      ],
+      [
+        "CMOS 1/2.3 inch",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 143,
+        "value": "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 150,
+        "value": "CMOS 1/2.3 inch",
+        "shape": "string",
+        "product": "Flycam DJI Mini 3 Fly More Combo Plus (DJI RC) (GL)"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+        "line": 139,
+        "value": "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+        "line": 146,
+        "value": "CMOS 1/2.3 inch",
+        "shape": "string",
+        "product": "Flycam DJI Mini 3 Fly More Combo Plus (DJI RC) (GL)"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cameras.json",
+        "line": 140,
+        "value": "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "fptshop",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Ống kính",
+    "raw_key": "Ống kính",
+    "canonical_attribute_id": "camera.lens",
+    "observed_nonempty": 3,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 3
+    },
+    "top_values": [
+      [
+        "Không thể thay thế",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 143,
+        "value": "Không thể thay thế",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+        "line": 139,
+        "value": "Không thể thay thế",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cameras.json",
+        "line": 140,
+        "value": "Không thể thay thế",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "camera.resolution",
+    "observed_nonempty": 656,
+    "distinct_values": 41,
+    "observed_shapes": {
+      "string": 656
+    },
+    "top_values": [
+      [
+        "4K (Ultra HD)",
+        245
+      ],
+      [
+        "2K 3MP",
+        69
+      ],
+      [
+        "4K",
+        42
+      ],
+      [
+        "3K 5MP",
+        41
+      ],
+      [
+        "Full HD",
+        30
+      ],
+      [
+        "1080P 2MP",
+        29
+      ],
+      [
+        "2K QHD 4MP (2560 × 1440 px)",
+        26
+      ],
+      [
+        "2K 4MP",
+        18
+      ],
+      [
+        "4K 8MP",
+        14
+      ],
+      [
+        "4K UltraHD",
+        14
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 1,
+        "value": "2K 3MP",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC A32EP-L (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 2,
+        "value": "2K 3MP",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N PRO (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 3,
+        "value": "3K 5MP",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC-A52P (3K 5MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 4,
+        "value": "2K 3MP",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N G1 (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 5,
+        "value": "3K 5MP",
+        "shape": "string",
+        "product": "Camera ip wifi imou IPC A52P PRO (3K 5MP/ Quay quét/ Night colour)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Ống kính",
+    "raw_key": "Ống kính",
+    "canonical_attribute_id": "camera.lens",
+    "observed_nonempty": 269,
+    "distinct_values": 80,
+    "observed_shapes": {
+      "string": 269
+    },
+    "top_values": [
+      [
+        "2.8/4mm",
+        16
+      ],
+      [
+        "3.6mm",
+        12
+      ],
+      [
+        "4mm khẩu độ F1.6",
+        11
+      ],
+      [
+        "4mm @ F1.6, góc nhìn: 87° (Chiều ngang), 53° (Chiều dọc), 104° (Đường chéo)",
+        6
+      ],
+      [
+        "Ống kính cố định 3,6mm",
+        6
+      ],
+      [
+        "4mm@ F2.0, 98°(Chéo), 82° (Ngang)",
+        6
+      ],
+      [
+        "Ống kính liền",
+        6
+      ],
+      [
+        "Loại 3.6mm",
+        5
+      ],
+      [
+        "2,8mm: 104°(H), 55°(V), 124°(D) 3,6mm: 88°(H), 44°(V), 105°(D)",
+        5
+      ],
+      [
+        "Ống kính cố đinh 3.6mm, góc nhìn 83°, quay quét ngang 355°, quay quét dọc -5° – 80°.",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 1,
+        "value": "Ống kính cố đinh 3.6mm, góc nhìn 83°, quay quét ngang 355°, quay quét dọc -5° – 80°.",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC A32EP-L (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 2,
+        "value": "4mm khẩu độ F 1.6",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N PRO (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 3,
+        "value": "Ống kính: 3.6mm, góc nhìn: 87°(H), 48°(V), 108°(D) - Góc quay quét: Góc ngang 0~355°; Góc dọc -5~80°",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC-A52P (3K 5MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 4,
+        "value": "4mm khẩu độ F 2.0",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N G1 (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 5,
+        "value": "Loại 3.6mm",
+        "shape": "string",
+        "product": "Camera ip wifi imou IPC A52P PRO (3K 5MP/ Quay quét/ Night colour)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  }
+]

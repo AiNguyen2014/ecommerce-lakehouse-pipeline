@@ -27,8 +27,7 @@ class DailyCrawlTests(unittest.TestCase):
         target.parent.mkdir(parents=True)
         shutil.copyfile(CRAWLERS / 'common/writer.py', target)
         self.inventory = {'hoanghamobile': {'laptop': {'enabled': True}},
-                          'phucanh': {'laptop': {'enabled': True}, 'off': {'enabled': False}},
-                          'ebay': {'sandbox': {'enabled': True}}}
+                          'phucanh': {'laptop': {'enabled': True}, 'off': {'enabled': False}}}
         self.jobs = build_plan(self.settings, self.inventory, {'units': daily_units(self.inventory), 'max_products': 30},
                                'manual__daily_test', '2026-10-13T12:00:00Z')
 
@@ -51,7 +50,6 @@ class DailyCrawlTests(unittest.TestCase):
         units = daily_units(self.inventory)
         self.assertEqual({x['source'] for x in units}, {'hoanghamobile', 'phucanh'})
         self.assertEqual(len(units), 2)
-        with self.assertRaises(ValueError): daily_units({'ebay': self.inventory['ebay']})
 
     def test_catalog_requires_terminal_proof_and_publishes_version_two(self):
         self.jobs = build_plan(self.settings, self.inventory,

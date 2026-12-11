@@ -76,6 +76,46 @@ x-spark: &spark
 
 services:
 
+  spark-submit-service:
+    build:
+      context: ../spark-submit
+    image: lakehouse-spark-submit:3.4.3
+    hostname: spark-submit-service
+    environment:
+      SPARK_SUBMIT_TOKEN: ${SPARK_SUBMIT_TOKEN:?Spark submit token required}
+      SPARK_SUBMIT_PORT: "8082"
+      OZONE_OM_ADDRESS: om
+      OZONE_REPLICATION: "1"
+      AWS_ACCESS_KEY_ID: ${ACCEPTANCE_AWS_ACCESS_KEY_ID:?Acceptance access key required}
+      AWS_SECRET_ACCESS_KEY: ${ACCEPTANCE_AWS_SECRET_ACCESS_KEY:?Acceptance secret key required}
+    env_file:
+      - ../ozone-lakehouse/.env
+    volumes:
+      - lakehouse:/lakehouse
+      - type: bind
+        source: ../silver-pilot/silver
+        target: /lakehouse/silver-pilot/silver
+        read_only: true
+      - type: bind
+        source: ../gold-pilot
+        target: /lakehouse/gold-pilot
+        read_only: true
+      - type: bind
+        source: ../gold-pilot/reports
+        target: /run-reports
+    networks:
+      - lakehouse-network
+    depends_on:
+      spark-master-o3fs:
+        condition: service_healthy
+    ports:
+      - "18082:8082"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8082/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
   spark-master:
     <<: *spark
     hostname: spark-master
@@ -159,6 +199,9 @@ services:
   spark-master-o3fs:
     <<: *spark
     image: asus-spark-iceberg-o3fs:3.4.3
+    build:
+      context: .
+      dockerfile: o3fs.Dockerfile
     hostname: spark-master-o3fs
     cpus: 1
     environment:
@@ -212,6 +255,9 @@ services:
   spark-worker-o3fs:
     <<: *spark
     image: asus-spark-iceberg-o3fs:3.4.3
+    build:
+      context: .
+      dockerfile: o3fs.Dockerfile
     hostname: spark-worker-o3fs
     cpus: 2
     mem_limit: 10g

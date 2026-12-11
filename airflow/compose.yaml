@@ -28,16 +28,17 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
     AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
     AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+    SPARK_SUBMIT_SERVICE_URL: ${SPARK_SUBMIT_SERVICE_URL:-http://spark-submit-service:8082/submit}
+    SPARK_SUBMIT_TOKEN: ${SPARK_SUBMIT_TOKEN:?Spark submit token required}
 
     AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:?JWT secret required}
     AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?Fernet key required}
 
+  env_file:
+    - ../spark-o3fs/.env
   volumes:
     - ./dags:/opt/airflow/dags
     - ./logs:/opt/airflow/logs
-    # Remote spark trigger (remote_spark DAGs): the private key is mounted
-    # read-only; its path is stored in the remote_spark connection extra.
-    - ./secrets/ssh:/opt/airflow/secrets/ssh:ro
 
   restart: unless-stopped
 
@@ -95,6 +96,8 @@ services:
       - ../crawlers:/opt/lakehouse/crawlers
       - ../data:/opt/airflow/data
       - ./tests:/opt/airflow/orchestration-tests:ro
+      - asus-spark-iceberg_lakehouse:/lakehouse
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     container_name: airflow-scheduler
     command: scheduler
     depends_on:
@@ -125,6 +128,8 @@ services:
 
 volumes:
   postgres_data:
+  asus-spark-iceberg_lakehouse:
+    external: true
 
 networks:
   default:

@@ -45,7 +45,7 @@ physically separate buckets and must stay that way.
 
 ## 2. Gold Spark publication
 
-Run from the Lenovo host via the `gold_v1` DAG (SSH trigger, `remote_spark`)
+Run from the Lenovo host via the `gold_v1` DAG using local Docker Spark
 or manually on the ASUS host with Docker stacks running. Use a fresh output
 folder for a first run:
 

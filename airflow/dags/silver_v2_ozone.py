@@ -37,6 +37,7 @@ SPARK_MASTER_CONTAINER = 'asus-spark-iceberg-spark-master-o3fs-1'
 SPARK_REPO_PATH = '/lakehouse'  # the repo path mounted into the Spark container
 SPARK_OUTPUT_ROOT = '/lakehouse/silver_v2_ozone_output'
 ICEBERG_WAREHOUSE = 'o3fs://lakehouse-silver.s3v/silver_v2_prod/warehouse'
+ACCEPTANCE_WAREHOUSE = 'o3fs://lakehouse-silver-acceptance.s3v/silver_v2_acceptance/warehouse'
 
 
 def ozone_credentials_for(config):
@@ -56,6 +57,7 @@ with DAG(
     is_paused_upon_creation=True,
     default_args={'owner': 'data-engineering', 'retries': 1, 'retry_delay': timedelta(minutes=5)},
     params={
+        'profile': Param('production', enum=['production', 'acceptance_qualityfix']),
         'ingest_date': Param(None, type=['null', 'string'], format='date'),
         'batch_id': Param(None, type=['null', 'string'], pattern='^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$'),
         'units': Param([], type='array', uniqueItems=True, maxItems=232,
@@ -63,10 +65,11 @@ with DAG(
                        items={'type': 'object', 'required': ['source', 'category'], 'additionalProperties': False,
                               'properties': {'source': {'type': 'string'}, 'category': {'type': 'string'}}}),
         'namespace': Param('silver_v2_prod_main', type='string',
-                           pattern='^silver_v2_(test|prod)_[A-Za-z0-9_]+$',
+                           pattern='^silver_v2_(test|prod|acceptance)_[A-Za-z0-9_]+$',
                            description='Silver publication namespace; use silver_v2_prod_<run> in production'),
         'catalog': Param('silver_v2_local', type='string'),
         'warehouse': Param(ICEBERG_WAREHOUSE, type='string'),
+        'acceptance_warehouse': Param(ACCEPTANCE_WAREHOUSE, type='string'),
         'write_iceberg': Param(True, type='boolean',
                                 description='Publish the Iceberg table to the Ozone S3 warehouse'),
         'representative': Param(False, type='boolean'),
@@ -82,9 +85,9 @@ with DAG(
         """Resolve the target Ozone units from params; empty units means "all of the batch"."""
         from lakehouse_transfer.manifest_reader import batch_context, load_batch
         params = get_current_context()['params']
-        config = TransferConfig.from_env()
         if not (params['ingest_date'] and params['batch_id']):
             raise ValueError('silver_v2_ozone requires exact ingest_date and batch_id')
+        config = TransferConfig.from_profile(params['profile'], ingest_date=params['ingest_date'])
         context = batch_context(config, params)
         units = load_batch(config, context, selected=params['units'] or None)
         ready = [
@@ -101,7 +104,8 @@ with DAG(
     def verify_ozone_committed(units):
         """Guard: every requested prefix must be committed in Ozone before Spark starts."""
         from lakehouse_transfer.s3_client import create_client
-        config = TransferConfig.from_env()
+        params = get_current_context()['params']
+        config = TransferConfig.from_profile(params['profile'], ingest_date=params['ingest_date'])
         client = create_client(config)
         try:
             missing = []
@@ -120,17 +124,20 @@ with DAG(
     @task(task_id='run_silver_ozone_spark',
           execution_timeout=timedelta(hours=CONFIG.task_timeout_hours))
     def run_silver_ozone_spark(units):
-        """Trigger the Silver v2 Ozone branch on the remote Spark host over SSH."""
-        from remote_spark import remote_ssh_from_connection, run_remote_spark
+        """Run the Silver v2 Ozone branch in the local Spark O3FS container."""
+        from local_spark import run_spark_submit
         params = get_current_context()['params']
-        config = TransferConfig.from_env()
+        config = TransferConfig.from_profile(params['profile'], ingest_date=params['ingest_date'])
         credentials = ozone_credentials_for(config)
+        warehouse = params['warehouse']
+        if params['profile'] == 'acceptance_qualityfix':
+            warehouse = params['acceptance_warehouse']
         output_root = f'{SPARK_OUTPUT_ROOT}/{params["namespace"]}_{params["batch_id"]}'
         argv, _env = build_spark_submit_command(
             master_container=params['spark_container'],
             repo_path=SPARK_REPO_PATH,
             output_root=output_root,
-            warehouse=params['warehouse'],
+            warehouse=warehouse,
             catalog=params['catalog'],
             namespace=params['namespace'],
             ozone_endpoint=credentials['endpoint'],
@@ -140,13 +147,16 @@ with DAG(
             write_iceberg=params['write_iceberg'],
             representative=params['representative'],
             batch_size=params['batch_size'],
+            ingest_date=params['ingest_date'],
+            batch_id=params['batch_id'],
+            allowed_units=[{'source': u['source'], 'category': u['category']}
+                          for u in units],
         )
-        LOGGER.info('SILVER_V2_OZONE spark-submit (remote): %s', command_string(argv))
-        ssh = remote_ssh_from_connection()
-        exit_code, stdout, stderr = run_remote_spark(argv, ssh)
+        LOGGER.info('SILVER_V2_OZONE spark-submit (local): %s', command_string(argv))
+        exit_code, stdout, stderr = run_spark_submit(argv)
         if exit_code != 0:
-            LOGGER.error('SILVER_V2_OZONE spark-submit failed rc=%s stderr=%s',
-                         exit_code, stderr[-4000:])
+            LOGGER.error('SILVER_V2_OZONE spark-submit failed rc=%s stdout_tail=%s stderr=%s',
+                         exit_code, stdout[-6000:], stderr[-6000:])
             raise RuntimeError(f'Spark Silver v2 Ozone run failed with exit code {exit_code}')
         summary = {}
         for line in reversed(stdout.splitlines()):

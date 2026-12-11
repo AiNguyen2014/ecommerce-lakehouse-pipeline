@@ -15,6 +15,7 @@ The Neon DSN (role ``gold_sync``) comes from the Airflow Variable
 from datetime import timedelta
 import json
 import logging
+import re
 from pathlib import Path
 
 import pendulum
@@ -51,7 +52,7 @@ with DAG(
         'spark_container': Param('asus-spark-iceberg-spark-master-1', type='string'),
         'write_iceberg': Param(False, type='boolean'),
         'sync_neon': Param(True, type='boolean'),
-        'export_json_path': Param('/opt/airflow/data/exports/ai_recommendation_v2.json',
+        'export_json_path': Param('/lakehouse/gold_v1_output/ai_recommendation_export.json',
                                    type='string'),
     },
     tags=['lakehouse', 'gold', 'iceberg', 'spark'],
@@ -71,32 +72,70 @@ with DAG(
             LOGGER.warning('Gold and Silver warehouse URI are equal; Gold job will enforce isolation')
         return params
 
+    
     @task(task_id='run_gold_spark', execution_timeout=timedelta(hours=3))
-    def run_gold(params):
-        from remote_spark import remote_ssh_from_connection, run_remote_spark
+    def run_gold(dag_params):
+        from local_spark import run_spark_submit
+
+        run_id = get_current_context()['run_id']
+        run_suffix = re.sub(r'[^A-Za-z0-9_]+', '_', run_id)
+        output_root = str(Path(dag_params['output']) / run_suffix)
+
         config = TransferConfig.from_env()
         credentials = ozone_credentials(config)
+
         argv, _ = build_spark_submit_command(
-            master_container=params['spark_container'], output_root=params['output'],
-            silver_catalog=params['silver_catalog'], silver_namespace=params['silver_namespace'],
-            silver_table=params['silver_table'], silver_warehouse=params['silver_warehouse'],
-            gold_catalog=params['gold_catalog'], gold_namespace=params['gold_namespace'],
-            warehouse=params['warehouse'], snapshot_id=params['snapshot_id'],
+            master_container=dag_params['spark_container'],
+            output_root=output_root,
+            silver_catalog=dag_params['silver_catalog'],
+            silver_namespace=dag_params['silver_namespace'],
+            silver_table=dag_params['silver_table'],
+            silver_warehouse=dag_params['silver_warehouse'],
+            gold_catalog=dag_params['gold_catalog'],
+            gold_namespace=dag_params['gold_namespace'],
+            warehouse=dag_params['warehouse'],
+            snapshot_id=dag_params['snapshot_id'],
             ozone_endpoint=credentials['endpoint'],
             access_key_id=credentials['access_key_id'],
             secret_access_key=credentials['secret_access_key'],
-            write_iceberg=params['write_iceberg'])
-        LOGGER.info('GOLD_V1 spark-submit (remote): %s', command_string(argv))
-        ssh = remote_ssh_from_connection()
-        code, stdout, stderr = run_remote_spark(argv, ssh)
+            write_iceberg=dag_params['write_iceberg'],
+        )
+
+        LOGGER.info(
+            'GOLD_V1 spark-submit (local): %s',
+            command_string(argv),
+        )
+
+        code, stdout, stderr = run_spark_submit(argv)
+
         if code:
-            LOGGER.error('Gold Spark failed rc=%s stderr=%s', code, stderr[-4000:])
-            raise RuntimeError(f'Gold Spark failed with exit code {code}')
-        summary = {}
-        for line in reversed(stdout.splitlines()):
-            if line.startswith('{') and 'status' in line:
-                summary = json.loads(line); break
-        return {'exit_code': code, 'gold_summary': summary}
+            LOGGER.error('Gold Spark failed rc=%s', code)
+
+            LOGGER.error(
+                '========== FULL SPARK STDERR BEGIN =========='
+            )
+            for line in (stderr or '').splitlines():
+                LOGGER.error('%s', line)
+            LOGGER.error(
+                '========== FULL SPARK STDERR END =========='
+            )
+
+            LOGGER.error(
+                '========== FULL SPARK STDOUT BEGIN =========='
+            )
+            for line in (stdout or '').splitlines():
+                LOGGER.error('%s', line)
+            LOGGER.error(
+                '========== FULL SPARK STDOUT END =========='
+            )
+
+            raise RuntimeError(
+                f'Gold Spark failed with exit code {code}'
+            )
+
+        LOGGER.info('Gold Spark completed successfully.')
+        return {'output_root': output_root}
+
 
     @task(task_id='sync_gold_to_neon', retries=0)
     def sync_gold_to_neon(gold_result):
@@ -113,15 +152,33 @@ with DAG(
         if not params.get('sync_neon', True):
             LOGGER.info('sync_gold_to_neon skipped (sync_neon=false)')
             return {'skipped': True}
-        if not Path(params['export_json_path']).is_file():
+        export_path = Path((gold_result or {}).get(
+            'export_path', params['export_json_path']))
+        if not export_path.is_file():
             raise FileNotFoundError(
-                f"export JSON {params['export_json_path']} not found: the sync "
+                f"export JSON {export_path} not found: the sync "
                 'step expects a full Gold export (5 datasets + meta, incl. '
                 'gold_snapshot_id) produced by this publish; see '
                 'docs/NEON_SYNC_JOB_DE_SPEC.md section 2')
+        export = json.loads(export_path.read_text(encoding='utf-8'))
+        expected_snapshot = (gold_result or {}).get('gold_summary', {}).get('gold_snapshot_id')
+        if expected_snapshot is not None and export.get('gold_snapshot_id') != expected_snapshot:
+            raise ValueError(
+                f"export snapshot {export.get('gold_snapshot_id')} does not match "
+                f"published Gold snapshot {expected_snapshot}")
+        datasets = export.get('datasets')
+        if not isinstance(datasets, dict) or not all(isinstance(rows, list) for rows in datasets.values()):
+            raise ValueError('Gold export must contain row-level dataset arrays')
+        expected_counts = (gold_result or {}).get('gold_summary', {}).get('datasets', {})
+        actual_counts = {name: len(rows) for name, rows in datasets.items()}
+        for name, expected_count in expected_counts.items():
+            if actual_counts.get(name) != expected_count:
+                raise ValueError(
+                    f"export dataset {name} has {actual_counts.get(name, 0)} rows, "
+                    f"published Gold report has {expected_count}")
         from gold_sync_job import read_dsn, run_sync
         dsn = read_dsn()
-        report = run_sync(params['export_json_path'], dsn,
+        report = run_sync(str(export_path), dsn,
                           dags_dir=str(Path(__file__).parent))
         LOGGER.info('Neon sync report: %s', json.dumps(report, ensure_ascii=False))
         # Monitoring hook (spec section 2): unusual row-count drops or rising

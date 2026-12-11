@@ -123,8 +123,7 @@ class OrchestrationTests(unittest.TestCase):
         settings = Settings(CRAWLERS, self.root / 'processed', sys.executable)
         for source, category in [('cellphones', 'laptop'), ('fptshop', 'laptops'),
                                  ('phongvu', 'laptop'), ('hoanghamobile', 'laptop'),
-                                 ('phucanh', 'laptop'), ('thuancomputer', 'laptop'),
-                                 ('ebay', 'ebay_us__computer__laptop')]:
+                                 ('phucanh', 'laptop'), ('thuancomputer', 'laptop')]:
             inventory = {source: {category: {'enabled': True, 'priority': 10}}}
             params = self.params | {'units': [{'source': source, 'category': category}]}
             job = build_plan(settings, inventory, params, 'pilot', '2026-10-12T02:00:00Z')[0]
@@ -254,15 +253,15 @@ class OrchestrationTests(unittest.TestCase):
 
     def test_child_does_not_receive_airflow_auth_or_database_secrets(self):
         with patch.dict(os.environ, {'AIRFLOW__CORE__FERNET_KEY': 'test-fernet',
-                                     'POSTGRES_PASSWORD': 'test-db', 'EBAY_ACCESS_TOKEN': 'source-token'}):
+                                     'POSTGRES_PASSWORD': 'test-db', 'CRAWLER_SOURCE_TOKEN': 'source-token'}):
             environment = child_environment()
         self.assertNotIn('AIRFLOW__CORE__FERNET_KEY', environment)
         self.assertNotIn('POSTGRES_PASSWORD', environment)
-        self.assertEqual(environment['EBAY_ACCESS_TOKEN'], 'source-token')
+        self.assertEqual(environment['CRAWLER_SOURCE_TOKEN'], 'source-token')
 
     def test_streamed_logs_redact_source_credentials(self):
-        code = 'import os; print(os.environ["EBAY_ACCESS_TOKEN"]); print(\'{"status":"success"}\')'
-        with patch.dict(os.environ, {'EBAY_ACCESS_TOKEN': 'secret-fixture-token'}):
+        code = 'import os; print(os.environ["CRAWLER_SOURCE_TOKEN"]); print(\'{"status":"success"}\')'
+        with patch.dict(os.environ, {'CRAWLER_SOURCE_TOKEN': 'secret-fixture-token'}):
             with self.assertLogs('crawler_orchestration', level='INFO') as captured:
                 stream_process([sys.executable, '-c', code], self.root, timeout=5)
         self.assertNotIn('secret-fixture-token', '\n'.join(captured.output))

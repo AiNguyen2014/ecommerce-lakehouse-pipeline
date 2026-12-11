@@ -59,6 +59,26 @@ class AtomicContracts(unittest.TestCase):
         self.assertIsNone(classification['subcategory'])
         self.assertIn('taxonomy:UNKNOWN', issues)
 
+    def test_null_specifications_preserve_description_evidence(self):
+        config = core.load_config()
+        raw = {
+            'source': 'hoanghamobile', 'marketplace': 'VN', 'category': 'laptop',
+            'item_id': '4964', 'brand': 'Mobell', 'sku': 'M1409A',
+            'product_name': 'M-SMART MBOOK 1409A', 'original_price': 4990000,
+            'discount_percent': Decimal('44.1'), 'price': 2790000, 'currency': 'VND',
+            'condition': 'New', 'stock_quantity': None, 'specifications': None,
+            'description': 'Laptop description', 'rating': Decimal('3.5'), 'review_count': None,
+            'is_pre_order': False, 'buying_options': ['FIXED_PRICE'],
+            'image_url': None, 'product_url': 'https://hoanghamobile.com/laptop/test',
+            'crawler_at': '2026-12-08T00:00:00Z',
+        }
+        descriptor = {'source': 'hoanghamobile', 'category': 'laptop', 'schema_version': '1',
+                      'file_id': 'f', 'sha256': 'h'}
+        product, _, issues, _, _ = core.normalize(raw, descriptor, config, 'obs')
+        self.assertNotIn("'NoneType' object is not subscriptable", issues)
+        self.assertIsNone(product['specifications'])
+        self.assertEqual(product['description'], 'Laptop description')
+
     def test_decimal_null_and_duplicate_keys(self):
         self.assertEqual(core.json_text(core.strict_json('{"x":0.000001,"y":null}')), '{"x":0.000001,"y":null}')
         with self.assertRaises(ValueError): core.strict_json('{"x":1,"x":2}')

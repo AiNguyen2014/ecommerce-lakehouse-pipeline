@@ -64,18 +64,23 @@ def ozone_credentials(config):
 def _validate_o3fs_warehouse(warehouse, namespace):
     """Require the native O3FS route and matching Silver namespace."""
     expected_prefix = 'o3fs://lakehouse-silver.s3v/'
-    if not isinstance(warehouse, str) or not warehouse.startswith(expected_prefix):
+    acceptance_prefix = 'o3fs://lakehouse-silver-acceptance.s3v/'
+    if not isinstance(warehouse, str) or not (warehouse.startswith(expected_prefix)
+                                             or warehouse.startswith(acceptance_prefix)):
         raise ValueError('Silver Ozone requires native O3FS warehouse; S3A/S3FileIO is unsupported')
     if not isinstance(namespace, str) or not namespace.startswith('silver_v2_'):
         raise ValueError('Silver Ozone namespace must start with silver_v2_')
     if namespace.startswith('silver_v2_prod_') and '/silver_v2_prod/' not in warehouse:
         raise ValueError('Production Silver namespace requires the production O3FS warehouse')
+    if namespace.startswith('silver_v2_acceptance_') and warehouse.startswith(expected_prefix):
+        raise ValueError('Acceptance Silver namespace requires the acceptance O3FS warehouse')
 
 
 def build_spark_submit_command(*, master_container, repo_path, output_root, warehouse,
                                catalog, namespace, ozone_endpoint, access_key_id,
                                secret_access_key, bucket, write_iceberg=False,
-                               representative=False, batch_size=4, extra_env=None):
+                               representative=False, batch_size=4, extra_env=None,
+                               ingest_date=None, batch_id=None, allowed_units=None):
     _validate_o3fs_warehouse(warehouse, namespace)
     """Return (docker_argv, env_dict) for running the Silver Ozone job in-place.
 
@@ -104,7 +109,7 @@ def build_spark_submit_command(*, master_container, repo_path, output_root, ware
              '--driver-memory', '1g', '--executor-memory', '1536m',
              '--executor-cores', '2', '--total-executor-cores', '2',
              '--conf', 'spark.ui.enabled=false',
-             '--conf', 'spark.driver.host=spark-master',
+             '--conf', 'spark.driver.host=asus-spark-iceberg-spark-master-o3fs-1',
              '--conf', 'spark.driver.bindAddress=0.0.0.0',
              '--conf', 'spark.executorEnv.PYTHONPATH=%s/silver-pilot/silver' % repo_path]
     argv += [str(repo_path) + '/silver-pilot/silver/jobs/silver_v2.py',
@@ -118,6 +123,12 @@ def build_spark_submit_command(*, master_container, repo_path, output_root, ware
              '--catalog', catalog,
              '--namespace', namespace]
     argv += ['--batch-size', str(batch_size)]
+    if ingest_date:
+        argv += ['--ingest-date', ingest_date]
+    if batch_id:
+        argv += ['--batch-id', batch_id]
+    if allowed_units:
+        argv += ['--allowed-units', json.dumps(allowed_units)]
     if representative:
         argv.append('--representative')
     if write_iceberg:

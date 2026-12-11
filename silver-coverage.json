@@ -1,0 +1,5304 @@
+﻿[
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+    "records": 31,
+    "priced": 31,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "computer_monitors",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+    "records": 28,
+    "priced": 28,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_desktop_computers.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 0,
+        "guard_matched": 0
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "laptop",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_laptop.json",
+    "records": 37,
+    "priced": 37,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "mobile_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_mobile_devices.json",
+    "records": 45,
+    "priced": 45,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_printers.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T050907Z\\products_recording_microphone.json",
+    "records": 64,
+    "priced": 62,
+    "price_coverage": 0.9688,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_desktop_computers.json",
+    "records": 127,
+    "priced": 115,
+    "price_coverage": 0.9055,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 74,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_printers.json",
+    "records": 87,
+    "priced": 79,
+    "price_coverage": 0.908,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_recording_microphone.json",
+    "records": 64,
+    "priced": 62,
+    "price_coverage": 0.9688,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tablet",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_tablet.json",
+    "records": 182,
+    "priced": 132,
+    "price_coverage": 0.7253,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_camera.json",
+    "records": 259,
+    "priced": 188,
+    "price_coverage": 0.7259,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_desktop_computers.json",
+    "records": 122,
+    "priced": 110,
+    "price_coverage": 0.9016,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 69,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_printers.json",
+    "records": 87,
+    "priced": 79,
+    "price_coverage": 0.908,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_recording_microphone.json",
+    "records": 63,
+    "priced": 61,
+    "price_coverage": 0.9683,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tablet",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_tablet.json",
+    "records": 182,
+    "priced": 132,
+    "price_coverage": 0.7253,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_camera.json",
+    "records": 259,
+    "priced": 190,
+    "price_coverage": 0.7336,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "computer_monitors",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_computer_monitors.json",
+    "records": 339,
+    "priced": 328,
+    "price_coverage": 0.9676,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_desktop_computers.json",
+    "records": 118,
+    "priced": 106,
+    "price_coverage": 0.8983,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 66,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_printers.json",
+    "records": 87,
+    "priced": 79,
+    "price_coverage": 0.908,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_recording_microphone.json",
+    "records": 63,
+    "priced": 61,
+    "price_coverage": 0.9683,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tablet",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_tablet.json",
+    "records": 181,
+    "priced": 131,
+    "price_coverage": 0.7238,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "accessories",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_accessories.json",
+    "records": 4918,
+    "priced": 4628,
+    "price_coverage": 0.941,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_camera.json",
+    "records": 262,
+    "priced": 193,
+    "price_coverage": 0.7366,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "computer_monitors",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+    "records": 335,
+    "priced": 325,
+    "price_coverage": 0.9701,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_desktop_computers.json",
+    "records": 118,
+    "priced": 106,
+    "price_coverage": 0.8983,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 66,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "mobile_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_mobile_devices.json",
+    "records": 858,
+    "priced": 262,
+    "price_coverage": 0.3054,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_printers.json",
+    "records": 87,
+    "priced": 79,
+    "price_coverage": 0.908,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_recording_microphone.json",
+    "records": 67,
+    "priced": 61,
+    "price_coverage": 0.9104,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tech_toys",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_tech_toys.json",
+    "records": 469,
+    "priced": 365,
+    "price_coverage": 0.7783,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "accessories",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_accessories.json",
+    "records": 5035,
+    "priced": 4751,
+    "price_coverage": 0.9436,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "audio_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_audio_devices.json",
+    "records": 973,
+    "priced": 851,
+    "price_coverage": 0.8746,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_camera.json",
+    "records": 262,
+    "priced": 192,
+    "price_coverage": 0.7328,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "computer_monitors",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+    "records": 330,
+    "priced": 318,
+    "price_coverage": 0.9636,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_desktop_computers.json",
+    "records": 115,
+    "priced": 103,
+    "price_coverage": 0.8957,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 62,
+        "guard_matched": 9
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "laptop",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_laptop.json",
+    "records": 686,
+    "priced": 561,
+    "price_coverage": 0.8178,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "mobile_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_mobile_devices.json",
+    "records": 876,
+    "priced": 260,
+    "price_coverage": 0.2968,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_printers.json",
+    "records": 86,
+    "priced": 78,
+    "price_coverage": 0.907,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tablet",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_tablet.json",
+    "records": 188,
+    "priced": 138,
+    "price_coverage": 0.734,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tech_toys",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_tech_toys.json",
+    "records": 470,
+    "priced": 369,
+    "price_coverage": 0.7851,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "televisions",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_televisions.json",
+    "records": 431,
+    "priced": 414,
+    "price_coverage": 0.9606,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "accessories",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_accessories.json",
+    "records": 4950,
+    "priced": 4668,
+    "price_coverage": 0.943,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "audio_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_audio_devices.json",
+    "records": 976,
+    "priced": 846,
+    "price_coverage": 0.8668,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_camera.json",
+    "records": 264,
+    "priced": 194,
+    "price_coverage": 0.7348,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "computer_monitors",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+    "records": 332,
+    "priced": 321,
+    "price_coverage": 0.9669,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_desktop_computers.json",
+    "records": 118,
+    "priced": 106,
+    "price_coverage": 0.8983,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 63,
+        "guard_matched": 9
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "laptop",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_laptop.json",
+    "records": 674,
+    "priced": 554,
+    "price_coverage": 0.822,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "mobile_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_mobile_devices.json",
+    "records": 870,
+    "priced": 260,
+    "price_coverage": 0.2989,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_printers.json",
+    "records": 87,
+    "priced": 79,
+    "price_coverage": 0.908,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_recording_microphone.json",
+    "records": 71,
+    "priced": 64,
+    "price_coverage": 0.9014,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tablet",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_tablet.json",
+    "records": 181,
+    "priced": 133,
+    "price_coverage": 0.7348,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tech_toys",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_tech_toys.json",
+    "records": 466,
+    "priced": 365,
+    "price_coverage": 0.7833,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "accessories",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_accessories.json",
+    "records": 5103,
+    "priced": 4810,
+    "price_coverage": 0.9426,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "audio_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_audio_devices.json",
+    "records": 976,
+    "priced": 848,
+    "price_coverage": 0.8689,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "camera",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_camera.json",
+    "records": 264,
+    "priced": 194,
+    "price_coverage": 0.7348,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "computer_monitors",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_computer_monitors.json",
+    "records": 331,
+    "priced": 320,
+    "price_coverage": 0.9668,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "desktop_computers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_desktop_computers.json",
+    "records": 117,
+    "priced": 105,
+    "price_coverage": 0.8974,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "laptop_loai_ram",
+        "nonempty": 63,
+        "guard_matched": 9
+      }
+    ]
+  },
+  {
+    "source": "cellphones",
+    "category": "laptop",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_laptop.json",
+    "records": 674,
+    "priced": 548,
+    "price_coverage": 0.8131,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "mobile_devices",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_mobile_devices.json",
+    "records": 877,
+    "priced": 264,
+    "price_coverage": 0.301,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "printers",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_printers.json",
+    "records": 87,
+    "priced": 79,
+    "price_coverage": 0.908,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "recording_microphone",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_recording_microphone.json",
+    "records": 71,
+    "priced": 64,
+    "price_coverage": 0.9014,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tablet",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_tablet.json",
+    "records": 181,
+    "priced": 133,
+    "price_coverage": 0.7348,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "tech_toys",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_tech_toys.json",
+    "records": 468,
+    "priced": 365,
+    "price_coverage": 0.7799,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "cellphones",
+    "category": "televisions",
+    "file": "data\\processed\\cellphones\\ingest_date=2026-11-01\\batch=20261101T085011Z\\products_televisions.json",
+    "records": 434,
+    "priced": 417,
+    "price_coverage": 0.9608,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "software",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-16\\batch=20261016T050907Z\\products_software.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "desktop_computers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_desktop_computers.json",
+    "records": 36,
+    "priced": 36,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "gaming_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_gaming_devices.json",
+    "records": 8,
+    "priced": 8,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "networking_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_networking_devices.json",
+    "records": 27,
+    "priced": 27,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "printers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_printers.json",
+    "records": 31,
+    "priced": 31,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "smart_home",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_smart_home.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "desktop_computers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_desktop_computers.json",
+    "records": 36,
+    "priced": 36,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "gaming_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_gaming_devices.json",
+    "records": 7,
+    "priced": 7,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "networking_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_networking_devices.json",
+    "records": 27,
+    "priced": 27,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "projectors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_projectors.json",
+    "records": 30,
+    "priced": 30,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "smart_home",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_smart_home.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "software",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_software.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "gaming_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_gaming_devices.json",
+    "records": 7,
+    "priced": 7,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "networking_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_networking_devices.json",
+    "records": 28,
+    "priced": 28,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "printers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_printers.json",
+    "records": 31,
+    "priced": 31,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "projectors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_projectors.json",
+    "records": 30,
+    "priced": 30,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "smart_home",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_smart_home.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "cameras",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+    "records": 162,
+    "priced": 146,
+    "price_coverage": 0.9012,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "computer_components",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_components.json",
+    "records": 388,
+    "priced": 388,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "computer_monitors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+    "records": 162,
+    "priced": 161,
+    "price_coverage": 0.9938,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "desktop_computers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_desktop_computers.json",
+    "records": 35,
+    "priced": 35,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "gaming_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_gaming_devices.json",
+    "records": 7,
+    "priced": 7,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "laptops",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_laptops.json",
+    "records": 373,
+    "priced": 373,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "networking_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_networking_devices.json",
+    "records": 27,
+    "priced": 27,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "printers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_printers.json",
+    "records": 31,
+    "priced": 31,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "projectors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_projectors.json",
+    "records": 30,
+    "priced": 30,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "smart_home",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_smart_home.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "software",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_software.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "cameras",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+    "records": 157,
+    "priced": 141,
+    "price_coverage": 0.8981,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "computer_components",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_components.json",
+    "records": 376,
+    "priced": 376,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "computer_monitors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+    "records": 164,
+    "priced": 163,
+    "price_coverage": 0.9939,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "desktop_computers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_desktop_computers.json",
+    "records": 38,
+    "priced": 38,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "gaming_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_gaming_devices.json",
+    "records": 7,
+    "priced": 7,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "laptops",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_laptops.json",
+    "records": 384,
+    "priced": 384,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "mobile_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_mobile_devices.json",
+    "records": 139,
+    "priced": 138,
+    "price_coverage": 0.9928,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "networking_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_networking_devices.json",
+    "records": 27,
+    "priced": 27,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "printers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_printers.json",
+    "records": 32,
+    "priced": 32,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "projectors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_projectors.json",
+    "records": 29,
+    "priced": 29,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "smart_home",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_smart_home.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "software",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_software.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "cameras",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cameras.json",
+    "records": 158,
+    "priced": 142,
+    "price_coverage": 0.8987,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "computer_components",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_components.json",
+    "records": 377,
+    "priced": 377,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "computer_monitors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+    "records": 164,
+    "priced": 164,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "desktop_computers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_desktop_computers.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "gaming_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_gaming_devices.json",
+    "records": 7,
+    "priced": 7,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "laptops",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_laptops.json",
+    "records": 395,
+    "priced": 395,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "mobile_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_mobile_devices.json",
+    "records": 139,
+    "priced": 138,
+    "price_coverage": 0.9928,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "networking_devices",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_networking_devices.json",
+    "records": 27,
+    "priced": 27,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "printers",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_printers.json",
+    "records": 31,
+    "priced": 31,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "projectors",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_projectors.json",
+    "records": 29,
+    "priced": 29,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "smart_home",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_smart_home.json",
+    "records": 22,
+    "priced": 22,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "fptshop",
+    "category": "software",
+    "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_software.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "accessories",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_accessories.json",
+    "records": 59,
+    "priced": 59,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "audio_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_audio_devices.json",
+    "records": 377,
+    "priced": 373,
+    "price_coverage": 0.9894,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_components",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_components.json",
+    "records": 184,
+    "priced": 183,
+    "price_coverage": 0.9946,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_monitors",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+    "records": 208,
+    "priced": 207,
+    "price_coverage": 0.9952,
+    "mapping_count": 8,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 108,
+        "guard_matched": 99
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 125,
+        "guard_matched": 87
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 119,
+        "guard_matched": 115
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 132,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải màn hình",
+        "nonempty": 3,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "laptop",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_laptop.json",
+    "records": 93,
+    "priced": 93,
+    "price_coverage": 1.0,
+    "mapping_count": 11,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 80,
+        "guard_matched": 73
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 4,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 20,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn hình",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 17,
+        "guard_matched": 5
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "mobile_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_mobile_devices.json",
+    "records": 195,
+    "priced": 193,
+    "price_coverage": 0.9897,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "smart_home",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_smart_home.json",
+    "records": 263,
+    "priced": 263,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "tablet",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_tablet.json",
+    "records": 92,
+    "priced": 92,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "accessories",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_accessories.json",
+    "records": 59,
+    "priced": 59,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "audio_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_audio_devices.json",
+    "records": 366,
+    "priced": 362,
+    "price_coverage": 0.9891,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_components",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_components.json",
+    "records": 184,
+    "priced": 183,
+    "price_coverage": 0.9946,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_monitors",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+    "records": 208,
+    "priced": 207,
+    "price_coverage": 0.9952,
+    "mapping_count": 8,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 108,
+        "guard_matched": 99
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 125,
+        "guard_matched": 87
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 119,
+        "guard_matched": 115
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 132,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải màn hình",
+        "nonempty": 3,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "laptop",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_laptop.json",
+    "records": 93,
+    "priced": 93,
+    "price_coverage": 1.0,
+    "mapping_count": 11,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 80,
+        "guard_matched": 73
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 4,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 20,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn hình",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 17,
+        "guard_matched": 5
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "mobile_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_mobile_devices.json",
+    "records": 195,
+    "priced": 193,
+    "price_coverage": 0.9897,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "smart_home",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_smart_home.json",
+    "records": 263,
+    "priced": 263,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "tablet",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_tablet.json",
+    "records": 92,
+    "priced": 92,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "accessories",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_accessories.json",
+    "records": 59,
+    "priced": 59,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "audio_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_audio_devices.json",
+    "records": 367,
+    "priced": 363,
+    "price_coverage": 0.9891,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_components",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_computer_components.json",
+    "records": 184,
+    "priced": 183,
+    "price_coverage": 0.9946,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_monitors",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_computer_monitors.json",
+    "records": 208,
+    "priced": 207,
+    "price_coverage": 0.9952,
+    "mapping_count": 8,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 108,
+        "guard_matched": 99
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 125,
+        "guard_matched": 87
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 119,
+        "guard_matched": 115
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 132,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải màn hình",
+        "nonempty": 3,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "laptop",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_laptop.json",
+    "records": 93,
+    "priced": 93,
+    "price_coverage": 1.0,
+    "mapping_count": 11,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 80,
+        "guard_matched": 73
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 4,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 20,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn hình",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 17,
+        "guard_matched": 5
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "mobile_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_mobile_devices.json",
+    "records": 194,
+    "priced": 192,
+    "price_coverage": 0.9897,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "smart_home",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_smart_home.json",
+    "records": 263,
+    "priced": 263,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "tablet",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_tablet.json",
+    "records": 92,
+    "priced": 92,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "accessories",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_accessories.json",
+    "records": 59,
+    "priced": 59,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "audio_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_audio_devices.json",
+    "records": 369,
+    "priced": 366,
+    "price_coverage": 0.9919,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_components",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_components.json",
+    "records": 184,
+    "priced": 183,
+    "price_coverage": 0.9946,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_monitors",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+    "records": 208,
+    "priced": 207,
+    "price_coverage": 0.9952,
+    "mapping_count": 8,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 108,
+        "guard_matched": 99
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 125,
+        "guard_matched": 87
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 119,
+        "guard_matched": 115
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 132,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải màn hình",
+        "nonempty": 3,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "laptop",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_laptop.json",
+    "records": 93,
+    "priced": 93,
+    "price_coverage": 1.0,
+    "mapping_count": 11,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 80,
+        "guard_matched": 73
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 4,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 20,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn hình",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 17,
+        "guard_matched": 5
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "mobile_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_mobile_devices.json",
+    "records": 194,
+    "priced": 192,
+    "price_coverage": 0.9897,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "smart_home",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_smart_home.json",
+    "records": 262,
+    "priced": 262,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "tablet",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_tablet.json",
+    "records": 92,
+    "priced": 92,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "accessories",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_accessories.json",
+    "records": 59,
+    "priced": 59,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "audio_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_audio_devices.json",
+    "records": 369,
+    "priced": 366,
+    "price_coverage": 0.9919,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_components",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_components.json",
+    "records": 189,
+    "priced": 188,
+    "price_coverage": 0.9947,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_monitors",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+    "records": 208,
+    "priced": 207,
+    "price_coverage": 0.9952,
+    "mapping_count": 8,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 108,
+        "guard_matched": 99
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 126,
+        "guard_matched": 88
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 120,
+        "guard_matched": 116
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 133,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải màn hình",
+        "nonempty": 3,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "laptop",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_laptop.json",
+    "records": 106,
+    "priced": 106,
+    "price_coverage": 1.0,
+    "mapping_count": 11,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 80,
+        "guard_matched": 73
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 4,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 20,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn hình",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 17,
+        "guard_matched": 5
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "mobile_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_mobile_devices.json",
+    "records": 191,
+    "priced": 191,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "smart_home",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_smart_home.json",
+    "records": 262,
+    "priced": 262,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "tablet",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_tablet.json",
+    "records": 99,
+    "priced": 97,
+    "price_coverage": 0.9798,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "accessories",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_accessories.json",
+    "records": 61,
+    "priced": 61,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "audio_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_audio_devices.json",
+    "records": 365,
+    "priced": 363,
+    "price_coverage": 0.9945,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_components",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_components.json",
+    "records": 199,
+    "priced": 198,
+    "price_coverage": 0.995,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "computer_monitors",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+    "records": 208,
+    "priced": 207,
+    "price_coverage": 0.9952,
+    "mapping_count": 8,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 108,
+        "guard_matched": 99
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 126,
+        "guard_matched": 88
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 120,
+        "guard_matched": 116
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 133,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải màn hình",
+        "nonempty": 3,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "laptop",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_laptop.json",
+    "records": 108,
+    "priced": 108,
+    "price_coverage": 1.0,
+    "mapping_count": 11,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 80,
+        "guard_matched": 73
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 4,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 20,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn hình",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 17,
+        "guard_matched": 5
+      }
+    ]
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "mobile_devices",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_mobile_devices.json",
+    "records": 190,
+    "priced": 188,
+    "price_coverage": 0.9895,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "smart_home",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_smart_home.json",
+    "records": 259,
+    "priced": 259,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "hoanghamobile",
+    "category": "tablet",
+    "file": "data\\processed\\hoanghamobile\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_tablet.json",
+    "records": 95,
+    "priced": 93,
+    "price_coverage": 0.9789,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T050312Z\\products_laptop.json",
+    "records": 403,
+    "priced": 403,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_accessories.json",
+    "records": 3234,
+    "priced": 2347,
+    "price_coverage": 0.7257,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories_",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_accessories_.json",
+    "records": 3234,
+    "priced": 2347,
+    "price_coverage": 0.7257,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "apple",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_apple.json",
+    "records": 1406,
+    "priced": 563,
+    "price_coverage": 0.4004,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "clearance_items",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_clearance_items.json",
+    "records": 695,
+    "priced": 695,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_components.json",
+    "records": 2195,
+    "priced": 2036,
+    "price_coverage": 0.9276,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "home_appliances",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_home_appliances.json",
+    "records": 3007,
+    "priced": 1658,
+    "price_coverage": 0.5514,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_laptop.json",
+    "records": 403,
+    "priced": 403,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_mobile_devices_and_tablets.json",
+    "records": 209,
+    "priced": 209,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "monitor",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_monitor.json",
+    "records": 593,
+    "priced": 593,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_pc.json",
+    "records": 139,
+    "priced": 139,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc_components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_pc_components.json",
+    "records": 1494,
+    "priced": 1494,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_accessories.json",
+    "records": 3234,
+    "priced": 2347,
+    "price_coverage": 0.7257,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories_",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_accessories_.json",
+    "records": 3234,
+    "priced": 2347,
+    "price_coverage": 0.7257,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "apple",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_apple.json",
+    "records": 1406,
+    "priced": 563,
+    "price_coverage": 0.4004,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "clearance_items",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_clearance_items.json",
+    "records": 826,
+    "priced": 826,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_components.json",
+    "records": 2200,
+    "priced": 2041,
+    "price_coverage": 0.9277,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "home_appliances",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_home_appliances.json",
+    "records": 3007,
+    "priced": 1658,
+    "price_coverage": 0.5514,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_laptop.json",
+    "records": 403,
+    "priced": 403,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_mobile_devices_and_tablets.json",
+    "records": 209,
+    "priced": 209,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "monitor",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_monitor.json",
+    "records": 593,
+    "priced": 593,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_pc.json",
+    "records": 139,
+    "priced": 139,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc_components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_pc_components.json",
+    "records": 1494,
+    "priced": 1494,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_accessories.json",
+    "records": 3234,
+    "priced": 2347,
+    "price_coverage": 0.7257,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories_",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_accessories_.json",
+    "records": 3234,
+    "priced": 2347,
+    "price_coverage": 0.7257,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "apple",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_apple.json",
+    "records": 1406,
+    "priced": 563,
+    "price_coverage": 0.4004,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "clearance_items",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_clearance_items.json",
+    "records": 826,
+    "priced": 826,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_components.json",
+    "records": 2199,
+    "priced": 2041,
+    "price_coverage": 0.9281,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "home_appliances",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_home_appliances.json",
+    "records": 3007,
+    "priced": 1658,
+    "price_coverage": 0.5514,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_laptop.json",
+    "records": 408,
+    "priced": 408,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 209,
+    "priced": 209,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "monitor",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_monitor.json",
+    "records": 593,
+    "priced": 593,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_pc.json",
+    "records": 139,
+    "priced": 139,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc_components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_pc_components.json",
+    "records": 1494,
+    "priced": 1494,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_accessories.json",
+    "records": 3230,
+    "priced": 2372,
+    "price_coverage": 0.7344,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories_",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_accessories_.json",
+    "records": 3230,
+    "priced": 2372,
+    "price_coverage": 0.7344,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "apple",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_apple.json",
+    "records": 1407,
+    "priced": 564,
+    "price_coverage": 0.4009,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "clearance_items",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_clearance_items.json",
+    "records": 586,
+    "priced": 586,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_components.json",
+    "records": 2190,
+    "priced": 2032,
+    "price_coverage": 0.9279,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "home_appliances",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_home_appliances.json",
+    "records": 2983,
+    "priced": 1634,
+    "price_coverage": 0.5478,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_laptop.json",
+    "records": 419,
+    "priced": 419,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 208,
+    "priced": 208,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "monitor",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_monitor.json",
+    "records": 595,
+    "priced": 595,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_pc.json",
+    "records": 139,
+    "priced": 139,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc_components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_pc_components.json",
+    "records": 1494,
+    "priced": 1494,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_accessories.json",
+    "records": 3231,
+    "priced": 2373,
+    "price_coverage": 0.7344,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories_",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_accessories_.json",
+    "records": 3231,
+    "priced": 2373,
+    "price_coverage": 0.7344,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "apple",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_apple.json",
+    "records": 1475,
+    "priced": 616,
+    "price_coverage": 0.4176,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "clearance_items",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_clearance_items.json",
+    "records": 472,
+    "priced": 472,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_components.json",
+    "records": 2180,
+    "priced": 2023,
+    "price_coverage": 0.928,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "home_appliances",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_home_appliances.json",
+    "records": 2962,
+    "priced": 1606,
+    "price_coverage": 0.5422,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_laptop.json",
+    "records": 448,
+    "priced": 448,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 205,
+    "priced": 205,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "monitor",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_monitor.json",
+    "records": 590,
+    "priced": 590,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_pc.json",
+    "records": 138,
+    "priced": 138,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc_components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_pc_components.json",
+    "records": 1496,
+    "priced": 1496,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_accessories.json",
+    "records": 3241,
+    "priced": 2374,
+    "price_coverage": 0.7325,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "accessories_",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_accessories_.json",
+    "records": 3241,
+    "priced": 2374,
+    "price_coverage": 0.7325,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "apple",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_apple.json",
+    "records": 1475,
+    "priced": 561,
+    "price_coverage": 0.3803,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "clearance_items",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_clearance_items.json",
+    "records": 498,
+    "priced": 498,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_components.json",
+    "records": 2179,
+    "priced": 2022,
+    "price_coverage": 0.9279,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "home_appliances",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_home_appliances.json",
+    "records": 2962,
+    "priced": 1605,
+    "price_coverage": 0.5419,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_laptop.json",
+    "records": 421,
+    "priced": 421,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 205,
+    "priced": 205,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "monitor",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_monitor.json",
+    "records": 593,
+    "priced": 593,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_pc.json",
+    "records": 146,
+    "priced": 146,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "pc_components",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_pc_components.json",
+    "records": 1503,
+    "priced": 1503,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phongvu",
+    "category": "laptop",
+    "file": "data\\processed\\phongvu\\ingest_date=2026-12-06\\batch=20261206T121329Z\\products_laptop.json",
+    "records": 40,
+    "priced": 40,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "accessories",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_accessories.json",
+    "records": 1042,
+    "priced": 1037,
+    "price_coverage": 0.9952,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "apple",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_apple.json",
+    "records": 265,
+    "priced": 248,
+    "price_coverage": 0.9358,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "cameras",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+    "records": 371,
+    "priced": 363,
+    "price_coverage": 0.9784,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "computer_monitors",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+    "records": 568,
+    "priced": 567,
+    "price_coverage": 0.9982,
+    "mapping_count": 4,
+    "mappings": [
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 533,
+        "guard_matched": 533
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 533,
+        "guard_matched": 513
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 529,
+        "guard_matched": 522
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 533,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "phucanh",
+    "category": "gaming_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_gaming_devices.json",
+    "records": 989,
+    "priced": 989,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "laptop",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_laptop.json",
+    "records": 638,
+    "priced": 634,
+    "price_coverage": 0.9937,
+    "mapping_count": 7,
+    "mappings": [
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 636,
+        "guard_matched": 410
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 636,
+        "guard_matched": 75
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 572,
+        "guard_matched": 572
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 565,
+        "guard_matched": 565
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số lõi CPU",
+        "nonempty": 621,
+        "guard_matched": 621
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 634,
+        "guard_matched": 421
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 636,
+        "guard_matched": 26
+      }
+    ]
+  },
+  {
+    "source": "phucanh",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 396,
+    "priced": 378,
+    "price_coverage": 0.9545,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "networking_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_networking_devices.json",
+    "records": 398,
+    "priced": 349,
+    "price_coverage": 0.8769,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "office_equipment",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_office_equipment.json",
+    "records": 1185,
+    "priced": 1160,
+    "price_coverage": 0.9789,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "projectors",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_projectors.json",
+    "records": 307,
+    "priced": 272,
+    "price_coverage": 0.886,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "storage_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_storage_devices.json",
+    "records": 529,
+    "priced": 522,
+    "price_coverage": 0.9868,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "apple",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_apple.json",
+    "records": 283,
+    "priced": 267,
+    "price_coverage": 0.9435,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "cameras",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+    "records": 371,
+    "priced": 362,
+    "price_coverage": 0.9757,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "computer_monitors",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+    "records": 576,
+    "priced": 575,
+    "price_coverage": 0.9983,
+    "mapping_count": 4,
+    "mappings": [
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 540,
+        "guard_matched": 539
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 540,
+        "guard_matched": 518
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 536,
+        "guard_matched": 529
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 540,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "phucanh",
+    "category": "desktop_computers",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_desktop_computers.json",
+    "records": 574,
+    "priced": 565,
+    "price_coverage": 0.9843,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "gaming_computers",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_gaming_computers.json",
+    "records": 55,
+    "priced": 54,
+    "price_coverage": 0.9818,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "gaming_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_gaming_devices.json",
+    "records": 1004,
+    "priced": 1004,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "laptop",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_laptop.json",
+    "records": 663,
+    "priced": 655,
+    "price_coverage": 0.9879,
+    "mapping_count": 7,
+    "mappings": [
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 661,
+        "guard_matched": 434
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 661,
+        "guard_matched": 75
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 597,
+        "guard_matched": 597
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 590,
+        "guard_matched": 590
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số lõi CPU",
+        "nonempty": 646,
+        "guard_matched": 646
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 659,
+        "guard_matched": 441
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 661,
+        "guard_matched": 26
+      }
+    ]
+  },
+  {
+    "source": "phucanh",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 399,
+    "priced": 382,
+    "price_coverage": 0.9574,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "networking_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_networking_devices.json",
+    "records": 408,
+    "priced": 358,
+    "price_coverage": 0.8775,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "storage_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_storage_devices.json",
+    "records": 529,
+    "priced": 522,
+    "price_coverage": 0.9868,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "accessories",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_accessories.json",
+    "records": 1015,
+    "priced": 1010,
+    "price_coverage": 0.9951,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "apple",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_apple.json",
+    "records": 283,
+    "priced": 267,
+    "price_coverage": 0.9435,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "cameras",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cameras.json",
+    "records": 373,
+    "priced": 364,
+    "price_coverage": 0.9759,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "computer_components",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_components.json",
+    "records": 1393,
+    "priced": 1389,
+    "price_coverage": 0.9971,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "computer_monitors",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+    "records": 574,
+    "priced": 573,
+    "price_coverage": 0.9983,
+    "mapping_count": 4,
+    "mappings": [
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 540,
+        "guard_matched": 539
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 540,
+        "guard_matched": 518
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 536,
+        "guard_matched": 529
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 540,
+        "guard_matched": 10
+      }
+    ]
+  },
+  {
+    "source": "phucanh",
+    "category": "desktop_computers",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_desktop_computers.json",
+    "records": 574,
+    "priced": 565,
+    "price_coverage": 0.9843,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "gaming_computers",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_gaming_computers.json",
+    "records": 55,
+    "priced": 54,
+    "price_coverage": 0.9818,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "gaming_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_gaming_devices.json",
+    "records": 1010,
+    "priced": 1010,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "laptop",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_laptop.json",
+    "records": 664,
+    "priced": 659,
+    "price_coverage": 0.9925,
+    "mapping_count": 7,
+    "mappings": [
+      {
+        "attribute": "software.operating_system",
+        "raw_key": "Hệ điều hành",
+        "nonempty": 662,
+        "guard_matched": 434
+      },
+      {
+        "attribute": "display.size",
+        "raw_key": "Kích thước màn hình",
+        "nonempty": 662,
+        "guard_matched": 75
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 598,
+        "guard_matched": 598
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 590,
+        "guard_matched": 590
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số lõi CPU",
+        "nonempty": 647,
+        "guard_matched": 647
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 660,
+        "guard_matched": 442
+      },
+      {
+        "attribute": "display.resolution",
+        "raw_key": "Độ phân giải",
+        "nonempty": 662,
+        "guard_matched": 26
+      }
+    ]
+  },
+  {
+    "source": "phucanh",
+    "category": "mobile_devices_and_tablets",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_mobile_devices_and_tablets.json",
+    "records": 399,
+    "priced": 381,
+    "price_coverage": 0.9549,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "networking_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_networking_devices.json",
+    "records": 401,
+    "priced": 351,
+    "price_coverage": 0.8753,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "office_equipment",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_office_equipment.json",
+    "records": 1154,
+    "priced": 1130,
+    "price_coverage": 0.9792,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "projectors",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_projectors.json",
+    "records": 307,
+    "priced": 272,
+    "price_coverage": 0.886,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "phucanh",
+    "category": "storage_devices",
+    "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_storage_devices.json",
+    "records": 528,
+    "priced": 521,
+    "price_coverage": 0.9867,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_cases",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_cases.json",
+    "records": 200,
+    "priced": 152,
+    "price_coverage": 0.76,
+    "mapping_count": 3,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 10,
+        "guard_matched": 10
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương Hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 32,
+        "guard_matched": 32
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_monitors",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+    "records": 91,
+    "priced": 40,
+    "price_coverage": 0.4396,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 78,
+        "guard_matched": 47
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 10
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn",
+        "nonempty": 80,
+        "guard_matched": 44
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpu_coolers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_cpu_coolers.json",
+    "records": 150,
+    "priced": 131,
+    "price_coverage": 0.8733,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 22,
+        "guard_matched": 22
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpus",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_cpus.json",
+    "records": 73,
+    "priced": 28,
+    "price_coverage": 0.3836,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "cpu.base_power",
+        "raw_key": "Công suất cơ bản của bộ xử lý",
+        "nonempty": 50,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 0,
+        "guard_matched": 0
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 1,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "desktop_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_desktop_computers.json",
+    "records": 117,
+    "priced": 61,
+    "price_coverage": 0.5214,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_gaming_computers.json",
+    "records": 97,
+    "priced": 42,
+    "price_coverage": 0.433,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_gaming_devices.json",
+    "records": 185,
+    "priced": 163,
+    "price_coverage": 0.8811,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "laptop",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_laptop.json",
+    "records": 29,
+    "priced": 23,
+    "price_coverage": 0.7931,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "motherboards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_motherboards.json",
+    "records": 79,
+    "priced": 37,
+    "price_coverage": 0.4684,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "office_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_office_computers.json",
+    "records": 16,
+    "priced": 16,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "power_supplies",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_power_supplies.json",
+    "records": 79,
+    "priced": 59,
+    "price_coverage": 0.7468,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 11,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 51,
+        "guard_matched": 51
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "ram",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+    "records": 74,
+    "priced": 30,
+    "price_coverage": 0.4054,
+    "mapping_count": 6,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 17,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn Ram",
+        "nonempty": 2,
+        "guard_matched": 2
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 8,
+        "guard_matched": 8
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 15,
+        "guard_matched": 14
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại Ram",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 40,
+        "guard_matched": 40
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "storage_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_storage_devices.json",
+    "records": 79,
+    "priced": 24,
+    "price_coverage": 0.3038,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_cases",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_cases.json",
+    "records": 193,
+    "priced": 148,
+    "price_coverage": 0.7668,
+    "mapping_count": 3,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 11,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương Hiệu",
+        "nonempty": 2,
+        "guard_matched": 2
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 27,
+        "guard_matched": 27
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_monitors",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+    "records": 97,
+    "priced": 40,
+    "price_coverage": 0.4124,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 82,
+        "guard_matched": 49
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 10
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn",
+        "nonempty": 86,
+        "guard_matched": 47
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpu_coolers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_cpu_coolers.json",
+    "records": 152,
+    "priced": 131,
+    "price_coverage": 0.8618,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 22,
+        "guard_matched": 22
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpus",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_cpus.json",
+    "records": 78,
+    "priced": 28,
+    "price_coverage": 0.359,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "cpu.base_power",
+        "raw_key": "Công suất cơ bản của bộ xử lý",
+        "nonempty": 49,
+        "guard_matched": 18
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 1,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_gaming_computers.json",
+    "records": 99,
+    "priced": 42,
+    "price_coverage": 0.4242,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_gaming_devices.json",
+    "records": 188,
+    "priced": 164,
+    "price_coverage": 0.8723,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "laptop",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_laptop.json",
+    "records": 29,
+    "priced": 23,
+    "price_coverage": 0.7931,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "motherboards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_motherboards.json",
+    "records": 82,
+    "priced": 37,
+    "price_coverage": 0.4512,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "office_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_office_computers.json",
+    "records": 16,
+    "priced": 16,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "power_supplies",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_power_supplies.json",
+    "records": 75,
+    "priced": 58,
+    "price_coverage": 0.7733,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 11,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 48,
+        "guard_matched": 48
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "ram",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_ram.json",
+    "records": 90,
+    "priced": 30,
+    "price_coverage": 0.3333,
+    "mapping_count": 6,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 17,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn Ram",
+        "nonempty": 2,
+        "guard_matched": 2
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 9,
+        "guard_matched": 9
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 22,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại Ram",
+        "nonempty": 5,
+        "guard_matched": 5
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 43,
+        "guard_matched": 43
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_monitors",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_computer_monitors.json",
+    "records": 98,
+    "priced": 40,
+    "price_coverage": 0.4082,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 84,
+        "guard_matched": 53
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 12,
+        "guard_matched": 10
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn",
+        "nonempty": 87,
+        "guard_matched": 50
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpu_coolers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_cpu_coolers.json",
+    "records": 144,
+    "priced": 128,
+    "price_coverage": 0.8889,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 21,
+        "guard_matched": 21
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpus",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_cpus.json",
+    "records": 78,
+    "priced": 26,
+    "price_coverage": 0.3333,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "cpu.base_power",
+        "raw_key": "Công suất cơ bản của bộ xử lý",
+        "nonempty": 54,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 0,
+        "guard_matched": 0
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 0,
+        "guard_matched": 0
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 0,
+        "guard_matched": 0
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 0,
+        "guard_matched": 0
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "desktop_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_desktop_computers.json",
+    "records": 119,
+    "priced": 61,
+    "price_coverage": 0.5126,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_gaming_devices.json",
+    "records": 189,
+    "priced": 164,
+    "price_coverage": 0.8677,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "laptop",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_laptop.json",
+    "records": 29,
+    "priced": 23,
+    "price_coverage": 0.7931,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "motherboards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_motherboards.json",
+    "records": 85,
+    "priced": 37,
+    "price_coverage": 0.4353,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "office_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_office_computers.json",
+    "records": 16,
+    "priced": 16,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "power_supplies",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_power_supplies.json",
+    "records": 79,
+    "priced": 58,
+    "price_coverage": 0.7342,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 11,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 51,
+        "guard_matched": 51
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "ram",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_ram.json",
+    "records": 88,
+    "priced": 30,
+    "price_coverage": 0.3409,
+    "mapping_count": 6,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 17,
+        "guard_matched": 17
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn Ram",
+        "nonempty": 2,
+        "guard_matched": 2
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 9,
+        "guard_matched": 9
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 19,
+        "guard_matched": 16
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại Ram",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 44,
+        "guard_matched": 44
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "storage_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_storage_devices.json",
+    "records": 64,
+    "priced": 16,
+    "price_coverage": 0.25,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_cases",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_cases.json",
+    "records": 216,
+    "priced": 155,
+    "price_coverage": 0.7176,
+    "mapping_count": 3,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 14,
+        "guard_matched": 14
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương Hiệu",
+        "nonempty": 5,
+        "guard_matched": 5
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 34,
+        "guard_matched": 34
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_monitors",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+    "records": 109,
+    "priced": 42,
+    "price_coverage": 0.3853,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 93,
+        "guard_matched": 55
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 13,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn",
+        "nonempty": 97,
+        "guard_matched": 56
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpu_coolers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cpu_coolers.json",
+    "records": 154,
+    "priced": 131,
+    "price_coverage": 0.8506,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 22,
+        "guard_matched": 22
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpus",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cpus.json",
+    "records": 93,
+    "priced": 26,
+    "price_coverage": 0.2796,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "cpu.base_power",
+        "raw_key": "Công suất cơ bản của bộ xử lý",
+        "nonempty": 62,
+        "guard_matched": 21
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 1,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "desktop_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_desktop_computers.json",
+    "records": 138,
+    "priced": 61,
+    "price_coverage": 0.442,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_gaming_computers.json",
+    "records": 117,
+    "priced": 42,
+    "price_coverage": 0.359,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_gaming_devices.json",
+    "records": 197,
+    "priced": 165,
+    "price_coverage": 0.8376,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "graphics_cards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_graphics_cards.json",
+    "records": 226,
+    "priced": 35,
+    "price_coverage": 0.1549,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 85,
+        "guard_matched": 85
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 21,
+        "guard_matched": 21
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "laptop",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_laptop.json",
+    "records": 29,
+    "priced": 23,
+    "price_coverage": 0.7931,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "motherboards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_motherboards.json",
+    "records": 103,
+    "priced": 38,
+    "price_coverage": 0.3689,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "office_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_office_computers.json",
+    "records": 16,
+    "priced": 16,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "power_supplies",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_power_supplies.json",
+    "records": 82,
+    "priced": 59,
+    "price_coverage": 0.7195,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 11,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 53,
+        "guard_matched": 53
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "ram",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_ram.json",
+    "records": 105,
+    "priced": 30,
+    "price_coverage": 0.2857,
+    "mapping_count": 6,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 19,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn Ram",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 13,
+        "guard_matched": 13
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 22,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại Ram",
+        "nonempty": 6,
+        "guard_matched": 6
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 51,
+        "guard_matched": 51
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "storage_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_storage_devices.json",
+    "records": 84,
+    "priced": 16,
+    "price_coverage": 0.1905,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_cases",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_cases.json",
+    "records": 218,
+    "priced": 157,
+    "price_coverage": 0.7202,
+    "mapping_count": 3,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 14,
+        "guard_matched": 14
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương Hiệu",
+        "nonempty": 5,
+        "guard_matched": 5
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 34,
+        "guard_matched": 34
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_monitors",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+    "records": 109,
+    "priced": 41,
+    "price_coverage": 0.3761,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 93,
+        "guard_matched": 55
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 13,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn",
+        "nonempty": 97,
+        "guard_matched": 56
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpu_coolers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cpu_coolers.json",
+    "records": 161,
+    "priced": 140,
+    "price_coverage": 0.8696,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 22,
+        "guard_matched": 22
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpus",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cpus.json",
+    "records": 93,
+    "priced": 26,
+    "price_coverage": 0.2796,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "cpu.base_power",
+        "raw_key": "Công suất cơ bản của bộ xử lý",
+        "nonempty": 62,
+        "guard_matched": 21
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 1,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_gaming_computers.json",
+    "records": 117,
+    "priced": 42,
+    "price_coverage": 0.359,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_gaming_devices.json",
+    "records": 198,
+    "priced": 166,
+    "price_coverage": 0.8384,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "graphics_cards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_graphics_cards.json",
+    "records": 226,
+    "priced": 36,
+    "price_coverage": 0.1593,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 85,
+        "guard_matched": 85
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 21,
+        "guard_matched": 21
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "laptop",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_laptop.json",
+    "records": 29,
+    "priced": 23,
+    "price_coverage": 0.7931,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "motherboards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_motherboards.json",
+    "records": 104,
+    "priced": 39,
+    "price_coverage": 0.375,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "office_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_office_computers.json",
+    "records": 16,
+    "priced": 16,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "power_supplies",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_power_supplies.json",
+    "records": 84,
+    "priced": 61,
+    "price_coverage": 0.7262,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 12,
+        "guard_matched": 12
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 54,
+        "guard_matched": 54
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "ram",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_ram.json",
+    "records": 105,
+    "priced": 30,
+    "price_coverage": 0.2857,
+    "mapping_count": 6,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 19,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn Ram",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 13,
+        "guard_matched": 13
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 22,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại Ram",
+        "nonempty": 6,
+        "guard_matched": 6
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 51,
+        "guard_matched": 51
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "storage_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_storage_devices.json",
+    "records": 84,
+    "priced": 16,
+    "price_coverage": 0.1905,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_cases",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_cases.json",
+    "records": 218,
+    "priced": 157,
+    "price_coverage": 0.7202,
+    "mapping_count": 3,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 14,
+        "guard_matched": 14
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương Hiệu",
+        "nonempty": 5,
+        "guard_matched": 5
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 34,
+        "guard_matched": 34
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "computer_monitors",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+    "records": 111,
+    "priced": 43,
+    "price_coverage": 0.3874,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "display.panel",
+        "raw_key": "Công nghệ tấm nền",
+        "nonempty": 95,
+        "guard_matched": 56
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 3,
+        "guard_matched": 3
+      },
+      {
+        "attribute": "display.panel",
+        "raw_key": "Tấm nền",
+        "nonempty": 13,
+        "guard_matched": 11
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "display.refresh",
+        "raw_key": "Tần số quét màn",
+        "nonempty": 99,
+        "guard_matched": 58
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpu_coolers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cpu_coolers.json",
+    "records": 161,
+    "priced": 140,
+    "price_coverage": 0.8696,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 22,
+        "guard_matched": 22
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "cpus",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cpus.json",
+    "records": 94,
+    "priced": 27,
+    "price_coverage": 0.2872,
+    "mapping_count": 5,
+    "mappings": [
+      {
+        "attribute": "cpu.base_power",
+        "raw_key": "Công suất cơ bản của bộ xử lý",
+        "nonempty": 63,
+        "guard_matched": 22
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.threads",
+        "raw_key": "Số luồng",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "cpu.cores",
+        "raw_key": "Số nhân",
+        "nonempty": 1,
+        "guard_matched": 1
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 1,
+        "guard_matched": 1
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_gaming_computers.json",
+    "records": 118,
+    "priced": 43,
+    "price_coverage": 0.3644,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "gaming_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_gaming_devices.json",
+    "records": 198,
+    "priced": 166,
+    "price_coverage": 0.8384,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "graphics_cards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_graphics_cards.json",
+    "records": 226,
+    "priced": 36,
+    "price_coverage": 0.1593,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 85,
+        "guard_matched": 85
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 21,
+        "guard_matched": 21
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "laptop",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_laptop.json",
+    "records": 29,
+    "priced": 23,
+    "price_coverage": 0.7931,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "motherboards",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_motherboards.json",
+    "records": 105,
+    "priced": 40,
+    "price_coverage": 0.381,
+    "mapping_count": 1,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 4,
+        "guard_matched": 4
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "office_computers",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_office_computers.json",
+    "records": 16,
+    "priced": 16,
+    "price_coverage": 1.0,
+    "mapping_count": 0,
+    "mappings": []
+  },
+  {
+    "source": "thuancomputer",
+    "category": "power_supplies",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_power_supplies.json",
+    "records": 84,
+    "priced": 61,
+    "price_coverage": 0.7262,
+    "mapping_count": 2,
+    "mappings": [
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 12,
+        "guard_matched": 12
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 54,
+        "guard_matched": 54
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "ram",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_ram.json",
+    "records": 105,
+    "priced": 30,
+    "price_coverage": 0.2857,
+    "mapping_count": 6,
+    "mappings": [
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn RAM",
+        "nonempty": 19,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Chuẩn Ram",
+        "nonempty": 4,
+        "guard_matched": 4
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Hãng sản xuất",
+        "nonempty": 13,
+        "guard_matched": 13
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại RAM",
+        "nonempty": 22,
+        "guard_matched": 19
+      },
+      {
+        "attribute": "memory.technology",
+        "raw_key": "Loại Ram",
+        "nonempty": 6,
+        "guard_matched": 6
+      },
+      {
+        "attribute": "manufacturer.brand",
+        "raw_key": "Thương hiệu",
+        "nonempty": 51,
+        "guard_matched": 51
+      }
+    ]
+  },
+  {
+    "source": "thuancomputer",
+    "category": "storage_devices",
+    "file": "data\\processed\\thuancomputer\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_storage_devices.json",
+    "records": 84,
+    "priced": 16,
+    "price_coverage": 0.1905,
+    "mapping_count": 0,
+    "mappings": []
+  }
+]

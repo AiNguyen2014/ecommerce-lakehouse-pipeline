@@ -242,7 +242,20 @@ def run(config,args):
     if output.exists() or output.is_relative_to((args.repo_root/'data').resolve()): raise ValueError('output:existing_or_bronze_path')
     if getattr(args,'ozone',False):
         store=ozone_inputs.OzoneStore(ozone_inputs.env_client(endpoint=args.ozone_endpoint),args.ozone_bucket)
-        discovered,skipped=ozone_inputs.discover_units(config,store)
+        # Support batch-scoped filter via --ingest-date / --batch-id args
+        ingest_date = getattr(args, 'ingest_date', None)
+        batch_id = getattr(args, 'batch_id', None)
+        if ingest_date is not None:
+            # validate format YYYY-MM-DD
+            import re
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', ingest_date):
+                raise ValueError('ingest_date:format_must_be_YYYY-MM-DD')
+        if batch_id is not None:
+            if not batch_id.endswith('Z'):
+                raise ValueError('batch_id:must_end_with_Z')
+        discovered,skipped=ozone_inputs.discover_units(config,store,
+                                                        ingest_date=ingest_date,
+                                                        batch_id=batch_id)
         selected,coverage=ozone_inputs.select_units(config,discovered,args.representative)
         if not selected: raise ValueError('ozone:no_committed_units_selected')
         ozone_staged_root=output/'staged_ozone'

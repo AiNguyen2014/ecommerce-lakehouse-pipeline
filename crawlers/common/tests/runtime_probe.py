@@ -64,8 +64,10 @@ if source in {'hoanghamobile', 'phucanh', 'thuancomputer'}:
             calls.append(['listing', 'laptop', url])
             return fixture
         return detail
+    importlib.import_module('src.crawler')
     patches.append(patch('src.crawler.fetch_html', side_effect=fetch))
 elif source == 'fptshop':
+    importlib.import_module('src.crawler')
     patches.append(patch('src.crawler.fetch_html', return_value=detail_html))
 elif source == 'phongvu':
     class Crawler:
@@ -78,35 +80,15 @@ elif source == 'phongvu':
                 {'sku': 'fixture-1', 'name': 'Laptop', 'link': {'as': {'pathname': '/fixture.html'}}}
             ]}}}
             return '<script id="__NEXT_DATA__" type="application/json">' + json.dumps(data) + '</script>'
+    importlib.import_module('src.crawler')
     patches.append(patch('src.crawler.PhongVuCrawler', Crawler))
-elif source == 'ebay':
-    package = types.ModuleType('crawler')
-    package.__path__ = [str(source_root / 'crawler')]
-    sys.modules['crawler'] = package
-    auth = types.ModuleType('crawler.auth')
-    auth.TokenManager = lambda: None
-    sys.modules['crawler.auth'] = auth
-    client_module = types.ModuleType('crawler.ebay_client')
-    class Client:
-        def __init__(self, token, limiter, **kwargs):
-            self.limiter = limiter
-
-        def request(self, path, marketplace, params=None):
-            self.limiter.reserve()
-            if 'search' in path:
-                calls.append(['listing', marketplace, params['q'], params['offset']])
-                return {'itemSummaries': [{'itemId': 'fixture-1'}], 'next': 'more'}
-            return {'itemId': 'fixture-1', 'title': 'Laptop', 'price': {'value': '100', 'currency': 'USD'}}
-    client_module.EbayClient = Client
-    sys.modules['crawler.ebay_client'] = client_module
-
 for active in patches:
     active.start()
-entry = importlib.import_module('src.main' if source != 'ebay' else 'main')
+entry = importlib.import_module('src.main')
 with tempfile.TemporaryDirectory() as directory:
     scratch = Path(directory)
     entry.PROJECT_ROOT = scratch
-    keys = ['ebay_us__computer__laptop', 'ebay_gb__storage__ssd'] if source == 'ebay' else ['laptops' if source == 'fptshop' else 'laptop']
+    keys = ['laptops' if source == 'fptshop' else 'laptop']
     if source == 'phucanh' and os.getenv('PROBE_SCENARIO') == 'api_range':
         keys = ['computer_components']
     for index, key in enumerate(keys):
@@ -125,19 +107,6 @@ with tempfile.TemporaryDirectory() as directory:
             assert rows[0]['price'] == 2790000
             assert rows[0]['stock_quantity'] == 10
         assert (output.parent / f'_SUCCESS_{key}').exists()
-    if source == 'ebay':
-        from crawler.rate_limiter import DailyBudgetExhausted, DailyRateLimiter
-        limiter = DailyRateLimiter(scratch / 'state/ebay.sqlite3', daily_limit=5, safety_margin=1)
-        assert limiter.calls_used() == 4
-        try:
-            limiter.reserve()
-        except DailyBudgetExhausted:
-            pass
-        else:
-            raise AssertionError('Quota failed to stop')
-        assert limiter.calls_used() == 4
-        from crawler.state_store import ItemStateStore
-        assert ItemStateStore(scratch / 'state/ebay.sqlite3').get('EBAY_US', 'fixture-1') is None
     logging.shutdown()
 for active in patches:
     active.stop()

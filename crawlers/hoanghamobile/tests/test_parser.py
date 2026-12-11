@@ -66,6 +66,33 @@ class ParserTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_product_detail("<html>blocked</html>", {"product_url": self.url})
 
+    def test_current_card_markup_is_parsed(self):
+        # 2026-12-08: the live listing renders <article data-category-product> cards.
+        html = ('<article data-category-product data-product-id="4964">'
+                '<a href="/laptop/laptop-m-smart-mbook-1409a" data-product-detail-link>'
+                'M-SMART MBOOK 1409A</a>'
+                '<img data-product-image src="https://i.hoanghamobile.vn/Uploads/mbook-1409a-1.png;p=thumb-md">'
+                '<p data-product-price>2.790.000&#x111;</p>'
+                '<p data-product-last-price>4.990.000&#x111;</p>'
+                '<button data-sku="M1409A"></button></article>')
+        products = parse_listing(html, "laptop", self.url)
+        self.assertEqual(len(products), 1)
+        record = products[0]
+        self.assertEqual(record["product_url"], "https://hoanghamobile.com/laptop/laptop-m-smart-mbook-1409a")
+        self.assertEqual(record["name"], "M-SMART MBOOK 1409A")
+        self.assertEqual(record["price"], 2790000)
+        self.assertEqual(record["original_price"], 4990000)
+        self.assertEqual(record["product_id"], "4964")
+        self.assertEqual(record["sku"], "M1409A")
+        self.assertTrue(record["image_url"].startswith("https://i.hoanghamobile.vn/"))
+
+    def test_current_cards_ignore_navigation_links(self):
+        # Brand/filter links are not products and must not create records.
+        html = ('<article data-category-product data-product-id="9214">'
+                '<a href="/laptop/colorful" title="Colorful"><img alt="Colorful"></a></article>'
+                '<a href="/tin-tuc/laptop-oled-co-ben-khong-tuan-van/">Tin tức</a>')
+        self.assertEqual(parse_listing(html, "laptop", self.url), [])
+
     def test_urls_and_unknown_prices(self):
         for url in ["javascript:void(0)", "https://example.test/product",
                     "https://127.0.0.1/product", "https://evil.hoanghamobile.com/p",

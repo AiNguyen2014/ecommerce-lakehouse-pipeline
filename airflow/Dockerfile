@@ -1,11 +1,6 @@
 
 FROM apache/airflow:3.3.1 AS airflow-base
 
-USER root
-# The Silver/Gold DAGs trigger spark-submit on the remote Spark host over SSH.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openssh-client \
-    && rm -rf /var/lib/apt/lists/*
 USER airflow
 
 RUN pip install --no-cache-dir \
@@ -15,11 +10,6 @@ RUN pip install --no-cache-dir \
 # Extend the deployed FAB image; preserve auth/metadata dependencies.
 FROM lakehouse-airflow:3.3.1-fab AS crawler-runtime
 USER root
-# Also carry the SSH client into the scheduler/executor image (tasks trigger
-# remote spark-submit over SSH).
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openssh-client \
-    && rm -rf /var/lib/apt/lists/*
 RUN python -m venv /opt/crawler-venv && chown -R airflow:0 /opt/crawler-venv
 COPY requirements-crawlers.lock.txt /tmp/requirements-crawlers.lock.txt
 USER airflow

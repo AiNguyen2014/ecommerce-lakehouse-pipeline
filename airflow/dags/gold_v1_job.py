@@ -58,7 +58,7 @@ def build_spark_submit_command(*, master_container=DEFAULT_CONTAINER,
              '--deploy-mode', 'client', '--driver-memory', '1g',
              '--executor-memory', '1536m', '--executor-cores', '2',
              '--total-executor-cores', '2', '--conf', 'spark.ui.enabled=false',
-             '--conf', 'spark.driver.host=spark-master',
+             '--conf', 'spark.driver.host=asus-spark-iceberg-spark-master-o3fs-1',
              '--conf', 'spark.driver.bindAddress=0.0.0.0',
              '--conf', f'spark.executorEnv.PYTHONPATH={repo_path}/gold-pilot',
              f'{repo_path}/gold-pilot/gold/jobs/gold_v1.py', '--spark']

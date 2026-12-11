@@ -143,7 +143,8 @@ def _crawler_categories(config):
     return known
 
 
-def discover_units(config, store, *, max_units_per_source=2000):
+def discover_units(config, store, *, max_units_per_source=2000,
+                   ingest_date=None, batch_id=None):
     """Find committed Ozone units that belong to a configured (source, category).
 
     A unit whose category is not in the profiled ``units`` allowlist is only
@@ -174,6 +175,13 @@ def discover_units(config, store, *, max_units_per_source=2000):
             key = (m['source'], m['category'])
             if key not in units and key not in crawler_known:
                 skipped.append({'prefix': prefix, 'reason': 'unit_not_configured'})
+                continue
+            # Batch scope filter: if ingest_date/batch_id provided, must match exactly
+            if ingest_date is not None and m['ingest_date'] != ingest_date:
+                skipped.append({'prefix': prefix, 'reason': 'ingest_date_mismatch'})
+                continue
+            if batch_id is not None and m['batch_id'] != batch_id:
+                skipped.append({'prefix': prefix, 'reason': 'batch_id_mismatch'})
                 continue
             obj = store.head(prefix + '/products.jsonl')
             if obj['size'] != pin['size_bytes']:

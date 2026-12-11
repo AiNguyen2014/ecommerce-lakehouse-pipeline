@@ -1,7 +1,7 @@
 """Explicit one-source, at-most-two-page pilot, before/after process-tree sampling.
 
 Use from a source directory. Raw/output artifacts go to a fresh local pilot folder.
-eBay is intentionally excluded from live probes (use the offline API test).
+Only the six Vietnamese suppliers are in scope for crawler performance probes.
 """
 import argparse
 import importlib

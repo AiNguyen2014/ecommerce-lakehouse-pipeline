@@ -1,5 +1,5 @@
 """One runtime configuration surface; reading configuration never touches storage."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 import os
 from pathlib import Path
@@ -62,6 +62,30 @@ class TransferConfig:
     def ensure_ingest_date_allowed(self, ingest_date: str) -> None:
         if self.is_excluded_ingest_date(ingest_date):
             raise ValueError(f'Ingest date is excluded from transfer migration: {ingest_date}')
+
+    @classmethod
+    def from_profile(cls, profile: str, *, data_root: Path | None = None, ingest_date: str | None = None):
+        """Build an explicit, fail-closed runtime profile.
+
+        Profiles select storage boundaries; credentials remain in Airflow connections.
+        """
+        if profile == 'production':
+            config = cls.from_env()
+            if config.bucket != 'lakehouse-bronze' or config.connection_id != 'ozone_s3':
+                raise ValueError('production profile requires lakehouse-bronze + ozone_s3')
+            return config
+        if profile == 'acceptance_qualityfix':
+            root = data_root or Path('/opt/airflow/data/acceptance')
+            if not ingest_date:
+                raise ValueError('acceptance_qualityfix requires ingest_date')
+            processed = root / 'processed' / ingest_date.replace('-', '')
+            return replace(cls.from_env(),
+                           data_root=root,
+                           processed_root=processed,
+                           state_path=root / 'state/transfer/acceptance_qualityfix.sqlite3',
+                           bucket='lakehouse-bronze-acceptance-qualityfix-20261208',
+                           connection_id='ozone_s3_acceptance')
+        raise ValueError(f'Unknown lakehouse profile: {profile}')
 
     @classmethod
     def from_env(cls):

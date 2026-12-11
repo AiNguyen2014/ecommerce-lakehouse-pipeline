@@ -58,6 +58,27 @@ class ParserTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_product_detail("<html>blocked</html>", {"product_url": self.url})
 
+    def test_current_card_markup_is_parsed(self):
+        # 2026-12-08: the live listing renders article.at cards.
+        html = ('<article class="at"><div class="at-im">'
+                '<a class="ia" href="/laptop-asus-vivobook-14-x1404v/">'
+                '<img src="https://cdn.thuancomputer.com/laptop.png"></a></div>'
+                '<div class="at-tx"><h3><a href="/laptop-asus-vivobook-14-x1404v/">'
+                'Laptop ASUS Vivobook 14</a></h3><div class="pp"><del>17.999.000 ₫</del>'
+                '<b>15.890.000 ₫</b></div><button data-pid="20824"></button></div></article>')
+        products = parse_listing(html, "laptop", self.url)
+        self.assertEqual(len(products), 1)
+        record = products[0]
+        self.assertEqual(record["product_url"], "https://thuancomputer.com/laptop-asus-vivobook-14-x1404v/")
+        self.assertEqual(record["price"], 15890000)
+        self.assertEqual(record["original_price"], 17999000)
+        self.assertEqual(record["product_id"], "20824")
+        self.assertTrue(record["image_url"].startswith("https://cdn.thuancomputer.com/"))
+
+    def test_current_cards_ignore_category_navigation(self):
+        html = '<a href="/laptop-gaming/">Laptop Gaming</a><div class="cp-tiles"></div>'
+        self.assertEqual(parse_listing(html, "laptop", self.url), [])
+
     def test_urls_and_unknown_prices(self):
         for url in ["javascript:void(0)", "https://example.test/product",
                     "https://127.0.0.1/product", "https://evil.thuancomputer.com/p",

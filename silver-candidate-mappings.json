@@ -1,0 +1,3262 @@
+[
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Cảm biến",
+    "raw_key": "Cảm biến",
+    "canonical_attribute_id": "camera.sensor",
+    "observed_nonempty": 3,
+    "distinct_values": 3,
+    "observed_shapes": {
+      "string": 3
+    },
+    "top_values": [
+      [
+        "1/3\" Progressive CMOS",
+        1
+      ],
+      [
+        "CMOS 1 inch stacked thế hệ mới",
+        1
+      ],
+      [
+        "CMOS 1/1.7 inch",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 7,
+        "value": "1/3\" Progressive CMOS",
+        "shape": "string",
+        "product": "Camera IP ngoài trời 360 độ 5MP IMOU S51FEP Full Color"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 15,
+        "value": "CMOS 1 inch stacked thế hệ mới",
+        "shape": "string",
+        "product": "DJI Pocket 4 Standard Combo"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 19,
+        "value": "CMOS 1/1.7 inch",
+        "shape": "string",
+        "product": "DJI Pocket 3 Standard Combo"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Tốc độ khung hình",
+    "raw_key": "Tốc độ khung hình",
+    "canonical_attribute_id": "camera.frame_rate",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "20fps@5MP",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 7,
+        "value": "20fps@5MP",
+        "shape": "string",
+        "product": "Camera IP ngoài trời 360 độ 5MP IMOU S51FEP Full Color"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "camera.resolution",
+    "observed_nonempty": 26,
+    "distinct_values": 19,
+    "observed_shapes": {
+      "string": 26
+    },
+    "top_values": [
+      [
+        "3MP",
+        3
+      ],
+      [
+        "7680×4320 (16:9) 6144×6144 (1:1)",
+        3
+      ],
+      [
+        "Chụp đơn: Khoảng 37 MP",
+        2
+      ],
+      [
+        "3648×2736",
+        2
+      ],
+      [
+        "Ảnh (Ultra Photo): 37MP (7040×5288, 6144×6144) 33MP (7680×4320) Photo (Standard): 9MP (3520×2644, 3072×3072) 8MP (3840×2160) Scenic Panorama: 200MP (20224×10112)",
+        2
+      ],
+      [
+        "3MP (2304×1296)",
+        1
+      ],
+      [
+        "5MP (2688 x 1664 px)",
+        1
+      ],
+      [
+        "50MP (8192x6144) 37MP (8192x4608) 12.5MP (4096x3072) 9MP (4096x2304)",
+        1
+      ],
+      [
+        "50MP: 8192×6144 (4:3) 37MP: 8192×4608 (16:9) 12MP: 4096×3072 (4:3) 9MP: 4096×2304 (16:9)",
+        1
+      ],
+      [
+        "3MP (2560 × 1440 px)",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 1,
+        "value": "3MP (2304×1296)",
+        "shape": "string",
+        "product": "Camera IP 360 độ 3MP Imou IPC-A32EP"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 2,
+        "value": "5MP (2688 x 1664 px)",
+        "shape": "string",
+        "product": "Camera IP 360 độ 5MP IMOU IPC-A52P"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 3,
+        "value": "50MP (8192x6144) 37MP (8192x4608) 12.5MP (4096x3072) 9MP (4096x2304)",
+        "shape": "string",
+        "product": "Camera hành trình Insta 360 Ace Pro 2 (Dual Battery) chính hãng"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 4,
+        "value": "50MP: 8192×6144 (4:3) 37MP: 8192×4608 (16:9) 12MP: 4096×3072 (4:3) 9MP: 4096×2304 (16:9)",
+        "shape": "string",
+        "product": "Camera hành trình Insta360 Go Ultra Hello Kitty Bundle"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 5,
+        "value": "3MP (2560 × 1440 px)",
+        "shape": "string",
+        "product": "Camera IP EZVIZ H6C Pro 2K 3MP 360 độ"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Độ phân giải video",
+    "raw_key": "Độ phân giải video",
+    "canonical_attribute_id": "camera.video_resolution",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "Tối đa 8K",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 13,
+        "value": "Tối đa 8K",
+        "shape": "string",
+        "product": "Camera hành trình Insta 360 X6 Standard chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "camera",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Ống kính",
+    "raw_key": "Ống kính",
+    "canonical_attribute_id": "camera.lens",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "3.6mm cố định",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_camera.json",
+        "line": 7,
+        "value": "3.6mm cố định",
+        "shape": "string",
+        "product": "Camera IP ngoài trời 360 độ 5MP IMOU S51FEP Full Color"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Kích thước",
+    "raw_key": "Kích thước",
+    "canonical_attribute_id": "display.size",
+    "observed_nonempty": 21,
+    "distinct_values": 21,
+    "observed_shapes": {
+      "string": 21
+    },
+    "top_values": [
+      [
+        "27 inch",
+        1
+      ],
+      [
+        "611.3 x 170.0 x 474.6mm",
+        1
+      ],
+      [
+        "Không chân đế: 614 x 368 x 60 mm Có chân đế: 614 x 462 x 215 mm",
+        1
+      ],
+      [
+        "Có chân đế: 539.4 x 413.6 x 215 mm Không chân đế: 539.4 x 321.3 x 45.7 mm",
+        1
+      ],
+      [
+        "Có chân đế: 613.19 x 449.89 x 190 mm Không chân đế: 613.19 x 362.99 x 52.74 mm",
+        1
+      ],
+      [
+        "Có chân đế: 614.7 x 581.8 x 249.1 mm Không chân đế: 614.7 x 365.4 x 68.1 mm",
+        1
+      ],
+      [
+        "542 x 201 x 416 mm",
+        1
+      ],
+      [
+        "Có chân đế: 53.9 x 44.3 x 18.9 cm Không có chân đế: 53.9 x 32.2 x 4.7 cm",
+        1
+      ],
+      [
+        "Có chân đế: 61.5 × 47.8 × 22.1 cm Không chân đế : 61.5 × 36.3 × 4.6 cm",
+        1
+      ],
+      [
+        "613 x 453.4 x 200.9 mm (Vỏ hộp)",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "27 inch",
+        "shape": "string",
+        "product": "Màn hình gaming ASUS TUF VG27AQ5F 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "611.3 x 170.0 x 474.6mm",
+        "shape": "string",
+        "product": "Màn hình Xiaomi A27I 2026 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "Không chân đế: 614 x 368 x 60 mm Có chân đế: 614 x 462 x 215 mm",
+        "shape": "string",
+        "product": "Màn hình Gaming Philips 27M2N3500PF 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "Có chân đế: 539.4 x 413.6 x 215 mm Không chân đế: 539.4 x 321.3 x 45.7 mm",
+        "shape": "string",
+        "product": "Màn hình LG 24U631A-B 24 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "Có chân đế: 613.19 x 449.89 x 190 mm Không chân đế: 613.19 x 362.99 x 52.74 mm",
+        "shape": "string",
+        "product": "Màn hình Viewsonic VA2708-2K-MHD 27 inch"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tấm nền",
+    "raw_key": "Tấm nền",
+    "canonical_attribute_id": "display.panel",
+    "observed_nonempty": 26,
+    "distinct_values": 3,
+    "observed_shapes": {
+      "string": 26
+    },
+    "top_values": [
+      [
+        "IPS",
+        23
+      ],
+      [
+        "VA",
+        2
+      ],
+      [
+        "Fast IPS",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "Fast IPS",
+        "shape": "string",
+        "product": "Màn hình gaming ASUS TUF VG27AQ5F 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình Xiaomi A27I 2026 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình Gaming Philips 27M2N3500PF 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình LG 24U631A-B 24 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình Viewsonic VA2708-2K-MHD 27 inch"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tần số quét",
+    "raw_key": "Tần số quét",
+    "canonical_attribute_id": "display.refresh",
+    "observed_nonempty": 26,
+    "distinct_values": 10,
+    "observed_shapes": {
+      "string": 26
+    },
+    "top_values": [
+      [
+        "100 Hz",
+        6
+      ],
+      [
+        "120 Hz",
+        6
+      ],
+      [
+        "144 Hz",
+        4
+      ],
+      [
+        "60 Hz",
+        3
+      ],
+      [
+        "200 Hz",
+        2
+      ],
+      [
+        "220Hz",
+        1
+      ],
+      [
+        "260 Hz",
+        1
+      ],
+      [
+        "240 Hz",
+        1
+      ],
+      [
+        "62 Hz",
+        1
+      ],
+      [
+        "165 Hz",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "220Hz",
+        "shape": "string",
+        "product": "Màn hình gaming ASUS TUF VG27AQ5F 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "144 Hz",
+        "shape": "string",
+        "product": "Màn hình Xiaomi A27I 2026 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "260 Hz",
+        "shape": "string",
+        "product": "Màn hình Gaming Philips 27M2N3500PF 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "100 Hz",
+        "shape": "string",
+        "product": "Màn hình LG 24U631A-B 24 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "100 Hz",
+        "shape": "string",
+        "product": "Màn hình Viewsonic VA2708-2K-MHD 27 inch"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "display.resolution",
+    "observed_nonempty": 1,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 1
+    },
+    "top_values": [
+      [
+        "2K QHD (2560 x 1440)",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "2K QHD (2560 x 1440)",
+        "shape": "string",
+        "product": "Màn hình gaming ASUS TUF VG27AQ5F 27 inch"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "cellphones",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ phân giải màn hình",
+    "raw_key": "Độ phân giải màn hình",
+    "canonical_attribute_id": "display.resolution",
+    "observed_nonempty": 26,
+    "distinct_values": 8,
+    "observed_shapes": {
+      "string": 26
+    },
+    "top_values": [
+      [
+        "1920 x 1080 pixels",
+        14
+      ],
+      [
+        "2560 x 1440 pixels",
+        5
+      ],
+      [
+        "2560 × 1440 pixels",
+        2
+      ],
+      [
+        "3840 x 2160 pixels",
+        1
+      ],
+      [
+        "3840 x 2160 pixxels",
+        1
+      ],
+      [
+        "1920 × 1080 pixels",
+        1
+      ],
+      [
+        "1920 x1080 pixels",
+        1
+      ],
+      [
+        "2560 x 1440",
+        1
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "2560 × 1440 pixels",
+        "shape": "string",
+        "product": "Màn hình gaming ASUS TUF VG27AQ5F 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "1920 x 1080 pixels",
+        "shape": "string",
+        "product": "Màn hình Xiaomi A27I 2026 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "2560 x 1440 pixels",
+        "shape": "string",
+        "product": "Màn hình Gaming Philips 27M2N3500PF 27 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "2560 x 1440 pixels",
+        "shape": "string",
+        "product": "Màn hình LG 24U631A-B 24 inch"
+      },
+      {
+        "file": "data\\processed\\cellphones\\ingest_date=2026-10-16\\batch=20261016T020000Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "2560 x 1440 pixels",
+        "shape": "string",
+        "product": "Màn hình Viewsonic VA2708-2K-MHD 27 inch"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "fptshop",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Cảm biến",
+    "raw_key": "Cảm biến",
+    "canonical_attribute_id": "camera.sensor",
+    "observed_nonempty": 6,
+    "distinct_values": 2,
+    "observed_shapes": {
+      "string": 6
+    },
+    "top_values": [
+      [
+        "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        3
+      ],
+      [
+        "CMOS 1/2.3 inch",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 143,
+        "value": "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 150,
+        "value": "CMOS 1/2.3 inch",
+        "shape": "string",
+        "product": "Flycam DJI Mini 3 Fly More Combo Plus (DJI RC) (GL)"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+        "line": 139,
+        "value": "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+        "line": 146,
+        "value": "CMOS 1/2.3 inch",
+        "shape": "string",
+        "product": "Flycam DJI Mini 3 Fly More Combo Plus (DJI RC) (GL)"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cameras.json",
+        "line": 140,
+        "value": "Kép 1/1.1 inch vuông, dải tương phản động 13,5 stop",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "fptshop",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Ống kính",
+    "raw_key": "Ống kính",
+    "canonical_attribute_id": "camera.lens",
+    "observed_nonempty": 3,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 3
+    },
+    "top_values": [
+      [
+        "Không thể thay thế",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 143,
+        "value": "Không thể thay thế",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_cameras.json",
+        "line": 139,
+        "value": "Không thể thay thế",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      },
+      {
+        "file": "data\\processed\\fptshop\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_cameras.json",
+        "line": 140,
+        "value": "Không thể thay thế",
+        "shape": "string",
+        "product": "Camera hành động DJI Osmo 360 II Adventure Combo"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Cổng giao tiếp",
+    "raw_key": "Cổng giao tiếp",
+    "canonical_attribute_id": "connectivity.interfaces",
+    "observed_nonempty": 18,
+    "distinct_values": 3,
+    "observed_shapes": {
+      "string": 18
+    },
+    "top_values": [
+      [
+        "HDMIDisplayPortUSB-CĐầu ra tai nghe",
+        6
+      ],
+      [
+        "2x HDMI™ Cable (2.0)1x DisplayPort1x Jack tai nghe",
+        6
+      ],
+      [
+        "2x HDMI 2.01x DisplayPort 1.4 (hỗ trợ DSC)Đầu ra tai nghe 3 cực (Chỉ âm thanh)",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 25,
+        "value": "HDMIDisplayPortUSB-CĐầu ra tai nghe",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 27G640A-B (27 icnh/QHD/IPS/300Hz/1ms/loa/USB-C 15W) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 36,
+        "value": "2x HDMI™ Cable (2.0)1x DisplayPort1x Jack tai nghe",
+        "shape": "string",
+        "product": "Màn hình MSI MAG 255F X24 (24.5 inch/FHD/IPS/240Hz/0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 42,
+        "value": "2x HDMI 2.01x DisplayPort 1.4 (hỗ trợ DSC)Đầu ra tai nghe 3 cực (Chỉ âm thanh)",
+        "shape": "string",
+        "product": "Màn hình Gaming LG UltraGear 27G440A-B (27 inch/FHD/IPS/240HZ/1mS) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 25,
+        "value": "HDMIDisplayPortUSB-CĐầu ra tai nghe",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 27G640A-B (27 icnh/QHD/IPS/300Hz/1ms/loa/USB-C 15W) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 36,
+        "value": "2x HDMI™ Cable (2.0)1x DisplayPort1x Jack tai nghe",
+        "shape": "string",
+        "product": "Màn hình MSI MAG 255F X24 (24.5 inch/FHD/IPS/240Hz/0.5ms) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Kích thước",
+    "raw_key": "Kích thước",
+    "canonical_attribute_id": "display.size",
+    "observed_nonempty": 434,
+    "distinct_values": 68,
+    "observed_shapes": {
+      "string": 434
+    },
+    "top_values": [
+      [
+        "27 inch",
+        26
+      ],
+      [
+        "808.6 x 424.1 x 250.6 mm",
+        12
+      ],
+      [
+        "34 inch",
+        6
+      ],
+      [
+        "Có chân đế: 613.49 x 201.00 x 437.52 mm Không chân đế: 613.49 x 49.69 x 362.46 mm",
+        6
+      ],
+      [
+        "Có chân đế: 492.5 x 378.4 x 200.8 mm Không chân đế: 492.5 x 284.6 x 50.7 mm",
+        6
+      ],
+      [
+        "613.68 x 365.77 x 57.44 mm",
+        6
+      ],
+      [
+        "27 inch / 68,4 cm",
+        6
+      ],
+      [
+        "34 inch / 86.36 cm",
+        6
+      ],
+      [
+        "53.18 x 35.00 x 3.97 cm",
+        6
+      ],
+      [
+        "Có chân đế: 61.22 x 53.61 x 19.04 cm Không chân đế: 61.22 x 36.29 x 4.69 cm",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "27 inch",
+        "shape": "string",
+        "product": "Màn hình MSI MAG 275QF E20 (27 inch/WQHD/IPS/200Hz/0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 11,
+        "value": "808.6 x 424.1 x 250.6 mm",
+        "shape": "string",
+        "product": "Màn hình MSI MD342CQPW (34 inch/UWQHD/VA/120Hz/1ms/loa/USB-C/cong/Đen)"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 12,
+        "value": "808.6 x 424.1 x 250.6 mm",
+        "shape": "string",
+        "product": "Màn hình MSI MD342CQP (34 inch/UWQHD/VA/120Hz/1ms/loa/USB-C/cong/Đen)"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 15,
+        "value": "34 inch",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP341CQ E12 (34\"/UWQHD/VA/120HZ/1MS/Loa/Cong/Đen) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 20,
+        "value": "Có chân đế: 613.49 x 201.00 x 437.52 mm Không chân đế: 613.49 x 49.69 x 362.46 mm",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP273L E14 (27 inch/IPS/FHD/144Hz/1ms) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Kích thước màn hình",
+    "raw_key": "Kích thước màn hình",
+    "canonical_attribute_id": "display.size",
+    "observed_nonempty": 648,
+    "distinct_values": 25,
+    "observed_shapes": {
+      "string": 648
+    },
+    "top_values": [
+      [
+        "27 inch",
+        258
+      ],
+      [
+        "23.8 inch",
+        96
+      ],
+      [
+        "24.5 inch",
+        66
+      ],
+      [
+        "24 inch",
+        42
+      ],
+      [
+        "15.6 inch",
+        24
+      ],
+      [
+        "34 inch",
+        18
+      ],
+      [
+        "16 inch",
+        18
+      ],
+      [
+        "25 inch",
+        18
+      ],
+      [
+        "21.5 inch",
+        12
+      ],
+      [
+        "34 inch (Đường chéo)",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "24.5 inch",
+        "shape": "string",
+        "product": "Màn hình gaming MSI MAG 255XF (24.5 Inch/ IPS/ FHD/ 300Hz/ 0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "34 inch (Đường chéo)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP341CQW E12 (34\"/UWQHD/VA/120HZ/1MS/Loa/Cong/Trắng) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 6,
+        "value": "23.8 inch",
+        "shape": "string",
+        "product": "Màn hình Xiaomi A24i 2026 (ELA6416EU) (24\"/FHD/IPS/144HZ/6ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 9,
+        "value": "27 inch / 68.4 cm",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 27G550B-B (27 inch/FHD/IPS/300Hz/1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 10,
+        "value": "24.5 inch, thường được làm tròn thành 25 inch",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 25G523B-B (24.5 inch/FHD/IPS/200Hz/1ms) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Thời gian đáp ứng",
+    "raw_key": "Thời gian đáp ứng",
+    "canonical_attribute_id": "display.response_time",
+    "observed_nonempty": 6,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 6
+    },
+    "top_values": [
+      [
+        "1ms (MPRT) / 4ms (GTG)",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 55,
+        "value": "1ms (MPRT) / 4ms (GTG)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP251 E2 (24.5 inch/FHD/IPS/120Hz/1ms/Loa) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 55,
+        "value": "1ms (MPRT) / 4ms (GTG)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP251 E2 (24.5 inch/FHD/IPS/120Hz/1ms/Loa) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_computer_monitors.json",
+        "line": 55,
+        "value": "1ms (MPRT) / 4ms (GTG)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP251 E2 (24.5 inch/FHD/IPS/120Hz/1ms/Loa) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 55,
+        "value": "1ms (MPRT) / 4ms (GTG)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP251 E2 (24.5 inch/FHD/IPS/120Hz/1ms/Loa) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+        "line": 55,
+        "value": "1ms (MPRT) / 4ms (GTG)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP251 E2 (24.5 inch/FHD/IPS/120Hz/1ms/Loa) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tấm nền",
+    "raw_key": "Tấm nền",
+    "canonical_attribute_id": "display.panel",
+    "observed_nonempty": 752,
+    "distinct_values": 20,
+    "observed_shapes": {
+      "string": 752
+    },
+    "top_values": [
+      [
+        "IPS",
+        416
+      ],
+      [
+        "VA",
+        102
+      ],
+      [
+        "Fast IPS",
+        54
+      ],
+      [
+        "Rapid IPS",
+        36
+      ],
+      [
+        "SuperClear IPS",
+        36
+      ],
+      [
+        "IPS Technology / SuperClear IPS",
+        18
+      ],
+      [
+        "IPS A+",
+        12
+      ],
+      [
+        "IPS (SuperClear IPS)",
+        6
+      ],
+      [
+        "IPS Technology",
+        6
+      ],
+      [
+        "SuperClear IPS, đèn nền LED",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "Fast IPS",
+        "shape": "string",
+        "product": "Màn hình gaming MSI MAG 255XF (24.5 Inch/ IPS/ FHD/ 300Hz/ 0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "VA",
+        "shape": "string",
+        "product": "Màn hình ViewSonic VA2215-H (21.5 inch / FHD / VA / 100Hz / 1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 8,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 25G550B-B (24.5 inch/FHD/IPS/300Hz/1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 9,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 27G550B-B (27 inch/FHD/IPS/300Hz/1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 10,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 25G523B-B (24.5 inch/FHD/IPS/200Hz/1ms) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tần số quét",
+    "raw_key": "Tần số quét",
+    "canonical_attribute_id": "display.refresh",
+    "observed_nonempty": 716,
+    "distinct_values": 24,
+    "observed_shapes": {
+      "string": 716
+    },
+    "top_values": [
+      [
+        "100Hz",
+        144
+      ],
+      [
+        "120Hz",
+        90
+      ],
+      [
+        "180Hz",
+        90
+      ],
+      [
+        "240Hz",
+        84
+      ],
+      [
+        "60Hz",
+        54
+      ],
+      [
+        "200Hz",
+        48
+      ],
+      [
+        "144Hz",
+        44
+      ],
+      [
+        "75Hz",
+        24
+      ],
+      [
+        "170Hz",
+        18
+      ],
+      [
+        "180 Hz",
+        18
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "48 to 300Hz",
+        "shape": "string",
+        "product": "Màn hình gaming MSI MAG 255XF (24.5 Inch/ IPS/ FHD/ 300Hz/ 0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "100Hz",
+        "shape": "string",
+        "product": "Màn hình ViewSonic VA2215-H (21.5 inch / FHD / VA / 100Hz / 1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "200 Hz",
+        "shape": "string",
+        "product": "Màn hình MSI MAG 275QF E20 (27 inch/WQHD/IPS/200Hz/0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 10,
+        "value": "200Hz",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 25G523B-B (24.5 inch/FHD/IPS/200Hz/1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 11,
+        "value": "120Hz",
+        "shape": "string",
+        "product": "Màn hình MSI MD342CQPW (34 inch/UWQHD/VA/120Hz/1ms/loa/USB-C/cong/Đen)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "display.resolution",
+    "observed_nonempty": 794,
+    "distinct_values": 60,
+    "observed_shapes": {
+      "string": 794
+    },
+    "top_values": [
+      [
+        "FHD (1920x1080)",
+        126
+      ],
+      [
+        "1920x1080 (FHD)",
+        66
+      ],
+      [
+        "Full HD 1920 x 1080",
+        54
+      ],
+      [
+        "Full HD (1920x1080)",
+        42
+      ],
+      [
+        "FHD (1920 x 1080)",
+        36
+      ],
+      [
+        "2560x1440 (QHD)",
+        36
+      ],
+      [
+        "1920x1080",
+        24
+      ],
+      [
+        "1920 x 1080 (Full HD)",
+        18
+      ],
+      [
+        "2560 x 1440",
+        18
+      ],
+      [
+        "QHD (2560x1440)",
+        18
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "FHD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình gaming MSI MAG 255XF (24.5 Inch/ IPS/ FHD/ 300Hz/ 0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "FHD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình ViewSonic VA2215-H (21.5 inch / FHD / VA / 100Hz / 1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "2560 x 1440 (WQHD)",
+        "shape": "string",
+        "product": "Màn hình MSI MAG 275QF E20 (27 inch/WQHD/IPS/200Hz/0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "3440 x 1440 (UWQHD)",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP341CQW E12 (34\"/UWQHD/VA/120HZ/1MS/Loa/Cong/Trắng) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 6,
+        "value": "1920 x 1080 (Full HD)",
+        "shape": "string",
+        "product": "Màn hình Xiaomi A24i 2026 (ELA6416EU) (24\"/FHD/IPS/144HZ/6ms) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ phân giải màn hình",
+    "raw_key": "Độ phân giải màn hình",
+    "canonical_attribute_id": "display.resolution",
+    "observed_nonempty": 18,
+    "distinct_values": 3,
+    "observed_shapes": {
+      "string": 18
+    },
+    "top_values": [
+      [
+        "Full HD 1920x1080 pixel",
+        6
+      ],
+      [
+        "3840 x 2160 pixels",
+        6
+      ],
+      [
+        "1920 x 1080 (Full HD)",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 64,
+        "value": "Full HD 1920x1080 pixel",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP225 (21.5 INCH/FHD/IPS/100HZ/1MS) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 121,
+        "value": "3840 x 2160 pixels",
+        "shape": "string",
+        "product": "Màn Hình LG 27UP850K-W (27 inch/UHD/Nano IPS/60Hz/5ms/loa) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 125,
+        "value": "1920 x 1080 (Full HD)",
+        "shape": "string",
+        "product": "Màn hình Gaming MSI MAG 245F X24 (24\"/ FHD/IPS/240Hz/0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 64,
+        "value": "Full HD 1920x1080 pixel",
+        "shape": "string",
+        "product": "Màn hình MSI PRO MP225 (21.5 INCH/FHD/IPS/100HZ/1MS) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 121,
+        "value": "3840 x 2160 pixels",
+        "shape": "string",
+        "product": "Màn Hình LG 27UP850K-W (27 inch/UHD/Nano IPS/60Hz/5ms/loa) - Chính hãng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "hoanghamobile",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ sáng",
+    "raw_key": "Độ sáng",
+    "canonical_attribute_id": "display.brightness",
+    "observed_nonempty": 692,
+    "distinct_values": 42,
+    "observed_shapes": {
+      "string": 692
+    },
+    "top_values": [
+      [
+        "300 cd/m2",
+        78
+      ],
+      [
+        "250 cd/m2",
+        66
+      ],
+      [
+        "300 cd/m²",
+        54
+      ],
+      [
+        "250 cd/m²",
+        48
+      ],
+      [
+        "250 nit",
+        42
+      ],
+      [
+        "250 nits",
+        42
+      ],
+      [
+        "250cd/m²",
+        42
+      ],
+      [
+        "300 nits",
+        26
+      ],
+      [
+        "250cd/m2",
+        24
+      ],
+      [
+        "300 nit",
+        24
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "250 Nits",
+        "shape": "string",
+        "product": "Màn hình gaming MSI MAG 255XF (24.5 Inch/ IPS/ FHD/ 300Hz/ 0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "250 cd/m²",
+        "shape": "string",
+        "product": "Màn hình ViewSonic VA2215-H (21.5 inch / FHD / VA / 100Hz / 1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "SDR: 300 cd/m²",
+        "shape": "string",
+        "product": "Màn hình MSI MAG 275QF E20 (27 inch/WQHD/IPS/200Hz/0.5ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 9,
+        "value": "300 cd/m² typ.; 240 cd/m² min.",
+        "shape": "string",
+        "product": "Màn hình LG UltraGear 27G550B-B (27 inch/FHD/IPS/300Hz/1ms) - Chính hãng"
+      },
+      {
+        "file": "data\\processed\\hoanghamobile\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 11,
+        "value": "300 cd/m²",
+        "shape": "string",
+        "product": "Màn hình MSI MD342CQPW (34 inch/UWQHD/VA/120Hz/1ms/loa/USB-C/cong/Đen)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "camera.resolution",
+    "observed_nonempty": 656,
+    "distinct_values": 41,
+    "observed_shapes": {
+      "string": 656
+    },
+    "top_values": [
+      [
+        "4K (Ultra HD)",
+        245
+      ],
+      [
+        "2K 3MP",
+        69
+      ],
+      [
+        "4K",
+        42
+      ],
+      [
+        "3K 5MP",
+        41
+      ],
+      [
+        "Full HD",
+        30
+      ],
+      [
+        "1080P 2MP",
+        29
+      ],
+      [
+        "2K QHD 4MP (2560 × 1440 px)",
+        26
+      ],
+      [
+        "2K 4MP",
+        18
+      ],
+      [
+        "4K 8MP",
+        14
+      ],
+      [
+        "4K UltraHD",
+        14
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 1,
+        "value": "2K 3MP",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC A32EP-L (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 2,
+        "value": "2K 3MP",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N PRO (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 3,
+        "value": "3K 5MP",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC-A52P (3K 5MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 4,
+        "value": "2K 3MP",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N G1 (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 5,
+        "value": "3K 5MP",
+        "shape": "string",
+        "product": "Camera ip wifi imou IPC A52P PRO (3K 5MP/ Quay quét/ Night colour)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "cameras",
+    "schema_version": "2",
+    "product_subtype": "cameras",
+    "raw_specification_path": "/specifications/Ống kính",
+    "raw_key": "Ống kính",
+    "canonical_attribute_id": "camera.lens",
+    "observed_nonempty": 269,
+    "distinct_values": 80,
+    "observed_shapes": {
+      "string": 269
+    },
+    "top_values": [
+      [
+        "2.8/4mm",
+        16
+      ],
+      [
+        "3.6mm",
+        12
+      ],
+      [
+        "4mm khẩu độ F1.6",
+        11
+      ],
+      [
+        "4mm @ F1.6, góc nhìn: 87° (Chiều ngang), 53° (Chiều dọc), 104° (Đường chéo)",
+        6
+      ],
+      [
+        "Ống kính cố định 3,6mm",
+        6
+      ],
+      [
+        "4mm@ F2.0, 98°(Chéo), 82° (Ngang)",
+        6
+      ],
+      [
+        "Ống kính liền",
+        6
+      ],
+      [
+        "Loại 3.6mm",
+        5
+      ],
+      [
+        "2,8mm: 104°(H), 55°(V), 124°(D) 3,6mm: 88°(H), 44°(V), 105°(D)",
+        5
+      ],
+      [
+        "Ống kính cố đinh 3.6mm, góc nhìn 83°, quay quét ngang 355°, quay quét dọc -5° – 80°.",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 1,
+        "value": "Ống kính cố đinh 3.6mm, góc nhìn 83°, quay quét ngang 355°, quay quét dọc -5° – 80°.",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC A32EP-L (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 2,
+        "value": "4mm khẩu độ F 1.6",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N PRO (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 3,
+        "value": "Ống kính: 3.6mm, góc nhìn: 87°(H), 48°(V), 108°(D) - Góc quay quét: Góc ngang 0~355°; Góc dọc -5~80°",
+        "shape": "string",
+        "product": "Camera ip wifi imou Ranger IPC-A52P (3K 5MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 4,
+        "value": "4mm khẩu độ F 2.0",
+        "shape": "string",
+        "product": "Camera ip wifi EZVIZ C6N G1 (2K 3MP/ Quay quét)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_cameras.json",
+        "line": 5,
+        "value": "Loại 3.6mm",
+        "shape": "string",
+        "product": "Camera ip wifi imou IPC A52P PRO (3K 5MP/ Quay quét/ Night colour)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Cổng giao tiếp",
+    "raw_key": "Cổng giao tiếp",
+    "canonical_attribute_id": "connectivity.interfaces",
+    "observed_nonempty": 1613,
+    "distinct_values": 360,
+    "observed_shapes": {
+      "string": 1613
+    },
+    "top_values": [
+      [
+        "VGA, HDMI",
+        96
+      ],
+      [
+        "Đầu ra âm thanh 3,5 mm: 1 HDMI 1.4: 2 DisplayPort: 1 Cổng cắm nguồn: DC Socket (Center Positive)",
+        21
+      ],
+      [
+        "1x HDMI® 1.4, 1x VGA",
+        18
+      ],
+      [
+        "HDMI 2.0 × 2, DisplayPort 1.4 × 1",
+        17
+      ],
+      [
+        "2 x HDMI, 1 x Display Port 1.4, 1 x Headphone Out (3-pole, chỉ âm thanh)",
+        16
+      ],
+      [
+        "1x HDMI, 1x DisplayPort",
+        16
+      ],
+      [
+        "HDMI 2.0 × 1, DisplayPort 1.4 × 1",
+        16
+      ],
+      [
+        "VGA: 1 Đầu ra âm thanh 3,5 mm: 1 HDMI 1.4: 1 Cổng cắm nguồn: DC Socket (Center Positive)",
+        15
+      ],
+      [
+        "DisplayPort 1.4 x 1 (HBR2) HDMI(v2.0) x 2 Earphone Jack : Yes",
+        15
+      ],
+      [
+        "1 x HDMI 2.0 1 x VGA",
+        15
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "1x VGA, 1x HDMI 2.0, 1x Headphone Out",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "VGA, HDMI",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "D-Sub x 1, HDMI 2.0 x 1, Audio 3.5mm",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "1x HDMI 1.4 1x DisplayPort™ 1.2 1x VGA",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "• 1 DisplayPort 1.4 (HDCP 1.4) port (Supports up to FHD 1920 x 1080, 120 Hz) • 1 USB 5Gbps Type-B upstream port • 2 USB 5Gbps Type-A downstream ports Quick Access: • 2 USB-C 5Gbps downstream port with power charging (5V/3A) 6.66 kg (with packaging)3 năm• Power cable • 1 x DisplayPort 1.4 cable (DisplayPort to DisplayPort) (1.80 m) • 1 x USB Type-A to Type-B 5Gbps cable (enables the USB ports on The monitor, 1.80 m)",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Kích thước",
+    "raw_key": "Kích thước",
+    "canonical_attribute_id": "display.size",
+    "observed_nonempty": 6,
+    "distinct_values": 2,
+    "observed_shapes": {
+      "string": 6
+    },
+    "top_values": [
+      [
+        "61.5 × 47.8 × 22.1 cm",
+        3
+      ],
+      [
+        "Kích thước có chân đế (Rộng x Cao x Sâu) 613,5 x 569,3 x 239,3mm (Trên) 613,5 x 459,3 x 239,3mm (Dưới)",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 155,
+        "value": "61.5 × 47.8 × 22.1 cm",
+        "shape": "string",
+        "product": "Màn hình đồ họa LG UltraFine 27U730B-B (27Inch/ 4K (3840 x 2160)/ 5ms/ 300cd/m2/ IPS/ USB-C)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 332,
+        "value": "Kích thước có chân đế (Rộng x Cao x Sâu) 613,5 x 569,3 x 239,3mm (Trên) 613,5 x 459,3 x 239,3mm (Dưới)",
+        "shape": "string",
+        "product": "Màn hình đồ họa LG 27UP850K-W (27Inch/ 4K (3840 x 2160)/ 5ms/ 400cd/m2/ IPS/ Loa/ USB-C)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+        "line": 161,
+        "value": "61.5 × 47.8 × 22.1 cm",
+        "shape": "string",
+        "product": "Màn hình đồ họa LG UltraFine 27U730B-B (27Inch/ 4K (3840 x 2160)/ 5ms/ 300cd/m2/ IPS/ USB-C)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+        "line": 266,
+        "value": "Kích thước có chân đế (Rộng x Cao x Sâu) 613,5 x 569,3 x 239,3mm (Trên) 613,5 x 459,3 x 239,3mm (Dưới)",
+        "shape": "string",
+        "product": "Màn hình đồ họa LG 27UP850K-W (27Inch/ 4K (3840 x 2160)/ 5ms/ 400cd/m2/ IPS/ Loa/ USB-C)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-11-01\\batch=20261101T043726Z\\products_computer_monitors.json",
+        "line": 153,
+        "value": "61.5 × 47.8 × 22.1 cm",
+        "shape": "string",
+        "product": "Màn hình đồ họa LG UltraFine 27U730B-B (27Inch/ 4K (3840 x 2160)/ 5ms/ 300cd/m2/ IPS/ USB-C)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Kích thước màn hình",
+    "raw_key": "Kích thước màn hình",
+    "canonical_attribute_id": "display.size",
+    "observed_nonempty": 1613,
+    "distinct_values": 34,
+    "observed_shapes": {
+      "string": 1613
+    },
+    "top_values": [
+      [
+        "27Inch",
+        659
+      ],
+      [
+        "23.8Inch",
+        281
+      ],
+      [
+        "24.5Inch",
+        97
+      ],
+      [
+        "21.5Inch",
+        94
+      ],
+      [
+        "31.5Inch",
+        84
+      ],
+      [
+        "34Inch",
+        64
+      ],
+      [
+        "32Inch",
+        62
+      ],
+      [
+        "27.0Inch",
+        35
+      ],
+      [
+        "24Inch",
+        30
+      ],
+      [
+        "15.6Inch",
+        29
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "23.8Inch",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "24.0Inch",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "21.5Inch",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "23.8Inch",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "23.8Inch",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Thời gian đáp ứng",
+    "raw_key": "Thời gian đáp ứng",
+    "canonical_attribute_id": "display.response_time",
+    "observed_nonempty": 1601,
+    "distinct_values": 24,
+    "observed_shapes": {
+      "string": 1601
+    },
+    "top_values": [
+      [
+        "1ms",
+        608
+      ],
+      [
+        "5ms",
+        371
+      ],
+      [
+        "0,5ms",
+        155
+      ],
+      [
+        "4ms",
+        138
+      ],
+      [
+        "0.03ms",
+        62
+      ],
+      [
+        "0,3ms",
+        59
+      ],
+      [
+        "5 ms",
+        56
+      ],
+      [
+        "0,03ms",
+        55
+      ],
+      [
+        "2ms",
+        18
+      ],
+      [
+        "7ms",
+        13
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "1ms",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "5ms",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "1ms",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "4ms",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "5ms",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tấm nền",
+    "raw_key": "Tấm nền",
+    "canonical_attribute_id": "display.panel",
+    "observed_nonempty": 1613,
+    "distinct_values": 11,
+    "observed_shapes": {
+      "string": 1613
+    },
+    "top_values": [
+      [
+        "IPS",
+        1162
+      ],
+      [
+        "VA",
+        236
+      ],
+      [
+        "OLED",
+        115
+      ],
+      [
+        "TN",
+        36
+      ],
+      [
+        "Fast IPS",
+        21
+      ],
+      [
+        "QD-OLED",
+        15
+      ],
+      [
+        "LED",
+        10
+      ],
+      [
+        "IPS Black",
+        6
+      ],
+      [
+        "Nano IPS",
+        6
+      ],
+      [
+        "U-IPS",
+        3
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "VA",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "IPS",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tần số quét",
+    "raw_key": "Tần số quét",
+    "canonical_attribute_id": "display.refresh",
+    "observed_nonempty": 1601,
+    "distinct_values": 41,
+    "observed_shapes": {
+      "string": 1601
+    },
+    "top_values": [
+      [
+        "100HZ",
+        352
+      ],
+      [
+        "120Hz",
+        207
+      ],
+      [
+        "144Hz",
+        185
+      ],
+      [
+        "240Hz",
+        174
+      ],
+      [
+        "60HZ",
+        160
+      ],
+      [
+        "180Hz",
+        104
+      ],
+      [
+        "200Hz",
+        78
+      ],
+      [
+        "75HZ",
+        61
+      ],
+      [
+        "165Hz",
+        47
+      ],
+      [
+        "260Hz",
+        30
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "120Hz",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "100HZ",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "100HZ",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "100HZ",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "120Hz",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "display.resolution",
+    "observed_nonempty": 1613,
+    "distinct_values": 26,
+    "observed_shapes": {
+      "string": 1613
+    },
+    "top_values": [
+      [
+        "Full HD (1920x1080)",
+        915
+      ],
+      [
+        "2K (2560x1440)",
+        335
+      ],
+      [
+        "4K (3840 x 2160)",
+        163
+      ],
+      [
+        "UWQHD (3440x1440)",
+        57
+      ],
+      [
+        "WUXGA (1920x1200)",
+        21
+      ],
+      [
+        "DQHD (5120x1440)",
+        17
+      ],
+      [
+        "5K (5120x2880)",
+        12
+      ],
+      [
+        "5K (5120x2160)",
+        12
+      ],
+      [
+        "WQHD 3440 x 1440",
+        9
+      ],
+      [
+        "WFHD (2560x1080)",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "Full HD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "Full HD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "Full HD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "Full HD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "Full HD (1920x1080)",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "phucanh",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ sáng",
+    "raw_key": "Độ sáng",
+    "canonical_attribute_id": "display.brightness",
+    "observed_nonempty": 1613,
+    "distinct_values": 21,
+    "observed_shapes": {
+      "string": 1613
+    },
+    "top_values": [
+      [
+        "250cd/m2",
+        679
+      ],
+      [
+        "300cd/m2",
+        487
+      ],
+      [
+        "350cd/m2",
+        187
+      ],
+      [
+        "400cd/m2",
+        115
+      ],
+      [
+        "450 cd/m2",
+        25
+      ],
+      [
+        "200cd/m2",
+        20
+      ],
+      [
+        "275cd/m2",
+        18
+      ],
+      [
+        "600cd/m2",
+        15
+      ],
+      [
+        "320cd/m2",
+        12
+      ],
+      [
+        "240cd/m2",
+        9
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "250cd/m2",
+        "shape": "string",
+        "product": "Màn hình LG 24U411A-B (23.8Inch/ Full HD/ 1ms/ 120Hz/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "250cd/m2",
+        "shape": "string",
+        "product": "Màn hình Samsung LS24D300GAEXXV (24.0Inch/ Full HD/ 5ms/ 100HZ/ 250cd/m2/ IPS)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "300cd/m2",
+        "shape": "string",
+        "product": "Màn hình LG 22U401A-B (21.5Inch/ Full HD/ 1ms/ 100HZ/ 300cd/m2/ VA)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "250cd/m2",
+        "shape": "string",
+        "product": "Màn hình Lenovo ThinkVision E24-40 64BAMAR1VN (23.8Inch/ Full HD/ 4ms/ 100HZ/ 250cd/m2/ IPS/ Loa)"
+      },
+      {
+        "file": "data\\processed\\phucanh\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "300cd/m2",
+        "shape": "string",
+        "product": "Màn hình Dell PRO 24 PLUS P2426H (23.8Inch/ Full HD/ 5ms/ 120Hz/ 300cd/m2/ IPS)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Kích thước",
+    "raw_key": "Kích thước",
+    "canonical_attribute_id": "display.size",
+    "observed_nonempty": 468,
+    "distinct_values": 58,
+    "observed_shapes": {
+      "string": 468
+    },
+    "top_values": [
+      [
+        "N/A",
+        121
+      ],
+      [
+        "887.8 x 404.4 x198.0mm",
+        12
+      ],
+      [
+        "613.5 x 249.7 x 438.5 mm",
+        12
+      ],
+      [
+        "24.5 inch",
+        12
+      ],
+      [
+        "611.7 x 554.2 x 263.5 mm",
+        12
+      ],
+      [
+        "23.8 inch",
+        11
+      ],
+      [
+        "27 inch",
+        11
+      ],
+      [
+        "542.18 x 419.07 x 189.2 mm",
+        6
+      ],
+      [
+        "41.93 x 181.15 x 397.46 mm",
+        6
+      ],
+      [
+        "613.49 x 201.00 x 437.52 mm",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "N/A",
+        "shape": "string",
+        "product": "Màn Hình PC Gigabyte GS24F14A (24inch/144hz(OC 175Hz)/FHD/IPS/1ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "N/A",
+        "shape": "string",
+        "product": "Màn Hình PC Gigabyte Gaming GS32QA (32inch/2k/SuperSpeed IPS/180Hz/1ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "N/A",
+        "shape": "string",
+        "product": "Màn Hình PC AIWA AW MF2228-Y (22inch/FHD/VA/100Hz/2ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "542.18 x 419.07 x 189.2 mm",
+        "shape": "string",
+        "product": "Màn Hình PC ViewSonic VA24G1-H (23.8 inch – IPS – FHD – 144Hz – 1ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "41.93 x 181.15 x 397.46 mm",
+        "shape": "string",
+        "product": "Màn hình PC MSI PRO MP243L E14 (24inch/ FHD/ IPS/ 144Hz/ HDR/ Adaptive-Sync)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Thời gian đáp ứng",
+    "raw_key": "Thời gian đáp ứng",
+    "canonical_attribute_id": "display.response_time",
+    "observed_nonempty": 591,
+    "distinct_values": 47,
+    "observed_shapes": {
+      "string": 591
+    },
+    "top_values": [
+      [
+        "1ms",
+        114
+      ],
+      [
+        "1ms (MPRT)",
+        41
+      ],
+      [
+        "1 ms (MPRT)",
+        40
+      ],
+      [
+        "0.5ms",
+        30
+      ],
+      [
+        "1ms (MPRT) / 4ms (GTG)",
+        24
+      ],
+      [
+        "1ms (GTG)",
+        22
+      ],
+      [
+        "0.3ms (MPRT) / 1ms (GtG)",
+        18
+      ],
+      [
+        "1ms (MPRT) / 4ms (GtG)",
+        17
+      ],
+      [
+        "4ms",
+        16
+      ],
+      [
+        "0.5ms (GtG, Min.)",
+        12
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 1,
+        "value": "1ms (GTG)",
+        "shape": "string",
+        "product": "Màn Hình PC Gigabyte GS24F14A (24inch/144hz(OC 175Hz)/FHD/IPS/1ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 2,
+        "value": "1ms (GTG)",
+        "shape": "string",
+        "product": "Màn Hình PC Gigabyte Gaming GS32QA (32inch/2k/SuperSpeed IPS/180Hz/1ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 3,
+        "value": "2ms",
+        "shape": "string",
+        "product": "Màn Hình PC AIWA AW MF2228-Y (22inch/FHD/VA/100Hz/2ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 4,
+        "value": "1ms",
+        "shape": "string",
+        "product": "Màn Hình PC ViewSonic VA24G1-H (23.8 inch – IPS – FHD – 144Hz – 1ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 5,
+        "value": "1ms (MPRT) / 4ms (GtG)",
+        "shape": "string",
+        "product": "Màn hình PC MSI PRO MP243L E14 (24inch/ FHD/ IPS/ 144Hz/ HDR/ Adaptive-Sync)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tấm nền",
+    "raw_key": "Tấm nền",
+    "canonical_attribute_id": "display.panel",
+    "observed_nonempty": 75,
+    "distinct_values": 5,
+    "observed_shapes": {
+      "string": 75
+    },
+    "top_values": [
+      [
+        "IPS",
+        28
+      ],
+      [
+        "VA",
+        23
+      ],
+      [
+        "TN",
+        12
+      ],
+      [
+        "Rapid VA",
+        6
+      ],
+      [
+        "Fast IPS",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "Rapid VA",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 23,
+        "value": "VA",
+        "shape": "string",
+        "product": "Màn Hình Gaming AOC 32″ C32G2ZE2/74 (31.5″/FHD/Cong/250Hz/0.5ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 28,
+        "value": "VA",
+        "shape": "string",
+        "product": "Màn hình PC Samsung Odyssey G55C LS32CG552EEXXV (2K/ VA/ 165Hz/ 1ms/ Freesync/ Cong 1000R)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 36,
+        "value": "TN",
+        "shape": "string",
+        "product": "Màn hình PC BenQ Zowie XL2566K 360Hz TN (24.5inch, TN, FHD, 360Hz)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 41,
+        "value": "VA",
+        "shape": "string",
+        "product": "Màn hình PC Viewsonic VA2430-H-W-6 (24inch, VA, FHD, 60Hz,) White/Trắng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Tần số quét",
+    "raw_key": "Tần số quét",
+    "canonical_attribute_id": "display.refresh",
+    "observed_nonempty": 24,
+    "distinct_values": 4,
+    "observed_shapes": {
+      "string": 24
+    },
+    "top_values": [
+      [
+        "280hz",
+        6
+      ],
+      [
+        "250Hz",
+        6
+      ],
+      [
+        "165Hz",
+        6
+      ],
+      [
+        "240Hz",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "280hz",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 23,
+        "value": "250Hz",
+        "shape": "string",
+        "product": "Màn Hình Gaming AOC 32″ C32G2ZE2/74 (31.5″/FHD/Cong/250Hz/0.5ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 28,
+        "value": "165Hz",
+        "shape": "string",
+        "product": "Màn hình PC Samsung Odyssey G55C LS32CG552EEXXV (2K/ VA/ 165Hz/ 1ms/ Freesync/ Cong 1000R)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 80,
+        "value": "240Hz",
+        "shape": "string",
+        "product": "Màn hình PC Samsung Odyssey G4 LS25BG400EEXXV (FHD/ IPS/ 240Hz/ 1ms/ Chân công thái học/ FreeSync Premium)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "280hz",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ phân giải",
+    "raw_key": "Độ phân giải",
+    "canonical_attribute_id": "display.resolution",
+    "observed_nonempty": 75,
+    "distinct_values": 8,
+    "observed_shapes": {
+      "string": 75
+    },
+    "top_values": [
+      [
+        "Full HD (1920×1080)",
+        22
+      ],
+      [
+        "FHD (1920×1080)",
+        18
+      ],
+      [
+        "1920×1080 ( FHD)",
+        6
+      ],
+      [
+        "19200 x 1080 (FHD)",
+        6
+      ],
+      [
+        "QHD (2560 x 1440)",
+        6
+      ],
+      [
+        "WFHD (2560 x 1080)",
+        6
+      ],
+      [
+        "FHD (1920 x 1080)",
+        6
+      ],
+      [
+        "2K (2560 x 1440)",
+        5
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "1920×1080 ( FHD)",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 23,
+        "value": "19200 x 1080 (FHD)",
+        "shape": "string",
+        "product": "Màn Hình Gaming AOC 32″ C32G2ZE2/74 (31.5″/FHD/Cong/250Hz/0.5ms)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 28,
+        "value": "QHD (2560 x 1440)",
+        "shape": "string",
+        "product": "Màn hình PC Samsung Odyssey G55C LS32CG552EEXXV (2K/ VA/ 165Hz/ 1ms/ Freesync/ Cong 1000R)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 36,
+        "value": "Full HD (1920×1080)",
+        "shape": "string",
+        "product": "Màn hình PC BenQ Zowie XL2566K 360Hz TN (24.5inch, TN, FHD, 360Hz)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 41,
+        "value": "Full HD (1920×1080)",
+        "shape": "string",
+        "product": "Màn hình PC Viewsonic VA2430-H-W-6 (24inch, VA, FHD, 60Hz,) White/Trắng"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "computer_monitors",
+    "schema_version": "2",
+    "product_subtype": "monitors",
+    "raw_specification_path": "/specifications/Độ sáng",
+    "raw_key": "Độ sáng",
+    "canonical_attribute_id": "display.brightness",
+    "observed_nonempty": 6,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 6
+    },
+    "top_values": [
+      [
+        "300 nits",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "300 nits",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "300 nits",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_computer_monitors.json",
+        "line": 18,
+        "value": "300 nits",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_computer_monitors.json",
+        "line": 90,
+        "value": "300 nits",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_computer_monitors.json",
+        "line": 90,
+        "value": "300 nits",
+        "shape": "string",
+        "product": "Màn hình PC Cong MSI Gaming MAG 274CXF (27inch/ Rapid VA/ 280Hz/ 0.5ms/ Adaptive Sync)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "ram",
+    "schema_version": "2",
+    "product_subtype": "ram_modules",
+    "raw_specification_path": "/specifications/Bus",
+    "raw_key": "Bus",
+    "canonical_attribute_id": "memory.speed",
+    "observed_nonempty": 311,
+    "distinct_values": 23,
+    "observed_shapes": {
+      "string": 311
+    },
+    "top_values": [
+      [
+        "3200MHz",
+        67
+      ],
+      [
+        "3200Mhz",
+        45
+      ],
+      [
+        "6000 MHz",
+        34
+      ],
+      [
+        "6000 MHz (CL36)",
+        24
+      ],
+      [
+        "3200 MHz",
+        18
+      ],
+      [
+        "5200 MHz",
+        15
+      ],
+      [
+        "3600 Mhz",
+        12
+      ],
+      [
+        "3200MHz (PC4-25600)",
+        10
+      ],
+      [
+        "6000 MHz (CL38)",
+        10
+      ],
+      [
+        "3600 MHz",
+        9
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 3,
+        "value": "3200 MHz (CL16)",
+        "shape": "string",
+        "product": "RAM G.Skill Aegis 8GB 3200MHz DDR4"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 4,
+        "value": "3200 MHz",
+        "shape": "string",
+        "product": "RAM G.Skill Aegis 8GB 3200MHz DDR4 Black F4-3200C16S-8GIS"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 5,
+        "value": "3200 MHz",
+        "shape": "string",
+        "product": "RAM Lexar Thor 8GB bus 3200MHz DDR4 OC Tản Thép"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 7,
+        "value": "3200Mhz",
+        "shape": "string",
+        "product": "RAM PNY XLR8 8GB/3200/D4 Epic-X RGB Đen/Black"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 8,
+        "value": "3200MHz (PC4-25600)",
+        "shape": "string",
+        "product": "RAM PNY XLR8 8GB (1x8GB) 3200MHz DDR4 RGB – Silver/Bạc"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "ram",
+    "schema_version": "2",
+    "product_subtype": "ram_modules",
+    "raw_specification_path": "/specifications/Dung lượng",
+    "raw_key": "Dung lượng",
+    "canonical_attribute_id": "memory.module_capacity",
+    "observed_nonempty": 430,
+    "distinct_values": 24,
+    "observed_shapes": {
+      "string": 430
+    },
+    "top_values": [
+      [
+        "8GB",
+        90
+      ],
+      [
+        "16GB",
+        80
+      ],
+      [
+        "32GB (2 x 16GB)",
+        46
+      ],
+      [
+        "16GB (1x16GB)",
+        36
+      ],
+      [
+        "16GB (1 x 16GB)",
+        22
+      ],
+      [
+        "8GB (1x8GB)",
+        20
+      ],
+      [
+        "16GB (1x 16GB)",
+        17
+      ],
+      [
+        "2x16GB",
+        15
+      ],
+      [
+        "1 x 16GB",
+        11
+      ],
+      [
+        "8GB (1 x 8GB)",
+        11
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 3,
+        "value": "8GB",
+        "shape": "string",
+        "product": "RAM G.Skill Aegis 8GB 3200MHz DDR4"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 4,
+        "value": "8GB",
+        "shape": "string",
+        "product": "RAM G.Skill Aegis 8GB 3200MHz DDR4 Black F4-3200C16S-8GIS"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 5,
+        "value": "8GB",
+        "shape": "string",
+        "product": "RAM Lexar Thor 8GB bus 3200MHz DDR4 OC Tản Thép"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 6,
+        "value": "8GB (1x8GB)",
+        "shape": "string",
+        "product": "RAM Apacer NOX 8GB DDR4 3200 OC AURA 2 RGB (Black)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 7,
+        "value": "8GB (1*8GB)",
+        "shape": "string",
+        "product": "RAM PNY XLR8 8GB/3200/D4 Epic-X RGB Đen/Black"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "ram",
+    "schema_version": "2",
+    "product_subtype": "ram_modules",
+    "raw_specification_path": "/specifications/Loại RAM",
+    "raw_key": "Loại RAM",
+    "canonical_attribute_id": "memory.technology",
+    "observed_nonempty": 122,
+    "distinct_values": 4,
+    "observed_shapes": {
+      "string": 122
+    },
+    "top_values": [
+      [
+        "DDR5",
+        61
+      ],
+      [
+        "DDR4",
+        45
+      ],
+      [
+        "RAM máy tính",
+        11
+      ],
+      [
+        "RAM DDR5, TeamGroup",
+        5
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 11,
+        "value": "DDR4",
+        "shape": "string",
+        "product": "RAM Adata XPG D45G RGB 8GB DDR4 4133Mhz"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 12,
+        "value": "DDR4",
+        "shape": "string",
+        "product": "RAM Adata XPG SPECTRIX D50 RGB 8GB 3200MHz DDR4 Grey"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 13,
+        "value": "DDR4",
+        "shape": "string",
+        "product": "RAM Adata XPG SPECTRIX D50 8G/3200/D4 LED RGB – White"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 22,
+        "value": "DDR5",
+        "shape": "string",
+        "product": "RAM Lexar THOR G2 8GB DDR5 6000Mhz Black"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 24,
+        "value": "DDR5",
+        "shape": "string",
+        "product": "RAM Adata Lancer Blade RGB (1 x 16GB ) DDR5 5600Mhz Black"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "ram",
+    "schema_version": "2",
+    "product_subtype": "ram_modules",
+    "raw_specification_path": "/specifications/Tốc độ Bus",
+    "raw_key": "Tốc độ Bus",
+    "canonical_attribute_id": "memory.speed",
+    "observed_nonempty": 6,
+    "distinct_values": 1,
+    "observed_shapes": {
+      "string": 6
+    },
+    "top_values": [
+      [
+        "3200Mhz",
+        6
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 57,
+        "value": "3200Mhz",
+        "shape": "string",
+        "product": "RAM Apacer 16GB (1x16G) DDR4 bus 3200 OC NOX (White)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-17\\batch=20261017T020000Z\\products_ram.json",
+        "line": 40,
+        "value": "3200Mhz",
+        "shape": "string",
+        "product": "RAM Apacer 16GB (1x16G) DDR4 bus 3200 OC NOX (White)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-20\\batch=20261020T043726Z\\products_ram.json",
+        "line": 53,
+        "value": "3200Mhz",
+        "shape": "string",
+        "product": "RAM Apacer 16GB (1x16G) DDR4 bus 3200 OC NOX (White)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-23\\batch=20261023T043726Z\\products_ram.json",
+        "line": 105,
+        "value": "3200Mhz",
+        "shape": "string",
+        "product": "RAM Apacer 16GB (1x16G) DDR4 bus 3200 OC NOX (White)"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-29\\batch=20261029T043726Z\\products_ram.json",
+        "line": 105,
+        "value": "3200Mhz",
+        "shape": "string",
+        "product": "RAM Apacer 16GB (1x16G) DDR4 bus 3200 OC NOX (White)"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  },
+  {
+    "source": "thuancomputer",
+    "source_category": "ram",
+    "schema_version": "2",
+    "product_subtype": "ram_modules",
+    "raw_specification_path": "/specifications/Điện áp",
+    "raw_key": "Điện áp",
+    "canonical_attribute_id": "power.input_voltage",
+    "observed_nonempty": 204,
+    "distinct_values": 10,
+    "observed_shapes": {
+      "string": 204
+    },
+    "top_values": [
+      [
+        "1.35V",
+        130
+      ],
+      [
+        "1.25V",
+        14
+      ],
+      [
+        "1.35v",
+        11
+      ],
+      [
+        "1,35V",
+        10
+      ],
+      [
+        "1.2V",
+        9
+      ],
+      [
+        "1.2 – 1.35V",
+        9
+      ],
+      [
+        "1.1 – 1.3v",
+        6
+      ],
+      [
+        "1.2v",
+        6
+      ],
+      [
+        "1.2v, 1.35v",
+        5
+      ],
+      [
+        "1.20v",
+        4
+      ]
+    ],
+    "representative_evidence": [
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 3,
+        "value": "1.35V",
+        "shape": "string",
+        "product": "RAM G.Skill Aegis 8GB 3200MHz DDR4"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 7,
+        "value": "1.35V",
+        "shape": "string",
+        "product": "RAM PNY XLR8 8GB/3200/D4 Epic-X RGB Đen/Black"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 8,
+        "value": "1.35V",
+        "shape": "string",
+        "product": "RAM PNY XLR8 8GB (1x8GB) 3200MHz DDR4 RGB – Silver/Bạc"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 10,
+        "value": "1.35V",
+        "shape": "string",
+        "product": "RAM PNY XLR8 EPIC-X 8GB (1x8GB) 3200MHz DDR4 RGB MD16GK2D4320016XWRGB – White/Trắng"
+      },
+      {
+        "file": "data\\processed\\thuancomputer\\ingest_date=2026-10-16\\batch=20261016T054946Z\\products_ram.json",
+        "line": 14,
+        "value": "1.35v",
+        "shape": "string",
+        "product": "RAM Geil Super Luce DDR4 8GB 3200MHz RGB Black/Đen"
+      }
+    ],
+    "review_status": "CANDIDATE_REQUIRES_GUARD_AND_DESCRIPTOR_PIN"
+  }
+]

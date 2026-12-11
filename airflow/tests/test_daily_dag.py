@@ -22,7 +22,7 @@ class DailyDagTests(unittest.TestCase):
         subset=[{'source':'phongvu','category':'laptop'}]
         self.assertEqual(param.resolve(value=subset),subset)
         with self.assertRaises(ParamValidationError):
-            param.resolve(value=[{'source':'ebay','category':'laptop'}])
+            param.resolve(value=[{'source':'not_a_vietnamese_supplier','category':'laptop'}])
 
     def test_all_enabled_defaults_and_leaf_cannot_mask_failed_crawler(self):
         params = dag.params.dump()

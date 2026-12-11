@@ -1,0 +1,13 @@
+﻿ground_truth,prediction,count
+cables,UNKNOWN,2
+computer_accessories,UNKNOWN,3
+computer_cases,UNKNOWN,1
+computer_cases,computer_cases,1
+headphones,UNKNOWN,1
+laptops,UNKNOWN,3
+mice,mice,1
+microphones,UNKNOWN,2
+mobile_accessories,UNKNOWN,1
+software,UNKNOWN,1
+speakers,speakers,1
+webcams,webcams,1

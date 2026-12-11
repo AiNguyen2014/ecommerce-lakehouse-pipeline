@@ -9,6 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.mapper import STANDARD_FIELDS, map_product
+from src.parser import _discount_percent
 from src.writer import write_batch
 
 
@@ -40,6 +41,13 @@ class MapperTests(unittest.TestCase):
 		self.assertIsNone(record["review_count"])
 		datetime.fromisoformat(record["crawler_at"])
 		json.dumps(record["specifications"])
+
+	def test_discount_percent_normalizes_signed_display_values(self) -> None:
+		price = {"latestPrice": 24490000, "supplierRetailPrice": 36990000}
+		self.assertEqual(_discount_percent("-34%", price), 34.0)
+		self.assertEqual(_discount_percent("34%", price), 34.0)
+		self.assertEqual(_discount_percent(None, price), 33.8)
+		self.assertIsNone(_discount_percent("unknown", {}))
 
 	def test_writer_creates_jsonl_csv_and_success_marker(self) -> None:
 		output_dir = PROJECT_ROOT / "tests" / "tmp-output"
