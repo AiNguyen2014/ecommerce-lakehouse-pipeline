@@ -1,208 +1,85 @@
-# Lakehouse Pipelines
+# Lakehouse Pipeline
 
-Monorepo c?a pipeline lakehouse **d?u-cu?i** cho d? li?u s?n ph?m cÙng ngh?
-(6 marketplace: 6 Vi?t Nam):
+Pipeline thu th·∫≠p, l∆∞u tr·ªØ v√† chu·∫©n h√≥a d·ªØ li·ªáu s·∫£n ph·∫©m t·ª´ s√°u marketplace Vi·ªát Nam. Ki·∫øn tr√∫c production d√πng Apache Airflow, Apache Spark, Apache Iceberg v√† Apache Ozone ch·∫°y b·∫±ng Docker.
 
-```
-Crawlers ? Bronze (local JSONL) ? Ozone S3G ? Silver v2 (Spark + Iceberg)
-        ? Gold v1 (Iceberg, 9 datasets) ? NeonDB/PostgreSQL (WebUI + AI)
-```
+## Ki·∫øn tr√∫c
 
-To‡n b? stack (crawler, Ozone, Spark/Iceberg, Airflow, loader) n?m trong
-repo n‡y; ch?y **on-demand** b?ng Docker Compose riÍng cho t?ng t?ng.
-
-## Ki?n tr˙c t?ng th?
-
-```mermaid
-flowchart TD
-    subgraph CRAWL["1. CRAWL ó crawlers/ + data/"]
-        A1["Airflow: crawler_batch / crawler_orchestration"]
-        C1["crawlers/{cellphones,fptshop,phongvu,<br/>hoanghamobile,phucanh,thuancomputer}<br/>(+ common/)<br/>runtime, queue, writer, guard"]
-        C1 --> B1["data/processed: JSONL 22-tru?ng<br/>+ manifest v2 + SHA256 + _SUCCESS"]
-    end
-    subgraph OZONE["2. OBJECT STORE ó ozone-lakehouse/"]
-        O1["Apache Ozone 2.2.1 (S3G :9878)<br/>bucket s3v: bronze ∑ silver ∑ gold"]
-    end
-    subgraph TRANSFER["3. TRANSFER ó airflow/dags/lakehouse_transfer/"]
-        T1["DAG lakehouse_transfer*: planner ? publisher<br/>(committed units, manifest v2, _SUCCESS)"]
-    end
-    subgraph SPARK["4. SILVER & GOLD ó spark-o3fs/ + pipelines"]
-        S1["silver-pilot/silver/v2: normalize<br/>22-tru?ng, identity history,<br/>quarantine ? 1 b?ng Iceberg atomic"]
-        G1["gold-pilot/gold/v2: pin Silver snapshot<br/>? 1 b?ng Iceberg, 9 datasets<br/>(5 fact + 4 dim)"]
-    end
-    subgraph SERVE["5. SERVING ó NeonDB/PostgreSQL"]
-        P1["WebUI catalog (9 b?ng) ∑ AI:<br/>embeddings (pgvector), recommendations"]
-    end
-    A1 --> C1
-    B1 --> T1 --> O1
-    O1 --> S1 --> G1 --> P1
+```text
+Crawlers -> Bronze local -> Airflow transfer -> Ozone Bronze
+        -> Spark Silver/Iceberg -> Spark Gold/Iceberg -> NeonDB/serving
 ```
 
-NguyÍn t?c: m?i l?p **public d˙ng 1 b?ng Iceberg** kËm writer lock; ngu?i d?c
-l?y to‡n b? logical datasets t? **1 snapshot pin** (atomic, deterministic,
-idempotent khi ch?y l?i). Chi ti?t: [docs/architecture_overview.md](docs/architecture_overview.md).
+Airflow ƒëi·ªÅu ph·ªëi c√°c b∆∞·ªõc. Ozone l∆∞u object v√† Iceberg warehouse. Spark x·ª≠ l√Ω Silver/Gold. NeonDB l√† ƒë√≠ch serving hi·ªán t·∫°i. Supabase v√† dbt kh√¥ng c√≤n thu·ªôc ki·∫øn tr√∫c production.
 
-## Map thu m?c
+## C·∫•u tr√∫c th∆∞ m·ª•c
 
-| Thu m?c | T?ng | Vai trÚ |
-|---|---|---|
-| [crawlers/](crawlers/) | 1 | Crawler 6 ngu?n Vi?t Nam + `common/` d˘ng chung (runtime, host lock, RAM/disk guard, SQLite queue, streaming JSONL writer, manifest) |
-| [data/](data/README.md) | 1 | Storage runtime crawler: `raw/`, `processed/` (JSONL + manifest + `_SUCCESS`), `state/`, `logs/` ó **gitignore**, ch? gi? README |
-| [ozone-lakehouse/](ozone-lakehouse/README.md) | 2 | Compose Ozone 2.2.1 (scm∑om∑datanode∑s3g) + `.env.example`; bucket `lakehouse-bronze/silver/gold` |
-| [spark-o3fs/](spark-o3fs/README.md) | 4 | Compose Spark 3.5.7 + Iceberg 1.10 + **O3FS overlay** (Hadoop 3.4.3 + client Ozone, jars qua Git LFS) |
-| [airflow/](airflow/README.md) | Orchestration | Airflow 3.3.1 + Postgres (Docker): DAG crawler, transfer ? Ozone, Silver/Gold trigger, remote_spark (SSH) |
-| `airflow/dags/lakehouse_transfer/` | 3 | Library transfer Bronze ? Ozone: planner, publisher, manifest, reconciliation, retention, prefix lock |
-| [silver-pilot/silver/v2/](silver-pilot/README.md) | 4 ó Silver | Silver v2 pipeline (normalize, identity history, atomic Iceberg publication, audit/tests) |
-| [gold-pilot/gold/](gold-pilot/README.md) | 4 ó Gold | Gold v1 pipeline (pin Silver snapshot, 9 datasets, 1 b?ng Iceberg) + tests |
-| [TLCN/](TLCN/README.md) | 5 | Loader WebUI + Gold ? NeonDB/PostgreSQL (Gold sync transactional, b?o v? b?ng AI) |`n| [docs/](docs/architecture_overview.md) | ó | Runbooks theo t?ng, schema SQL, deployment checklist, design review |
-| `eda/`, `explore_data/`, `_analysis/`, `tasks/` | Ph? tr? | EDA/ground-truth, notebook kh·m ph·, ph‚n tÌch E2E, k? ho?ch (EDA gitignore) |
-
-## Ch?y pipeline (PowerShell, on-demand)
-
-```powershell
-# 0.Bootstrap (m·y m?i): m?ng + volumes Ozone; build image Spark (git clone t? pull LFS jars)
-docker network create lakehouse-network
-cd spark-o3fs
-docker build -t asus-spark-iceberg:3.5.7-1.10.0 .
-docker build -t asus-spark-iceberg-o3fs:3.4.3 -f o3fs.Dockerfile .
-Copy-Item ..\ozone-lakehouse\.env.example ..\ozone-lakehouse\.env   # s?a credentials
-
-# 1. Ozone (kho) ó gi? ch?y khi l‡m vi?c v?i pipeline
-cd ..\ozone-lakehouse; docker compose up -d
-
-# 2. Crawler (Bronze) ó CLI tr?c ti?p ho?c Airflow
-cd ..\crawlers\phucanh
-python -m src.main --category laptop --max-pages 1        # xem README t?ng ngu?n
-# Airflow (crawler + transfer): cd ..\airflow; docker compose up -d
-
-# 3. Transfer Bronze ? Ozone (DAG lakehouse_transfer_batch / _reconcile trong Airflow)
-
-# 4. Silver v2 (Spark ? Iceberg trÍn O3FS) ó manual:
-docker exec asus-spark-iceberg-spark-master-o3fs-1 /opt/spark/bin/spark-submit `
-    --master local[1] --conf spark.ui.enabled=false `
-    --conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions `
-    /lakehouse/silver-pilot/silver/jobs/silver_v2.py `
-    --spark --ozone --ozone-bucket lakehouse-bronze `
-    --warehouse o3fs://lakehouse-silver.s3v/silver_v2_prod/warehouse `
-    --catalog silver_v2_local --namespace silver_v2_prod_<run> `
-    --repo-root /lakehouse --output /run-reports/silver_<run> --write-iceberg
-# (ho?c DAG silver_v2_ozone trong Airflow; chi ti?t: docs/silver_v2_ozone_runbook.md)
-
-# 5. Gold v1 (Iceberg, bucket riÍng) ó chi ti?t: docs/gold_v1_runbook.md
-docker exec -e GOLD_O3FS_LOCK_BUCKET=lakehouse-gold asus-spark-iceberg-spark-master-o3fs-1 `
-    /opt/spark/bin/spark-submit --master local[1] --conf spark.ui.enabled=false `
-    /lakehouse/gold-pilot/gold/jobs/gold_v1.py `
-    --spark --write-iceberg `
-    --silver-warehouse o3fs://lakehouse-silver.s3v/silver_v2_prod/warehouse `
-    --silver-namespace silver_v2_prod `
-    --warehouse o3fs://lakehouse-gold.s3v/gold_v1_prod_<run>/warehouse `
-    --gold-namespace gold_v1_prod_<run> --config /tmp/gold_v1.json `
-    --silver-config /lakehouse/silver-pilot/silver/v2/config/silver_v2.json `
-    --output /run-reports/gold_v1_prod_<run>
-
-# 6. Serving: sync Gold ? NeonDB (WebUI/read model + AI)
-# Airflow task: sync_gold_to_neon; DSN is read from gold_sync_neon_dsn
-# or GOLD_SYNC_NEON_DSN (never put credentials on the command line).
-```
-
-Query ad-hoc production (Silver/Gold, read-only):
-[docs/silver_v2_ozone_runbook.md ? "Ad-hoc queries"](docs/silver_v2_ozone_runbook.md)
-(REPL `silver-pilot/silver/query_prod_sql.py`).
-
-## C‡i d?t crawler (Python)
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r crawlers/phucanh/requirements.txt   # t?ng ngu?n
-python -m playwright install chromium                          # ch? ngu?n d˘ng browser
-```
-
-M?i crawler cÛ `README.md` + `requirements.txt` riÍng; ch?y module t? thu
-m?c ngu?n (`cd crawlers/<ngu?n>`).
-
-## Ki?m th? (host-side, khÙng c?n Docker)
-
-```powershell
-python -m unittest discover -s silver-pilot/silver/v2/tests   # Silver v2 (core, inputs, ozone_inputs)
-python -m unittest discover -s gold-pilot/tests               # Gold v1 (keys, transform, spark contract, loader)
-python -m unittest discover -s crawlers/common/tests -v       # crawler runtime
-python -m unittest discover -s airflow/tests -v               # DAG/transfer contracts
-```
-
-## Runbooks theo t?ng
-
-| T?ng | T‡i li?u |
+| Th∆∞ m·ª•c | Vai tr√≤ |
 |---|---|
-| Ki?n tr˙c t?ng | [docs/architecture_overview.md](docs/architecture_overview.md) |
-| Crawler (CLI, bounded/full, incremental) | [docs/full_catalog_runbook.md](docs/full_catalog_runbook.md) + README t?ng ngu?n |
-| Transfer ? Ozone | [docs/lakehouse_transfer_runbook.md](docs/lakehouse_transfer_runbook.md) ∑ [ozone_deferred_transfer_runbook.md](docs/ozone_deferred_transfer_runbook.md) |
-| Ozone + Spark O3FS | [ozone-lakehouse/README.md](ozone-lakehouse/README.md) ∑ [spark-o3fs/README.md](spark-o3fs/README.md) |
-| Silver v2 | [docs/silver_v2_ozone_runbook.md](docs/silver_v2_ozone_runbook.md) |
-| Gold v1 | [docs/gold_v1_runbook.md](docs/gold_v1_runbook.md) |
-| Deploy production (checklist) | [docs/production_deployment_commands.md](docs/production_deployment_commands.md) |
-| Serving (NeonDB) | [airflow/dags/gold_sync/](airflow/dags/gold_sync/) ∑ [docs/NEON_SYNC_JOB_DE_SPEC.md](docs/NEON_SYNC_JOB_DE_SPEC.md) |
+| `airflow/` | Docker Compose, DAG v√† th∆∞ vi·ªán orchestration. |
+| `crawlers/` | S√°u crawler marketplace v√† runtime d√πng chung. |
+| `data/` | Storage runtime crawler, manifest v√† marker ho√†n t·∫•t. |
+| `ozone-lakehouse/` | Apache Ozone SCM, OM, Datanode v√† S3 Gateway. |
+| `spark-o3fs/` | Spark, Iceberg v√† O3FS Docker images/cluster. |
+| `spark-submit/` | HTTP service nh·∫≠n y√™u c·∫ßu submit Spark job. |
+| `silver-pilot/` | Silver v2, chu·∫©n h√≥a v√† publication Iceberg. |
+| `gold-pilot/` | Gold v1, dataset Iceberg, audit v√† export. |
+| `docs/` | Runbook, ki·∫øn tr√∫c v√† deployment notes. |
+| `TLCN/` | Loader Supabase legacy, ch·ªâ gi·ªØ ƒë·ªÉ ƒë·ªëi chi·∫øu migration. |
+| `silver_dev/` | Lab/learning Spark-Iceberg, kh√¥ng ph·∫£i runtime production. |
+| `eda/`, `explore_data/`, `_analysis/` | Ph√¢n t√≠ch, mapping v√† evidence. |
+| `silver-isolated-camera-run/` | Report c·ªßa Silver isolated run. |
+| `silver-isolated-camera-enabled-run/` | Report c·ªßa isolated run c√≥ camera mapping. |
+| `.github/`, `.worktrees/`, `.claude/` | Metadata CI v√† m√¥i tr∆∞·ªùng ph√°t tri·ªÉn. |
 
-## Crawler ó chi ti?t k? thu?t (t?ng 1)
+## Crawler v√† schema Bronze
 
-M?t invocation x? l˝ **m?t category c?a m?t ngu?n**. Snapshot d˘ng runtime
-chung; Ph˙c Anh/laptop cÛ executor incremental riÍng (SQLite commit/recovery).
-Host lock ch? cho phÈp 1 job c˘ng host/user.
+C√°c ngu·ªìn g·ªìm CellphoneS, FPT Shop, Phong V≈©, Ho√†ng H√† Mobile, Ph√∫c Anh v√† Thu·∫≠n Computer. Schema chu·∫©n c√≥ 22 tr∆∞·ªùng:
 
-| Component | Tr·ch nhi?m |
-|---|---|
-| `crawlers/<src>/config/categories.py` | Inventory category: enabled, tier, priority, URL/API params |
-| `common/runtime.py`, `common/resources.py` | RunContext, host lock, RAM/disk guard, logging |
-| `common/queue.py` | SQLite per-attempt: dedup, checkpoint |
-| `common/writer.py` | Streaming JSONL (flush/fsync 200 records), `_SUCCESS` marker, manifest |
-| `src/pipeline.py` + parser/mapper riÍng | Fetch (HTTP/Playwright/API) ? 22-tru?ng chu?n ? emit JSONL |
-
-Schema chu?n 22 tru?ng (contract, d?nh nghia trong `crawlers/common/writer.py`):
-
-```
+```text
 source, marketplace, category, item_id, brand, sku, product_name,
 original_price, discount_percent, price, currency, condition,
 stock_quantity, specifications, description, rating, review_count,
 is_pre_order, buying_options, image_url, product_url, crawler_at
 ```
 
-Output batch:
+C√°c batch production ƒë∆∞·ª£c ph√™ duy·ªát l√† 16/10, 17/10, 20/10, 23/10, 29/10 v√† 01/11. Ch·ªâ unit c√≥ manifest `success`, JSONL canonical v√† marker `_SUCCESS` m·ªõi ƒë∆∞·ª£c transfer sang Ozone.
 
+## Kh·ªüi ƒë·ªông Docker
+
+```powershell
+docker network create lakehouse-network
+Copy-Item ozone-lakehouse\.env.example ozone-lakehouse\.env
+Set-Location ozone-lakehouse
+docker compose up -d
+Set-Location ..\spark-o3fs
+docker build -t asus-spark-iceberg:3.5.7-1.10.0 .
+docker build -t asus-spark-iceberg-o3fs:3.4.3 -f o3fs.Dockerfile .
+docker compose up -d
+Set-Location ..\airflow
+docker compose up -d --build
 ```
-data/processed/<source>/ingest_date=YYYY-MM-DD/batch=<batch-id>/
-+-- products_<category>.json      # JSONL
-+-- _CATALOG_<category>.json      # catalog scope (manifest v2)
-+-- _SUCCESS_<category>
-data/processed/_manifests/ingest_date=<date>/batch=<id>/manifest.json
+
+Th·ª© t·ª± ch·∫°y l√† Ozone, Spark r·ªìi Airflow. Chi ti·∫øt c·∫•u h√¨nh n·∫±m trong [airflow/README.md](airflow/README.md), [ozone-lakehouse/README.md](ozone-lakehouse/README.md) v√† [spark-o3fs/README.md](spark-o3fs/README.md).
+
+## Silver v√† Gold
+
+Silver v2 ƒë·ªçc Bronze t·ª´ Ozone, chu·∫©n h√≥a schema, t·∫°o identity history, quarantine v√† ghi Iceberg v√†o `lakehouse-silver`. Gold v1 pin m·ªôt Silver snapshot, t·∫°o c√°c dataset ph·ª•c v·ª• serving v√† ghi v√†o `lakehouse-gold`.
+
+## Artifact v√† legacy
+
+`silver-candidate-mappings.json` v√† `silver-camera-candidate-mappings.json` l∆∞u candidate mapping ph·ª•c v·ª• review taxonomy/spec. `silver-coverage.json` l∆∞u b√°o c√°o coverage. ƒê√¢y l√† evidence/audit, kh√¥ng ph·∫£i input b·∫Øt bu·ªôc c·ªßa runtime.
+
+Hai th∆∞ m·ª•c `silver-isolated-camera-run` v√† `silver-isolated-camera-enabled-run` ch·ª©a report c·ªßa c√°c l·∫ßn ch·∫°y c√¥ l·∫≠p.
+
+`TLCN/` v√† `gold-pilot/export/gold_to_supabase.py` l√† legacy Supabase. Gi·ªØ t·∫°m ƒë·ªÉ ƒë·ªëi chi·∫øu migration sang NeonDB, kh√¥ng g·ªçi t·ª´ DAG production m·ªõi. `silver_dev/` l√† lab/learning v√† test harness cho Spark-Iceberg.
+
+## Ki·ªÉm th·ª≠
+
+```powershell
+python -m unittest discover -s silver-pilot/silver/v2/tests
+python -m unittest discover -s gold-pilot/tests
+python -m unittest discover -s crawlers/common/tests -v
+python -m unittest discover -s airflow/tests -v
 ```
 
-6 ngu?n Vi?t Nam:
-[CellphoneS](crawlers/cellphones/README.md) ∑
-[FPT Shop](crawlers/fptshop/README.md) ∑
-[Phong Vu](crawlers/phongvu/README.md) ∑
-[Ho‡ng H‡ Mobile](crawlers/hoanghamobile/README.md) ∑
-[Ph˙c Anh](crawlers/phucanh/README.md) ∑
-[Thu?n Computer](crawlers/thuancomputer/README.md).
-
-## Tr?ng th·i (2026-11)
-
-### Quy t?c ch?n d? li?u d„ ho‡n t?t
-
-Trong m?t batch crawl, downstream ch? s? d?ng unit cÛ manifest tr?ng th·i
-`success`, JSONL canonical v‡ marker `_SUCCESS_<category>` h?p l?. C·c file
-`_inprogress_*`/`_work_*` ch? l‡ artifact tr?ng th·i ho?c workspace c?a crawler;
-ch˙ng khÙng du?c xem l‡ input ho‡n t?t v‡ khÙng c?n xÛa.
-
-### Tr?ng th·i tri?n khai
-
-- **Production dev (1 m·y, on-demand)**: Ozone + Spark O3FS + Airflow trÍn Lenovo;
-  Silver `silver_v2_prod` (174.573 rows) v‡ Gold `gold_v1_prod_20261118_r2`
-  (580.925 rows, 9 datasets) d„ publish trÍn O3FS.
-- **Serving WebUI/read model**: NeonDB/PostgreSQL; Gold publication cÛ task
-  `sync_gold_to_neon` d? d?ng b? transactional theo export c?a snapshot.
-- **Serving AI**: c·c b?ng/vector workflows v?n l‡ ph?m vi riÍng; khÙng du?c
-  coi Gold publication l‡ b?ng ch?ng r?ng active retrieval d„ b?t.
-
-## Ph?m vi production
-
-Pipeline production hi?n g?m crawler, Airflow orchestration, Apache Ozone l‡m object store, Spark x? l˝ Silver/Gold trÍn Iceberg v‡ loader ph?c v? PostgreSQL/NeonDB. Thu m?c dbt/ d„ du?c lo?i b? vÏ khÙng cÚn thu?c ki?n tr˙c tri?n khai hi?n t?i.
+Kh√¥ng commit `.env`, credentials, d·ªØ li·ªáu runtime, output report l·ªõn ho·∫∑c virtual environment. Xem `.gitignore` tr∆∞·ªõc khi th√™m file m·ªõi.

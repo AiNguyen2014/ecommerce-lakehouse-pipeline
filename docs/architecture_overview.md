@@ -82,8 +82,7 @@ Nguyên tắc xuyên suốt:
 | [`airflow/dags/gold_sync/`](../airflow/dags/gold_sync/), [`airflow/dags/gold_sync_job.py`](../airflow/dags/gold_sync_job.py) | 4 — Serving | Gold → NeonDB read-model sync: transactional five-file sync, Neon DSN from Airflow Variable/environment, no credentials in argv. |
 | [`dbt/`](../dbt/) | 4 — Serving | `gold_prod` (dbt profile Spark/Iceberg qua Thrift: `stg_gold_publication` → `mart_product_catalog_current`), `demo_docs` (DuckDB demo), `docker-compose.yml` (dbt container). |
 | [`docs/`](../docs/) | Tài liệu | Runbooks + design review + schema SQL (bảng dưới). |
-| [`eda/`](../eda/), [`_analysis/`](../_analysis/), [`explore_data/`](../explore_data/), [`tasks/`](../tasks/) | Phụ trợ | EDA (ground truth, semantic validation fixtures — `eda/*` gitignore), phân tích E2E, notebook khám phá, kế hoạch đồ án. |
-| [`graphify-out/`](../graphify-out/) | Phụ trợ | Knowledge-graph cache (gitignore). |
+| [`eda/`](../eda/), [`_analysis/`](../_analysis/), [`explore_data/`](../explore_data/) | Phụ trợ | EDA (ground truth, semantic validation fixtures — `eda/*` gitignore), phân tích E2E và notebook khám phá. |
 | `silver_dev/`, `.worktrees/` | Lab | Lab cluster + agent worktrees (gitignore). |
 
 ## 3. Tài liệu đi kèm (runbook theo tầng)

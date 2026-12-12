@@ -1,15 +1,27 @@
-# Dữ liệu crawler tập trung
+# Data runtime
 
-Đây là root lưu dữ liệu runtime của project, mount vào scheduler tại `/opt/airflow/data`.
+`data/` là vùng lưu trữ runtime cho crawler. Dữ liệu thật không được quản lý
+như source code Git. Airflow mount thư mục này vào container crawler để ghi
+Bronze local, manifest và state trước khi transfer sang Apache Ozone.
 
-- `raw/<source>`: phản hồi HTML/JSON gốc, chia theo ngày và batch.
-- `processed/<source>`: JSONL/CSV 22 trường, marker và bằng chứng kết thúc category.
-- `processed/_manifests`: plan, trạng thái từng unit, report và manifest đầu vào ingest.
-- `state/orchestration`: ownership của run; `state/incremental`: ledger incremental.
-- `logs/crawlers/<source>`: log crawler. Log service Airflow ở `../airflow/logs`.
-- `research`: bằng chứng kiểm chứng và audit chuyển dữ liệu; không ingest vào Bronze.
+## Luồng dữ liệu
 
-Các file runtime được gitignore. Không xóa state hoặc raw khi task đang chạy.
-Chỉ ingest file products được manifest thành công liệt kê và đã xác minh marker/checksum.
+```text
+crawler -> data/processed -> manifest/_SUCCESS -> Airflow transfer -> Ozone Bronze
+```
 
-Xem [hướng dẫn full catalog và UI](../docs/full_catalog_runbook.md).
+Các unit được coi là hoàn tất khi có JSONL canonical, manifest trạng thái
+`success` và marker `_SUCCESS`. Unit lỗi hoặc `_inprogress` không được đưa vào
+Silver.
+
+## Schema chuẩn 22 trường
+
+`source`, `marketplace`, `category`, `item_id`, `brand`, `sku`,
+`product_name`, `original_price`, `discount_percent`, `price`, `currency`,
+`condition`, `stock_quantity`, `specifications`, `description`, `rating`,
+`review_count`, `is_pre_order`, `buying_options`, `image_url`, `product_url`,
+`crawler_at`.
+
+Các batch production được phê duyệt là 16/10, 17/10, 20/10, 23/10, 29/10 và
+01/11. Muốn replay, chạy lại crawler với batch id mới và để manifest quyết định
+unit nào được publish.

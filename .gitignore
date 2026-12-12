@@ -1,6 +1,8 @@
 ETL_test/*
 agent_rules/*
 graphify-out/*
+graphify-out/
+debug.log
 **/__pycache__/
 **/.runtime/
 **/state/
