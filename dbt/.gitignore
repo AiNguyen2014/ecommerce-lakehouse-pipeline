@@ -1,6 +1,0 @@
-demo_docs/target/
-demo_docs/logs/
-demo_docs/dbt_packages/
-demo_docs/*.duckdb
-demo_docs/*.duckdb.wal
-.env

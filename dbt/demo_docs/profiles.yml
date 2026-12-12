@@ -1,8 +1,0 @@
-lakehouse_demo:
-  target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: /workspace/demo/demo.duckdb
-      schema: main
-      threads: 2
