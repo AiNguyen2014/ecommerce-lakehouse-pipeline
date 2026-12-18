@@ -86,6 +86,22 @@ def _price_status(value):
         return 'INVALID'
 
 
+def _taxonomy_status(observation):
+    raw = observation.get('classification_json')
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except (TypeError, ValueError):
+            raw = None
+    if isinstance(raw, dict):
+        reason = raw.get('reason')
+        if reason == 'SOURCE_CATEGORY_PROVISIONAL':
+            return 'PROVISIONAL'
+        if raw.get('subcategory'):
+            return 'CORROBORATED'
+    return 'UNKNOWN'
+
+
 def _rating_status(value):
     if value is None:
         return 'ABSENT'
@@ -202,6 +218,7 @@ def listing_results(listing_id, source_records, *, config, source_snapshot_id,
         'brand': current_product.get('brand'), 'description': current_product.get('description'),
         'image_url': current_product.get('image_url'), 'product_url': current_product.get('product_url'),
         'category_code': current_product.get('category') or 'UNKNOWN',
+        'taxonomy_status': _taxonomy_status(current_observation),
         'valid_from': valid_from, 'valid_to': None, 'is_current': is_current,
         'is_active': is_current,
         'observation_id': current_observation.get('observation_id'),
@@ -265,11 +282,23 @@ def listing_results(listing_id, source_records, *, config, source_snapshot_id,
         })
     specs, raw_specs = _raw_specs(current_product)
     claims = _claim_index(specs)
-    # The key contract case-folds names. Collapse aliases that differ only by
-    # case when they carry the same raw value, retaining the first sorted name.
+    claim_rows = {}
+    claim_payload = (specs.get('unmapped') or {}).get('/specification_claims')
+    if isinstance(claim_payload, str):
+        try:
+            claim_payload = json.loads(claim_payload)
+        except (TypeError, ValueError):
+            claim_payload = None
+    if isinstance(claim_payload, list):
+        claim_rows = {row.get('source_key'): row for row in claim_payload
+                      if isinstance(row, dict) and row.get('source_key')}
+    # Keep every raw top-level claim and carry the exact JSON pointer when the
+    # Silver claim inventory provides it. Mapped claims retain normalized values;
+    # unmapped claims remain consumable as raw facts instead of disappearing.
     specifications_by_key = {}
     for spec_name, raw_value in sorted(raw_specs.items()):
         attribute_id, claim = claims.get(spec_name, (None, None))
+        inventory = claim_rows.get(spec_name, {})
         normalized = raw_value
         unit = None
         if claim:
@@ -277,14 +306,17 @@ def listing_results(listing_id, source_records, *, config, source_snapshot_id,
                 normalized, unit = claim['number_value'], claim.get('unit')
             elif claim.get('text_value') is not None:
                 normalized, unit = claim['text_value'], claim.get('unit')
+        raw_path = inventory.get('raw_path') or f'/specifications/{spec_name}'
         product_spec_key = gold_keys.key_spec(product_key, attribute_id,
-                                              spec_name, _value_hash(raw_value))
+                                              raw_path, _value_hash(raw_value))
         specifications_by_key.setdefault(product_spec_key, {
             'product_spec_key': product_spec_key,
             'product_key': product_key, 'attribute_key': attribute_id,
-            'spec_name': spec_name, 'normalized_value': None if normalized is None else str(normalized),
+            'spec_name': spec_name, 'raw_path': raw_path,
+            'normalized_value': None if normalized is None else str(normalized),
             'raw_value': None if raw_value is None else str(raw_value), 'spec_unit': unit,
             'value_type': 'number' if isinstance(normalized, (int, float, Decimal)) else 'string',
+            'mapping_status': inventory.get('status', 'MAPPED' if claim else 'UNMAPPED'),
             'source': source, 'confidence_score': None,
             'observation_id': current_observation.get('observation_id'),
             'source_snapshot_id': source_snapshot_id,
