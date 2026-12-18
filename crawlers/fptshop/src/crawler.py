@@ -113,6 +113,9 @@ def normalize_url(base_url: str, href: str) -> str | None:
     if not href or href.startswith("javascript:"):
         return None
     href = unescape(href).replace("\\u0026", "&").replace("\\/", "/")
+    # Embedded card JSON can contain HTML fragments (e.g. ``</span>``) after
+    # the slug. Keep only the URL token before markup/whitespace delimiters.
+    href = re.split(r"[<>'\"\s]", href, maxsplit=1)[0]
     href = href.rstrip("\\").split("#", 1)[0].strip()
     if not href:
         return None
