@@ -1,7 +1,9 @@
 """Phong Vu currently has one verified HTML page per category."""
 from config.categories import CATEGORIES
+from hashlib import sha256
 from .crawler import PhongVuCrawler
 from .parser import parse_category_file
+from .catalog import enrich_detail
 from .mapper import map_product
 
 
@@ -28,10 +30,25 @@ def run(ctx):
                 crawler.session.close()
     ctx.check()
     products = parse_category_file(path)
-    for product in products:
-        ctx.items_seen += 1
-        key = product.get('product_url') or product.get('sku')
-        if ctx.queue.add('seen', key, {}):
+    crawler = PhongVuCrawler()
+    try:
+        for product in products:
+            ctx.items_seen += 1
+            key = product.get('product_url') or product.get('sku')
+            if not ctx.queue.add('seen', key, {}):
+                continue
+            if not getattr(ctx.args, 'listing_only', False) and product.get('product_url'):
+                detail_path = ctx.raw_dir / 'details' / (sha256(product['product_url'].encode()).hexdigest() + '.html')
+                if detail_path.exists():
+                    detail_html = detail_path.read_text(encoding='utf-8')
+                else:
+                    detail_html = crawler.fetch_page(product['product_url'])
+                    if detail_html:
+                        ctx.save_raw(detail_path, detail_html)
+                if detail_html:
+                    enrich_detail(product, detail_html)
             ctx.emit(map_product(product))
+    finally:
+        crawler.session.close()
     del products
     ctx.finish_page(1)
