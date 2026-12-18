@@ -132,6 +132,17 @@ def parse_product_detail(html: str, product: dict) -> dict:
         product["category_names"] = breadcrumbs[:-1] or breadcrumbs
     product["category"] = canonical_category(product.get("category") or "")
 
+    # CellphoneS renders the long-form product description in this editor.
+    # Keep only readable text; linked images/HTML are intentionally excluded
+    # from the canonical 22-field description.
+    description_node = soup.select_one("#content-editor")
+    if description_node:
+        for node in description_node.select("script, style, svg, img"):
+            node.decompose()
+        description = _text(description_node)
+        if description:
+            product["description"] = description
+
     for table in soup.find_all("table"):
         for row in table.find_all("tr"):
             cells = row.find_all(["th", "td"])
