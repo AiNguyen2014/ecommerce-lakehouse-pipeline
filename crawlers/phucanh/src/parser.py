@@ -17,7 +17,11 @@ NAME_SELECTOR = ".p-name"
 PRICE_SELECTOR = ".p-price2"
 OLD_PRICE_SELECTOR = ".p-oldprice2"
 NEXT_SELECTOR = ".paging a"
-SPEC_SELECTOR = "table.tb-product-spec tr"
+SPEC_SELECTOR = (
+    "table.tb-product-spec tr, "
+    ".pd-specSummary-holder table.tb-product-spec tr"
+)
+DESCRIPTION_SELECTORS = (".nd", ".product-description", ".description")
 
 
 def text(node):
@@ -156,6 +160,17 @@ def parse_product_detail(html, product):
         result["brand"] = brand
     if data.get("description"):
         result["description"] = unescape(BeautifulSoup(data["description"], "html.parser").get_text(" ", strip=True))
+    if not result.get("description"):
+        for selector in DESCRIPTION_SELECTORS:
+            node = soup.select_one(selector)
+            if node:
+                copy = BeautifulSoup(str(node), "html.parser")
+                for child in copy.select("script, style, svg, img, table"):
+                    child.decompose()
+                value = text(copy)
+                if value:
+                    result["description"] = value
+                    break
     image = data.get("image")
     if isinstance(image, list):
         image = image[0] if image else None
