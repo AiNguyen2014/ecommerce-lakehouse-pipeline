@@ -402,6 +402,28 @@ def _selector_text(soup: BeautifulSoup, selectors: list[str], attr: str | None =
     return None
 
 
+def _extract_product_images(soup: BeautifulSoup) -> list[str]:
+    """Return product-gallery images, excluding site banners and navigation art."""
+    images: list[str] = []
+    candidates = soup.select("img[alt='https://fptshop.com.vn/']")
+    if not candidates:
+        candidates = soup.select("img[srcset], img[data-nimg='1']")
+    for img in candidates:
+        raw = img.get("src") or img.get("data-src") or img.get("data-original")
+        srcset = img.get("srcset")
+        if srcset:
+            # Prefer the highest-resolution candidate (usually the final 2x URL).
+            raw = srcset.split(",")[-1].strip().rsplit(" ", 1)[0]
+        if not raw or raw.startswith("data:"):
+            continue
+        low = raw.casefold()
+        if any(marker in low for marker in ("banner", "logo", "icon", "placeholder")):
+            continue
+        if raw not in images:
+            images.append(raw)
+    return images
+
+
 def parse_product_detail_page(html: str, product_url: str, category: str) -> dict[str, Any] | None:
     """Parse html chi tiet san pham thanh mot dict co cau truc."""
     soup = BeautifulSoup(html, "html.parser")
@@ -497,12 +519,10 @@ def parse_product_detail_page(html: str, product_url: str, category: str) -> dic
     if product_data["description"] is None:
         product_data["description"] = _clean_text(_selector_text(soup, selectors["description"]))
 
-    image_elements = soup.select("img")
-    images = []
-    for img in image_elements:
-        src = img.get("src") or img.get("data-src") or img.get("data-original")
-        if src and src not in images:
-            images.append(src)
+    # The page contains banner images before the product gallery. Prefer the
+    # current product image marker used by FPT's Next.js gallery and never let
+    # a banner become image_url.
+    images = _extract_product_images(soup)
     if images:
         product_data["images"] = images[:20]
 
