@@ -20,7 +20,10 @@ OLD_PRICE_SELECTOR = ".price-last strike"
 CURRENT_PRICE_SELECTOR = "[data-product-price]"
 CURRENT_OLD_PRICE_SELECTOR = "[data-product-last-price]"
 NEXT_SELECTOR = "#page-pager a, .nextPage"
-SPEC_SELECTOR = "table.table-content-border tr"
+SPEC_SELECTOR = (
+    "table.table-content-border tr, "
+    "section[aria-labelledby^='specs-title-'] table tr"
+)
 
 
 def text(node):
