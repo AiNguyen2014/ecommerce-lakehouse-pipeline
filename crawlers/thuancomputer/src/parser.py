@@ -18,7 +18,48 @@ NAME_SELECTOR = ".product-title a"
 PRICE_SELECTOR = ".price ins .amount, .price > .amount"
 OLD_PRICE_SELECTOR = ".price del .amount"
 NEXT_SELECTOR = "a.next.page-number"
-SPEC_SELECTOR = ".woocommerce-product-attributes tr, #tab-description table tr"
+# Keep technical attributes separate from the marketing description.  The
+# Thuan Computer theme sometimes renders a specification table inside
+# ``#tab-description``; treating that table as specifications caused the
+# description field to contain the specification payload.
+SPEC_SELECTOR = ".woocommerce-product-attributes tr, .pd-table tr, #tab-description table tr"
+DESCRIPTION_SELECTORS = (
+    "#pdDesc",
+    "#tab-description .description-content",
+    "#tab-description .product-description",
+    "#tab-description",
+)
+DESCRIPTION_EXCLUDE_SELECTORS = (
+    ".woocommerce-product-attributes",
+    ".shop_attributes",
+    ".product-attributes",
+    ".pd-table",
+    "table",
+)
+
+
+def description_text(soup):
+    for selector in DESCRIPTION_SELECTORS:
+        node = soup.select_one(selector)
+        if not node:
+            continue
+        copy = BeautifulSoup(str(node), "html.parser")
+        for excluded in DESCRIPTION_EXCLUDE_SELECTORS:
+            for child in copy.select(excluded):
+                child.decompose()
+        value = copy.get_text(" ", strip=True)
+        if value:
+            return re.sub(r"\s+", " ", unescape(value)).strip()
+    return None
+
+
+def looks_like_specification_dump(value):
+    """True when a free-text value is really a list of technical attributes."""
+    if not isinstance(value, str):
+        return False
+    labels = ("bộ xử lý:", "card đồ họa:", "ram:", "ổ cứng:", "màn hình:",
+              "wifi:", "wi-fi:", "pin:", "trọng lượng:", "công suất:")
+    return sum(label in value.casefold() for label in labels) >= 2
 
 
 def text(node):
@@ -189,7 +230,17 @@ def parse_product_detail(html, product):
     if isinstance(brand, str) and brand.lower().replace(" ", "") not in {"phucanh", "hoanghamobile", "thuancomputer"}:
         result["brand"] = brand
     if data.get("description"):
-        result["description"] = unescape(BeautifulSoup(data["description"], "html.parser").get_text(" ", strip=True))
+        json_description = unescape(BeautifulSoup(data["description"], "html.parser").get_text(" ", strip=True))
+        if not looks_like_specification_dump(json_description):
+            result["description"] = json_description
+    # The current theme exposes the product description as ``#pdDesc`` and
+    # technical attributes in ``.pd-table``/``.pd-spec`` rather than the
+    # legacy WooCommerce tab selectors.
+    # Prefer the rendered description tab after removing specification tables.
+    # Some pages expose the specifications table as JSON-LD ``description``.
+    rendered_description = description_text(soup)
+    if rendered_description:
+        result["description"] = rendered_description
     image = data.get("image")
     if isinstance(image, list):
         image = image[0] if image else None
@@ -225,9 +276,18 @@ def parse_product_detail(html, product):
             key, value = text(cells[0]), text(cells[1]).lstrip(": ")
             if key and value and key not in {"Thông số", "Thông số kỹ thuật"}:
                 specs[key] = value
-    for row in soup.select(".product-short-description li, .p-attribute-summary li"):
-        key, sep, value = text(row).partition(":")
-        if sep and key.strip() and value.strip():
+    for row in soup.select(
+        ".product-short-description li, .p-attribute-summary li, "
+        ".pd-spec li"
+    ):
+        key_node, value_node = row.select_one("span"), row.select_one("b")
+        if key_node and value_node:
+            key, value = text(key_node), text(value_node)
+        else:
+            key, sep, value = text(row).partition(":")
+            if not sep:
+                continue
+        if key.strip() and value.strip():
             specs.setdefault(key.strip(), value.strip())
     if specs:
         result["specifications"] = specs
