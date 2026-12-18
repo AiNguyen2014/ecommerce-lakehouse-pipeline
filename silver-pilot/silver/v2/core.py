@@ -155,6 +155,7 @@ COMPONENTS={'cpus','graphics_cards','ram_modules','motherboards','power_supplies
 def classify(raw,config):
     name=raw.get('product_name')
     if not isinstance(name,str) or not name.strip(): return {'subcategory':None,'reason':'MISSING_NAME','evidence':[]}
+    original_name=name
     name=norm(name)
     candidates=[]; evidence=[]
     for rule in config['taxonomy']['classification_rules']:
@@ -178,9 +179,27 @@ def classify(raw,config):
             hits.append({'path':'/specifications'+path,'raw_value_json':json_text(value)})
         if hits:
             candidates.append(sid); evidence.append({'subcategory':sid,'signals':[s for s,_ in signals],'specifications':hits})
-    return {'subcategory':candidates[0] if len(candidates)==1 else None,
-            'reason':'CORROBORATED_PRODUCT_ROLE' if len(candidates)==1 else ('MULTIPLE_ROLES' if candidates else 'INSUFFICIENT_EVIDENCE'),
-            'evidence':evidence}
+    if len(candidates)==1:
+        return {'subcategory':candidates[0],'reason':'CORROBORATED_PRODUCT_ROLE','evidence':evidence}
+    # Source/category is reliable provenance even when the product name has no
+    # independent leaf. Use it only as a provisional taxonomy hint; never let
+    # an unknown subtype invalidate the observation or discard raw specs.
+    source_category = norm(raw.get('category') or '')
+    fallback = {
+        'laptop': 'laptops', 'laptops': 'laptops',
+        'pc': 'desktop_pcs', 'desktop_computers': 'desktop_pcs',
+        'components': 'computer_components',
+        'mobile_devices': 'smartphones',
+        # This source category mixes phones, tablets, and accessories; keep it
+        # unresolved unless the product name/spec evidence identifies a subtype.
+        'storage_devices': 'solid_state_drives',
+    }.get(source_category)
+    known = {r['target_subcategory'] for r in config['taxonomy']['classification_rules']}
+    if fallback in known:
+        return {'subcategory':fallback,'reason':'SOURCE_CATEGORY_PROVISIONAL','evidence':[
+            {'subcategory':fallback,'source_category':raw.get('category'),
+             'product_name':original_name,'provisional':True}]}
+    return {'subcategory':None,'reason':'MULTIPLE_ROLES' if candidates else 'INSUFFICIENT_EVIDENCE','evidence':evidence}
 
 
 def parse_atomic(kind,raw,context):
@@ -415,7 +434,17 @@ def normalize_specs(raw,descriptor,classification,config,observation_id):
         except (ValueError,KeyError,InvalidOperation) as exc: issues.append('atomic_binding:'+str(exc))
     # Keep the complete root including containers/empty objects/NULL children.
     # Mapped originals are retained here too; relation IDs preserve multi-output claims.
-    return {'attributes':attrs,'unmapped':{'/specifications':json_text(specs)}},issues,matches,len(list(leaves(specs)))
+    leaf_rows=[]
+    mapped_paths={claim.get('raw_path') for values in attrs.values() for claim in values}
+    for key,value,path in leaves(specs):
+        reason='MAPPED' if path in mapped_paths else 'UNMAPPED'
+        if re.search(r'parent_product_id|seo|cross.?sell|filter|related',norm(path)):
+            reason='METADATA'
+        leaf_rows.append({'raw_path':'/specifications'+path,'source_key':key,
+                          'raw_value_json':json_text(value),'status':reason})
+    unmapped={'/specifications':json_text(specs),
+              '/specification_claims':json_text(leaf_rows)}
+    return {'attributes':attrs,'unmapped':unmapped},issues,matches,len(leaf_rows)
 
 
 def normalize(raw,descriptor,config,observation_id):
