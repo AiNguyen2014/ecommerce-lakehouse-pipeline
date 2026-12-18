@@ -41,17 +41,16 @@ def annotate(observations,verified_identity_enabled=True):
     states=states.withColumn('_current_representative',F.when(F.col('event_time')==F.max('event_time').over(latest),F.col('_representative')))
     states=states.select('listing_id','event_time','_event','_previous_representative','_current_representative')
     rows=rows.join(states,['listing_id','event_time'],'left')
-    # The product keeps the crawler's raw category even when taxonomy abstains.
-    # Only a resolved taxonomy subcategory may become current; otherwise the raw
-    # category is provenance, not canonical identity.
-    taxonomy_resolved=F.get_json_object(F.col('classification_json'),'$.subcategory').isNotNull()
+    # Taxonomy is a quality dimension, not an identity gate. A verified
+    # listing remains current with its source category and explicit taxonomy
+    # evidence; Gold decides how to expose unresolved/provisional categories.
     rows=(rows.withColumn('event_type',F.when(~F.col('valid'),'QUARANTINED')
           .when(F.col('final_identity_status')=='CONFLICT','IDENTITY_CONFLICT')
           .when(F.col('final_identity_status')!='VERIFIED','IDENTITY_REVIEW')
           .when(F.col('_order_review'),'ORDER_REVIEW').otherwise(F.col('_event')))
           .withColumn('previous_observation_id',F.col('_previous_representative'))
           .withColumn('is_current',(F.col('observation_id')==F.col('_current_representative')) &
-                      F.col('product.category').isNotNull() & taxonomy_resolved))
+                      F.col('product.category').isNotNull()))
     # Canonical current projection must be injective across authoritative identities.
     candidates=rows.where('is_current').withColumn('_projection',F.sha2(F.to_json('product'),256))
     collisions=candidates.groupBy('_projection').count().where('count > 1')
