@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any
+from common.text_cleaning import clean_text, clean_tree
 
 STANDARD_FIELDS = [
     "source", "marketplace", "category", "item_id", "brand", "sku",
@@ -37,8 +38,8 @@ def map_product(product: dict[str, Any], fetched_at: datetime | None = None) -> 
         "currency": "VND",
         "condition": "New",
         "stock_quantity": _none(product.get("stock_quantity")),
-        "specifications": _none(product.get("specifications")),
-        "description": _none(product.get("description")),
+        "specifications": _none(clean_tree(product.get("specifications"))),
+        "description": _none(clean_text(product.get("description"))),
         "rating": _none(product.get("rating")),
         "review_count": _none(product.get("review_count")),
         "is_pre_order": bool(product.get("is_pre_order", False)),
