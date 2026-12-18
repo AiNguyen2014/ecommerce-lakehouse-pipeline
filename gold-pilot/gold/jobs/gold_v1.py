@@ -11,7 +11,7 @@ sys.path.insert(0, str(REPO / 'silver-pilot'))
 sys.path.insert(0, str(REPO / 'gold-pilot'))
 from urllib.parse import urlsplit
 
-from gold.v2 import gold_spark  
+from gold.v2 import gold_spark
 
 
 def parser():
