@@ -34,6 +34,9 @@ RUN find /opt/spark/ozone-client -type f \
          -o -name 'slf4j-*.jar' \
          -o -name 'reload4j-*.jar' \) -delete
 
+# Replace the base image config with the O3FS-specific configuration from this build context.
+COPY config/spark-defaults.conf /opt/spark/conf/spark-defaults.conf
+
 # Wire tu dong: moi spark-submit (driver + executor) nhan bo Ozone
 RUN { echo "spark.driver.extraClassPath /opt/spark/ozone-client/*"; \
       echo "spark.executor.extraClassPath /opt/spark/ozone-client/*"; } \
